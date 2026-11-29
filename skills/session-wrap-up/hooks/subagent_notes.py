@@ -33,11 +33,16 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
 
 FIXED_QUESTION = (
-    "Reply with only your process notes for the task you just finished: at most 5 bullet points, "
-    "each a non-obvious piece of friction, a workaround or a surprise (a tool that failed or was "
-    "blocked, an instruction or claim that misled you, query wording that returned noise). Don't "
-    "restate your report. If there is nothing worth noting, reply with exactly `none`."
+    "Your report for the task you just finished has already reached the coordinator unchanged, "
+    "so don't send it again. Reply with only your process notes for that task, between a "
+    "`<notes>` tag and a `</notes>` tag: at most 5 bullet points, each a non-obvious piece of "
+    "friction, a workaround or a surprise (a tool that failed or was blocked, an instruction or "
+    "claim that misled you, query wording that returned noise). If there is nothing worth "
+    "noting, put exactly `none` between the tags."
 )
+
+OPEN_TAG = "<notes>"
+CLOSE_TAG = "</notes>"
 
 ASK_TEMPLATE = (
     "Subagent notes: these subagents have finished: {agents}. Send each of them this question "
@@ -336,10 +341,19 @@ def subagent_step(event: dict[str, Any], notes: Path) -> None:
         if reply and in_capture_window(notes, agent_id):
             write_notes(notes, agent_id, reply, replace=False)
     elif name == "PostToolUse" and event.get("tool_name") == "SubagentHandback":
-        tool_input = event.get("tool_input")
-        message = tool_input.get("message") if isinstance(tool_input, dict) else None
-        if isinstance(message, str) and in_capture_window(notes, agent_id):
-            write_notes(notes, agent_id, message, replace=True)
+        capture_handback(event, notes, agent_id)
+
+
+def capture_handback(event: dict[str, Any], notes: Path, agent_id: str) -> None:
+    """Save a delivered hand-back in the capture window as the agent's notes."""
+    tool_input = event.get("tool_input")
+    message = tool_input.get("message") if isinstance(tool_input, dict) else None
+    if not isinstance(message, str) or not in_capture_window(notes, agent_id):
+        return
+    # An untagged hand-back never replaces tagged notes an auto-mode preamble saved.
+    if notes_block(message) is None and has_tagged_notes(notes, agent_id):
+        return
+    write_notes(notes, agent_id, message, replace=True)
 
 
 # @spec NOTES-RES-001, NOTES-RES-002, NOTES-RES-003
@@ -369,20 +383,49 @@ def launch_record(notes: Path, agent_id: str) -> dict[str, Any]:
     return launched if isinstance(launched, dict) else {}
 
 
+def notes_block(reply: str) -> str | None:
+    """The reply's notes block: the trimmed text between its first pair of tags, or a bare `none`.
+
+    None when the reply has no block: a tag is missing, or the block is blank.
+    """
+    if reply.strip() == "none":
+        return "none"
+    start = reply.find(OPEN_TAG)
+    if start < 0:
+        return None
+    end = reply.find(CLOSE_TAG, start + len(OPEN_TAG))
+    if end < 0:
+        return None
+    return reply[start + len(OPEN_TAG) : end].strip() or None
+
+
+def has_tagged_notes(notes: Path, agent_id: str) -> bool:
+    """Whether the agent's notes file has `delimited: true` in its front matter."""
+    text = read_text(notes / f"{agent_id}.md")
+    if not text.startswith("---\n"):
+        return False
+    header, separator, _ = text[4:].partition("\n---\n")
+    return bool(separator) and "delimited: true" in header.splitlines()
+
+
 # @spec NOTES-CAP-001, NOTES-CAP-002, NOTES-CAP-003, NOTES-CAP-004, NOTES-CAP-005, NOTES-CAP-006
+# @spec NOTES-CAP-007, NOTES-CAP-008, NOTES-CAP-009
 def write_notes(notes: Path, agent_id: str, reply: str, *, replace: bool) -> None:
-    """Save a subagent's reply as its notes file, moved into place whole."""
+    """Save a reply's notes block, or else the whole reply, as the notes file, moved into place."""
     launched = launch_record(notes, agent_id)
     agent_type = launched.get("agent_type")
     description = launched.get("description")
-    header = {
+    block = notes_block(reply)
+    header: dict[str, object] = {
         "agent_id": agent_id,
         "agent_type": agent_type if isinstance(agent_type, str) else "",
         "description": description if isinstance(description, str) else "",
         "captured": now(),
+        "delimited": block is not None,
     }
     lines = [f"{key}: {json.dumps(value)}" for key, value in header.items()]
-    body = reply if reply.endswith("\n") else f"{reply}\n"
+    saved = reply if block is None else block
+    body = saved if saved.endswith("\n") else f"{saved}\n"
     text = "---\n" + "\n".join(lines) + "\n---\n" + body
     write_whole(notes, f"{agent_id}.md", text, replace=replace)
 

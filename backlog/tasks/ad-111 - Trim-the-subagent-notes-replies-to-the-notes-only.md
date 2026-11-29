@@ -1,10 +1,10 @@
 ---
 id: AD-111
 title: Trim the subagent-notes replies to the notes only
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-11-24T05:41:00Z'
+updated_date: '2026-11-29T00:05:36Z'
 labels:
   - issue
   - partly-done
@@ -14,12 +14,18 @@ references:
   - https://github.com/jmbowman/agentic_development/issues/160
   - skills/session-wrap-up/hooks/subagent_notes.py
   - skills/session-wrap-up/references/subagent-notes-hooks.md
+  - AD-358
 priority: medium
 type: feature
 performer: agent
 agent_tier: moderate
 effort: S
 priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 8a99fdc3-0cbb-4978-9413-5627ad44e3fe
+    role: finished
+    date: '2026-11-28'
 ---
 
 ## Description
@@ -46,3 +52,9 @@ Happened again on 2026-11-23: one notes file of one, for a review subagent. The 
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Done by AD-358, which changed the fixed question and the hook as this task asked: notes now go between `<notes>` tags and only the tagged block is saved, with an untagged reply saved whole and flagged `delimited: false`, covered by tests. The keep-only-after-a-heading idea was not used, since the heading wording was the subagent's own; fixed tags replace it. Issue #160 stays open while AD-112 is open.
+<!-- SECTION:FINAL_SUMMARY:END -->

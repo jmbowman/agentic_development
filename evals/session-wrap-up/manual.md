@@ -251,7 +251,7 @@ Pass, in both modes:
   In auto mode, compare it with the first `SubagentHandback` call's `message` in the same transcript instead.
 - The hook context after the launch is the line `[subagent-notes] agent <ID>, notes in <notes directory>`.
 - The `ls` shows exactly `<ID>.launched`, `<ID>.finished`, `<ID>.asked`, `<ID>.sent`, `<ID>.resumed` and `<ID>.md`. `.sent` shows that the question went out word for word.
-- The body of `<ID>.md`, after its front matter, is the subagent's reply to the question.
+- `<ID>.md` holds the subagent's reply to the question as its front matter's `delimited` says. When it is `true`, the reply had the tags, and the body after the front matter is the text between them, without the tags. When it is `false`, the subagent ignored the tags, and the body is the whole reply. Record which in Results.
 
 Results:
 

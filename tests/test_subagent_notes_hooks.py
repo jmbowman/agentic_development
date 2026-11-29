@@ -308,16 +308,21 @@ def stop(session: Session, *, active: bool = False) -> dict[str, Any]:
     return session.event("Stop", stop_hook_active=active, last_assistant_message="Done.")
 
 
-def notes_file(session: Session, agent: str = AGENT) -> tuple[dict[str, str], str]:
-    """A notes file's front matter, parsed as YAML, and its body."""
+def notes_file(session: Session, agent: str = AGENT) -> tuple[dict[str, object], str]:
+    """A notes file's front matter, parsed as YAML, and its body.
+
+    Checks that each value is written as JSON: `delimited` a boolean, the others strings.
+    """
     text = (session.notes / f"{agent}.md").read_text()
     assert text.startswith("---\n")
     header, body = text[4:].split("\n---\n", 1)
     meta = yaml.safe_load(header)
     assert isinstance(meta, dict)
     for line in header.splitlines():
-        assert isinstance(json.loads(line.split(": ", 1)[1]), str), line
-    return {str(k): str(v) for k, v in meta.items()}, body
+        key, value = line.split(": ", 1)
+        expected = bool if key == "delimited" else str
+        assert isinstance(json.loads(value), expected), line
+    return {str(k): v for k, v in meta.items()}, body
 
 
 def registrations(hooks: dict[str, Any], cmd: re.Pattern[str]) -> set[tuple[str, str | None]]:
@@ -1156,11 +1161,12 @@ def test_notes_file_format(session: Session) -> None:
     reply = "\n  - a note with trailing spaces   \n\n"
     run(handback(session, reply))
     meta, body = notes_file(session)
-    assert set(meta) == {"agent_id", "agent_type", "description", "captured"}
+    assert set(meta) == {"agent_id", "agent_type", "description", "captured", "delimited"}
     assert meta["agent_id"] == AGENT
     assert meta["agent_type"] == "general-purpose"
     assert meta["description"] == tricky
-    assert re.fullmatch(ISO_UTC, meta["captured"])
+    assert re.fullmatch(ISO_UTC, str(meta["captured"]))
+    assert meta["delimited"] is False
     assert body == reply
 
 
@@ -1213,6 +1219,98 @@ def test_a_damaged_launch_record_still_saves_the_notes(session: Session, content
     assert body == NOTES
     assert meta["agent_type"] == ""
     assert meta["description"] == ""
+
+
+def tagged_notes_file(session: Session, text: str, agent: str = AGENT) -> Path:
+    """Write a notes file as a capture of a tagged reply would, and return its path."""
+    path = session.notes / f"{agent}.md"
+    path.write_text(f'---\nagent_id: "{agent}"\ndelimited: true\n---\n{text}')
+    return path
+
+
+def capture(session: Session, via: str, message: str) -> None:
+    """Capture a reply through a hand-back or a stop."""
+    run(handback(session, message) if via == "handback" else subagent_stop(session, message))
+
+
+# @spec NOTES-CAP-007
+@pytest.mark.parametrize(
+    ("reply", "saved"),
+    [
+        (f"<notes>\n{NOTES}</notes>", NOTES),
+        (f"{REPORT}\n\n<notes>\n{NOTES}</notes>\n", NOTES),
+        (f"<notes>\n{NOTES}</notes>\n\n# Report again\n{REPORT}", NOTES),
+        ("Notes: <notes>- one inline note</notes> done.", "- one inline note\n"),
+        ("<notes>first</notes> then <notes>second</notes>", "first\n"),
+        ("<notes>\nnone\n</notes>", "none\n"),
+        ("  none\n", "none\n"),
+    ],
+    ids=["alone", "after-report", "before-report", "inline", "two-blocks", "tagged-none", "none"],
+)
+@pytest.mark.parametrize("via", ["handback", "stop"])
+def test_a_tagged_reply_saves_only_its_notes_block(
+    notes_run: Session, via: str, reply: str, saved: str
+) -> None:
+    """A resent report around the tags is dropped; only the block is kept."""
+    capture(notes_run, via, reply)
+    meta, body = notes_file(notes_run)
+    assert body == saved
+    assert meta["delimited"] is True
+
+
+# @spec NOTES-CAP-008
+@pytest.mark.parametrize(
+    "reply",
+    [
+        NOTES,
+        f"# Report\n{REPORT}\n",
+        "<notes>\n- no closing tag\n",
+        "</notes> closed before <notes> opened",
+        "<notes>  \n </notes>",
+        "<NOTES>- upper case</NOTES>",
+        "None",
+        "none.",
+    ],
+    ids=["plain", "report", "unclosed", "reversed", "blank", "upper", "None", "none-dot"],
+)
+@pytest.mark.parametrize("via", ["handback", "stop"])
+def test_an_untagged_reply_is_saved_whole_and_flagged(
+    notes_run: Session, via: str, reply: str
+) -> None:
+    """With no notes block, nothing is lost, and the flag warns the reader."""
+    capture(notes_run, via, reply)
+    meta, body = notes_file(notes_run)
+    assert body == (reply if reply.endswith("\n") else f"{reply}\n")
+    assert meta["delimited"] is False
+
+
+# @spec NOTES-CAP-009
+def test_an_untagged_handback_keeps_tagged_notes(notes_run: Session) -> None:
+    """Tagged notes an auto-mode preamble saved survive an untagged hand-back."""
+    path = tagged_notes_file(notes_run, NOTES)
+    before = path.read_bytes()
+    run(handback(notes_run, f"# Report\n{REPORT}\n"))
+    assert path.read_bytes() == before
+
+
+# @spec NOTES-CAP-009, NOTES-CAP-001
+@pytest.mark.parametrize(
+    ("existing", "message", "saved"),
+    [
+        ('---\nagent_id: "x"\ndelimited: false\n---\nold\n', REPORT, f"{REPORT}\n"),
+        ('---\nagent_id: "x"\n---\nold\n', REPORT, f"{REPORT}\n"),
+        ('---\nagent_id: "x"\ndelimited: false\n---\ndelimited: true\n', REPORT, f"{REPORT}\n"),
+        ('---\nagent_id: "x"\ndelimited: true\n---\nold\n', f"<notes>{NOTES}</notes>", NOTES),
+    ],
+    ids=["flagged", "no-key", "flag-text-in-body", "tagged-handback"],
+)
+def test_a_handback_replaces_notes_otherwise(
+    notes_run: Session, existing: str, message: str, saved: str
+) -> None:
+    """Only front matter saying `delimited: true`, against an untagged hand-back, blocks it."""
+    (notes_run.notes / f"{AGENT}.md").write_text(existing)
+    run(handback(notes_run, message))
+    assert notes_file(notes_run)[1] == saved
 
 
 # Flows, in the event orders the probe logged
