@@ -39,7 +39,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, NoReturn, cast
-from urllib.parse import quote, quote_plus, urljoin, urlsplit
+from urllib.parse import parse_qs, quote, quote_plus, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 if TYPE_CHECKING:
@@ -134,6 +134,9 @@ ATOM_FEED = "{http://www.w3.org/2005/Atom}feed"
 RATE_LIMIT_PHRASES = ("rate limit", "too many requests", "quota")
 BUDGET_PHRASES = ("budget", "plan upgrade")
 REMAINING_HEADERS = ("x-ratelimit-remaining", "x-rate-limit-remaining")
+# The files whose paths the summary prints, created at setup so each path exists.
+RUN_FILES = ("queries.jsonl", "records.jsonl", "ledger.jsonl", "harvest.log")
+PHRASE_HINT = 'for separate terms write all:"<phrase>" AND all:<term>'
 
 # Semantic Scholar requests, which the harvester builds itself. The fields are those the
 # connector's paper parser reads; Semantic Scholar otherwise returns little more than the title.
@@ -507,15 +510,16 @@ def _locked(path: Path, mode: str, *, shared: bool = False) -> Generator[Any]:
 class RunDir:
     """The run directory's files, written under `flock` and redacted."""
 
+    # @spec PRIOR-SCR-147
     def __init__(self, root: Path, redact: Redactor) -> None:
-        """Create the directory and its `raw/` subdirectory.
+        """Create the directory, its `raw/` subdirectory and the files the summary names.
 
         Args:
             root: The run directory.
             redact: The redactor for everything written.
 
         Raises:
-            SetupError: The directory can't be created.
+            SetupError: The directory or one of its files can't be created.
         """
         self.root = root.absolute()
         self.redact = redact
@@ -524,6 +528,13 @@ class RunDir:
         except OSError as exc:
             msg = f"{root} can't be used as the run directory ({exc.strerror})"
             raise SetupError(msg) from None
+        for name in RUN_FILES:
+            try:
+                with _locked(self.root / name, "a"):
+                    pass  # so the path the summary prints exists, even if nothing is written
+            except OSError as exc:
+                msg = f"{self.root / name} can't be opened for appending ({exc.strerror})"
+                raise SetupError(msg) from None
 
     # @spec PRIOR-SCR-081
     def append(self, name: str, text: str) -> None:
@@ -1920,7 +1931,30 @@ class Harvester:
             "invocation": self.invocation,
         }
 
-    # @spec PRIOR-SCR-089, PRIOR-SCR-090, PRIOR-SCR-091, PRIOR-SCR-093
+    def _phrase_sent(self, result: QueryResult) -> str | None:
+        """The phrase an empty arXiv search was sent as, when the connector made one of it.
+
+        The arXiv connector sends a plain query of several words as one exact phrase, and
+        arXiv answers a phrase it doesn't hold with an empty feed rather than an error.
+
+        Args:
+            result: The query's result.
+
+        Returns:
+            The `search_query` sent, or None when the note doesn't apply.
+        """
+        if (self.args.action, self.args.service) != ("search", ARXIV):
+            return None
+        if result.outcome != "empty" or '"' in result.query or not result.attempts:
+            return None
+        collapsed = " ".join(result.query.split())
+        if " " not in collapsed:
+            return None
+        sent = parse_qs(urlsplit(result.attempts[-1].url).query).get("search_query", [None])[0]
+        phrase = f'all:"{collapsed}"'
+        return phrase if sent == phrase else None
+
+    # @spec PRIOR-SCR-089, PRIOR-SCR-090, PRIOR-SCR-091, PRIOR-SCR-093, PRIOR-SCR-148
     def summary(self, results: list[QueryResult], ledger: dict[str, object] | None) -> str:
         """The text printed for the agent.
 
@@ -1938,6 +1972,9 @@ class Harvester:
             head += " results"
             if self._sort is not None:
                 head += f"  sort: {self._sort}"  # @spec PRIOR-SCR-129
+            phrase = self._phrase_sent(r)
+            if phrase is not None:
+                head += f"  sent as one phrase: {phrase}; {PHRASE_HINT}"
             if r.reason is not None:
                 head += f"  ({r.reason})"
             if r.truncated is not None:
