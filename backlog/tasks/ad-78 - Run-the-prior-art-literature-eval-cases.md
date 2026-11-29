@@ -4,11 +4,13 @@ title: Run the prior-art literature eval cases
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-11-28T13:42:53Z'
 labels:
   - spec
   - partly-done
 milestone: m-3
-dependencies: []
+dependencies:
+  - AD-374
 references:
   - docs/intent/prior-art-search/prior-art-search-specs.md:34
   - docs/intent/prior-art-search/prior-art-search-specs.md:63

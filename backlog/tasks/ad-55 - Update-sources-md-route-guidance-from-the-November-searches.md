@@ -4,7 +4,7 @@ title: Update sources.md route guidance from the November searches
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-11-22T22:04:00Z'
+updated_date: '2026-11-28T13:43:20Z'
 labels:
   - issue
   - partly-done
@@ -45,6 +45,15 @@ created: 2026-11-22T22:04:00Z
 ---
 
 Also fold in the tactic from the 2026-11-15 comment on #158 (https://github.com/jmbowman/agentic_development/issues/158#issuecomment-6902121974): begin each web route (general web search, awesome lists, alternatives pages) with a short, broad query, then narrow it with the vocabulary the first results use. It adds to the 2-3 differently worded queries rule. Source: https://www.anthropic.com/engineering/multi-agent-research-system
+
+---
+
+author: 7157dd5d-780c-45f6-b77a-c279a28515c2
+created: 2026-11-28T13:43:20Z
+
+---
+
+AD-325 (slice 1) covered part of this: sources.md's OpenAlex row now says a publisher copy listed as open can still refuse a scripted fetch (ACM 403) and to read the institution's copy or arXiv's HTML instead; the GitHub rate-limit entry now gives the secondary limit, 6-second spacing and a minute's wait before the retry. The other items here remain.
 
 ---
 <!-- COMMENTS:END -->
