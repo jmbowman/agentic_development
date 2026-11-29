@@ -3,10 +3,10 @@ id: AD-325
 title: >-
   Fold the 2026-11-17 search's route and harvester findings into sources.md and
   harvester.md
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-11-18T12:43:00Z'
-updated_date: '2026-11-28T13:43:28Z'
+updated_date: '2026-11-29T03:57:03Z'
 labels: []
 milestone: m-3
 dependencies: []
@@ -24,6 +24,10 @@ sessions:
   - agent: claude-code
     id: 7157dd5d-780c-45f6-b77a-c279a28515c2
     role: worked
+    date: '2026-11-28'
+  - agent: claude-code
+    id: 7157dd5d-780c-45f6-b77a-c279a28515c2
+    role: finished
     date: '2026-11-28'
 ---
 
@@ -62,6 +66,8 @@ Slice 2: harvester warning and harvest.log under LID: LLD, EARS (developer stops
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-11-28 slice 1 (references): route findings from the description and both comments folded into sources.md, verification.md and harvester.md. Review fixes also carried a pace-precedence and retry-wait rule (GitHub's 6-second pace, a minute after its secondary limit) through the LLD, PRIOR-SRCH-013 (developer-approved), SKILL.md and the PRIOR-SRCH-013 eval grader. Five review waves; wave 5 accepted nothing. Deferred: AD-374, AD-375, AD-376. Review log: docs/review-log/2026-11-28-prior-art-search.md.
+
+2026-11-28 slice 2 (harvester), under LID: LLD paragraphs and two Decisions rows; new PRIOR-SCR-147 (run files created empty at setup) and PRIOR-SCR-148 (phrase note on an empty arXiv search), narrowed after a blind divergence probe; PRIOR-SCR-086's get clause updated; tests first, then code; harvester.md updated. Two review waves; wave 2 found nothing.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -92,3 +98,9 @@ Route findings from the generated-views search (docs/prior-art/2026-11-19-genera
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Slice 1 (commit #351): the route findings from the description and both comments are in skills/prior-art-search/references (sources.md, verification.md, harvester.md); GitHub's secondary limit also changed the rate-limit precedence and retry-wait rules through the LLD, PRIOR-SRCH-013, SKILL.md and the eval grader. Slice 2: the harvester now creates queries.jsonl, records.jsonl, ledger.jsonl and harvest.log empty at run-directory setup (PRIOR-SCR-147), so every path its summary prints exists; and an arXiv search the connector sent as one exact phrase that comes back empty ends its summary line with the phrase sent and the form for separate terms (PRIOR-SCR-148). The quoting stays the connector's, per the 2026-11-28 ruling (LLD Decisions rows). Verified by tests in tests/test_harvester.py (failing first, then passing), mise run check (3201 passed) and lidc (no findings); each slice's review loop ended on a wave with nothing accepted (docs/review-log/2026-11-28-prior-art-search.md). Deferred from review: AD-374, AD-375, AD-376. Risk: the phrase note relies on the connector's quoting being visible in the recorded URL; if the fork stops quoting, the note stops appearing, which is the intended fallback.
+<!-- SECTION:FINAL_SUMMARY:END -->

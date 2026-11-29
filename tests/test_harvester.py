@@ -2714,7 +2714,7 @@ def test_arxiv_get_queries_no_route_and_prints_no_open_access_line(h: Harness) -
     assert "arXiv paper 1" in result.out
     assert "open access" not in result.out
     assert [q["route"] for q in h.queries()] == [None]
-    assert not (h.run_dir / "ledger.jsonl").exists()
+    assert not (h.run_dir / "ledger.jsonl").read_text()
 
 
 # @spec PRIOR-SCR-113, PRIOR-SCR-050, PRIOR-SCR-068
@@ -2978,7 +2978,7 @@ def test_get_queries_no_route(h: Harness) -> None:
     result = h.run("get", "openalex", "W1", "W1")
     assert result.code == 3
     assert h.outcomes() == ["ok", "network"]
-    assert not (h.run_dir / "ledger.jsonl").exists()
+    assert not (h.run_dir / "ledger.jsonl").read_text()
     assert [q["route"] for q in h.queries()] == [None, None]
     assert not [line for line in result.out.splitlines() if line.startswith("{")]
     assert str(h.run_dir / "ledger.jsonl") in result.out
@@ -3302,3 +3302,112 @@ def test_state_file_without_the_single_work_record_is_read(h: Harness) -> None:
     (h.run_dir / "state.json").write_text(json.dumps(state))
     h.server.route(OA, "/works/W1", Reply(200, _oa_work(1)))
     assert h.run("get", "openalex", "W1").code == 0
+
+
+RUN_FILES = ("queries.jsonl", "records.jsonl", "ledger.jsonl", "harvest.log")
+PHRASE_HINT = 'for separate terms write all:"<phrase>" AND all:<term>'
+
+
+# @spec PRIOR-SCR-147
+def test_every_printed_run_file_exists_after_an_invocation_that_writes_none_to_it(
+    h: Harness,
+) -> None:
+    """An arXiv `get` writes no ledger record, harvest record or log line, yet every file exists."""
+    h.server.route(AX, "/api/query", Reply(200, arxiv_feed(0)))
+    result = h.run("get", "arxiv", "2401.00001")
+    assert result.code == 3
+    for name in RUN_FILES:
+        assert f"{name}: {h.run_dir / name}" in result.out
+        assert (h.run_dir / name).is_file()
+    assert [(h.run_dir / name).read_text() for name in RUN_FILES[1:]] == ["", "", ""]
+
+
+# @spec PRIOR-SCR-147, PRIOR-SCR-081
+def test_run_files_are_created_under_their_lock_and_existing_ones_kept(
+    h: Harness, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Setup takes each file's exclusive lock, and leaves what an earlier invocation wrote."""
+    h.run_dir.mkdir()
+    (h.run_dir / "harvest.log").write_text("INFO earlier: line\n")
+    locked: set[str] = set()
+    real = fcntl.flock
+
+    def spy(fd: int, operation: int) -> None:
+        if operation & fcntl.LOCK_EX:
+            locked.add(Path(f"/proc/self/fd/{fd}").readlink().name)
+        real(fd, operation)
+
+    monkeypatch.setattr(fcntl, "flock", spy)
+    h.server.route(AX, "/api/query", Reply(200, arxiv_feed(1)))
+    assert h.run("get", "arxiv", "2401.00001").code == 0
+    assert set(RUN_FILES) <= locked
+    assert (h.run_dir / "harvest.log").read_text() == "INFO earlier: line\n"
+
+
+# @spec PRIOR-SCR-147, PRIOR-SCR-092
+def test_a_run_file_that_cannot_be_created_is_a_setup_error(h: Harness) -> None:
+    """A run file the harvester can't open stops it with status 4, naming the file."""
+    (h.run_dir / "harvest.log").mkdir(parents=True)
+    h.server.route(AX, "/api/query", Reply(200, arxiv_feed(1)))
+    result = h.run("search", "arxiv", "q")
+    assert result.code == 4
+    assert result.err.startswith("harvest.py: setup error:")
+    assert "harvest.log" in result.err
+    assert "Traceback" not in result.err
+    assert not h.server.sent
+
+
+def _query_line(h: Harness, result: Result) -> str:
+    (logged,) = h.queries()
+    return next(line for line in result.out.splitlines() if line.startswith(str(logged["id"])))
+
+
+# @spec PRIOR-SCR-148, PRIOR-SCR-089
+def test_empty_arxiv_search_sent_as_a_phrase_says_so(h: Harness) -> None:
+    """A plain multi-word arXiv search that comes back empty names the phrase it was sent as."""
+    h.server.route(AX, "/api/query", Reply(200, arxiv_feed(0)))
+    result = h.run("search", "arxiv", "  agent  session\twaiting input ")
+    assert result.code == 0
+    assert h.outcomes() == ["empty"]
+    assert h.server.sent[0].query["search_query"] == ['all:"agent session waiting input"']
+    assert _query_line(h, result).endswith(
+        f'0 results  sent as one phrase: all:"agent session waiting input"; {PHRASE_HINT}'
+    )
+
+
+# @spec PRIOR-SCR-148, PRIOR-SCR-129
+def test_phrase_note_follows_the_sort(h: Harness) -> None:
+    """On a newest-first search, the phrase note comes after `sort: submitted`."""
+    h.server.route(AX, "/api/query", Reply(200, arxiv_feed(0)))
+    result = h.run("search", "arxiv", "test selection", extra=("--sort", "submitted"))
+    assert _query_line(h, result).endswith(
+        f'sort: submitted  sent as one phrase: all:"test selection"; {PHRASE_HINT}'
+    )
+
+
+# @spec PRIOR-SCR-148
+@pytest.mark.parametrize(
+    ("query", "reply"),
+    [
+        ("agents", Reply(200, arxiv_feed(0))),
+        ('all:"agent session" AND all:tmux', Reply(200, arxiv_feed(0))),
+        ("ti:agent session", Reply(200, arxiv_feed(0))),
+        ("agent session", Reply(200, arxiv_feed(1))),
+        ("agent session", Reply(429, {})),
+    ],
+    ids=["one word", "quoted", "field prefix", "results", "not run"],
+)
+def test_other_arxiv_searches_carry_no_phrase_note(h: Harness, query: str, reply: Reply) -> None:
+    """Only an empty search the connector turned into a phrase gets the note."""
+    h.server.route(AX, "/api/query", reply, reply)
+    result = h.run("search", "arxiv", query)
+    assert "sent as one phrase" not in result.out
+
+
+# @spec PRIOR-SCR-148
+def test_empty_openalex_search_carries_no_phrase_note(h: Harness) -> None:
+    """The note is for arXiv's phrase handling only."""
+    h.server.route(OA, "/works", Reply(200, openalex_page(0)))
+    result = h.run("search", "openalex", "agent session waiting input")
+    assert h.outcomes() == ["empty"]
+    assert "sent as one phrase" not in result.out
