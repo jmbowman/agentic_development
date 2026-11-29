@@ -4,6 +4,7 @@ title: Plan the process component's boundary and delivery in a deep-planning ses
 status: To Do
 assignee: []
 created_date: '2026-11-27T21:43:20Z'
+updated_date: '2026-11-29T14:29:39Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -33,3 +34,20 @@ The HLD plans review-wave orchestration, a spec-review loop and other process gu
 
 **Why the developer:** an HLD-level choice between options; suited to a deep-planning session
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 7157dd5d-780c-45f6-b77a-c279a28515c2
+created: 2026-11-29T14:29:39Z
+
+---
+
+From the AD-325 session (2026-11-28 to 29): AGENTS.md keeps gaining corner-case rules that most sessions don't need. The concern is the model, not these particular rules: a lesson should reach the agent at the step that needs it. Four lessons from that session matter only while writing a review-wave brief, and are held here instead of in AGENTS.md:
+- The harness blocks subagents from writing report files, so the change's author writes a wave's findings files and triage.md from the subagents' reports. A brief that asks a reviewer to save its own findings fails.
+- Before a change to a rule is reviewed, search every place that restates it: skill text, references, eval graders, tests and other specs. Three waves in a row in AD-325 found a stale restatement (SKILL.md's subagent block, the PRIOR-SRCH-013 eval grader, and PRIOR-SCR-086 through its tests).
+- For docs with one-line paragraphs, `git diff HEAD --word-diff=plain -- <file>` shows only the changed words. The backlog CLI can reorder a task's frontmatter keys, which shows as removed and re-added lines.
+- In Claude Code's shell, grep is ugrep, which rejects some long -o patterns. A brief that suggests patterns uses /usr/bin/grep -E, or simple ones.
+
+---
+<!-- COMMENTS:END -->
