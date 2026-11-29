@@ -9,7 +9,7 @@ Read the license from evidence the author controls, using the first of these tha
 2. the license field in the package manifest: `pyproject.toml`, `Cargo.toml`, `package.json`, `PKG-INFO` and similar;
 3. the README, or file headers.
 
-Cite the file and line you used. A forge badge or the forge API's license field is only a pointer to where to look; never record a license from it alone.
+Cite the file and line you used. A forge badge or the forge API's license field is only a pointer to where to look; never record a license from it alone. GitHub's license API, for one, reports `NOASSERTION` both for a standard MIT or Apache text with a note appended and for a license that isn't OSI-approved, and names only one license of a dual license.
 
 - **Pin it.** Record the license at the commit you read, and for the paths you use. In a monorepo, a package's own license file takes precedence over the one at the repo root.
 - **Choices.** When a license offers a choice ("MIT OR Apache-2.0", or separate `LICENSE-MIT` and `LICENSE-APACHE` files), record every option.
@@ -53,6 +53,8 @@ When you verify a candidate in source (step 9), read its code from the first of 
 4. **The package registry's published source archive,** for a candidate with no reachable forge. Download it and extract it into a new, empty scratch directory (`tar -xzf <archive> -C "$(mktemp -d)"`, or `unzip -d`). Never build or install it, and never run its `setup.py`, build scripts or hooks.
 
 Record the resolved commit SHA, or the archive's version, for every reading, so each `path:line` you cite is pinned. Cleaning up scratch clones is optional.
+
+A shallow clone carries no tags. To list a repo's tags, newest version first, run `git ls-remote --tags --refs --sort=-v:refname <url>`, which spends no GitHub API calls (`--refs` drops the repeated `^{}` lines of annotated tags). It gives names, not dates: for a tag's date, run `git -C "$dir" fetch --depth 1 origin tag <tag>` in the shallow clone, then `git -C "$dir" log -1 --format=%cI <tag>` (the tagged commit's date), or read that version's publish date from its package registry. Don't take a GitHub repo's latest release from jsDelivr: its `resolved?specifier=main` answered `version: null` for GitHub repos, and the first tag it lists can lag the latest release.
 
 ## Limitation tags
 

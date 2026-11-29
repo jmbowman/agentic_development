@@ -3,10 +3,10 @@ id: AD-325
 title: >-
   Fold the 2026-11-17 search's route and harvester findings into sources.md and
   harvester.md
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-18T12:43:00Z'
-updated_date: '2026-11-23T00:03:00Z'
+updated_date: '2026-11-28T13:43:28Z'
 labels: []
 milestone: m-3
 dependencies: []
@@ -20,6 +20,11 @@ performer: agent
 agent_tier: moderate
 effort: S
 priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 7157dd5d-780c-45f6-b77a-c279a28515c2
+    role: worked
+    date: '2026-11-28'
 ---
 
 ## Description
@@ -42,6 +47,22 @@ Related: AD-55. Done when the references record these and checks pass.
 
 **Why an agent:** the findings are stated; it's a references edit, with a harvester fix if one is chosen
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Rulings 2026-11-28: 1b (warn on an empty plain multi-word arXiv search, showing the query sent), 2a (create an empty harvest.log in every run), 3a (two slices under this task).
+
+Slice 1: fold the description's and both comments' route findings into sources.md (and harvester.md where they concern the harvester); review waves; commit message.
+
+Slice 2: harvester warning and harvest.log under LID: LLD, EARS (developer stops), edge audit, failing tests, code; review waves; commit message.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-11-28 slice 1 (references): route findings from the description and both comments folded into sources.md, verification.md and harvester.md. Review fixes also carried a pace-precedence and retry-wait rule (GitHub's 6-second pace, a minute after its secondary limit) through the LLD, PRIOR-SRCH-013 (developer-approved), SKILL.md and the PRIOR-SRCH-013 eval grader. Five review waves; wave 5 accepted nothing. Deferred: AD-374, AD-375, AD-376. Review log: docs/review-log/2026-11-28-prior-art-search.md.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
