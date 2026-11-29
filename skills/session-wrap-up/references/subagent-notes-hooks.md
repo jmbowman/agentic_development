@@ -4,7 +4,7 @@ A subagent's friction, workarounds and surprises usually stay in its own context
 
 1. When the main conversation launches a subagent with the `Agent` tool, a hook records it and adds one line of context: `[subagent-notes] agent <ID>, notes in <directory>`.
 2. At the end of each turn of an interactive session, a hook asks the main agent to send each finished subagent the fixed question below with `SendMessage`. Each subagent is asked once.
-3. Hooks save each subagent's reply to `<ID>.md` in the session's notes directory, beside the session's transcript.
+3. Hooks save each subagent's notes, the part of its reply between the `<notes>` tags, to `<ID>.md` in the session's notes directory, beside the session's transcript. A reply without the tags is saved whole, marked `delimited: false` in the file's front matter, since it may hold more than notes.
 
 The session wrap-up reads the notes as candidate lessons. When subagents ran and no hook added that line, it reports that the hooks aren't active.
 
@@ -15,7 +15,7 @@ The session wrap-up reads the notes as candidate lessons. When subagents ran and
 ## The fixed question
 
 ```text
-Reply with only your process notes for the task you just finished: at most 5 bullet points, each a non-obvious piece of friction, a workaround or a surprise (a tool that failed or was blocked, an instruction or claim that misled you, query wording that returned noise). Don't restate your report. If there is nothing worth noting, reply with exactly `none`.
+Your report for the task you just finished has already reached the coordinator unchanged, so don't send it again. Reply with only your process notes for that task, between a `<notes>` tag and a `</notes>` tag: at most 5 bullet points, each a non-obvious piece of friction, a workaround or a surprise (a tool that failed or was blocked, an instruction or claim that misled you, query wording that returned noise). If there is nothing worth noting, put exactly `none` between the tags.
 ```
 
 ## Installing them

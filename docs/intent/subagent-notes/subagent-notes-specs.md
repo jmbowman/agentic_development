@@ -16,6 +16,7 @@ Design: [subagent-notes-design.md](subagent-notes-design.md). The terms below ar
 - **The fixed question:** the question text given in the hooks reference.
 - **The question:** a `SendMessage` whose `tool_input.message`, with leading and trailing whitespace trimmed, is identical to the fixed question.
 - **A notes file:** `<agent ID>.md` in the notes directory.
+- **A reply's notes block:** the text after the reply's first `<notes>` and before the first `</notes>` that follows it, with leading and trailing whitespace trimmed, when the trimmed text isn't empty; or `none`, when the whole reply with leading and trailing whitespace trimmed is `none`. Tags match exactly and are case-sensitive. Any other reply has no notes block.
 - **Attended:** the environment variable `CLAUDE_CODE_SESSION_ATTENDED` is set to `1`.
 
 Specs marked *(manual)* need a live Claude Code session; the scripted run is kept in `evals/session-wrap-up/manual.md`. The others are checked by pytest tests that run the script on recorded inputs.
@@ -76,12 +77,15 @@ Specs marked *(manual)* need a live Claude Code session; the scripted run is kep
 
 ## Capture
 
-- [x] **NOTES-CAP-001**: When a PostToolUse event for the `SubagentHandback` tool comes from an agent that has `.resumed` and no `.done`, the script shall write the notes file from the event's `tool_input.message`, replacing any notes file already there.
+- [x] **NOTES-CAP-001**: When a PostToolUse event for the `SubagentHandback` tool comes from an agent that has `.resumed` and no `.done`, the script shall write the notes file from the event's `tool_input.message`, replacing any notes file already there except as NOTES-CAP-009 says.
 - [x] **NOTES-CAP-002**: When a SubagentStop event comes from an agent that has `.resumed`, no `.done` and no notes file, and its `last_assistant_message` is non-empty, the script shall write the notes file from that message without replacing a notes file that appears meanwhile, also on a filesystem without hard links.
 - [x] **NOTES-CAP-003**: When an event comes from an agent that has no `.resumed`, or has `.done`, the script shall write no notes file.
-- [x] **NOTES-CAP-004**: The script shall write each notes file as YAML front matter holding `agent_id`, `agent_type`, `description` (both from the agent's `.launched` file, with an empty string for a missing description) and `captured` (the time in ISO 8601 UTC), each value written as a JSON string, followed directly after the closing `---` line by the reply verbatim and a final newline if the reply lacks one.
+- [x] **NOTES-CAP-004**: The script shall write each notes file as YAML front matter holding `agent_id`, `agent_type`, `description` (both from the agent's `.launched` file, with an empty string for a missing description), `captured` (the time in ISO 8601 UTC) and `delimited`, with `delimited` written as a JSON boolean and each other value as a JSON string, followed directly after the closing `---` line by the saved text that NOTES-CAP-007 or NOTES-CAP-008 gives and a final newline if that text lacks one.
 - [x] **NOTES-CAP-005**: The script shall write each notes file to a temporary name in the notes directory and then move it into place, except under NOTES-CAP-002 on a filesystem without hard links, where it creates the notes file exclusively and writes it in place.
 - [x] **NOTES-CAP-006**: If the agent's `.launched` file can't be read as a JSON object, then the script shall still write the notes file under NOTES-CAP-001 or NOTES-CAP-002, with empty `agent_type` and `description`.
+- [x] **NOTES-CAP-007**: When the script writes a notes file from a reply that has a notes block, it shall write the notes block as the saved text and `delimited` as `true`.
+- [x] **NOTES-CAP-008**: When the script writes a notes file from a reply that has no notes block, it shall write the whole reply verbatim as the saved text and `delimited` as `false`.
+- [x] **NOTES-CAP-009**: If a PostToolUse event for the `SubagentHandback` tool would write a notes file under NOTES-CAP-001 from a message that has no notes block, and the agent's notes file already exists with `delimited: true` in its front matter, then the script shall leave that notes file unchanged.
 
 ## Safety
 
