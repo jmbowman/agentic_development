@@ -126,7 +126,7 @@ Matrix (✓ native, ◐ partial, ⊕ extensible, ✗ unsupported, ? unverified).
 | Quartz: hover previews | ⊕ custom | ◐ experimental (`extensions/preview.py`) | ✗ not found | ◐ experimental |
 | Quartz: folder explorer | ◐ `SUMMARY.md` | ✓ awesome-nav | ◐ lists and tags | ✓ |
 | Quartz: frontmatter display | ✓ ribbon | ◐ template overrides | ◐ | ◐ |
-| Install via mise and Renovate | ✓ aqua mdBook; Pagefind via `github:` or `pipx:` | ✓ `pipx:`/uv with `--with`; dependency override needed | ◐ `github:`/`cargo:` | ✓ PyPI |
+| Install via mise and Renovate | ◐ aqua mdBook; Pagefind via `github:` or `pipx:`; mdbook-frontmatter-render ships only a crate, so CI needs a Rust toolchain or a cache, and `cargo:` with Renovate is untried (AD-252) | ✓ `pipx:`/uv with `--with`; dependency override needed | ◐ `github:`/`cargo:` | ✓ PyPI |
 | Maintained base | ✓ | ✗ MkDocs unmaintained, Material EOL around 2026-11 | ✓ very active, young | ✓ pre-1.0 |
 | Custom code | ◐ one preprocessor plus JavaScript | ✓ none | ◐ reload and previews missing | n/a |
 
@@ -140,10 +140,10 @@ Matrix (✓ native, ◐ partial, ⊕ extensible, ✗ unsupported, ? unverified).
 **Scenario walk:**
 
 1. *An agent batch changes ten pages and the site rebuilds.*
-   - mdBook: `mdbook build` then `pagefind --site book`. `mdbook serve` reloads the build, but the Pagefind index is refreshed only by the post-build step, so a local loop runs both.
+   - mdBook: Pagefind runs as a second mdBook output after the HTML one, so `mdbook build` and each `mdbook serve` rebuild refresh the index before the browser reloads.
    - Python stack: the theme runs Pagefind inside the build, and serve reloads.
 2. *A fresh CI clone publishing to Pages.*
-   - mdBook: mise installs mdBook, Pagefind and the preprocessor binaries at pinned versions, and Renovate updates them.
+   - mdBook: mise installs mdBook and Pagefind as pinned binaries, and Renovate updates them. mdbook-frontmatter-render publishes no binaries, so CI builds it from the crate, which needs a Rust toolchain or a cache, with or without mise's `cargo:` backend.
    - Python stack: one `uv tool install` with pinned extras. But the dependency override needs a project `pyproject.toml`.
 3. *Upstream breakage.*
    - mdBook: stable, but the preprocessors are maintained by small projects. The custom preprocessor stays under our control.
@@ -171,9 +171,9 @@ Matrix (✓ native, ◐ partial, ⊕ extensible, ✗ unsupported, ? unverified).
 - Hugo reserves the `type` frontmatter key. *verified in source (`hugolib/page__meta.go:726-728` at ed22b85, by a subagent)*
 - kiln matches backlinks by basename. *verified in source (`internal/obsidian/obsidian.go:334-337` at 95372f0, by a subagent)*
 - Meilisearch has no free cloud plan, and Turso's full-text search has no snippets or stemming. *docs only*
+- Pagefind's index refresh fits `mdbook serve`'s rebuild loop with no wrapper script, as a custom mdBook output. *verified by running it and in source (AD-252 spike; see [the mdBook and Pagefind guide](../wiki/mdbook-pagefind.md))*
 
 Could not verify:
-- Whether Pagefind's index refresh can be wired into `mdbook serve`'s rebuild loop without a wrapper script.
 - How MaterialX's preview behaves on large sites.
 - Whether Hugo's `GetPage` resolves `../x.md` from nested pages (forum evidence only).
 - How much the custom preprocessor would cost, which is an estimate until a spike.

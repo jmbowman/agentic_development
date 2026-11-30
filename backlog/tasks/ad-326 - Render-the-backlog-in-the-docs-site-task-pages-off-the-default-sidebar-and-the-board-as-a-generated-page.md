@@ -11,8 +11,10 @@ labels: []
 milestone: m-8
 dependencies:
   - AD-252
+  - AD-251
 references:
   - docs/intent/task-tracker/task-tracker-design.md
+  - docs/wiki/mdbook-pagefind.md
   - docs/prior-art/2026-10-23-docs-site-search-and-graph-features.md
   - docs/prior-art/2026-11-19-generated-views-over-markdown.md#Verdict
 priority: medium

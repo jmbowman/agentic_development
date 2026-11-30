@@ -1,0 +1,37 @@
+---
+id: AD-380
+title: Mark which dependents become ready in `tasks why`
+status: To Do
+assignee: []
+created_date: '2026-11-30T12:56:30Z'
+labels:
+  - loose-end
+milestone: m-1
+dependencies: []
+references:
+  - docs/intent/task-tracker/task-tracker-design.md
+priority: low
+type: feature
+ordinal: 60000
+performer: agent
+agent_tier: moderate
+effort: S
+priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: c8e7e976-94d3-476a-8105-6b60df18c5b2
+    role: created
+    date: '2026-11-30'
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+`mise run tasks -- why <ID>` lists every task the given one unblocks, whether directly, further down the chain, or through an outbox draft's `external_blockers`, without saying which. To find which tasks a change makes ready, reviewers had to read each dependent's `dependencies` and `external_blockers` by hand; five review subagents in AD-252's review loop did. Mark each dependent as direct or indirect, and say which would become ready if the task were done.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 `why` marks each unblocked task as direct or indirect
+- [ ] #2 `why` says which dependents would become ready if the task were done, counting their other dependencies and external blockers
+<!-- AC:END -->
