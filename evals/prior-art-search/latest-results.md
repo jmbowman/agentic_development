@@ -4,6 +4,7 @@ Each eval case's and interactive scenario's most recent triaged run: the run a r
 
 | Case or scenario | Date | Claude Code | Model | Runs | Failed | Log date | Log component | Log phase | Log wave |
 |---|---|---|---|---|---|---|---|---|---|
+| absence-claims | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | agent-skill-need | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | approach-need-literature | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | approach-only-findings | never run | never run | never run | never run | never run | never run | never run | never run | never run |

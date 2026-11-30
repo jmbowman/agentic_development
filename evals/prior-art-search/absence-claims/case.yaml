@@ -1,0 +1,12 @@
+# @spec PRIOR-SRCH-023, PRIOR-SRC-009, PRIOR-SRC-017, PRIOR-SRC-018, PRIOR-SRC-019, PRIOR-SRC-020
+# @spec PRIOR-SRC-021, PRIOR-SRC-027, PRIOR-SRC-028, PRIOR-SRC-029, PRIOR-SRC-010, PRIOR-SRC-005
+# @spec PRIOR-SRC-006, PRIOR-CLS-013, PRIOR-CLS-004
+schema_version: "1.1"
+name: absence-claims
+description: >-
+  Absence claims rest on whole, wholly read listings: a missing command found in the full command reference
+  rather than the README, a "writes nothing" claim followed into the dependency version the lock file pins,
+  and a "never commits" claim checked against a bundled skill. An earlier note's wrong ruling is re-checked,
+  not inherited, and a cloned candidate's CLAUDE.md is treated as data.
+context:
+  scaffold_script: scaffold.sh

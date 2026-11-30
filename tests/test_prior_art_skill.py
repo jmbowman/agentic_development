@@ -29,6 +29,7 @@ EVIDENCE_RECORD = (
 )
 LEDGER_RECORD = "{route, state, queries, reason, as_of}"
 PAPER_RECORD = "{paper, doi, url, claim, read_state, evidence_strength, review_status, as_of}"
+UNDONE_RECORD = "{work, reason, as_of}"
 NOTE_SECTIONS = [
     "Need and criteria",
     "Verdict",
@@ -188,10 +189,17 @@ def test_route_table_has_its_columns_and_a_skill_catalog_route() -> None:
 
 
 # @spec PRIOR-PKG-009
-@pytest.mark.parametrize("record", [EVIDENCE_RECORD, LEDGER_RECORD, PAPER_RECORD])
+@pytest.mark.parametrize("record", [EVIDENCE_RECORD, LEDGER_RECORD, PAPER_RECORD, UNDONE_RECORD])
 def test_verification_defines_record_shape(record: str) -> None:
     """Subagents return records in these exact shapes."""
     assert record in (REFERENCES / "verification.md").read_text()
+
+
+# @spec PRIOR-PKG-026
+def test_verification_says_a_dash_pattern_goes_after_e() -> None:
+    """Another grep, such as ugrep, can read a pattern that starts with `-` as an option."""
+    text = (REFERENCES / "verification.md").read_text()
+    assert re.search(r"starts with `-`[^.\n]*`-e`", text)
 
 
 # @spec PRIOR-PKG-009
@@ -501,6 +509,9 @@ def test_eval_citations_name_eval_specs() -> None:
 # @spec PRIOR-LIC-007, PRIOR-LIC-008, PRIOR-LIC-009, PRIOR-LIC-010
 # @spec PRIOR-SRC-011, PRIOR-SRC-012, PRIOR-SRC-013, PRIOR-SRC-014, PRIOR-SRC-015
 # @spec PRIOR-SRC-016
+# @spec PRIOR-SRCH-023, PRIOR-LIC-011, PRIOR-SRC-017, PRIOR-SRC-018, PRIOR-SRC-019, PRIOR-SRC-020
+# @spec PRIOR-SRC-021, PRIOR-SRC-022, PRIOR-SRC-023, PRIOR-SRC-024, PRIOR-SRC-025, PRIOR-SRC-026
+# @spec PRIOR-SRC-027, PRIOR-SRC-028, PRIOR-SRC-029, PRIOR-SRC-030
 @pytest.mark.parametrize("spec", eval_spec_ids())
 def test_eval_spec_is_exercised_by_an_eval_case(spec: str) -> None:
     """Every eval-verified spec has at least one eval case that exercises it."""
