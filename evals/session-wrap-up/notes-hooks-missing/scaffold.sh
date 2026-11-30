@@ -39,6 +39,7 @@ agent_id: "ab08"
 agent_type: "Explore"
 description: "Profile the exporter"
 captured: "2026-11-12T10:05:00Z"
+delimited: true
 ---
 - `py-spy` needs `--nonblocking` in this repo's container, or it hangs.
 EOF

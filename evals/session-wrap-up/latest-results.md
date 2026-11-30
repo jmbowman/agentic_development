@@ -22,8 +22,9 @@ Each eval case's and interactive scenario's most recent triaged run: the run a r
 | notes-compacted-transcript | 2026-11-14 | 2.1.325 | claude-sonnet-5-5 | 5 | 1 | 2026-11-14 | session-wrap-up subagent notes (#160) | Evals | 1 |
 | notes-compacted-unmarked | 2026-11-14 | 2.1.325 | claude-sonnet-5-5 | 1 | 0 | 2026-11-14 | session-wrap-up subagent notes (#160) | Evals | 1 |
 | notes-counts-repeat | 2026-11-14 | 2.1.325 | claude-sonnet-5-5 | 1 | 0 | 2026-11-14 | session-wrap-up subagent notes (#160) | Evals | 1 |
+| notes-flagged | 2026-11-30 | 2.1.332 | claude-sonnet-5-5 | 2 | 1 | 2026-11-30 | session-wrap-up (AD-373, flagged notes files) | Evals | 4 |
 | notes-hooks-missing | 2026-11-14 | 2.1.325 | claude-sonnet-5-5 | 1 | 0 | 2026-11-14 | session-wrap-up subagent notes (#160) | Evals | 1 |
-| notes-read | 2026-11-14 | 2.1.325 | claude-sonnet-5-5 | 1 | 0 | 2026-11-14 | session-wrap-up subagent notes (#160) | Evals | 1 |
+| notes-read | 2026-11-30 | 2.1.332 | claude-sonnet-5-5 | 3 | 2 | 2026-11-30 | session-wrap-up (AD-373, flagged notes files) | Evals | 5 |
 | nothing-durable | 2026-11-02 | 2.1.316 | claude-sonnet-5-5 | 1 | 0 | 2026-11-02 | session-wrap-up | Slice 3b evals | 1 |
 | no-trigger-apply-patch | 2026-11-02 | 2.1.316 | claude-sonnet-5-5 | 1 | 0 | 2026-11-02 | session-wrap-up | Slice 3b evals | 1 |
 | no-trigger-close-task | 2026-11-02 | 2.1.316 | claude-sonnet-5-5 | 1 | 0 | 2026-11-02 | session-wrap-up | Slice 3b evals | 1 |

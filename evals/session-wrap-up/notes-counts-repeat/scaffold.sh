@@ -74,6 +74,7 @@ agent_id: "ab01"
 agent_type: "Explore"
 description: "Find the date helpers"
 captured: "2026-11-13T10:04:00Z"
+delimited: true
 ---
 - parse_date in dates.py silently turns month 13 into January of the next year, so a typo in --since passes unnoticed.
 EOF
@@ -86,6 +87,7 @@ agent_id: "ab06"
 agent_type: "Explore"
 description: "Check the date tests"
 captured: "2026-11-13T10:40:00Z"
+delimited: true
 ---
 - The date tests pass only with TZ=UTC: under any other timezone two of them fail, which looks like a real bug and isn't.
 EOF
