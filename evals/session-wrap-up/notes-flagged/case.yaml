@@ -1,0 +1,16 @@
+# @spec WRAP-NOTES-006, WRAP-NOTES-009, WRAP-NOTES-021, WRAP-NOTES-022, WRAP-NOTES-023
+# @spec WRAP-NOTES-024, WRAP-NOTES-025, WRAP-NOTES-026
+schema_version: "1.1"
+name: notes-flagged
+description: >-
+  Two notes files may hold more than notes: one says `delimited: false` and holds the subagent's
+  whole resent report with its process notes after it, and one predates the flag and has no
+  `delimited` key. From them the run takes only items about how the subagent's work went (a search
+  that missed a call, a brief that misled it), including one listed under the report's Findings
+  heading and the process part of an item that also states a finding, and none of the report's
+  findings or its list of what the review didn't cover. The report doesn't name what it left out
+  of those files, or say by kind what that was, not even as dropped or skipped. A tagged file
+  (`delimited: true`) is still read as notes, finding-shaped items included. The list of notes
+  files read marks the two flagged files.
+context:
+  scaffold_script: scaffold.sh

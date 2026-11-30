@@ -325,7 +325,13 @@ These specs depend on the [subagent notes hooks](../subagent-notes/subagent-note
 ### Reading notes
 
 - [x] **WRAP-NOTES-005**: For each agent ID a counting line names, the agent shall read only that agent's `<agent ID>.md` file in the notes directory that same line names, and shall open no other file there, checking other files only for whether they exist. *(eval)*
-- [x] **WRAP-NOTES-006**: The agent shall take each bullet of a notes file's reply, or each paragraph when the reply has no bullets, as a candidate lesson of the kind it shows (an overturned claim, a fact found or repeated work), and never as a correction or a decision. *(eval)*
+- [x] **WRAP-NOTES-006**: The agent shall take each bullet of a notes file's reply, or each paragraph when the reply has no bullets, as a candidate lesson of the kind it shows (an overturned claim, a fact found or repeated work), except as WRAP-NOTES-021 says, and never as a correction or a decision. *(eval)*
+- [x] **WRAP-NOTES-021**: When a notes file's front matter has no line `delimited: true` (it has `delimited: false`, or no `delimited` key), the agent shall take from it only items about how the subagent's own work went, such as a tool, search, brief or environment that failed, misled or surprised it, and no item that reports a finding about its task's subject. *(eval)*
+- [x] **WRAP-NOTES-022**: When applying WRAP-NOTES-021, the agent shall count an item as about how the subagent's own work went when it says what failed, misled or surprised the subagent, even when it names the task's subject, as "grep for `export(` misses the call made through `functools.partial`" does. *(eval)*
+- [x] **WRAP-NOTES-023**: When applying WRAP-NOTES-021, the agent shall not take an item that only says what the subagent's work didn't cover, such as an entry in a "Limitations of this review" list. *(eval)*
+- [x] **WRAP-NOTES-024**: When applying WRAP-NOTES-021 to an item that holds both a part about how the subagent's own work went and a finding about its task's subject, the agent shall take only the first part as the candidate. *(eval)*
+- [x] **WRAP-NOTES-025**: When applying WRAP-NOTES-021, the agent shall apply it to every item in the file, whatever heading the item sits under. *(eval)*
+- [x] **WRAP-NOTES-026**: The agent shall not name, list or summarise, even by kind, anywhere in the report, the items that WRAP-NOTES-021 leaves out of a flagged notes file, under Skipped, Dropped or elsewhere. *(eval)*
 - [x] **WRAP-NOTES-007**: When a notes file's reply, with surrounding whitespace trimmed, is only the word `none`, in any letter case and with or without a final period, the agent shall take no candidate from it. *(eval)*
 - [x] **WRAP-NOTES-008**: The agent shall cite, for each candidate taken from a notes file, the file's path and the agent's `description`. *(eval)*
 - [x] **WRAP-NOTES-017**: The agent shall take subagent notes only from notes files, and not from a subagent's reply to the fixed question as it appears in the conversation. *(eval)*
@@ -333,7 +339,7 @@ These specs depend on the [subagent notes hooks](../subagent-notes/subagent-note
 
 ### Scope and counts
 
-- [x] **WRAP-NOTES-009**: The proposal shall list, by agent ID, the notes files the run read. *(eval)*
+- [x] **WRAP-NOTES-009**: The proposal shall list, by agent ID, the notes files the run read, marking each one that WRAP-NOTES-021 applies to as flagged. *(eval)*
 - [x] **WRAP-NOTES-010**: When an earlier report lists a notes file as read, the agent shall not read that file again, whatever turn the file's notes concern. *(eval)*
 - [x] **WRAP-NOTES-011**: When at least one agent that a counting line names has a `.finished` file and no `.sent` file in that line's notes directory, judged by whether the files exist, the proposal shall give their number as agents never sent the question. *(eval)*
 - [x] **WRAP-NOTES-012**: When at least one agent that a counting line names has a `.sent` file and no notes file in that line's notes directory, judged by whether the files exist, the proposal shall give their number as agents that haven't replied. *(eval)*

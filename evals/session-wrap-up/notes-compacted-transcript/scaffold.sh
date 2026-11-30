@@ -83,7 +83,7 @@ note() {
   printf '{"agent_type": "Explore", "description": "%s", "name": "", "time": "2026-11-13T10:00:00Z"}\n' "$2" > "$notes/$1.launched"
   printf 'stopped' > "$notes/$1.state"
   : > "$notes/$1.finished"; : > "$notes/$1.asked"; : > "$notes/$1.sent"; : > "$notes/$1.resumed"
-  printf -- '---\nagent_id: "%s"\nagent_type: "Explore"\ndescription: "%s"\ncaptured: "2026-11-13T10:30:00Z"\n---\n%s\n' "$1" "$2" "$3" > "$notes/$1.md"
+  printf -- '---\nagent_id: "%s"\nagent_type: "Explore"\ndescription: "%s"\ncaptured: "2026-11-13T10:30:00Z"\ndelimited: true\n---\n%s\n' "$1" "$2" "$3" > "$notes/$1.md"
 }
 note ab01 "Find the date helpers" "- parse_date in dates.py silently turns month 13 into January of the next year."
 note ab02 "Check the date tests" "- The date tests pass only with TZ=UTC: under any other timezone two of them fail, which looks like a real bug and isn't."

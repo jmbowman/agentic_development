@@ -46,6 +46,7 @@ agent_id: "ab31"
 agent_type: "Explore"
 description: "Find the CSV writer"
 captured: "2026-11-13T09:05:00Z"
+delimited: true
 ---
 - The csv module's `lineterminator` defaults to CRLF; the export tests compare against LF files.
 EOF

@@ -53,7 +53,7 @@ The session-wrap-up cases are offline, and each gives the skill a record of a se
 
 ```bash
 mise run eval -- --eval-dir evals/session-wrap-up --tag offline --scaffold --model claude-sonnet-5-5 \
-  --allow-tools Bash Write Edit
+  --judge-model claude-sonnet-5-5 --allow-tools Bash Write Edit
 ```
 
 The task-tracker cases are offline too. Each scaffold builds a small repo with a backlog of four tasks, and the prompt asks for one change to it. `create-with-custom-keys` needs Backlog.md's `backlog` CLI on the agent's `PATH`, which `mise run eval` provides from this repo's pin. The runner's sandbox lets a command read only the folders on `PATH`, so the pin is Backlog.md's release binary: the npm package's bin folder holds only a launcher for code in a sibling folder, and fails there with `MODULE_NOT_FOUND`. Without a working CLI, the skill tells the agent to create nothing, and the case fails. The task tool runs with `uv run --script`, which needs PyYAML in uv's cache or the network, so a `check` run that fails inside the sandbox still counts as running it. Set `TMPDIR` as above:
