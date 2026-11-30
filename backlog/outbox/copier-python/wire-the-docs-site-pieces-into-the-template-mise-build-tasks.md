@@ -16,6 +16,7 @@ effort: L
 external_blockers:
 - github.com/jmbowman/agentic_development#AD-251
 - github.com/jmbowman/agentic_development#AD-252
+- github.com/jmbowman/agentic_development#AD-257
 priority_set_by: agent
 target: github.com/jmbowman/copier-python
 ---
@@ -23,7 +24,7 @@ target: github.com/jmbowman/copier-python
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Issue #54 task 4: pin tools for Renovate (mdBook via aqua; Pagefind via github: or pipx:), add a mise build/serve task, GitHub Pages publishing, an automatic rebuild after agent batches that change content, plus mdbook-mermaid and a CI merman lint. This is template work, so it belongs in copier-python. Done means a generated project builds the site with one command.
+Issue #54 task 4: pin tools for Renovate (mdBook via aqua; Pagefind via github: or pipx:; mdbook-frontmatter-render publishes no release binaries, only a crate, so CI builds it with a Rust toolchain, or restores it from a cache, even through mise's cargo: backend, and Renovate updates through cargo: are untried: see https://github.com/jmbowman/agentic_development/blob/main/docs/wiki/mdbook-pagefind.md#installing-the-tools), add a mise build/serve task, GitHub Pages publishing, an automatic rebuild after agent batches that change content, plus mdbook-mermaid and a CI merman lint. This is template work, so it belongs in copier-python. Done means a generated project builds the site with one command.
 
 **Why it matters:** Every generated project gets the same browsable docs.
 

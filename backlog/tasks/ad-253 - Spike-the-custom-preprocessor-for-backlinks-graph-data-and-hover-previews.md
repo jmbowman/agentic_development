@@ -24,7 +24,7 @@ priority_set_by: agent
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Issue #54 task 3: build a small mdBook preprocessor (any language) producing backlinks, graph.json with a graph-view script and hover previews, borrowing from mkdocs-backlinks-section-plugin, mkdocs-network-graph-plugin and Quartz. Re-rank against the ProperDocs/MaterialX runner-up if it grows beyond a small preprocessor and a few hundred lines of JavaScript.
+Issue #54 task 3: build a small mdBook preprocessor (any language) producing backlinks, graph.json with a graph-view script and hover previews, borrowing from mkdocs-backlinks-section-plugin, mkdocs-network-graph-plugin and Quartz. It also emits Pagefind filter markup (`data-pagefind-filter`) from each page's frontmatter, such as `type` and `tags`, since mdbook-frontmatter-render emits none (docs/wiki/mdbook-pagefind.md, Filters need a preprocessor). That needs the frontmatter before `preprocessor.frontmatter` replaces it with the ribbon: run with `before = ["frontmatter"]`, or parse the YAML from the source files. This work counts against the size limit. Re-rank against the ProperDocs/MaterialX runner-up if it grows beyond a small preprocessor and a few hundred lines of JavaScript.
 
 **Why it matters:** Provides the knowledge-graph features mdBook lacks.
 
