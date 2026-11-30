@@ -22,6 +22,13 @@ references:
   - PRIOR-SRCH-021
   - PRIOR-CLS-009
   - PRIOR-CLS-010
+  - PRIOR-LIC-011
+  - PRIOR-SRC-022
+  - PRIOR-SRC-023
+  - PRIOR-SRC-024
+  - PRIOR-SRC-025
+  - PRIOR-SRC-026
+  - PRIOR-SRC-030
 priority: medium
 type: eval
 performer: human
@@ -32,7 +39,7 @@ priority_set_by: agent
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Run with `mise run eval` the online full-method cases shared-config-full and lock-refresh-full (both never run), which cover the open eval-only search-tactics specs PRIOR-SRCH-008, PRIOR-SRCH-010, PRIOR-SRCH-017, PRIOR-SRCH-018, PRIOR-SRCH-019, PRIOR-SRCH-020, PRIOR-SRCH-021, PRIOR-SRCH-022, PRIOR-CLS-009 and PRIOR-CLS-010. Paste the output for triage.
+Run with `mise run eval` the online full-method cases shared-config-full and lock-refresh-full (both never run), which cover the open eval-only search-tactics specs PRIOR-SRCH-008, PRIOR-SRCH-010, PRIOR-SRCH-017, PRIOR-SRCH-018, PRIOR-SRCH-019, PRIOR-SRCH-020, PRIOR-SRCH-021, PRIOR-SRCH-022, PRIOR-CLS-009 and PRIOR-CLS-010. shared-config-full also grades, when the run meets them, the license comparison with canonical text and the rules for renamed and unreachable repos (PRIOR-LIC-011, PRIOR-SRC-022 to PRIOR-SRC-026, PRIOR-SRC-030). Paste the output for triage.
 
 **Why it matters:** Shows the new GitHub topic and sort tactics actually find more candidates.
 
