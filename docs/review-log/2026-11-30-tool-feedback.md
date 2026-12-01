@@ -1,0 +1,4 @@
+| Date | Component | Phase | Wave | Lenses | Found | Accepted | Deferred | Rejected | Forks | Fix-caused | Wrong | Tokens | Time |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-30 | tool-feedback (AD-389, Claude Code entry 6: hand-back reminder after a resume) | Review | 1 | entry claims spot-checked against subagent transcripts, the 2.1.333 binary and #105304; task coherence and readiness; README; a separate triage agent ruled; accepted: "always after a resume" corrected, since one first run without a hand-back also got the reminder; rejected: no session record on the started task (the finished record closes it) | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 147k | 3.1 min |
+| 2026-11-30 | tool-feedback (AD-389, Claude Code entry 6: hand-back reminder after a resume) | Review | 2 | the same lenses, on the corrected entry; no findings, so no triage. Loop stops | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 99k | 1.7 min |

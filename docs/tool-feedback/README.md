@@ -2,7 +2,7 @@
 
 Proposed enhancements and bugs for the tools this repo uses or plans to adopt, kept until they're raised upstream. One page per tool. Each item says where the problem is, what's wrong or missing, the evidence, a suggested fix, and whether it has been raised upstream.
 
-- [Claude Code](claude-code.md): a SubagentStop block replaces the report, or is ignored after a hand-back; no agent ID in a foreground result outside auto mode.
+- [Claude Code](claude-code.md): a SubagentStop block replaces the report, or is ignored after a hand-back; no agent ID in a foreground result outside auto mode; no agent type in a background launch result; a hook's "ask" prompt hides its reason; a resumed subagent told to resend its "full report".
 - [LID](lid.md): suggestions for decision docs and their tooling; setup docs that overstate what the plugins enforce.
 - [lid-tooling (`lidc`)](lid-tooling.md): coverage that passes vacuously under a `test` directory; citations in script files and in tests defined as data (eval cases) ignored; text in string literals counted as citations; six proposed checks.
 - [mdbook-lint](mdbook-lint.md): decision-record rules that misfire on LID's decision folders.

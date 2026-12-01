@@ -4,7 +4,7 @@ title: File the Claude Code feedback upstream
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-11-24T00:01:00Z'
+updated_date: '2026-12-01T04:31:27Z'
 labels:
   - tool-feedback
   - upstream
@@ -49,6 +49,15 @@ created: 2026-11-24T00:01:00Z
 ---
 
 Entry 5 (a hook's "ask" prompt doesn't show its reason) joins the items to file, once AD-286 drafts it.
+
+---
+
+author: 4893bfe0-4058-40e5-8565-5a2bc470255e
+created: 2026-12-01T04:31:27Z
+
+---
+
+Entry 6 (the hand-back reminder asks a resumed subagent for its "full report") joins the items to file once AD-286 drafts it; it may go as a comment on anthropics/claude-code#105304.
 
 ---
 <!-- COMMENTS:END -->
