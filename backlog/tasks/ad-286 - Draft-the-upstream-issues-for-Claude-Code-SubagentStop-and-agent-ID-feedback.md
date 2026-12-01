@@ -4,7 +4,7 @@ title: Draft the upstream issues for Claude Code SubagentStop and agent-ID feedb
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-11-24T00:01:00Z'
+updated_date: '2026-12-01T04:31:27Z'
 labels:
   - tool-feedback
   - upstream
@@ -40,6 +40,15 @@ created: 2026-11-24T00:01:00Z
 ---
 
 Entry 5 joins this: a PreToolUse hook's "ask" prompt doesn't show its permissionDecisionReason (2.1.331, found with Clash 0.2.0 on 2026-11-23). Before drafting, check whether Claude Code's hooks docs promise to show the reason for "ask"; the issue is a bug if they do, a request if not.
+
+---
+
+author: 4893bfe0-4058-40e5-8565-5a2bc470255e
+created: 2026-12-01T04:31:27Z
+
+---
+
+Entry 6 joins this: a resumed subagent that replies in plain text is told to resend its "full report" (2.1.332, found under AD-389). It is related to the open anthropics/claude-code#105304, so the draft may be a comment there rather than a new issue.
 
 ---
 <!-- COMMENTS:END -->
