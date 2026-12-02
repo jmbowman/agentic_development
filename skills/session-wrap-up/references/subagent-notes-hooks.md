@@ -15,7 +15,7 @@ The session wrap-up reads the notes as candidate lessons. When subagents ran and
 ## The fixed question
 
 ```text
-Your report for the task you just finished has already reached the coordinator unchanged, so don't send it again. Reply with only your process notes for that task, between a `<notes>` tag and a `</notes>` tag: at most 5 bullet points, each a non-obvious piece of friction, a workaround or a surprise (a tool that failed or was blocked, an instruction or claim that misled you, query wording that returned noise). If there is nothing worth noting, put exactly `none` between the tags.
+Your report for the task you just finished has already reached the coordinator unchanged, so don't send it again. Reply with only your process notes for that task, between a `<notes>` tag and a `</notes>` tag: at most 5 bullet points, each a non-obvious piece of friction, a workaround or a surprise (a tool that failed or was blocked, an instruction or claim that misled you, query wording that returned noise). If there is nothing worth noting, put exactly `none` between the tags. If you have a `SubagentHandback` tool, send this reply through it rather than as plain text.
 ```
 
 ## Installing them

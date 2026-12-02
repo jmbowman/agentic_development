@@ -4,13 +4,13 @@ title: Run the subagent notes interactive scenarios three times
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-02T01:34:15Z'
 labels:
   - spec
 milestone: m-5
 dependencies:
   - AD-134
 references:
-  - docs/intent/subagent-notes/subagent-notes-specs.md:95-97
   - docs/intent/interactive-evals/interactive-evals-design.md:82
   - docs/intent/interactive-evals/interactive-evals-design.md:89
   - NOTES-LIVE-001
@@ -32,3 +32,16 @@ Run the NOTES-LIVE-001 to -003 scenarios by hand (paid model runs) three times e
 
 **Why the developer:** the developer runs paid evals
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code a7d8c46c-9695-4332-8283-e8c02bc9c13b
+created: 2026-12-02T01:34:15Z
+
+---
+
+NOTES-LIVE-004 (manual, added by AD-397) is a fourth live check: in auto mode, a subagent resumed with the fixed question gets no hand-back reminder. Its script is in evals/session-wrap-up/manual.md and reuses the NOTES-LIVE-001 auto-mode run; consider it when scoping these scenarios.
+
+---
+<!-- COMMENTS:END -->

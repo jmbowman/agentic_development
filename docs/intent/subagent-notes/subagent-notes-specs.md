@@ -29,6 +29,7 @@ Specs marked *(manual)* need a live Claude Code session; the scripted run is kep
 - [x] **NOTES-PKG-004**: The fixed question in the script shall be identical to the fixed question in the hooks reference.
 - [x] **NOTES-PKG-005**: The script shall import only modules of the Python standard library.
 - [x] **NOTES-PKG-006**: If the script file is missing, then each registered command shall exit with status 0.
+- [x] **NOTES-PKG-007**: The fixed question shall ask a subagent that has a `SubagentHandback` tool to send its reply through that tool rather than as plain text.
 
 ## Notes directory and markers
 
@@ -99,3 +100,4 @@ Specs marked *(manual)* need a live Claude Code session; the scripted run is kep
 - [ ] **NOTES-LIVE-001**: When the hooks are registered and a subagent launched from the main conversation finishes in an attended session, the subagent's report shall reach the main agent unchanged and its notes file shall appear in the notes directory before the main agent's turn that the developer's prompt started has ended, the hooks' continuation of it included. *(manual)*
 - [ ] **NOTES-LIVE-002**: When the hooks are registered and a subagent launched from the main conversation finishes in a `-p` run, the run's result shall be the main agent's own last message. *(manual)*
 - [ ] **NOTES-LIVE-003**: When the hooks are registered both by the plugin and in `.claude/settings.json`, each finished subagent shall be sent the fixed question exactly once. *(manual)*
+- [ ] **NOTES-LIVE-004**: When the hooks are registered and a subagent launched from the main conversation of an attended auto-mode session is resumed with the fixed question, the subagent's transcript shall hold no Claude Code hand-back reminder (a `user` entry with `isMeta: true` whose content starts `[handback-send-enforce]`) in the run that the fixed question started. *(manual)*

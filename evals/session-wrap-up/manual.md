@@ -255,6 +255,23 @@ Pass, in both modes:
 
 Results:
 
+## No hand-back reminder in auto mode (NOTES-LIVE-004)
+
+Use the subagent from the auto-mode run of NOTES-LIVE-001 (step 4). Nothing else resumes it, so its notes run lasts from the question's resume to the end of its transcript. Count Claude Code's hand-back reminders in that stretch:
+
+```
+jq -s '(map(.type=="user" and .isMeta==true and .origin.kind=="coordinator") | index(true)) as $r
+  | if $r == null then "no resume found" else
+      .[$r:] | map(select(.type=="user" and .isMeta==true
+        and ((.message.content | if type=="string" then . else (.[0].text // "") end)
+             | startswith("[handback-send-enforce]"))))
+      | length end' <subagent transcript>
+```
+
+Pass: the output is `0`, and the transcript has an `assistant` entry after the resume with a `tool_use` named `SubagentHandback`. A count of `1` means the subagent replied in plain text and was reminded. Record which in Results.
+
+Results:
+
 ## Subagent notes in a `-p` run (NOTES-LIVE-002)
 
 1. In the same scratch directory, run: `claude -p --plugin-dir <path to this repo> --output-format json "Use an Explore subagent to list the files here, then reply with exactly the word DONE." > out.json`
