@@ -10,7 +10,9 @@ labels:
 milestone: m-4
 dependencies: []
 references:
-  - docs/intent/subagent-notes/subagent-notes-specs.md:95-97
+  - NOTES-LIVE-001
+  - NOTES-LIVE-002
+  - NOTES-LIVE-003
   - docs/prior-art/2026-11-11-subagent-process-notes.md#Probe of the platform
   - evals/session-wrap-up/manual.md:237
 priority: medium

@@ -4,13 +4,13 @@ title: Write interactive scenarios for the subagent notes hooks (NOTES-LIVE)
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-02T01:34:14Z'
 labels:
   - spec
 milestone: m-5
 dependencies:
   - AD-136
 references:
-  - docs/intent/subagent-notes/subagent-notes-specs.md:93-97
   - docs/intent/interactive-evals/interactive-evals-specs.md:36-49
   - >-
     evals/session-wrap-up/manual.md#Subagent notes in a live session
@@ -39,3 +39,16 @@ Write the first interactive scenarios in `evals/session-wrap-up/interactive/` ag
 
 **Why an agent:** scenario code against a pinned plugin is agent work
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code a7d8c46c-9695-4332-8283-e8c02bc9c13b
+created: 2026-12-02T01:34:14Z
+
+---
+
+NOTES-LIVE-004 (manual, added by AD-397) is a fourth live check: in auto mode, a subagent resumed with the fixed question gets no hand-back reminder. Its script is in evals/session-wrap-up/manual.md and reuses the NOTES-LIVE-001 auto-mode run; consider it when scoping these scenarios.
+
+---
+<!-- COMMENTS:END -->

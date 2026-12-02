@@ -389,6 +389,16 @@ def test_script_question_matches_the_reference() -> None:
     assert "`none`" in question()
 
 
+# @spec NOTES-PKG-007
+def test_question_asks_for_a_handback_when_the_tool_exists() -> None:
+    """In auto mode a plain-text reply isn't delivered; it draws a reminder to resend the report."""
+    sentence = (
+        "If you have a `SubagentHandback` tool, send this reply through it rather than as plain "
+        "text."
+    )
+    assert sentence in load_script().FIXED_QUESTION
+
+
 # @spec NOTES-PKG-005
 def test_script_imports_only_the_standard_library() -> None:
     """The script runs with a bare python3, outside any virtual environment."""

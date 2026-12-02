@@ -4,6 +4,7 @@ title: Mark which dependents become ready in `tasks why`
 status: To Do
 assignee: []
 created_date: '2026-11-30T12:56:30Z'
+updated_date: '2026-12-02T11:29:17Z'
 labels:
   - loose-end
 milestone: m-1
@@ -35,3 +36,16 @@ sessions:
 - [ ] #1 `why` marks each unblocked task as direct or indirect
 - [ ] #2 `why` says which dependents would become ready if the task were done, counting their other dependencies and external blockers
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: a7d8c46c-9695-4332-8283-e8c02bc9c13b
+created: 2026-12-02T11:29:17Z
+
+---
+
+When nothing depends on the task, `why` prints no line about dependents, so a reader can't tell none from a failure to list them (a reviewer in AD-397's review loop hesitated over this). Print an explicit "nothing waits on it" line.
+
+---
+<!-- COMMENTS:END -->
