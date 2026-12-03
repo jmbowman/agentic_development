@@ -28,7 +28,7 @@ priority_set_by: agent
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Turn the pilot into designed, specified work: an HLD component entry for task tracking, an LLD (information model: task keys, readiness, external blockers, the focus file, ranking terms, lint rules, outbox drafts), EARS specs, then `@spec` annotations on `scripts/tasks.py` and its tests, rewriting whatever the specs change. The developer reviews the HLD, LLD, EARS and edge-audit stops. Done when `mise run lid` covers the tool and the pilot note is reduced to history.
+Turn the pilot into designed, specified work: an HLD component entry for task tracking, an LLD (information model: task keys, readiness, external blockers, the focus file, ranking terms, lint rules, outbox drafts), EARS specs, then `@spec` annotations on `scripts/tasks.py` and its tests, rewriting whatever the specs change. Done when `mise run lid` covers the tool and the pilot note is reduced to history.
 
 Carried over from the pilot's review wave (2026-11-17), to settle in this walk:
 

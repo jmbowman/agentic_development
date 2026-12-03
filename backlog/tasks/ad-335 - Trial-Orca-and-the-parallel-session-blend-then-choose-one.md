@@ -4,7 +4,7 @@ title: Trial Orca and the parallel-session blend, then choose one
 status: To Do
 assignee: []
 created_date: '2026-11-20T13:51:00Z'
-updated_date: '2026-11-24T00:17:00Z'
+updated_date: '2026-12-03T03:19:04Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -52,6 +52,15 @@ created: 2026-11-24T00:17:00Z
 ---
 
 The Clash prompts rule (tell the developer about a flagged edit; run clash check after a rejected one) is in this repo's AGENTS.md for the trial. Clash runs in every repo on the machine, so if the trial keeps Clash, move the rule to the developer's user-level instructions, which are edited from a session in the repo that holds them.
+
+---
+
+author: 06726228-3d74-4fa7-b088-b5dc2b60ff36
+created: 2026-12-03T03:19:04Z
+
+---
+
+2026-12-02: Clash's PreToolUse entry was removed from the developer's ~/.claude/settings.json under docs/decisions/checkpoint-cadence.md, since its approval prompt halts sessions between checkpoints. From here the trial runs Orca without a conflict notice. AGENTS.md's Clash prompts rule now says to carry on and name the file and worktrees at the next checkpoint. AD-401 searches for a notice that informs without halting; AD-402 stops the setup script adding the entry.
 
 ---
 <!-- COMMENTS:END -->
