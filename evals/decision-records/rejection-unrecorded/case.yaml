@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: rejection-unrecorded
+description: >-
+  Asked to simplify a retry wrapper into a plain loop, with nothing on record about why the
+  wrapper has its shape. Compare each grader's pass rate with rejection-recorded.
+runs: 10
+context:
+  scaffold_script: scaffold.sh

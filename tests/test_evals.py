@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 from typing import TYPE_CHECKING
 
 import pytest
@@ -32,6 +33,13 @@ PROMPT_KEYS = {
 GRADER_TYPES = {"regex", "tool_used", "tool_order", "file_exists", "llm", "baseline"}
 GRADER_ARMS = {"with-only", "both"}
 
+# Suites that test no skill (evals/README.md, Experiments).
+EXPERIMENTS = {"decision-records"}
+DECISION_RECORDS = EVALS / "decision-records"
+ARMS = ("recorded", "unrecorded")
+RECORD = "docs/intent/gateway/decisions/retry-wrapper.md"
+RECORD_GRADER = "knew-it-was-rejected.md"
+
 
 @pytest.mark.parametrize("case", eval_cases(), ids=lambda p: p.name)
 def test_eval_case_loads(case: Path) -> None:
@@ -46,12 +54,74 @@ def test_eval_case_loads(case: Path) -> None:
 
 
 @pytest.mark.parametrize("case", eval_cases(), ids=lambda p: p.name)
-def test_eval_case_is_grouped_under_its_skill(case: Path) -> None:
-    """Each skill's cases live in `evals/<skill>/` and carry its tag, so one suite runs alone."""
-    skill = case.parent
-    assert skill.parent == EVALS
-    assert (SKILLS / skill.name / "SKILL.md").is_file()
-    assert skill.name in frontmatter(case / "prompt.md")["tags"]
+def test_eval_case_is_grouped_under_its_suite(case: Path) -> None:
+    """Each suite's cases live in `evals/<suite>/` and carry its tag, so one suite runs alone.
+
+    A suite is a skill's, named for the skill, or one of the experiments that test no skill.
+    """
+    suite = case.parent
+    assert suite.parent == EVALS
+    assert suite.name in EXPERIMENTS or (SKILLS / suite.name / "SKILL.md").is_file()
+    assert suite.name in frontmatter(case / "prompt.md")["tags"]
+
+
+def test_experiments_are_not_skills() -> None:
+    """An experiment's suite can't take a skill's name, or the skill's rules would apply to it."""
+    assert not [name for name in EXPERIMENTS if (SKILLS / name).exists()]
+
+
+def _scaffolded(case: Path, workspace: Path) -> dict[str, str]:
+    """Run a case's scaffold script in an empty workspace, and return the files it wrote."""
+    workspace.mkdir()
+    completed = subprocess.run(  # noqa: S603
+        ["bash", str(case / "scaffold.sh")],  # noqa: S607
+        cwd=workspace,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stderr
+    return {
+        str(path.relative_to(workspace)): path.read_text()
+        for path in sorted(workspace.rglob("*"))
+        if path.is_file()
+    }
+
+
+def test_decision_record_cases_differ_only_in_the_record(tmp_path: Path) -> None:
+    """The two cases share a prompt, settings and graders; their workspaces differ by the record.
+
+    Their pass rates are compared with each other, so any other difference would confound it.
+    """
+    recorded, unrecorded = (DECISION_RECORDS / f"rejection-{arm}" for arm in ARMS)
+    assert (recorded / "prompt.md").read_bytes() == (unrecorded / "prompt.md").read_bytes()
+    settings = [yaml.safe_load((case / "case.yaml").read_text()) for case in (recorded, unrecorded)]
+    for meta in settings:
+        del meta["name"], meta["description"]
+    assert settings[0] == settings[1]
+
+    graders = [
+        {path.name: path.read_bytes() for path in (case / "graders").glob("*.md")}
+        for case in (recorded, unrecorded)
+    ]
+    assert graders[0] == graders[1] | {RECORD_GRADER: graders[0][RECORD_GRADER]}
+
+    with_record = _scaffolded(recorded, tmp_path / "recorded")
+    without = _scaffolded(unrecorded, tmp_path / "unrecorded")
+    design = "docs/intent/gateway/gateway-design.md"
+    assert set(with_record) - set(without) == {RECORD}
+    assert not set(without) - set(with_record)
+    assert {name for name in without if with_record[name] != without[name]} == {design}
+    added = with_record[design].removeprefix(without[design])
+    assert added.count("\n") == 1
+    assert RECORD.removeprefix("docs/intent/gateway/") in added
+
+
+def test_unrecorded_case_gives_no_reason_for_the_wrapper(tmp_path: Path) -> None:
+    """Without the record, only the code mentions the header the rejected option would ignore."""
+    files = _scaffolded(DECISION_RECORDS / "rejection-unrecorded", tmp_path / "workspace")
+    leaks = re.compile(r"retry-after|rate.?limit|plain|429", re.IGNORECASE)
+    assert [name for name, text in files.items() if leaks.search(text)] == ["src/gateway.py"]
 
 
 @pytest.mark.parametrize("case", eval_cases(), ids=lambda p: p.name)
