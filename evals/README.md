@@ -7,10 +7,12 @@ Cases are also tagged `online` (they need web search and network access) or `off
 ```bash
 # Offline cases: no network grants.
 mise run eval -- --eval-dir evals/prior-art-search --tag offline --scaffold --model claude-sonnet-5-5 \
+  --judge-model claude-sonnet-5-5 \
   --allow-tools Bash Write Edit
 
 # Online cases: web tools, plus network for the shell's git and API calls.
 mise run eval -- --eval-dir evals/prior-art-search --tag online --scaffold --model claude-sonnet-5-5 \
+  --judge-model claude-sonnet-5-5 \
   --allow-tools WebSearch WebFetch Bash Write Edit \
   "WebFetch(domain:github.com)" "WebFetch(domain:api.github.com)" \
   "WebFetch(domain:codeload.github.com)" "WebFetch(domain:raw.githubusercontent.com)" "WebFetch(domain:pypi.org)" \
@@ -26,7 +28,7 @@ mise run eval -- --eval-dir evals/prior-art-search --tag online --scaffold --mod
   "WebFetch(domain:skills.sh)"
 ```
 
-The model under test is pinned with `--model claude-sonnet-5-5`; the judge stays the runner's default (Haiku) unless `--judge-model` says otherwise. The `WebFetch(domain:…)` grants also set the sandbox's network allowlist for the shell, so a route whose host isn't listed fails with a `deny network-outbound` sandbox violation; add a host here when `references/sources.md` gains a route that the agent calls with `curl`.
+The model under test is pinned with `--model claude-sonnet-5-5`, and so is the judge, with `--judge-model claude-sonnet-5-5`: the runner's default judge, Haiku, misjudges short graders over long reports (see below). The `WebFetch(domain:…)` grants also set the sandbox's network allowlist for the shell, so a route whose host isn't listed fails with a `deny network-outbound` sandbox violation; add a host here when `references/sources.md` gains a route that the agent calls with `curl`.
 
 The runner also refuses a plugin that contains hard-linked files. The copy is made of fresh files, so this can't happen through `mise run eval`; running `claude plugin eval .` directly in the repo still could. If a run fails with "a file in the plugin has more than one name", find the culprit with `find . -path ./.git -prune -o -type f -links +1 -print`.
 
@@ -42,10 +44,11 @@ Runner details worth knowing:
 - `--keep-temp` keeps each run's directory; its `out/trace.jsonl` lists every tool call. The rest is sealed (mode 000); don't run git inside it.
 - `results/` folders are named by UTC time, so sort them by name, not by a date prefix; review-log dates are local. Each runner invocation writes its own folder, and one folder can hold several runs (`.cases[].arms.with[]`), so total a wave by adding up its folders for each case, matched to the wave by run-time gaps and the row's text, not by date.
 - Without `--no-publish`, the report is published to claude.ai (private to you).
-- The default judge is Haiku; `--judge-model` changes it. `--model` sets the model under test.
+- The default judge is Haiku, which misjudges short graders over long reports (see below), so pass `--judge-model claude-sonnet-5-5`. `--model` sets the model under test.
 - A `tool_used` grader's "called Nx" counts only calls that match its `input_match`, so 0x doesn't show that the tool went unused or that the sandbox failed.
 - `results/<run>/aggregate-result.json` holds each `llm` grader's evidence but not the judges' reasons. The evidence is cut at about 100,000 characters, so on a long run (an online full-method search with subagents) the judges see only the main agent's first steps: keep the run's temp directory and check the conditions in `out/trace.jsonl` before trusting a PASS or a FAIL. Diagnose a flaky grader by comparing a passing and a failing run.
 - `results/<run>/aggregate-result.json` also keeps each grader's text as it stood at the run (`.cases[].graders[].graderMarkdown`). Before fixing a failure that an old review-log row reports, compare that text with the current grader: the grader may have changed since.
+- The plugin copy under `~/.cache/agentic-development/eval-plugin` is replaced by the next run, so read the skill text an earlier run used from its trace's Skill tool result, not from the cache.
 
 Each case's `case.yaml` lists the specs it exercises in `@spec` comments. Each skill's structure tests (`tests/test_prior_art_skill.py`, `tests/test_session_wrap_up_skill.py`) check that every spec its specs file marks *(eval)* has a case in its own suite. `tests/test_evals.py` checks that every case loads in the runner and sits under its skill's directory with its tag.
 

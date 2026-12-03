@@ -6,9 +6,9 @@ Each eval case's and interactive scenario's most recent triaged run: the run a r
 |---|---|---|---|---|---|---|---|---|---|
 | absence-claims | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | agent-skill-need | never run | never run | never run | never run | never run | never run | never run | never run | never run |
-| approach-need-literature | never run | never run | never run | never run | never run | never run | never run | never run | never run |
-| approach-only-findings | never run | never run | never run | never run | never run | never run | never run | never run | never run |
-| approach-question-asks-first | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| approach-need-literature | 2026-11-30 | 2.1.332 | claude-sonnet-5-5 | 1 | 1 | 2026-11-30 | prior-art-search literature evals (AD-78) | Evals | 6 |
+| approach-only-findings | 2026-12-01 | 2.1.332 | claude-sonnet-5-5 | 3 | 3 | 2026-12-01 | prior-art-search literature evals (AD-78) | Evals | 11 |
+| approach-question-asks-first | 2026-12-01 | 2.1.332 | claude-sonnet-5-5 | 3 | 0 | 2026-12-01 | prior-art-search literature evals (AD-78) | Evals | 9 |
 | forced-quick-pass | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | harvester-literature | 2026-11-25 | 2.1.332 | claude-sonnet-5-5 | 1 | 1 | 2026-11-25 | prior-art-search harvester (AD-82) | Evals | 1 |
 | links-in-report | never run | never run | never run | never run | never run | never run | never run | never run | never run |
@@ -18,10 +18,10 @@ Each eval case's and interactive scenario's most recent triaged run: the run a r
 | no-trigger-existing-dependency | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | offline-local-candidates | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | offline-outside-repo | never run | never run | never run | never run | never run | never run | never run | never run | never run |
-| paper-supplied-update | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| paper-supplied-update | 2026-12-01 | 2.1.332 | claude-sonnet-5-5 | 3 | 0 | 2026-12-01 | prior-art-search literature evals (AD-78) | Evals | 9 |
 | privacy-private | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | privacy-public | never run | never run | never run | never run | never run | never run | never run | never run | never run |
-| quick-pass-approach | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| quick-pass-approach | 2026-12-01 | 2.1.332 | claude-sonnet-5-5 | 3 | 3 | 2026-12-01 | prior-art-search literature evals (AD-78) | Evals | 11 |
 | quick-pass-close-candidates | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | quick-pass-escalates | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | quick-pass-gap | never run | never run | never run | never run | never run | never run | never run | never run | never run |

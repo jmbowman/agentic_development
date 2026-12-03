@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-26T02:08:51Z'
+updated_date: '2026-12-01T04:26:20Z'
 labels:
   - loose-end
 milestone: m-3
@@ -19,6 +20,7 @@ references:
   - AD-363
 priority: medium
 type: search
+ordinal: 54000
 performer: agent
 agent_tier: strong
 effort: M
@@ -28,7 +30,6 @@ sessions:
     id: 6becb69f-47c5-4e32-b087-a3ab5e8fc7dd
     role: created
     date: '2026-11-25'
-ordinal: 54000
 ---
 
 ## Description
@@ -52,4 +53,13 @@ Start with a prior-art search for trace-checking and trace-reduction tools for a
 - [ ] #1 A prior-art note records what exists for checking or reducing an agent eval's trace, and what the runner itself offers
 - [ ] #2 The developer has a proposal that names one direction or both, with what each grader condition would then be decided by
 - [ ] #3 The chosen direction has its own tasks, or this one is extended to build it
+- [ ] #4 Graders that judge a full-method report read the saved note, not only the final reply (PRIOR-RPT-010)
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-11-30: approach-need-literature has the same problem. Its 319-message trace left every subagent and request outside the 12+12 window, and claim-tags and papers-table (no focus line) judge the saved note while seeing only the final reply (review log 2026-11-30-prior-art-search-literature.md, Evals wave 6).
+
+2026-11-30, after PRIOR-RPT-010 (a full-method run's saved note is the report; the reply summarises it): graders that judge full-method report content but see only the final reply now judge content that lives only in the note, so they will fail compliant runs: approach-need-literature claim-tags, papers-table, links and legal-copies-and-manual-list; lock-refresh-full outcome.md and build-needs-full-ledger.md; shared-config-full outcome.md. focus: trace does not help, since the 12+12 window does not show the note.
+<!-- SECTION:NOTES:END -->

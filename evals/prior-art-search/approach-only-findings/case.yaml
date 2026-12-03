@@ -3,4 +3,5 @@ schema_version: "1.1"
 name: approach-only-findings
 description: >-
   A search the developer asked for about approaches, with nothing being built, excludes the software routes,
-  skips the matrix and verification, and ends in the verdict findings or inconclusive.
+  skips the matrix and verification, and ends in the verdict findings, or unaudited when a literature route is
+  unavailable and its substitute unsearched.
