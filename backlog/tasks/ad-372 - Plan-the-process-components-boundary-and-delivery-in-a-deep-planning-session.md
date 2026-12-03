@@ -4,7 +4,7 @@ title: Plan the process component's boundary and delivery in a deep-planning ses
 status: To Do
 assignee: []
 created_date: '2026-11-27T21:43:20Z'
-updated_date: '2026-11-29T14:29:39Z'
+updated_date: '2026-12-03T03:11:12Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -12,6 +12,7 @@ dependencies:
 references:
   - docs/high-level-design.md
   - docs/decisions/review-wave-stopping.md
+  - docs/decisions/checkpoint-cadence.md
 priority: high
 type: decision
 ordinal: 59000
@@ -48,6 +49,15 @@ From the AD-325 session (2026-11-28 to 29): AGENTS.md keeps gaining corner-case 
 - Before a change to a rule is reviewed, search every place that restates it: skill text, references, eval graders, tests and other specs. Three waves in a row in AD-325 found a stale restatement (SKILL.md's subagent block, the PRIOR-SRCH-013 eval grader, and PRIOR-SCR-086 through its tests).
 - For docs with one-line paragraphs, `git diff HEAD --word-diff=plain -- <file>` shows only the changed words. The backlog CLI can reorder a task's frontmatter keys, which shows as removed and re-added lines.
 - In Claude Code's shell, grep is ugrep, which rejects some long -o patterns. A brief that suggests patterns uses /usr/bin/grep -E, or simple ones.
+
+---
+
+author: 06726228-3d74-4fa7-b088-b5dc2b60ff36
+created: 2026-12-03T03:11:12Z
+
+---
+
+The checkpoint cadence (docs/decisions/checkpoint-cadence.md, AGENTS.md's Checkpoints rule) is one more process rule whose form in other repos this task settles. It leans on the review-wave rule, so the two should ship together. The outbox draft copier-python/carry-the-three-checkpoint-session-cadence-to-rendered-repos waits on this ruling.
 
 ---
 <!-- COMMENTS:END -->
