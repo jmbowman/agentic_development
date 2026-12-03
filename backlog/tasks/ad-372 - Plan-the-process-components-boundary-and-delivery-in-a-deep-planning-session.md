@@ -4,7 +4,7 @@ title: Plan the process component's boundary and delivery in a deep-planning ses
 status: To Do
 assignee: []
 created_date: '2026-11-27T21:43:20Z'
-updated_date: '2026-12-03T03:11:12Z'
+updated_date: '2026-12-03T04:52:40Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -58,6 +58,20 @@ created: 2026-12-03T03:11:12Z
 ---
 
 The checkpoint cadence (docs/decisions/checkpoint-cadence.md, AGENTS.md's Checkpoints rule) is one more process rule whose form in other repos this task settles. It leans on the review-wave rule, so the two should ship together. The outbox draft copier-python/carry-the-three-checkpoint-session-cadence-to-rendered-repos waits on this ruling.
+
+---
+
+author: 06726228-3d74-4fa7-b088-b5dc2b60ff36
+created: 2026-12-03T04:52:40Z
+
+---
+
+From the checkpoint-cadence session (2026-12-02), five more lessons that matter only while writing a review-wave brief or triage brief, held here like the ones above:
+- For a change to instruction rules, ask the reviewer to read the whole instruction file, not only the changed rules: wave 1's strongest finding was a contradiction with unchanged text elsewhere in AGENTS.md.
+- To find stale restatements, search for the old rule's phrases ("numbered fork", "developer reviews"), not single words ("fork", "escalat"), which return noise. Include the bodies of open tasks, filtered by status, since Done tasks stay in backlog/tasks/.
+- Name the slice's decision log (tmp/review-waves/<component>/decisions.md) in reviewer and triage briefs. Five subagents found it unprompted and used it to avoid re-raising ruled forks; this sits beside the rule that briefs don't list accepted findings, so decide whether fork rulings are an exception.
+- Tell triage to check a reviewer's suggested wording against the developer's fixed rulings, not only the finding: one suggested fix would have contradicted the cadence it was fixing.
+- When a brief lists a rejected finding, say whether its reasoning covers similar cases (here: stale wording in tasks that are blocked and not in progress), so the next reviewer doesn't re-raise each one with a caveat.
 
 ---
 <!-- COMMENTS:END -->

@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-03T03:10:43Z'
+updated_date: '2026-12-03T04:52:40Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -36,3 +37,16 @@ Clash's PreToolUse hook makes Claude Code ask the developer to approve each edit
 
 **Why an agent:** a prior-art search with the skill's own procedure
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 06726228-3d74-4fa7-b088-b5dc2b60ff36
+created: 2026-12-03T04:52:40Z
+
+---
+
+2026-12-02: with Clash 0.2.0's PreToolUse entry still installed, an edit to docs/high-level-design.md in a linked worktree returned Clash's text to the agent as hook context attached to the edit ("Conflicts on docs/high-level-design.md with 2 worktree(s): … active changes"), naming both worktrees and their branches. So the hook already delivers the notice to the agent in a usable form. Whether the developer was also asked to approve that edit wasn't observed from the agent's side; the search should establish when the prompt appears (permission mode, hook output) before ruling Clash out.
+
+---
+<!-- COMMENTS:END -->
