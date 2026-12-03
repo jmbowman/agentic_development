@@ -4,6 +4,7 @@ title: Draft the Claude Code feedback for claude plugin eval
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-03T03:45:25Z'
 labels:
   - tool-feedback
   - upstream
@@ -28,3 +29,16 @@ Draft feedback for Claude Code's `claude plugin eval` (channel: the /feedback co
 
 **Why an agent:** text from recorded evidence
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: e201c047-04e0-4296-a1c0-00c6cc32e127
+created: 2026-12-03T03:45:25Z
+
+---
+
+2026-12-01 (AD-78): the `explanation` field of each `llm` grader in `aggregate-result.json` holds only the judges' votes ("judge votes: FAIL FAIL FAIL"), not their reasons, so every unclear failure needed a re-judge by hand. Check the runner's docs for whether this is intended before drafting.
+
+---
+<!-- COMMENTS:END -->
