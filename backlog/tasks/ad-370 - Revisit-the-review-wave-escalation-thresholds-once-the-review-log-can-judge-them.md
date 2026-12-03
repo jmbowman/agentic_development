@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-26T14:38:29Z'
+updated_date: '2026-12-03T03:39:34Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -34,3 +35,16 @@ docs/decisions/review-wave-stopping.md escalates a review loop to the developer 
 
 **Why the developer:** the thresholds decide when the loop hands off to the developer
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: aee68ce2-9a7a-41ea-a618-7792f009bf9a
+created: 2026-12-03T03:39:34Z
+
+---
+
+The first escalations under the rule happened on 2026-12-01, in the decision-records eval's review loop (docs/review-log/2026-12-01-decision-records-eval.md and 2026-12-02-decision-records-eval.md): waves 2 and 3 both escalated on the fix-caused trigger (3 of 6 and 2 of 2 accepted findings), and the developer ruled patch both times. The wave limit never fired; the loop ran eight waves over two restarts. Three gaps in the rule showed up. (1) Wave 3's trigger fired only because a minor finding rode along with an accepted one in the same file: the rule doesn't say whether a finding accepted only as a ride-along counts toward the trigger's minimum of two. (2) Wave 1's triage ruled two findings deferred and had them fixed by amending an existing task in the change; the review-log README counts such a finding as Accepted, and the review-wave rule's step 4 speaks only of creating tasks for deferred findings. (3) A correction to the gitignored commit-message draft had no ruling category: triage counted it as rejected and had the author correct it directly.
+
+---
+<!-- COMMENTS:END -->
