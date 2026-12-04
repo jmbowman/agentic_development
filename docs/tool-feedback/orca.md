@@ -1,13 +1,20 @@
 # Orca
 
-Feedback for [Orca](https://github.com/stablyai/orca), a trial candidate in [the parallel-session note](../prior-art/2026-11-18-parallel-session-and-worktree-management.md). Read in source at 3c19574 (2026-11-19). None of these has been raised upstream.
+Feedback for [Orca](https://github.com/stablyai/orca), a trial candidate in [the parallel-session note](../prior-art/2026-11-18-parallel-session-and-worktree-management.md). Read in source at 3c19574 (2026-11-19) unless an entry names another version. None of these has been raised upstream.
+
+## The CLI's worktree removal doesn't check gitignored files
+
+- **Where:** at v1.4.269, `src/cli/workspaces/worktree.ts:253-294` (the `worktree rm` handler), `src/main/git/worktrees/removal/worktree-removal-preflight.ts:17-85` (the check a non-forced removal runs), `worktree-removal.ts:95-99` in the same folder (the `git worktree remove` call).
+- **What:** without `--force`, `worktree rm` refuses a worktree only when `git status --porcelain --untracked-files=all` lists something, which leaves out ignored files, and `git worktree remove` then deletes them too. The at-risk check (`worktree-at-risk-local-files.ts`), which finds ignored files that differ from or are missing in the main checkout, runs only for the app's Delete dialog and for workspace cleanup (from the app or `orca-ide workspace cleanup`, `src/main/ipc/workspace-cleanup/workspace-cleanup-git-evidence.ts:142-164`). So a worktree whose only extra files are ignored ones (local config, scratch scripts, keys) is deleted by the CLI without a warning, while the app would have listed them.
+- **Evidence:** read in source.
+- **Suggested fix:** run the at-risk check in the non-forced removal path, and refuse when it finds files, naming them, with `--force` to delete anyway.
 
 ## Deleting a worktree from the GUI forces removal
 
-- **Where:** `src/renderer/src/components/sidebar/workspace-actions/deletion/DeleteWorktreeDialog.tsx:96,233-266`, `DeleteWorktreeChangesSummary.tsx:205-216` in the same folder.
-- **What:** the sidebar's Delete passes `force` by default after its summary of changes, so a worktree with uncommitted or untracked changes is removed once confirmed, with no backup. The docs describe deletion as "with confirmation" and don't mention force.
-- **Evidence:** read in source.
-- **Suggested fix:** default to a non-forced removal that refuses a dirty worktree, with force as an explicit second choice; or say in the docs that confirming forces removal.
+- **Where:** `src/renderer/src/components/sidebar/workspace-actions/deletion/DeleteWorktreeDialog.tsx:96,233-266,384`, `DeleteWorktreeChangesSummary.tsx:205-216` and `DeleteWorktreeDialogFooter.tsx:128` in the same folder.
+- **What:** the sidebar's Delete passes `force` by default after its summary of changes, so a worktree with uncommitted or untracked changes is removed once confirmed, with no backup. The summary does list what will be lost, ignored files at risk included, but Delete stays enabled while the ignored-files check is still running or after it failed (the button is disabled only while busy or for a child-worktree choice), so ignored files can be removed before the summary shows them. The docs describe deletion as "with confirmation" and don't mention force.
+- **Evidence:** read in source; the same holds at v1.4.269.
+- **Suggested fix:** say in the docs that confirming forces removal; or default to a non-forced removal that refuses a dirty worktree, with force as an explicit second choice; and keep Delete disabled until the ignored-files check has finished.
 
 ## Turning off agent status hooks leaves them installed
 

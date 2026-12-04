@@ -4,6 +4,7 @@ title: Draft the upstream issues for Orca feedback
 status: To Do
 assignee: []
 created_date: '2026-11-22T00:16:00Z'
+updated_date: '2026-12-04T02:13:12Z'
 labels:
   - tool-feedback
   - upstream
@@ -38,3 +39,16 @@ Draft issue text for stablyai/orca covering every entry of docs/tool-feedback/or
 <!-- AC:BEGIN -->
 - [ ] #1 Drafts for every remaining entry are shown inline for approval
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 4ffcb5e0-fe9a-4a23-ba22-c7d80c0b4ffb
+created: 2026-12-04T02:13:12Z
+
+---
+
+The GUI-force entry in docs/tool-feedback/orca.md cites lines at 3c19574, which drift at v1.4.269 (DeleteWorktreeDialog.tsx 384 -> 389, DeleteWorktreeDialogFooter.tsx 128 -> 126). Re-read each entry's lines at the release the issue cites.
+
+---
+<!-- COMMENTS:END -->
