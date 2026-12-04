@@ -4,6 +4,7 @@ title: Rule on phase state machine versus protected state plus result checks
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-04T12:37:34Z'
 labels:
   - open-question
 milestone: m-6
@@ -29,3 +30,16 @@ Synthesis Decision 3 asks whether the HLD's planned 'small state machine' stays,
 
 **Why the developer:** changes a planned HLD component; needs developer ruling
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 2fa720f4-077d-48bd-951c-cea33604fab4
+created: 2026-12-04T12:37:34Z
+
+---
+
+The developer is interested in Probity, or a mechanism like it, for enforcing other rules that live only as prose, though not for test order (docs/decisions/test-first.md). The recommendation here to drop Probity from the plan should cover only its use as a phase gate; AD-412 searches for mechanisms to enforce prose rules, Probity included.
+
+---
+<!-- COMMENTS:END -->

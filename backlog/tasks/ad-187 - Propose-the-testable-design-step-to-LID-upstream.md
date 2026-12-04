@@ -24,7 +24,7 @@ priority_set_by: agent
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-If the trial supports it, propose to LID a testable-design step (entry point and signature, observable outcome, seams, fixtures per EARS ID, with a deterministic row-per-ID check) as an LLD section or a step between the edge audit and failing-tests-first. The LLD template covers external API contracts but not how each requirement is observed. Show the draft for approval before filing.
+If the developer's keep-or-drop ruling (AD-186) keeps it, propose to LID a testable-design step (entry point and signature, observable outcome, seams, fixtures per EARS ID, with a deterministic row-per-ID check) as an LLD section or a step between the edge audit and failing-tests-first. The LLD template covers external API contracts but not how each requirement is observed. Show the draft for approval before filing.
 
 **Why it matters:** Makes a practice the developer finds useful available to every LID user.
 
