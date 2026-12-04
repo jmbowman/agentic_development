@@ -4,7 +4,7 @@ title: Plan the process component's boundary and delivery in a deep-planning ses
 status: To Do
 assignee: []
 created_date: '2026-11-27T21:43:20Z'
-updated_date: '2026-12-03T04:52:40Z'
+updated_date: '2026-12-04T02:21:56Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -72,6 +72,15 @@ From the checkpoint-cadence session (2026-12-02), five more lessons that matter 
 - Name the slice's decision log (tmp/review-waves/<component>/decisions.md) in reviewer and triage briefs. Five subagents found it unprompted and used it to avoid re-raising ruled forks; this sits beside the rule that briefs don't list accepted findings, so decide whether fork rulings are an exception.
 - Tell triage to check a reviewer's suggested wording against the developer's fixed rulings, not only the finding: one suggested fix would have contradicted the cadence it was fixing.
 - When a brief lists a rejected finding, say whether its reasoning covers similar cases (here: stale wording in tasks that are blocked and not in progress), so the next reviewer doesn't re-raise each one with a caveat.
+
+---
+
+author: claude-code
+created: 2026-12-04T02:21:56Z
+
+---
+
+The 2026-11-29 lesson above, that the harness blocks subagents from writing report files, is narrower than it says. Subagents carry a standing instruction not to write report or findings files, but the general-purpose kind has a file tool and nothing blocks it. In AD-179's session (2026-12-03) every dispatch whose brief named a file as its required output wrote it: ten triage agents, two probe readers, a reviewer acting as a reader, and one test dispatch. A looser request to save findings may still be declined. The ruling is in AD-407 and in the "How a report reaches disk" row of `docs/intent/lld-probes/lld-probes-design.md`.
 
 ---
 <!-- COMMENTS:END -->
