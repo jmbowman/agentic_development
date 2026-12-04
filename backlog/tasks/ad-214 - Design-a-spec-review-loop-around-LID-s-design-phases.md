@@ -4,7 +4,7 @@ title: Design a spec-review loop around LID's design phases
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-11-27T21:44:07Z'
+updated_date: '2026-12-03T05:22:37Z'
 labels:
   - open-question
 milestone: m-6
@@ -18,6 +18,7 @@ references:
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#4. Spec
     and plan review
   - docs/decisions/review-wave-stopping.md
+  - docs/intent/lld-probes/lld-probes-design.md
 priority: medium
 type: feature
 performer: agent
@@ -37,3 +38,16 @@ Input from AD-5's edge audit (2026-11-20), as the probe subagents reported it: a
 
 **Why an agent:** agent drafts under LID; developer reviews at the stops
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code
+created: 2026-12-03T05:22:37Z
+
+---
+
+AD-179 designed part of this ground: the Phase 2 edge-case probe, the decision-coverage check, where each runs in a walk, and the step where the session rules on their findings are in `docs/intent/lld-probes/lld-probes-design.md`. The spec-review loop builds around them and need not design them again.
+
+---
+<!-- COMMENTS:END -->

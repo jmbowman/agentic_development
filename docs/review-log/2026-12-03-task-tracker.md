@@ -1,0 +1,4 @@
+| Date | Component | Phase | Wave | Lenses | Found | Accepted | Deferred | Rejected | Forks | Fix-caused | Wrong | Tokens | Time |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-03 | task-tracker (probed from AD-179) | Probe | 1 | Edge-case, on the whole LLD, as the prompt's first use outside its own design: 251 paths traced, 44 findings on paths (7 rated of little consequence by the reader), 7 on claims (3 at high confidence), 3 questions. The session that ran it changed nothing in this segment, so all are deferred to AD-406 unruled | 54 | 0 | 54 | 0 | 0 | – | 0 | 117k | 6 min |
+| 2026-12-03 | task-tracker (probed from AD-179) | Probe | 1 | Decision coverage, on all 37 rows: 34 covered, 3 uncovered (tasks not copied to GitHub issues; `modified_files` unused; per-file key rules needing no external validator). Deferred to AD-406 unruled | 3 | 0 | 3 | 0 | 0 | – | 0 | 113k | 2 min |
