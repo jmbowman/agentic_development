@@ -1,0 +1,36 @@
+---
+id: AD-408
+title: >-
+  Have the session wrap-up sort what a session left in tmp/ before its worktree
+  is deleted
+status: To Do
+assignee: []
+created_date: '2026-12-04T03:27:14Z'
+labels: []
+milestone: m-4
+dependencies: []
+priority: medium
+type: feature
+ordinal: 80000
+performer: agent
+agent_tier: moderate
+effort: M
+priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 4ffcb5e0-fe9a-4a23-ba22-c7d80c0b4ffb
+    role: created
+    date: '2026-12-03'
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Deleting an Orca worktree (or any worktree) removes its gitignored files, and tmp/ is where sessions here leave scratch work: reference clones, review-wave snapshots and decision logs, scratch scripts. Orca's Delete dialog lists all of tmp/ as one entry, so the developer can't tell from it what inside is worth keeping, and the main checkout's tmp/ has the same problem (63 entries on 2026-12-03). The wrap-up is the natural point to sort it: list what the session left in tmp/, classify each item as regenerable (a clone of a public repo at a known revision), summarised elsewhere (review-wave records whose rows are in docs/review-log/), or worth keeping, and propose moving only the last group somewhere durable, under its usual approval steps.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 At wrap-up, the report lists each item the session left in tmp/ with its class (regenerable, summarised elsewhere, worth keeping) and the reason
+- [ ] #2 Items worth keeping are proposed as approved moves to a named durable location; nothing is moved or deleted without the developer confirming it
+<!-- AC:END -->
