@@ -4,7 +4,7 @@ title: Mark which dependents become ready in `tasks why`
 status: To Do
 assignee: []
 created_date: '2026-11-30T12:56:30Z'
-updated_date: '2026-12-02T11:29:17Z'
+updated_date: '2026-12-04T03:27:53Z'
 labels:
   - loose-end
 milestone: m-1
@@ -46,6 +46,15 @@ created: 2026-12-02T11:29:17Z
 ---
 
 When nothing depends on the task, `why` prints no line about dependents, so a reader can't tell none from a failure to list them (a reviewer in AD-397's review loop hesitated over this). Print an explicit "nothing waits on it" line.
+
+---
+
+author: 8cbde005-7c86-4e35-bfeb-6f6fc0fb2623
+created: 2026-12-04T03:27:53Z
+
+---
+
+`why` prints no dependents line at all when nothing waits on a task, so a reader can't tell "none" from "not shown". Two reviewers in AD-179's waves had to grep the task files for the ID to be sure. A line such as "nothing waits on this" would settle it.
 
 ---
 <!-- COMMENTS:END -->
