@@ -1,6 +1,8 @@
 ---
 id: AD-185
-title: Write the pre-registered three-arm trial protocol for testable design
+title: >-
+  Write the testable-design procedure and its per-slice record and keep-or-drop
+  rule
 status: To Do
 assignee: []
 created_date: '2026-11-16'
@@ -8,29 +10,29 @@ labels:
   - prior-art
 milestone: m-6
 dependencies:
-  - AD-167
-  - AD-184
+  - AD-141
 references:
+  - docs/decisions/test-first.md
   - >-
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#6. Tests
     first
   - >-
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#What to
     measure
-priority: medium
+priority: high
 type: docs
 performer: agent
-agent_tier: moderate
-effort: S
+agent_tier: strong
+effort: M
 priority_set_by: agent
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Per the synthesis: arm 1 tests in the same context, arm 2 a sequential split, arm 3 a testable-design agent then parallel test and implementation agents. Measure faults caught (mutation kills), review findings that escaped, integration mismatches, wall-clock time and tokens, with the A/A noise bar. Done when a protocol file is committed before any run.
+The test-first decision (docs/decisions/test-first.md) adopts a testable design, then parallel test and implementation agents, on real slices that add tests and code, without a formal trial first; its "What it obligates" list sets what this task writes. LID's skill is installed from upstream, so the procedure lives in this repo: the testable design's contents (entry point and signature, observable outcome, seams and fixtures per EARS ID, with a row for every EARS ID in the slice), how each parallel agent is kept from reading the other's output (a separate worktree starts from HEAD and lacks the slice's uncommitted specs and design, so a brief must carry them), how integration runs the baseline-red check and the tests and triages each failure, and how a spec gap walks back up the arrow. Add an `AGENTS.md` rule that points to it and update the delivery checkpoint's "write the tests, then the code". The rule says that, for slices using the procedure, it governs over LID's Phase 5 (`.claude/skills/linked-intent-dev/SKILL.md`, Phase 5, Tests first: "Write tests before the code that satisfies them"; "Do not proceed to code until tests exist and fail in the expected way"), its tests-first dispatch gate (Delegation discipline: "write failing tests first; do not proceed to code until they fail as expected") and over the `## LID` workflow line's "failing tests first → code", as the Checkpoints rule governs over "ambiguous spec readings go back to the user"; otherwise an implementer's brief would carry a gate it cannot meet. Until AD-181 and AD-182 exist, the procedure says how their properties are checked by hand. Also define, before the first slice uses it, what each slice records (tokens, wall-clock time, integration mismatches and their resolution, findings that escaped to later waves or evals), how many slices precede the keep-or-drop ruling, and the rule for that ruling. Done when the procedure, the rule and the record's definition are committed.
 
-**Why it matters:** Needed before a paid trial is meaningful.
+**Why it matters:** The first slice can't use the variant until the procedure exists, and a keep-or-drop rule written after the results would be fitted to them.
 
-**Why an agent:** protocol writing
+**Why an agent:** procedure and rule writing through LID; the developer reviews at the checkpoints
 <!-- SECTION:DESCRIPTION:END -->
