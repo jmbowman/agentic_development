@@ -13,6 +13,7 @@ references:
   - >-
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#12.
     Commit, pull request and merge autonomy
+  - docs/decisions/commit-autonomy.md
 priority: medium
 type: feature
 performer: agent
