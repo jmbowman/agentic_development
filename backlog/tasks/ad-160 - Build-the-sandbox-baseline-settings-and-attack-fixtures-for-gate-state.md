@@ -17,6 +17,8 @@ references:
   - >-
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#Build
     order
+  - docs/decisions/settings-tiers.md
+  - docs/decisions/enforcement-model.md
 priority: medium
 type: feature
 performer: agent
@@ -28,7 +30,7 @@ priority_set_by: agent
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Slice 1 of the build order: configure sandbox on, a protected directory for gate state, permission denies for the file tools, the unsandboxed escape removed, fail-if-unavailable, credential reads denied, plus a fixture suite that attacks each bypass (encoded commands, interpreters, heredocs, symlinks, file tools, the unsandboxed request) and must refuse all. The first test is the undocumented precedence of a write-deny inside the working directory; also check that `.claude/skills` being write-denied does not break the skills-install task run through the shell. Done when the fixtures pass on Linux and run again on each Claude Code update.
+Slice 1 of the build order: configure sandbox on, a protected directory for gate state, permission denies for the file tools, the unsandboxed escape removed, fail-if-unavailable, credential reads denied, plus a fixture suite that attacks each bypass (encoded commands, interpreters, heredocs, symlinks, file tools, the unsandboxed request) and must refuse all. The first test is the undocumented precedence of a write-deny inside the working directory; also check that `.claude/skills` being write-denied does not break the skills-install task run through the shell. Per the settings-tiers decision (docs/decisions/settings-tiers.md), the fixtures also record, for each key, which tiers (managed, user, repo) honour it and which wins when they disagree, and the repo's keys are placed by that record; the repo's SessionStart check reports when the sandbox is not active or a non-negotiable key is missing. Cases at the managed and user tiers need machine-level files that only the developer places: for those, the agent writes the fixture files and the exact commands to install, run and restore them, then stops for the developer to run them, and records the results in the tier record. Done when the fixtures pass on Linux at every tier, with the developer-run tier cases recorded, and run again on each Claude Code update.
 
 **Why it matters:** Its answer decides how much machinery every later gate needs.
 

@@ -4,6 +4,7 @@ title: Search for ways to enforce prose agent rules mechanically
 status: To Do
 assignee: []
 created_date: '2026-12-04T12:36:38Z'
+updated_date: '2026-12-05T00:39:16Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -37,3 +38,16 @@ Many rules agents must follow live only as prose: in AGENTS.md working rules, do
 - [ ] #1 A note lists each prose rule with the kind of check that could enforce it, or why none can
 - [ ] #2 A prior-art note classifies the candidate mechanisms, Probity among them, with licenses read from their license files
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 2fa720f4-077d-48bd-951c-cea33604fab4
+created: 2026-12-05T00:39:16Z
+
+---
+
+The enforcement decision (docs/decisions/enforcement-model.md, AD-142) rules out a phase state machine and blocking in-session hooks that track phase state, but not a hook that blocks one tool call on a deterministic rule, nor a model-judged check of a specific prose rule. This search's candidates fit inside that; what it finds must not reintroduce phase gating.
+
+---
+<!-- COMMENTS:END -->

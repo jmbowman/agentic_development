@@ -14,6 +14,7 @@ references:
   - >-
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#13.
     Enforcement and its calibration
+  - docs/decisions/settings-tiers.md
 priority: medium
 type: chore
 performer: human
@@ -24,7 +25,7 @@ priority_set_by: agent
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Install bubblewrap and socat for the Linux sandbox, and put the non-negotiable keys (no unsandboxed escape, fail if unavailable, write-deny on gate state) in managed or user settings according to the Decision 9 ruling. Add the install step to the repo's setup task if the repo carries it. Done when a session reports the sandbox active and a deliberate write to the protected directory is refused.
+Install bubblewrap and socat for the Linux sandbox, and put the non-negotiable keys that name no path (no unsandboxed escape, fail if unavailable) in the managed settings file, mirrored in user settings, as the settings-tiers decision (docs/decisions/settings-tiers.md) rules. The write-deny on gate state waits for AD-160, which chooses the gate-state path and records which tier honours each key; AD-418 places it and adjusts the rest. Add the install step to the repo's setup task if the repo carries it. Done when a session reports the sandbox active.
 
 **Why it matters:** Prerequisite for testing protected paths on Linux.
 
