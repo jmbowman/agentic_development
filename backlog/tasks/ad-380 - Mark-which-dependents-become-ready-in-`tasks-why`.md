@@ -4,7 +4,7 @@ title: Mark which dependents become ready in `tasks why`
 status: To Do
 assignee: []
 created_date: '2026-11-30T12:56:30Z'
-updated_date: '2026-12-04T03:27:53Z'
+updated_date: '2026-12-05T12:28:48Z'
 labels:
   - loose-end
 milestone: m-1
@@ -55,6 +55,15 @@ created: 2026-12-04T03:27:53Z
 ---
 
 `why` prints no dependents line at all when nothing waits on a task, so a reader can't tell "none" from "not shown". Two reviewers in AD-179's waves had to grep the task files for the ID to be sure. A line such as "nothing waits on this" would settle it.
+
+---
+
+author: 2fa720f4-077d-48bd-951c-cea33604fab4
+created: 2026-12-05T12:28:48Z
+
+---
+
+On a task that is Done, `why` lists none of its dependents (AD-142, AD-143 and AD-157 printed only their own line), and it never shows tasks that cite the task in prose or references. Review subagents grepped `dependencies:` blocks and task bodies by hand in every wave of the AD-141 to AD-157 loops.
 
 ---
 <!-- COMMENTS:END -->
