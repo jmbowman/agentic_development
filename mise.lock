@@ -267,10 +267,10 @@ checksum = "sha256:7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8
 url = "https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip"
 
 [[tools."npm:renovate"]]
-version = "45.9.1"
-aube = { path = ".mise/locks/npm-renovate/45.9.1~aa673d8d", digest = "sha256:e91d60fca21c85374425127595d9ebf9b4c6677f2e3dee6c4043114b713d503b" }
+version = "45.11.2"
+aube = { path = ".mise/locks/npm-renovate/45.11.2~aa673d8d", digest = "sha256:eecf9d7ca1b18501d689296a0c2857b892296966e4ef996d32aa5299f64375f8" }
 backend = "npm:renovate"
-specifiers = ["45.9.1"]
+specifiers = ["45.11.2"]
 
 [tools."npm:renovate".options]
 trust_policy_excludes = '["@yarnpkg/libzip@3.2.2"]'
