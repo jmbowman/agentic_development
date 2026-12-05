@@ -1,0 +1,38 @@
+---
+id: AD-429
+title: Let a task wait on a condition such as slices having run
+status: To Do
+assignee: []
+created_date: '2026-12-05T12:28:49Z'
+labels:
+  - loose-end
+milestone: m-1
+dependencies: []
+references:
+  - AD-416
+  - AD-221
+  - AD-403
+priority: low
+type: feature
+ordinal: 89000
+performer: agent
+agent_tier: moderate
+effort: M
+priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 2fa720f4-077d-48bd-951c-cea33604fab4
+    role: created
+    date: '2026-12-05'
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Some tasks may start only once something has happened outside the backlog, such as several slices having run under new checks. `external_blockers` takes only an issue, a task or an outbox draft, so the task format can't express that. AD-416 and AD-221 depend on AD-186 as a stand-in, with a sentence saying so. AD-403 uses `defer_until`, a date guessed in advance. Without a better form, the ranking shows such tasks as ready too early. Design a way to record a condition that holds a task back until someone marks it met, through the task-tracker LLD.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 A task can name a condition that keeps it out of the ready list until the condition is marked met, and `tasks check` validates the form
+<!-- AC:END -->

@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-26T14:38:29Z'
-updated_date: '2026-12-03T03:39:34Z'
+updated_date: '2026-12-05T12:28:49Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -45,6 +45,15 @@ created: 2026-12-03T03:39:34Z
 ---
 
 The first escalations under the rule happened on 2026-12-01, in the decision-records eval's review loop (docs/review-log/2026-12-01-decision-records-eval.md and 2026-12-02-decision-records-eval.md): waves 2 and 3 both escalated on the fix-caused trigger (3 of 6 and 2 of 2 accepted findings), and the developer ruled patch both times. The wave limit never fired; the loop ran eight waves over two restarts. Three gaps in the rule showed up. (1) Wave 3's trigger fired only because a minor finding rode along with an accepted one in the same file: the rule doesn't say whether a finding accepted only as a ride-along counts toward the trigger's minimum of two. (2) Wave 1's triage ruled two findings deferred and had them fixed by amending an existing task in the change; the review-log README counts such a finding as Accepted, and the review-wave rule's step 4 speaks only of creating tasks for deferred findings. (3) A correction to the gitignored commit-message draft had no ruling category: triage counted it as rejected and had the author correct it directly.
+
+---
+
+author: 2fa720f4-077d-48bd-951c-cea33604fab4
+created: 2026-12-05T12:28:49Z
+
+---
+
+Two triage calls in the 2026-12-04 process-decisions loop could have gone either way. (1) A finding in a task no fix edited, which restated a ruling a fix had just made (AD-192, wave 2), was tagged an ordinary finding; a stricter reading would have tagged it fix-caused, and the trigger would have fired at wave 2. (2) Findings that fell within an existing task's scope were rejected with a pointer to that task rather than deferred. The definitions in docs/decisions/review-wave-stopping.md don't settle either case.
 
 ---
 <!-- COMMENTS:END -->
