@@ -4,6 +4,7 @@ title: Draft the upstream issue text for APM feedback
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-06T04:26:23Z'
 labels:
   - tool-feedback
   - upstream
@@ -30,3 +31,9 @@ Draft, for the developer's review, an issue for microsoft/apm from docs/tool-fee
 
 **Why an agent:** writing text from recorded evidence; filing is a separate human item
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Also draft entry 2, added 2026-12-05: a frozen install under 0.39.4 that cannot switch a plugin to a native one tells the user to move loose files that do not exist on a fresh clone (docs/tool-feedback/apm.md). One issue per entry.
+<!-- SECTION:NOTES:END -->

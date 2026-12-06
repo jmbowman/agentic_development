@@ -41,6 +41,8 @@ A frozen install fetches by git from `github.com` and doesn't use GitHub's API (
 
 Renovate's apm manager bumps the LID pin in `apm.yml` and, because the lock file sits beside it, runs `apm install` and commits the updated lock file in the same PR. That PR then reaches the LID version gate below.
 
+APM 0.37 and later install a dependency that is a Claude Code plugin, as LID's package is, as a native plugin: whole, under `.agents/plugins/`, and declared in `.claude/settings.json`, rather than as loose skills in `.claude/skills/`. APM's docs report that native plugins don't load in git worktrees or in non-interactive `claude -p` runs, and this repo's sessions use both. A dependency stays loose only with a `skills:` selection, which needs APM's object form of the dependency (`git:`, `path:`, `ref:`), and Renovate's apm manager reads only the string form (Renovate 45.12.1, and its main branch on 2026-12-05). So `mise.toml` pins APM below 0.37, and a package rule in `.github/renovate.json` keeps Renovate's updates of that pin below 0.37 too. The pin also sets the APM that Renovate's apm manager runs to rewrite the lock file in a LID bump, since Renovate's mise manager hands the versions `mise.toml` pins to the other managers in its directory (Renovate 45.12.1, `manager/mise/extract.js` and `resolveToolConstraint` in `manager/util.js`).
+
 ## LID version gate
 
 A test reads the `## LID` block of `AGENTS.md` (which `CLAUDE.md` links to) and the `apm.lock.yaml` entry whose `repo_url` is `jszmajda/lid` and whose `virtual_path` is `plugins/linked-intent-dev`. It compares the two versions by major.minor, as LID does: the first two dot-separated parts, each a run of digits. It fails:
@@ -110,6 +112,8 @@ The hook's run in a real cloud session is checked by hand: a cloud session on a 
 | How the gate compares versions | By major.minor | The exact version as written | LID treats a patch difference as current, so `/update-lid` leaves the bullet alone on a patch bump. An exact match would fail every patch PR until someone edited the bullet by hand, and would block the automerge the HLD gives patch bumps |
 | A bullet newer than the lock only in its patch | The gate passes | Failing, as `/update-lid` stops on any newer bullet | The lock pins the plugin every clone installs, so such a bullet comes only from a hand edit or a reverted pin, and the docs follow the same conventions either way. Failing would bring back an exact comparison in one direction |
 | A version without a readable major.minor | The gate fails | Reading it leniently, as `/update-lid` reads `v1.3` | The bullet and the lock are both written by tools; an unreadable one is a mistake to fix, not a form to accept |
+| How LID's skills are deployed | Loose, in `.claude/skills/`, by APM below 0.37 | APM 0.37 or later installing LID as a native plugin; APM 0.37 or later with LID's dependency in the object form with `skills: ["*"]`, bumped by a regex manager | Native plugins don't load in worktrees or `claude -p` runs. The object form hides the LID pin from Renovate's apm manager, and a regex manager would bump `apm.yml` without the apm manager's lock-file update |
+| Where the APM version cap lives | A package rule in this repo's `.github/renovate.json` | The shared preset | The cap answers this repo's manifest form; each consumer's template owns its own APM pin and the form of its manifest |
 | When `check` installs skills | `test` depends on `skills` | A separate dependency of `check` | The tests are the only part of `check` that reads installed skills |
 | Cloud setup | A committed SessionStart hook | The cloud environment's setup script | The hook is reviewed, versioned and updated by Renovate with the repo; a setup script is cached but lives outside the repo |
 | Hook sources | No matcher: every source | `startup` only | A resumed or cleared session in a reused container costs about a second, and one that lost its tools gets them back |
@@ -126,6 +130,7 @@ The hook's run in a real cloud session is checked by hand: a cloud session on a 
 1. Whether `CLAUDE_ENV_FILE` survives a resume in the same container. The hook's check for an existing line makes either answer safe.
 2. Moving the regex manager into the shared preset, when the template ships a hook of its own.
 3. Other platforms for the hook, if cloud sessions ever run on anything but Linux x86-64.
+4. Moving to APM 0.37 or later, with LID's dependency in the object form and `skills: ["*"]`, once Renovate's apm manager reads that form.
 
 ## References
 

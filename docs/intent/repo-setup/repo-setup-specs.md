@@ -29,6 +29,8 @@ SETUP-IGNORE-001 to SETUP-IGNORE-003 are verified with `git check-ignore` on the
 - [x] **SETUP-APM-001**: This repo's `apm.yml` shall have a `targets` list whose only item is `claude`.
 - [x] **SETUP-APM-002**: This repo's `apm.yml` shall have no dependency other than one string item in its `dependencies.apm` list, `jszmajda/lid/plugins/linked-intent-dev#vX.Y.Z`, where `X`, `Y` and `Z` are numbers.
 - [x] **SETUP-APM-003**: This repo's `mise.toml` shall pin the `apm` tool to a version of the form `X.Y.Z`, where `X`, `Y` and `Z` are numbers.
+- [x] **SETUP-APM-004**: This repo's `mise.toml` shall pin the `apm` tool to a version below 0.37.0.
+- [x] **SETUP-APM-005**: This repo's `.github/renovate.json` shall have a package rule whose `matchManagers` is `["mise"]`, whose `matchDepNames` is `["apm"]`, and whose `allowedVersions` is `<0.37.0`.
 
 ## Tasks
 

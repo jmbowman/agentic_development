@@ -4,6 +4,7 @@ title: File the APM feedback upstream
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-06T04:31:12Z'
 labels:
   - tool-feedback
   - upstream
@@ -34,3 +35,9 @@ After approving the drafted text, file the issue on github.com/microsoft/apm fro
 
 **Why the developer:** outward-facing action under the developer's GitHub account
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Also file entry 2, added 2026-12-05 (a frozen install that cannot switch a plugin to a native one advises moving files that do not exist), from the draft AD-281 now writes. Record each issue URL under its own entry.
+<!-- SECTION:NOTES:END -->
