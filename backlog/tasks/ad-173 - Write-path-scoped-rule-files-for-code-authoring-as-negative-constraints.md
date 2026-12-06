@@ -4,6 +4,7 @@ title: Write path-scoped rule files for code authoring as negative constraints
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-06T12:15:52Z'
 labels:
   - prior-art
 milestone: m-6
@@ -13,6 +14,7 @@ references:
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#7. The
     implementation loop
   - docs/high-level-design.md:61
+  - docs/prior-art/2026-12-06-shared-guidance-delivery.md
 priority: medium
 type: feature
 performer: agent
@@ -30,3 +32,9 @@ Use Claude Code's native `.claude/rules/*.md` with `paths:` to load compact auth
 
 **Why an agent:** writing rule files from recorded failures
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+The template-delivery part of this task waits on the ruling in AD-372: docs/prior-art/2026-12-06-shared-guidance-delivery.md (Verdict) leaves open how shared rules reach consumer repos (a template-owned .claude/rules/ file, or text in AGENTS.md). The in-repo rule files need not wait.
+<!-- SECTION:NOTES:END -->
