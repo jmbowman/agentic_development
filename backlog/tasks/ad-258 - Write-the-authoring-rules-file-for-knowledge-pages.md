@@ -4,6 +4,7 @@ title: Write the authoring rules file for knowledge pages
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-06T12:15:52Z'
 labels:
   - prior-art
 milestone: m-8
@@ -14,6 +15,7 @@ references:
     docs/prior-art/2026-10-23-progressive-disclosure-knowledge-base.md#Limitations
     checked in source
   - https://github.com/jmbowman/agentic_development/issues/166
+  - docs/prior-art/2026-12-06-shared-guidance-delivery.md
 priority: medium
 type: docs
 performer: agent
@@ -31,3 +33,9 @@ Write one rules file that each repo's agent instructions point to, covering the 
 
 **Why an agent:** Drafting a rules doc from named sources; developer reviews
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Where this rules file lives and how each repo points to it waits on the ruling in AD-372: docs/prior-art/2026-12-06-shared-guidance-delivery.md (Verdict) leaves open how shared guidance reaches consumer repos (a template-owned .claude/rules/ file, or text in AGENTS.md, per HLD tenet 9).
+<!-- SECTION:NOTES:END -->

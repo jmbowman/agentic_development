@@ -4,7 +4,7 @@ title: Plan the process component's boundary and delivery in a deep-planning ses
 status: To Do
 assignee: []
 created_date: '2026-11-27T21:43:20Z'
-updated_date: '2026-12-04T02:21:56Z'
+updated_date: '2026-12-06T13:29:27Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -13,6 +13,7 @@ references:
   - docs/high-level-design.md
   - docs/decisions/review-wave-stopping.md
   - docs/decisions/checkpoint-cadence.md
+  - docs/prior-art/2026-12-06-shared-guidance-delivery.md
 priority: high
 type: decision
 ordinal: 59000
@@ -35,6 +36,22 @@ The HLD plans review-wave orchestration, a spec-review loop and other process gu
 
 **Why the developer:** an HLD-level choice between options; suited to a deep-planning session
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AD-437 (template skills absent from project cloud threads and multi-repo sessions, which run no repo hooks) bears on what the always-loaded guidance can point to; see the AD-371 note's Verdict.
+
+From the AD-371 review (wave 4, deferred W4-10): whichever authoring route is ruled (guidance authored in the skills package with the sync piece, or in the template), its recurring hand edit on update PRs (a switch added or renamed in copier.yml; or the guidance edit on an apm bump PR) is not among the HLD's "Zero hand edits per release" exceptions. The ruling should add it there, or count it against the 1-in-10 bar, and compare the routes in that unit. The template route can carry the guidance edit on the apm bump PR itself, one PR rather than two. Holding tenet 9 with APM compile also waits on reading whether the package's .apm/instructions/ reaches consumers' apm_modules/ (see the note's Verdict).
+
+From the AD-371 review (wave 5, deferred W5-10), for the build that follows the ruling: under the blend (guidance authored in the skills package as a Jinja source and synced into the template), that source must sit outside every path APM deploys: not a *.instructions.md under .apm/instructions/ (apm install globs those: src/apm_cli/integration/instruction_integrator.py:98-110 at APM 787a97c) and not under the plugin's skills/. Otherwise consumers get an unrendered second copy. Under the APM-install route the reverse holds: the guidance is the deployed instruction files themselves.
+
+From the AD-371 review (wave 7, deferred W7-7): under the blend, the sync step in each template repo pushes onto Renovate's apm bump branches, so each template repo needs a workflow on those PRs that pushes with the GitHub App installation token, the App's private key as a repository secret, and the App's commit author in the shared preset's gitIgnoredAuthors (as for lock-refresh: HLD, "Lock files are committed, and refreshed on update PRs"). copier-python has only ci.yml today. The step copies text and runs no delivered config, so it needs no safe-mode split.
+
+From the AD-371 review (wave 8, deferred W8-5): if the ruling takes APM install to .claude/rules/, lock-refresh with its GitHub App and key becomes required onboarding in every consumer. Today copier-python renders that workflow only when lock_refresh_app_client_id is set (copier.yml:37-43), and its steps run only when a mise lock is tracked. The workflow would need an APM path that runs either way, and the template's .config/copier-python/.gitignore (which ignores /.claude/) must stop ignoring the deployed rules. Without the App, sessions that run no hooks silently lack the guidance.
+
+From the AD-371 review (wave 8, deferred W8-8): when designing the blend's template-repo sync step, weigh running apm install in the template repo and committing the per-rule files it deploys, against reading the guidance file at the locked commit. Its preconditions: the unread package-type question (whether the package's .apm/instructions/ survives install), how copier update treats a newly _excluded file in existing consumers, and per-rule _exclude switches for overrides.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 

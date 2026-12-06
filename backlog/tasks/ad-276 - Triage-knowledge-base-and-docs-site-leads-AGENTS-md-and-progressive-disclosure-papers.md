@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-06T07:07:20Z'
 labels:
   - prior-art
   - partly-done
@@ -34,3 +35,9 @@ Leads: RepoDoc (2604.26523), CODENS (2607.18356), Knowledge Activation (2603.148
 
 **Status when filed (partly-done):** The 2026-11-06 federated-knowledge note (outside my sources) mentions 2607.04576, so some leads may be consumed; others unread.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AD-371 (docs/prior-art/2026-12-06-shared-guidance-delivery.md, Papers) read in full 2602.11988, 2607.27250, 2611.04367, 2509.14744, 2610.07757, 2607.04576, 2607.17598 and 2609.35692, read 2610.31715 and 2603.14805 in part, and classified each. Still unread here: RepoDoc (2604.26523), CODENS (2607.18356), 2002.09440.
+<!-- SECTION:NOTES:END -->
