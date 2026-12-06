@@ -385,6 +385,28 @@ def test_apm_tool_is_pinned_exactly() -> None:
     assert EXACT_VERSION.fullmatch(version), version
 
 
+# @spec SETUP-APM-004
+def test_apm_tool_is_pinned_below_native_plugins() -> None:
+    """APM 0.37 installs LID as a native plugin, which doesn't load in worktrees or `claude -p`."""
+    pin = _mise()["tools"]["apm"]
+    version = pin.get("version") if isinstance(pin, dict) else pin
+    assert isinstance(version, str)
+    assert EXACT_VERSION.fullmatch(version), version
+    assert tuple(int(part) for part in version.split(".")) < (0, 37, 0), version
+
+
+# @spec SETUP-APM-005
+def test_renovate_holds_apm_below_native_plugins() -> None:
+    """Renovate offers no APM release that would install LID as a native plugin."""
+    rules = json.loads(OWN_RENOVATE.read_text()).get("packageRules", [])
+    assert any(
+        rule.get("matchManagers") == ["mise"]
+        and rule.get("matchDepNames") == ["apm"]
+        and rule.get("allowedVersions") == "<0.37.0"
+        for rule in rules
+    ), "no package rule in .github/renovate.json holds the mise apm tool below 0.37.0"
+
+
 # --- Tasks -----------------------------------------------------------------------------------
 
 

@@ -4,6 +4,7 @@ title: Refresh the tool-feedback index and version lines
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-06T04:35:37Z'
 labels:
   - surfaced
 milestone: m-9
@@ -29,3 +30,9 @@ Surfaced: docs/tool-feedback/README.md summarizes claude-plugin-eval as two item
 
 **Why an agent:** documentation correction against recorded facts
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Also (deferred from the repo-setup review, 2026-12-05): add the two entries added that day to the README index, APM entry 2 (a frozen install that cannot switch to a native plugin blames files that do not exist) and the Renovate apm manager entry (object-form dependencies skipped silently); and fix renovate.md line 3, whose intro says every item came from PEP 723 planning and was read in 44.212.0, the pinned version, which the apm-manager entry (read in 45.12.1) and the current pin make false.
+<!-- SECTION:NOTES:END -->

@@ -1,10 +1,10 @@
 ---
 id: AD-303
-title: Draft the upstream issues for Renovate pep723 feedback
+title: Draft the upstream issues for Renovate feedback
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-11-24T06:12:00Z'
+updated_date: '2026-12-06T04:26:23Z'
 labels:
   - tool-feedback
   - upstream
@@ -35,4 +35,6 @@ Draft Renovate issues from docs/tool-feedback/renovate.md: the `pep723` manager 
 
 <!-- SECTION:NOTES:BEGIN -->
 Also draft the vendir manager item added on 2026-11-24: a git source pinned by commit SHA gets no update and no skip reason (docs/tool-feedback/renovate.md). Hold filing until AD-354 has the workaround running end to end.
+
+Also draft the apm manager item added on 2026-12-05: object-form dependencies in apm.yml are dropped silently (docs/tool-feedback/renovate.md). It blocks the task that moves this repo to APM 0.37 or later.
 <!-- SECTION:NOTES:END -->

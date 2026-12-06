@@ -7,6 +7,12 @@
       "matchManagers": ["vendir"],
       "matchFileNames": ["vendir.yml"],
       "lockFileMaintenance": { "enabled": true }
+    },
+    {
+      "description": "APM 0.37 and later install LID's plugin as a native plugin, which doesn't load in worktrees or claude -p runs. Keeping its skills loose needs the object form of its dependency in apm.yml, which the apm manager can't read, so hold APM below 0.37 (repo-setup LLD, Installing skills; lifted by AD-435).",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["apm"],
+      "allowedVersions": "<0.37.0"
     }
   ],
   "customManagers": [

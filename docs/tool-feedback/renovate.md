@@ -20,6 +20,17 @@ Items found while planning scripts that declare their dependencies in PEP 723 he
 
 The manager is also off unless configured: its `managerFilePatterns` default is empty (`pep723/index.js:18`).
 
+## The `apm` manager silently skips object-form dependencies
+
+Found when APM 0.37's native plugins made this repo want a `skills:` selection on LID's dependency (the repo-setup LLD's *Installing skills*), in Renovate 45.12.1.
+
+- **Where:** `manager/apm/schema.js` parses `dependencies.apm` and `devDependencies.apm` as `LooseArray(z.string())`, so an entry that is a mapping is dropped; `lib/modules/manager/apm/schema.ts` on Renovate's main branch is the same (read 2026-12-05).
+- **What:** APM's object form (`git:`, `path:`, `ref:`, with options such as `skills:` and `targets:`) is the only way to set per-dependency options. APM's own docs tell Claude Code projects to add `skills: ["*"]` to keep a plugin's skills loose, since native plugins don't load in git worktrees or `claude -p` runs. Renovate then stops updating that dependency, with no skip reason or warning.
+- **Evidence:** the schema, read in the 45.12.1 package and on main. No issue or PR in renovatebot/renovate mentions the object form (searched 2026-12-05).
+- **Suggested fix:** accept a mapping entry, take `git` (plus `path`) as the package and `ref` as the current value, and replace `ref:` in place; or, failing that, give such an entry a `skipReason`.
+- **Workaround here:** APM held below 0.37, which doesn't install native plugins, by a package rule in `.github/renovate.json`.
+- **Raised upstream:** no.
+
 ## The `vendir` manager silently skips a git source pinned by commit
 
 Found while choosing how to keep the task tool's vendored YAML parser current (the task-tracker LLD's *Reading YAML*), in Renovate 44.257.5.

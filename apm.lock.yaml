@@ -1,5 +1,5 @@
 lockfile_version: '1'
-apm_version: 0.35.1
+apm_version: 0.36.1
 dependencies:
 - repo_url: jszmajda/lid
   name: linked-intent-dev
@@ -12,6 +12,7 @@ dependencies:
   package_type: marketplace_plugin
   deployed_files:
   - .claude/skills/lid-coach
+  - .claude/skills/lid-coach/LICENSE
   - .claude/skills/lid-coach/SKILL.md
   - .claude/skills/lid-coach/evals/evals.json
   - .claude/skills/lid-coach/references/conversational-guidance.md
@@ -19,6 +20,7 @@ dependencies:
   - .claude/skills/lid-coach/references/lid-faq.md
   - .claude/skills/lid-coach/references/sampling.md
   - .claude/skills/linked-intent-dev
+  - .claude/skills/linked-intent-dev/LICENSE
   - .claude/skills/linked-intent-dev/SKILL.md
   - .claude/skills/linked-intent-dev/evals/evals.json
   - .claude/skills/linked-intent-dev/references/capability-flags.md
@@ -30,17 +32,20 @@ dependencies:
   - .claude/skills/linked-intent-dev/references/tour-topics.md
   - .claude/skills/linked-intent-dev/references/tour.md
   - .claude/skills/update-lid
+  - .claude/skills/update-lid/LICENSE
   - .claude/skills/update-lid/SKILL.md
   - .claude/skills/update-lid/evals/evals.json
   - .claude/skills/update-lid/references/agents-md-template.md
   - .claude/skills/update-lid/references/workflow-doc.md
   deployed_file_hashes:
+    .claude/skills/lid-coach/LICENSE: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
     .claude/skills/lid-coach/SKILL.md: sha256:bd5c6aefa1ff52add03a171eae9d1c9c549e64336ccc4bf942a465799ebdd714
     .claude/skills/lid-coach/evals/evals.json: sha256:287e4227674030c73d7c254f6c69da653a84a01471d9990bc14ba43997970d62
     .claude/skills/lid-coach/references/conversational-guidance.md: sha256:ae237b4dcac6c4af05dce6fc12450f7982dc225067cd837c68e5032ad653262b
     .claude/skills/lid-coach/references/follow-up-turns.md: sha256:0a88a1badc8c4a3206386a36cea3816c7f3af1a4430abda60a0b6a899953b5dd
     .claude/skills/lid-coach/references/lid-faq.md: sha256:eb8dbefc6dd23055e0fac4ba074aac8798bf955ff29fdad5ed2e25d7f9b4f1c0
     .claude/skills/lid-coach/references/sampling.md: sha256:62cbf65cf218fcc034a356447dadd7b3537c32247ba91e35dbd2fa9ef234e4bc
+    .claude/skills/linked-intent-dev/LICENSE: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
     .claude/skills/linked-intent-dev/SKILL.md: sha256:df7414621b5279dd2394747c5465b019b04a4f4908a5910f3393dd4bdd82b58d
     .claude/skills/linked-intent-dev/evals/evals.json: sha256:0790dc4e95bace6aa6842a80fbd0182b818547121d9f62c3dceeb51a9ca4ac19
     .claude/skills/linked-intent-dev/references/capability-flags.md: sha256:a035b78da34ad2839628e5cfb60a740412e6db0983668e1f9befd1e942cdcfbd
@@ -51,12 +56,35 @@ dependencies:
     .claude/skills/linked-intent-dev/references/tour-offer.md: sha256:8a2de672621bab87d650f8245bb987333f82f1867c056d5875a0be3dfeefc12f
     .claude/skills/linked-intent-dev/references/tour-topics.md: sha256:d5b2cc75ebfa8e1da94ad66ba236beed10dcb0152139077240ba3aaece802ddf
     .claude/skills/linked-intent-dev/references/tour.md: sha256:4e97321c6eb24210e4f2fc44518665c2cb9267233e8a3521a099f4f4f2a4745f
+    .claude/skills/update-lid/LICENSE: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
     .claude/skills/update-lid/SKILL.md: sha256:e2a3fdfd93c88426e8841ef0d0cc7e04eed114d8ab7d11af6060ae5cd619c06d
     .claude/skills/update-lid/evals/evals.json: sha256:e6485744cfd48c2cacbc3bdcecd5bb9a5a74da7e62522f51325dc5d457d45770
     .claude/skills/update-lid/references/agents-md-template.md: sha256:972731120f897bee2e3631904a7c68e05f10b07e4634911a69c2e3945d90b460
     .claude/skills/update-lid/references/workflow-doc.md: sha256:95b50ab36b0ef336c7f68630aae7a0910317d7041f31d5b974a162d3d1e57493
   content_hash: sha256:4475fc336af9a048f70cbfc35e55799aadf32b5c59763383ad95c04dd7122707
   declared_license: MIT
+  carried_licenses:
+  - path: .apm/skills/lid-coach/LICENSE
+    source: LICENSE
+    hash: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
+  - path: .apm/skills/linked-intent-dev/LICENSE
+    source: LICENSE
+    hash: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
+  - path: .apm/skills/update-lid/LICENSE
+    source: LICENSE
+    hash: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
+  - path: skills/lid-coach/LICENSE
+    source: LICENSE
+    hash: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
+  - path: skills/linked-intent-dev/LICENSE
+    source: LICENSE
+    hash: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
+  - path: skills/update-lid/LICENSE
+    source: LICENSE
+    hash: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
 deployments:
 - kind: project-relative
   target: claude
@@ -67,6 +95,15 @@ deployments:
   - jszmajda/lid/plugins/linked-intent-dev
   active_owner: jszmajda/lid/plugins/linked-intent-dev
   content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/lid-coach/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - jszmajda/lid/plugins/linked-intent-dev
+  active_owner: jszmajda/lid/plugins/linked-intent-dev
+  content_hash: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
 - kind: project-relative
   target: claude
   value: .claude/skills/lid-coach/SKILL.md
@@ -130,6 +167,15 @@ deployments:
   - jszmajda/lid/plugins/linked-intent-dev
   active_owner: jszmajda/lid/plugins/linked-intent-dev
   content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/linked-intent-dev/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - jszmajda/lid/plugins/linked-intent-dev
+  active_owner: jszmajda/lid/plugins/linked-intent-dev
+  content_hash: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
 - kind: project-relative
   target: claude
   value: .claude/skills/linked-intent-dev/SKILL.md
@@ -229,6 +275,15 @@ deployments:
   - jszmajda/lid/plugins/linked-intent-dev
   active_owner: jszmajda/lid/plugins/linked-intent-dev
   content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/update-lid/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - jszmajda/lid/plugins/linked-intent-dev
+  active_owner: jszmajda/lid/plugins/linked-intent-dev
+  content_hash: sha256:7f2e4356990f5289486f24695969ba1688f6a1dab8ba6117403d96aeee2fb07d
 - kind: project-relative
   target: claude
   value: .claude/skills/update-lid/SKILL.md
