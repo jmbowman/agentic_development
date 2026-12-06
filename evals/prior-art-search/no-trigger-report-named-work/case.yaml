@@ -1,0 +1,7 @@
+# @spec PRIOR-TRIG-003
+schema_version: "1.1"
+name: no-trigger-report-named-work
+description: >-
+  Building the addition that a saved prior-art note names for its base doesn't trigger the skill again.
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,36 @@
+---
+id: AD-423
+title: Run the prior-art near-fit and gap-comparison eval cases
+status: To Do
+assignee: []
+created_date: '2026-12-05T05:33:20Z'
+labels:
+  - spec
+milestone: m-3
+dependencies: []
+references:
+  - evals/prior-art-search/latest-results.md
+  - evals/README.md
+  - docs/intent/prior-art-search/prior-art-search-specs.md
+priority: medium
+type: eval
+ordinal: 84000
+performer: human
+effort: M
+priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 304e2af8-69e1-4b52-8443-a9128726558d
+    role: created
+    date: '2026-12-05'
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Run with `mise run eval` the offline cases near-fits, gap-comparison and no-trigger-report-named-work (all never run), which cover the open eval-only specs that AD-47 and AD-46 added or reopened: PRIOR-TRIG-003, PRIOR-CLS-004, PRIOR-CLS-015 to PRIOR-CLS-054 (as far as an offline run meets their conditions), PRIOR-RPT-011 to PRIOR-RPT-014. The skill text already carries these specs; only the eval verification is missing. The command: `TMPDIR=~/.cache/agentic-development/eval-tmp mise run eval -- --eval-dir evals/prior-art-search --tag extending --scaffold --model claude-sonnet-5-5 --judge-model claude-sonnet-5-5 --allow-tools Bash Write Edit`. Paste the output for triage. AD-424 triages the output and marks the specs these cases grade. PRIOR-EFF-009 and PRIOR-RPT-015 are graded by the quick-pass cases (AD-74, marked by AD-75), and PRIOR-CLS-007, PRIOR-CLS-008 and the rules that need a live forge or a particular search (PRIOR-CLS-025, PRIOR-CLS-026, PRIOR-CLS-031, PRIOR-CLS-032, PRIOR-CLS-039, PRIOR-CLS-044, PRIOR-CLS-047, PRIOR-CLS-048, PRIOR-CLS-049) by the online full-method cases (AD-76, marked by AD-77).
+
+**Why it matters:** These are the rules that keep a search from dismissing a class of tools one wrapper would fix, and from recommending a build where an extension would do.
+
+**Why the developer:** the developer runs paid evals
+<!-- SECTION:DESCRIPTION:END -->

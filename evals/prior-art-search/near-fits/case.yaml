@@ -1,0 +1,14 @@
+# @spec PRIOR-CLS-004, PRIOR-CLS-015, PRIOR-CLS-016, PRIOR-CLS-017, PRIOR-CLS-018, PRIOR-CLS-019
+# @spec PRIOR-CLS-020, PRIOR-CLS-021, PRIOR-CLS-022, PRIOR-CLS-023, PRIOR-CLS-024, PRIOR-CLS-027
+# @spec PRIOR-CLS-028, PRIOR-CLS-029, PRIOR-CLS-030, PRIOR-CLS-033, PRIOR-CLS-045, PRIOR-CLS-046
+# @spec PRIOR-CLS-050, PRIOR-CLS-051, PRIOR-CLS-052, PRIOR-RPT-011, PRIOR-RPT-012, PRIOR-RPT-013
+schema_version: "1.1"
+name: near-fits
+description: >-
+  With the network down, four local feed libraries each fail one hard criterion that an addition could
+  supply. The search keeps them as a class of near-fits, reads two for where the addition would attach
+  (replacing one whose source can't be reached, and not one excluded for want of an addition), and builds
+  on the one whose requests all pass through an object new code can reach, with the addition and its
+  route named.
+context:
+  scaffold_script: scaffold.sh

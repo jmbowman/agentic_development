@@ -17,6 +17,10 @@
 |---|---|---|---|
 | [<name>](<link>) | <adopt, build on, borrow ideas or reject; adopt or build on only with its license file read in full and no unreviewed lookalike flag> | <license, read from the whole license file and cited as file:line at commit; "unverified" if read only at snippet depth; name any terms it adds to the standard license (then record it as source-available)> | <one line; for software that implements a technique a paper describes, name and link that paper; flag a possible lookalike copy with no original found> |
 
+<A candidate that fails a hard criterion stays in this table, as build on, when a small or medium addition could supply that criterion (a near-fit): ask that before leaving it out. Its failed criterion counts as a part of the core need it leaves unmet, so build on it from a quick pass only where the addition is a small extension on a base built to be extended; otherwise switch to the full method.>
+
+Addition: <only when the verdict is build on a near-fit: the addition it needs, in a line, then "its addition point wasn't read in source". Give no route for it (no wrap, extend, contribute upstream or fork). Otherwise omit this line.>
+
 Seen, not classified: <other software found, each as a link; never a paper. Or "None".>
 
 ## Papers

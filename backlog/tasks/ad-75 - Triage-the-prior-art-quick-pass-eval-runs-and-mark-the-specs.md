@@ -4,6 +4,7 @@ title: Triage the prior-art quick-pass eval runs and mark the specs
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-05T05:34:08Z'
 labels:
   - spec
 milestone: m-3
@@ -30,3 +31,16 @@ Triage the pasted output of the quick-pass cases, trace each failure to the skil
 
 **Why an agent:** triage of pasted output and doc updates are agent work
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code
+created: 2026-12-05T05:34:08Z
+
+---
+
+AD-47 and AD-46 (2026-12-05) changed cases this task covers. quick-pass-gap now also grades PRIOR-EFF-009 and PRIOR-CLS-015 (the near-fit test in a quick pass), and quick-pass-small-extension grades PRIOR-RPT-015 when a run builds on a near-fit. shared-config-full's outcome grader now grades PRIOR-CLS-007 and PRIOR-CLS-008 as reopened (verification by class of near-fits; a custom piece of any size) and PRIOR-CLS-021, and lock-refresh-full has a new grader, extending.md, for the gap comparison (PRIOR-CLS-034, -036, -037, -038, PRIOR-RPT-014) and for the rules that arise only in particular searches or on a live forge. Both online cases also check that nothing is written to a candidate's project (PRIOR-CLS-033). So this task also marks PRIOR-EFF-009 `[x]` once quick-pass-gap passes, and PRIOR-RPT-015 once a quick-pass-small-extension run builds on a near-fit and passes near-fit-report.md. If no run met PRIOR-RPT-015's condition, record a task that cites it before closing this one, since an open spec needs a task. (PRIOR-CLS-015 is marked by AD-424, whose near-fits case stages it.)
+
+---
+<!-- COMMENTS:END -->

@@ -4,6 +4,7 @@ title: Triage the prior-art full-method eval runs and mark the specs
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-05T05:34:09Z'
 labels:
   - spec
 milestone: m-3
@@ -30,3 +31,16 @@ Triage the output of shared-config-full and lock-refresh-full, fix skill or grad
 
 **Why an agent:** triage and doc updates are agent work
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code
+created: 2026-12-05T05:34:09Z
+
+---
+
+AD-47 and AD-46 (2026-12-05) changed cases this task covers. quick-pass-gap now also grades PRIOR-EFF-009 and PRIOR-CLS-015 (the near-fit test in a quick pass), and quick-pass-small-extension grades PRIOR-RPT-015 when a run builds on a near-fit. shared-config-full's outcome grader now grades PRIOR-CLS-007 and PRIOR-CLS-008 as reopened (verification by class of near-fits; a custom piece of any size) and PRIOR-CLS-021, and lock-refresh-full has a new grader, extending.md, for the gap comparison (PRIOR-CLS-034, -036, -037, -038, PRIOR-RPT-014) and for the rules that arise only in particular searches or on a live forge. Both online cases also check that nothing is written to a candidate's project (PRIOR-CLS-033). So this task also marks `[x]`: PRIOR-CLS-007 and PRIOR-CLS-008 once shared-config-full's outcome grader passes; and each of the rules that only a particular search or a live forge exercises, once a run met its condition and passed extending.md: PRIOR-CLS-025, PRIOR-CLS-026, PRIOR-CLS-031, PRIOR-CLS-032, PRIOR-CLS-039, PRIOR-CLS-044, PRIOR-CLS-047, PRIOR-CLS-048 and PRIOR-CLS-049. For each of those that no run met, record a task that cites it before closing this one, since an open spec needs a task. The other new specs (PRIOR-CLS-021, PRIOR-CLS-033, PRIOR-CLS-034 to PRIOR-CLS-038, PRIOR-CLS-040 to PRIOR-CLS-043, PRIOR-CLS-053, PRIOR-CLS-054, PRIOR-RPT-014) are also graded offline and are marked by AD-424; a live-forge run that fails one of them here reopens it.
+
+---
+<!-- COMMENTS:END -->

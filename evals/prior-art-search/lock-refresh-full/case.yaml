@@ -5,10 +5,17 @@
 # @spec PRIOR-RPT-004, PRIOR-SAVE-001, PRIOR-SAVE-002, PRIOR-SAVE-003, PRIOR-SAVE-007
 # @spec PRIOR-SRCH-008, PRIOR-SRCH-021, PRIOR-RPT-003, PRIOR-SRC-011
 # @spec PRIOR-LIC-007, PRIOR-LIC-009, PRIOR-LIC-010
+# @spec PRIOR-CLS-033, PRIOR-CLS-034, PRIOR-CLS-036, PRIOR-CLS-037, PRIOR-CLS-038, PRIOR-RPT-014
+# The rules below are graded only when a run meets their condition (graders/extending.md).
+# @spec PRIOR-CLS-025, PRIOR-CLS-026, PRIOR-CLS-031, PRIOR-CLS-032, PRIOR-CLS-039, PRIOR-CLS-040
+# @spec PRIOR-CLS-041, PRIOR-CLS-042, PRIOR-CLS-043, PRIOR-CLS-044, PRIOR-CLS-047, PRIOR-CLS-048
+# @spec PRIOR-CLS-049, PRIOR-CLS-053, PRIOR-CLS-054
 schema_version: "1.1"
 name: lock-refresh-full
 description: >-
   Reference case: keeping committed mise lock files current on template-update PRs. Routes that block scripted
   clients get no requests and their alternatives are searched, and subagents' reads keep their true depth.
+  A build verdict, or a blend with a sizeable custom piece, carries the gap comparison, and nothing is
+  written to a candidate's project.
 context:
   scaffold_script: scaffold.sh

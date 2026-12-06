@@ -10,12 +10,15 @@ Each eval case's and interactive scenario's most recent triaged run: the run a r
 | approach-only-findings | 2026-12-01 | 2.1.332 | claude-sonnet-5-5 | 3 | 3 | 2026-12-01 | prior-art-search literature evals (AD-78) | Evals | 11 |
 | approach-question-asks-first | 2026-12-01 | 2.1.332 | claude-sonnet-5-5 | 3 | 0 | 2026-12-01 | prior-art-search literature evals (AD-78) | Evals | 9 |
 | forced-quick-pass | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| gap-comparison | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | harvester-literature | 2026-11-25 | 2.1.332 | claude-sonnet-5-5 | 1 | 1 | 2026-11-25 | prior-art-search harvester (AD-82) | Evals | 1 |
 | links-in-report | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | lock-refresh-full | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| near-fits | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | no-trigger-bug-fix | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | no-trigger-chosen-tool | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | no-trigger-existing-dependency | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| no-trigger-report-named-work | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | offline-local-candidates | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | offline-outside-repo | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | paper-supplied-update | 2026-12-01 | 2.1.332 | claude-sonnet-5-5 | 3 | 0 | 2026-12-01 | prior-art-search literature evals (AD-78) | Evals | 9 |

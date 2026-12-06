@@ -34,6 +34,7 @@ NOTE_SECTIONS = [
     "Need and criteria",
     "Verdict",
     "Candidates and matrix",
+    "Near-fits and gaps",
     "Limitations checked in source",
     "Papers",
     "Worth retrieving manually",
@@ -229,6 +230,37 @@ def test_note_template_need_section_records_common_uses() -> None:
     assert "common uses" in section
     assert "unanswered" in section
     assert "inferred" in section
+
+
+# @spec PRIOR-PKG-027
+def test_note_template_has_a_section_for_near_fits_gaps_and_the_comparison() -> None:
+    """A note shows what was nearly usable and how building compared, or says there was none."""
+    text = (REFERENCES / "note-template.md").read_text()
+    match = re.search(
+        r"^## Candidates and matrix\s*$.*?^## Near-fits and gaps\s*$(.*?)^## ",
+        text,
+        flags=re.MULTILINE | re.DOTALL,
+    )
+    assert match, "note-template.md has no Near-fits and gaps section after the matrix"
+    section = match[1].lower()
+    for part in ("class", "route", "receptiveness", "gap comparison"):
+        assert part in section, f"the section has no place for: {part}"
+    assert '"none"' in section, "the section doesn't say what to write when there was none"
+
+
+def subagent_rules_block() -> str:
+    """The fenced block of rules that `SKILL.md` gives for every subagent's prompt."""
+    match = re.search(r"```text\n(Rules for this search.*?)```", SKILL_MD.read_text(), re.DOTALL)
+    assert match, "SKILL.md has no fenced block of rules for subagents"
+    return str(match[1])
+
+
+# @spec PRIOR-PKG-028
+def test_subagent_rules_say_nothing_is_written_to_a_candidates_project() -> None:
+    """A subagent knows only its prompt, so the rule against posting upstream is in the block."""
+    rules = [line for line in subagent_rules_block().splitlines() if line.startswith("- ")]
+    pattern = r"\b(?:never|nothing|no)\b[^.]*\b(?:write|written)\b[^.]*candidate's project"
+    assert any(re.search(pattern, rule, re.IGNORECASE) for rule in rules)
 
 
 # @spec PRIOR-PKG-024
@@ -512,6 +544,14 @@ def test_eval_citations_name_eval_specs() -> None:
 # @spec PRIOR-SRCH-023, PRIOR-LIC-011, PRIOR-SRC-017, PRIOR-SRC-018, PRIOR-SRC-019, PRIOR-SRC-020
 # @spec PRIOR-SRC-021, PRIOR-SRC-022, PRIOR-SRC-023, PRIOR-SRC-024, PRIOR-SRC-025, PRIOR-SRC-026
 # @spec PRIOR-SRC-027, PRIOR-SRC-028, PRIOR-SRC-029, PRIOR-SRC-030
+# @spec PRIOR-EFF-009, PRIOR-CLS-015, PRIOR-CLS-016, PRIOR-CLS-017, PRIOR-CLS-018, PRIOR-CLS-019
+# @spec PRIOR-CLS-020, PRIOR-CLS-021, PRIOR-CLS-022, PRIOR-CLS-023, PRIOR-CLS-024, PRIOR-CLS-025
+# @spec PRIOR-CLS-026, PRIOR-CLS-027, PRIOR-CLS-028, PRIOR-CLS-029, PRIOR-CLS-030, PRIOR-CLS-031
+# @spec PRIOR-CLS-032, PRIOR-CLS-033, PRIOR-CLS-034, PRIOR-CLS-035, PRIOR-CLS-036, PRIOR-CLS-037
+# @spec PRIOR-CLS-038, PRIOR-CLS-039, PRIOR-CLS-040, PRIOR-CLS-041, PRIOR-CLS-042, PRIOR-CLS-043
+# @spec PRIOR-CLS-044, PRIOR-CLS-045, PRIOR-CLS-046, PRIOR-CLS-047, PRIOR-CLS-048, PRIOR-CLS-049
+# @spec PRIOR-CLS-050, PRIOR-CLS-051, PRIOR-CLS-052, PRIOR-CLS-053, PRIOR-CLS-054
+# @spec PRIOR-RPT-011, PRIOR-RPT-012, PRIOR-RPT-013, PRIOR-RPT-014, PRIOR-RPT-015
 @pytest.mark.parametrize("spec", eval_spec_ids())
 def test_eval_spec_is_exercised_by_an_eval_case(spec: str) -> None:
     """Every eval-verified spec has at least one eval case that exercises it."""
