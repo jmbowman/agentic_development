@@ -122,7 +122,7 @@ On first launch Orca asks for access to your home directory and offers to import
 | Share anonymous usage data (`telemetry.optedIn`) | on for new profiles in official builds | leave it: `DO_NOT_TRACK=1` at every launch overrides it, and locks the toggle | Settings → Privacy |
 | Agent permission default (`agentPermissionDefault`) | `full-access`, which launches Claude Code with `--dangerously-skip-permissions` | your normal permission mode | Settings → Agents (launch settings) |
 | Chat permission mode (`nativeChatPermissionMode`) | `full-access` | your normal permission mode | Settings → Agents |
-| Rename branches from work (`autoRenameBranchFromWork`) | on: after the first prompt, a model names the branch and Orca runs `git branch -m` | off, if you decide when branches change | Settings → Source Control |
+| Auto-rename branch & worktree (`autoRenameBranchFromWork`) | on: after the first prompt, a model names the branch and Orca runs `git branch -m` | off, if you decide when branches change | Settings → Source Control |
 | Update delay (`updateDelayDays`) | 0 days | 3 days or more | Settings → General → Updates |
 | Automatic updates (`automaticUpdates`) | off: Orca checks daily and offers updates, but installs only when you click | leave off | Settings → General → Updates |
 | Coordinator approvals (`orchestrationCoordinatorApprovalsEnabled`) | off | leave off: it lets an agent approve another agent's permission prompts | Settings → orchestration |
@@ -160,6 +160,23 @@ On Linux, run the CLI from a regular terminal for now. In one of Orca's own term
 - **Workspace cleanup rules** are all off by default. `orca-ide workspace cleanup preview` shows what a rule would remove before you turn it on.
 - **Orchestration** (Settings → Experimental) adds coordinator-run tasks with dependencies, a blocked status and messages between agents. It's useful when one agent hands work to others, and it changes how workers ask questions (`orca orchestration ask` instead of the prompt in their pane).
 - **Plugins** can rewrite or block Claude Code tool calls through Orca's pre-tool hook. Install only plugins you've read.
+- **When a worktree's work changes course, rename its branch and keep its folder.** See [Renaming a worktree's branch](#renaming-a-worktrees-branch).
+
+### Renaming a worktree's branch
+
+Checked in Orca's source at v1.4.269; not yet tried. Orca has no command for renaming a worktree or its branch, so rename the branch with git, then check the name Orca shows in its sidebar. If the branch has an open pull request, don't rename it until the pull request is merged or closed (see the pushed-branch note below).
+
+```bash
+git -C <worktree folder> branch -m <old branch> <new branch>
+orca-ide worktree show --worktree path:<absolute worktree folder> --json | grep displayNameMode
+```
+
+Orca's `path:` selector matches only the worktree's full absolute path: `path:.`, a relative path or `path:~/…` matches nothing. If the second command prints nothing, it failed (with `--json`, Orca reports the error on standard output, which `grep` filters out), so run it again without `| grep displayNameMode` to see why. If it shows `"displayNameMode": "fixed"`, set the sidebar name too, with `orca-ide worktree set --worktree path:<absolute worktree folder> --display-name <new name>` or by double-clicking the title in the sidebar.
+
+- **Orca follows a branch rename.** It identifies a worktree by its repo and folder path, not its branch, and reads each worktree's branch from git whenever it lists them. Its own automatic rename, the **Auto-rename branch & worktree** setting, is the same `git branch -m` (`src/main/agent-hooks/first-work/first-work-branch-rename.ts`). Delete lists the worktrees from git again when it runs, so it keeps or deletes the branch by its new name (`src/main/git/worktrees/removal/worktree-removal.ts`). A Claude Code session running in the worktree can carry on, since its folder doesn't change.
+- **The sidebar name may not follow.** An automatic name follows the branch; a fixed one keeps the old name. Check after the rename, not before: a worktree from an older Orca whose stored name equals its branch reads as automatic until the branch changes, then as fixed (`src/main/ipc/worktrees/metadata/worktree-metadata-merge.ts`). Setting a name pins it, so it won't follow later renames, and the CLI can't unpin it: it ignores an empty `--display-name ""` (`src/cli/arguments/flags.ts`).
+- **A pushed branch is renamed only locally.** It still tracks the remote branch under its old name. With no open pull request, push the new name with `git push -u origin <new branch>`, which also moves the tracking, then delete the old remote branch. On GitHub, deleting or renaming the branch an open pull request comes from closes the pull request, so a branch with an open pull request keeps its old name until the pull request is merged or closed. The only other way is to push the new name and open a new pull request from it, which leaves the old one's review behind. If you've already renamed it locally, a plain `git push` is refused, since the names differ: rename it back with `git branch -m <new branch> <old branch>`.
+- **Don't rename the folder.** Moving a folder changes the worktree's ID in Orca. Orca's own folder move after an automatic rename, which carries the worktree's records over to the new ID, is switched off in this version (`ENABLE_FIRST_WORK_FOLDER_RENAME` in `src/main/agent-hooks/first-work/first-work-rename-runtime.ts`), and nothing else in Orca does it. After a `git worktree move`, Orca's terminals, session links, status and comments stay with the old ID. Claude Code also files a session's history by its folder (under `~/.claude/projects/`), so `/resume` in the moved folder won't find the history, and a session still running there is left in a folder that no longer exists.
 
 ### Chat UI compared with Terminal
 
