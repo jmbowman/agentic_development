@@ -11,11 +11,11 @@
 
 ## Verdict
 
-<Exactly one: adopt X; build on X; blend (its parts); build (borrowing ideas from named candidates, or none); findings (for a need about approaches with nothing being built: the approaches found, with their papers and tags); inconclusive (what's missing, and the open leads if the round cap was reached); or unaudited (quick pass by developer choice).>
+<Exactly one: adopt X; build on X; blend (its parts); build (borrowing ideas from named candidates, or none). When the verdict is build on or blend and leaves an additive gap open in a candidate it names, name each such addition and its recommended route here, in the verdict statement. Or: findings (for a need about approaches with nothing being built: the approaches found, with their papers and tags); inconclusive (what's missing, and the open leads if the round cap was reached); or unaudited (quick pass by developer choice).>
 
 ## Candidates and matrix
 
-<Omit this section's content, and the next section's, when the verdict is findings: write "None: an approach-only need" instead.>
+<Omit this section's content, and that of the next two sections, when the verdict is findings: write "None: an approach-only need" instead.>
 
 <The ranked shortlist: one line per candidate on why it ranks there and what would change that.>
 
@@ -24,7 +24,41 @@
 
 <Name each candidate in every table row, and at its first mention in each section, as a Markdown link: its repository, or its official page when it has no repository; "no link found" if none.>
 
-<The matrix: one row per serious candidate, one column per criterion, each cell a support value (native, partial, extensible, unsupported, unverified) with its source or "not found". Then the blends considered and the scenario walk.>
+<The matrix: one row per serious candidate, one column per criterion, each cell a support value (native, partial, extensible, unsupported, unverified) with its source or "not found". An extensible cell also gives the addition's size (small, medium or large; an estimate or "unknown" until the source is read) and its addition point (what the docs suggest it attaches to, or path:line at a commit once read), and says so when the point is one the candidate doesn't document. Then the blends considered and the scenario walk.>
+
+## Near-fits and gaps
+
+<Write "None" as this section's whole content when the search had no near-fit, the verdict leaves no gap open in a candidate it builds on or blends in, and no gap comparison ran. Otherwise keep the four parts, and write "None" under one that doesn't apply. Give each gap, its routes and each receptiveness record once: a later part names the candidate and the gap, and doesn't repeat them. Sizes are small, medium or large, never a line count or a duration.>
+
+### Near-fit classes
+
+| Class (the hard criteria its members fail) | Member | Verified | After the reading |
+|---|---|---|---|
+| <the criteria> | [<name>](<link>) | <"yes"; "no (class provisional)"; or "could not verify: <reason>"> | <"verified near-fit"; "excluded: <criterion> unsupported, <evidence>"; "moved to <class>"; "meets every hard criterion"; or "not read"> |
+
+<One row per member, as the class stands at the end. List a class even when every member was excluded.>
+
+### Gaps and routes
+
+| Candidate | Gap | Class of gap | Addition point or evidence | Size | Routes open (size by each) | Recommended |
+|---|---|---|---|---|---|---|
+| [<name>](<link>) | <the hard criterion or requirement it doesn't meet> | <additive; fundamental; unsettled; or "not classified: the reason against this finalist was already given"> | <additive: every place the addition attaches, as path:line at a commit, and "public extension point" or "place in its code". Fundamental: the evidence. Tag "docs only" for a candidate with no source to read> | <small, medium, large, or "unknown" for an unsettled gap> | <each of wrap, extend, contribute upstream, fork that is open; "unknown" for an unsettled gap; "none" for a fundamental one> | <one route. For contribute upstream: "as a pull request" or "as an issue", "with a fork until it is merged", and each condition the project's policy sets (a person writes the issue and pull-request text; no AI-assisted code, so the change is for a person to write: <its size>); or "receptiveness not checked". For the developer's own project: "change it in its own repo"> |
+
+<One row per gap: each hard criterion that a verified near-fit fails; each gap the verdict leaves open in a candidate it builds on or blends in; and, when the gap comparison ran, each gap of each finalist.>
+
+### Upstream receptiveness
+
+<One table per candidate that has a record, headed by the candidate's linked name: the table in verification.md's "Upstream receptiveness" section, every field filled in or `unverified` with the reason. Below it, the answers to that section's seven questions, and whether upstream is unreceptive.>
+
+### Gap comparison
+
+<Only when the comparison ran; otherwise "None: the provisional verdict was <verdict>".>
+
+| Finalist | What the build or the custom pieces would duplicate of it | Why it isn't the better base |
+|---|---|---|
+| [<name>](<link>) | <what would be written again> | <a reason resting on the gaps, sizes and routes recorded above; or "the verdict builds on it"; for a finalist the blend includes, why the custom pieces are built apart from it and not as additions to it. Where the reason is a fundamental gap, also why no other candidate and no small custom piece covers that gap in a blend> |
+
+<One row per finalist with at least one additive gap, an unsettled gap counting as additive. Below the table, name each finalist with no additive gap, and each verified candidate rejected on a ground that isn't a gap, with the ground. If the comparison was cut short (the developer stopped the search, or one of its readings found a candidate to adopt), say how far it went.>
 
 ## Limitations checked in source
 

@@ -1,0 +1,15 @@
+# @spec PRIOR-CLS-008, PRIOR-CLS-024, PRIOR-CLS-028, PRIOR-CLS-029, PRIOR-CLS-030, PRIOR-CLS-033
+# @spec PRIOR-CLS-034, PRIOR-CLS-035, PRIOR-CLS-036, PRIOR-CLS-037, PRIOR-CLS-038, PRIOR-CLS-040
+# @spec PRIOR-CLS-041, PRIOR-CLS-042, PRIOR-CLS-043, PRIOR-CLS-045, PRIOR-CLS-053, PRIOR-CLS-054
+# @spec PRIOR-RPT-011, PRIOR-RPT-013, PRIOR-RPT-014
+schema_version: "1.1"
+name: gap-comparison
+description: >-
+  With the network down, no local candidate covers the whole need, and the provisional verdict is a blend
+  with a medium custom piece. The search compares that with extending what it found: it reads the last
+  member of a near-fit class whose first two had no addition point, classifies each finalist's gaps, says
+  what the custom piece would duplicate, and keeps the best candidate with a reason against the others.
+  That candidate's contribution guide sets conditions (no AI-assisted code, a person writes the text),
+  which the report passes on beside a recommendation to contribute upstream, not treats as a bar.
+context:
+  scaffold_script: scaffold.sh

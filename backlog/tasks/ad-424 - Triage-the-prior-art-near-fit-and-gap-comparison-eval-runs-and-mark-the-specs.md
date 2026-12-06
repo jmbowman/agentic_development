@@ -1,0 +1,61 @@
+---
+id: AD-424
+title: Triage the prior-art near-fit and gap-comparison eval runs and mark the specs
+status: To Do
+assignee: []
+created_date: '2026-12-05T05:33:54Z'
+updated_date: '2026-12-05T06:16:59Z'
+labels:
+  - spec
+milestone: m-3
+dependencies:
+  - AD-423
+references:
+  - docs/intent/prior-art-search/prior-art-search-specs.md
+  - docs/review-log/README.md
+  - evals/prior-art-search/latest-results.md
+priority: medium
+type: review
+ordinal: 85000
+performer: agent
+agent_tier: strong
+effort: M
+priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 304e2af8-69e1-4b52-8443-a9128726558d
+    role: created
+    date: '2026-12-05'
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Triage the pasted output of the cases near-fits, gap-comparison and no-trigger-report-named-work (AD-423), trace each failure to the skill, the grader or the case, fix the skill or grader as needed, append the review-log row and update `evals/prior-art-search/latest-results.md`. Mark `[x]` the specs these three cases grade, once they pass: PRIOR-TRIG-003, PRIOR-CLS-004, PRIOR-CLS-015 to PRIOR-CLS-024, PRIOR-CLS-027 to PRIOR-CLS-030, PRIOR-CLS-033 to PRIOR-CLS-038, PRIOR-CLS-040 to PRIOR-CLS-043, PRIOR-CLS-045, PRIOR-CLS-046, PRIOR-CLS-050 to PRIOR-CLS-054 and PRIOR-RPT-011 to PRIOR-RPT-014. Other tasks mark the rest: AD-75 marks PRIOR-EFF-009 and PRIOR-RPT-015 (the quick-pass cases), and AD-77 marks PRIOR-CLS-007, PRIOR-CLS-008, PRIOR-CLS-025, PRIOR-CLS-026, PRIOR-CLS-031, PRIOR-CLS-032, PRIOR-CLS-039, PRIOR-CLS-044, PRIOR-CLS-047, PRIOR-CLS-048 and PRIOR-CLS-049 (the online cases, the last nine only when a run meets their condition). The gap-comparison case's receptiveness grader goes ungraded in a run that closes its gap by a wrapper: count such a run as not having graded PRIOR-CLS-040 to PRIOR-CLS-043, PRIOR-CLS-053 and PRIOR-CLS-054.
+
+**Why it matters:** Until the cases pass, the near-fit and gap-comparison rules are text that no run has shown an agent follows.
+
+**Why an agent:** triage of eval output against written graders and specs
+<!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code
+created: 2026-12-05T06:06:23Z
+
+---
+
+From the delivery review of AD-46 (2026-12-05, second wave), deferred to this task: in the gap-comparison fixture, notecloud's whole client is one render() function that sends one request, and it has no design note, so a run that applies the size test literally can record its no-network criterion as extensible at that function. The class then counts as having a verified near-fit, bumpcheck is never read, and two items of comparison-made.md fail a run that broke no rule. Whether or not a run hits this, give notecloud a design statement when triaging: rendering and templates live only in the service, the client is an uploader, and offline use is out of scope. Put it where source verification reads it (a docs/ note or the code), not in the README: in the README it would get notecloud excluded at step 7, and the README-first path would stop exercising the rule that the comparison reads on in a class with no verified member (PRIOR-CLS-035).
+
+---
+
+author: claude-code
+created: 2026-12-05T06:16:59Z
+
+---
+
+From the delivery review of AD-47 (2026-12-05, third wave), deferred to this task: the note template's Near-fit classes table gives a member whose source couldn't be read the Verified value "could not verify: <reason>", with no provisional mark, while SKILL.md's Report rule, PRIOR-RPT-012 and the last PASS item of near-fits/graders/class-kept.md want the class of every unverified member marked provisional. The near-fits case stages exactly that member (atomfetch). A class-kept.md failure on atomfetch's row for want of the mark is the template's fault, not the run's. Whether or not a run trips on it, make the template's third value "could not verify: <reason> (class provisional)" in this task, then check that the template tests in tests/test_prior_art_skill.py still pass. Also, if a run records a size as "unknown" for an unsettled gap, widen comparison-made.md's "only as small, medium or large".
+
+---
+<!-- COMMENTS:END -->
