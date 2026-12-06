@@ -4,7 +4,7 @@ title: 'Task tracker slice 2: lint and data'
 status: To Do
 assignee: []
 created_date: '2026-11-20T13:25:00Z'
-updated_date: '2026-11-26T13:02:34Z'
+updated_date: '2026-12-05T05:39:05Z'
 labels: []
 milestone: m-1
 dependencies:
@@ -47,6 +47,8 @@ Second slice of AD-5: the specified data layer and lint, with each data fix land
 Edge audit for AD-336 (2026-11-24) left forks in specs this slice implements, to settle in this slice’s own edge audit before its tests: (1) TASK-LINT-042, whether priorities must be exactly high, medium, low (subset, order, missing key); (2) TASK-LINT-042, whether "sets" default_assignee, default_reporter or definition_of_done includes empty values ("", null, []); (3) TASK-LINT-001, whether "open tasks and drafts" means open tasks plus all drafts or open drafts only for the link rules, and whether a file TASK-LINT-005 drops is still "loaded" for other rules; (4) TASK-LINT-045, which pairs of TASK-LINT-006 to 033 describe the same defect (for example a decision task with no performer: a missing key and a performer that isn't human), and which finding is shown.
 
 AD-336 (2026-11-25) added team support to specs this slice implements: assignee is now read (TASK-FILE-002, TASK-FILE-004, TASK-FILE-020), with TASK-FILE-023 to TASK-FILE-025 (names, who a task is for, no inheritance), a session record supervisor (TASK-FILE-017), and lint rules TASK-LINT-052 to TASK-LINT-054 (also TASK-LINT-001, TASK-LINT-023 and TASK-LINT-045, whose text changed). TASK-LINT-053 applies to Done tasks too, so a backlog with old bare-name assignees turns red.
+
+AD-327 (2026-12-05) added an id_ledger key to the focus file: TASK-FOCUS-001 now lists five keys and TASK-LINT-035 reports an id_ledger that is not a boolean; both are this slice's. TASK-FOCUS-010 (the ledger script reading the key) belongs to AD-420.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
