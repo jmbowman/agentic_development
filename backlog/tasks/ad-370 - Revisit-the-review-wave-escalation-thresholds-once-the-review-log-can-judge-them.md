@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-26T14:38:29Z'
-updated_date: '2026-12-05T12:28:49Z'
+updated_date: '2026-12-06T21:27:35Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -54,6 +54,15 @@ created: 2026-12-05T12:28:49Z
 ---
 
 Two triage calls in the 2026-12-04 process-decisions loop could have gone either way. (1) A finding in a task no fix edited, which restated a ruling a fix had just made (AD-192, wave 2), was tagged an ordinary finding; a stricter reading would have tagged it fix-caused, and the trigger would have fired at wave 2. (2) Findings that fell within an existing task's scope were rejected with a pointer to that task rather than deferred. The definitions in docs/decisions/review-wave-stopping.md don't settle either case.
+
+---
+
+author: claude-code:f08d104a-880d-4bae-a43f-629c98f2b352
+created: 2026-12-06T21:27:35Z
+
+---
+
+The AD-327 LLD slice escalated twice on the wave limit (after waves 5 and 10), and the developer ruled patch both times. The fix-caused trigger never fired, though waves 8, 9 and 10 each fixed the same rule (the order for renumbering a duplicate) and each fix caused exactly one accepted finding in the next wave. A per-wave threshold of two can't see a chain like that. Data: docs/review-log/2026-12-05-task-tracker.md, Intent rows 8 to 10.
 
 ---
 <!-- COMMENTS:END -->

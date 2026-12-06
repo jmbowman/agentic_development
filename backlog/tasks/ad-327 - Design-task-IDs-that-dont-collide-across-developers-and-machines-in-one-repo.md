@@ -1,10 +1,10 @@
 ---
 id: AD-327
 title: Design task IDs that don't collide across developers and machines in one repo
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-11-18T13:15:00Z'
-updated_date: '2026-12-04T14:06:49Z'
+updated_date: '2026-12-06T04:16:29Z'
 labels: []
 milestone: m-1
 dependencies: []
@@ -22,6 +22,10 @@ sessions:
     id: f08d104a-880d-4bae-a43f-629c98f2b352
     role: worked
     date: '2026-12-04'
+  - agent: claude-code
+    id: f08d104a-880d-4bae-a43f-629c98f2b352
+    role: finished
+    date: '2026-12-05'
 ---
 
 ## Description
@@ -51,3 +55,9 @@ Deferred from the prior-art note review (wave 6, a fork settled by the recommend
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The prior-art note docs/prior-art/2026-12-04-task-ids-across-clones.md classified the candidates (licenses read from files); the task-tracker LLD now carries the chosen design in its Task IDs section, its specs TASK-ID-001 to 042 and related TASK-FOCUS, TASK-LINT, TASK-SKILL and TASK-REPO specs, Decisions rows and Open Questions item 6: an opt-in ID ledger, a counter in refs/task-tracker/ids on origin reserved by the skill script ids.py (derived from edpa's _id_ledger.py, MIT), with a CI guard. Verified by eleven intent review waves (two escalations ruled "patch"), four edge-case probes, eleven decision-coverage checks and a blind edge audit (docs/review-log/2026-12-04 and 2026-12-05 task-tracker files). Follow-up work: AD-420 (build ids.py), AD-421 (skill and this repo), AD-422 (forges, fork contributors, Backlog.md's reservation), AD-425 and AD-428 (decisions), AD-431 (session wrap-up), AD-434 (subtasks on renumbering). Risk: GitHub's acceptance of pushes to a ref outside refs/heads and its lease check rest on edpa's docs only, until AD-422.
+<!-- SECTION:FINAL_SUMMARY:END -->

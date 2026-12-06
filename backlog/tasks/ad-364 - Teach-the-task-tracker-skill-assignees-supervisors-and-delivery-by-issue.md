@@ -4,7 +4,7 @@ title: Teach the task-tracker skill assignees, supervisors and delivery by issue
 status: To Do
 assignee: []
 created_date: '2026-11-25T18:49:55Z'
-updated_date: '2026-11-26T13:02:35Z'
+updated_date: '2026-12-06T00:34:53Z'
 labels: []
 milestone: m-1
 dependencies:
@@ -39,6 +39,12 @@ The task-tracker design now covers several developers sharing a repo (AD-336): a
 - [ ] #3 The contract test assigns a task with the pinned Backlog.md and passes
 - [ ] #4 backlog/README.md lists the next options for narrowing to a person and the user command, and the root README mentions team use and the per-machine user setting
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+TASK-SKILL-004 now also covers the focus file's id_ledger key (AD-327's design); AD-421 adds that key to references/task-format.md. Mark TASK-SKILL-004 [x] only once both are in.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
