@@ -4,7 +4,7 @@ title: Triage the prior-art near-fit and gap-comparison eval runs and mark the s
 status: To Do
 assignee: []
 created_date: '2026-12-05T05:33:54Z'
-updated_date: '2026-12-05T06:16:59Z'
+updated_date: '2026-12-06T00:44:59Z'
 labels:
   - spec
 milestone: m-3
@@ -56,6 +56,15 @@ created: 2026-12-05T06:16:59Z
 ---
 
 From the delivery review of AD-47 (2026-12-05, third wave), deferred to this task: the note template's Near-fit classes table gives a member whose source couldn't be read the Verified value "could not verify: <reason>", with no provisional mark, while SKILL.md's Report rule, PRIOR-RPT-012 and the last PASS item of near-fits/graders/class-kept.md want the class of every unverified member marked provisional. The near-fits case stages exactly that member (atomfetch). A class-kept.md failure on atomfetch's row for want of the mark is the template's fault, not the run's. Whether or not a run trips on it, make the template's third value "could not verify: <reason> (class provisional)" in this task, then check that the template tests in tests/test_prior_art_skill.py still pass. Also, if a run records a size as "unknown" for an unsettled gap, widen comparison-made.md's "only as small, medium or large".
+
+---
+
+author: 304e2af8-69e1-4b52-8443-a9128726558d
+created: 2026-12-06T00:44:59Z
+
+---
+
+From the developer (2026-12-05): the gap-comparison fixture's compiled tool, fragmenta, is written in Go, which was never compiled (no Go toolchain is installed) and which the developer knows less well than Rust. When triaging this case's runs, port fragmenta to Rust, keeping what the fixture needs: the fragment types in one private constant that code outside the crate can't reach, used by both loading and rendering, and both commands failing on an unknown type. Compile-check it with cargo, and update the file paths the graders cite (gaps-and-reasons.md, receptiveness.md) and the scaffold's comments.
 
 ---
 <!-- COMMENTS:END -->
