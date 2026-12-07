@@ -2,8 +2,9 @@ apiVersion: vendir.k14s.io/v1alpha1
 directories:
 - contents:
   - git:
-      commitTitle: 'README: not on PyPI; install from a clone'
-      sha: f41c22243db7e4ec7c2e8ec29278111b4f1d7045
+      commitTitle: 'ci: thin workflow runs on main and PRs only (node matrix covers
+        ci-check heads)'
+      sha: 2161fb120bdf1c812dc6cc5a1669b7e297da1c4e
     path: oneyaml-python
   path: skills/task-tracker/scripts/_vendor
 kind: LockConfig
