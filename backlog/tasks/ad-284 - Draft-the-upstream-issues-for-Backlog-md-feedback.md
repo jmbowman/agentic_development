@@ -4,7 +4,7 @@ title: Draft the upstream issues for Backlog.md feedback
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-11-25T18:54:15Z'
+updated_date: '2026-12-07T04:58:41Z'
 labels:
   - tool-feedback
   - upstream
@@ -37,4 +37,6 @@ Draft issue text for MrLesk/Backlog.md covering four entries of docs/tool-feedba
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-11-25: one more entry to draft, added by AD-336: the assignee filter treats alex and @alex as different people.
+
+2026-12-06: one more, added by AD-456: a comment on MrLesk/Backlog.md#1301 (browser refetch loop, already open) adding the variant found here: one task renamed on one branch, with a day-only created_date, triggers the loop too. Evidence in the entry "An open browser tab keeps the server busy when a branch holds a task under an older file name".
 <!-- SECTION:NOTES:END -->
