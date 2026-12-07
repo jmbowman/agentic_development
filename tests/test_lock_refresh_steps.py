@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from tests.support import LOCK_REFRESH, StepRunner, load_workflow, only_job
+from tests.support import FIXTURES, LOCK_REFRESH, StepRunner, load_workflow, only_job
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -25,6 +25,7 @@ AUTHOR = "Lock Refresh <lock-refresh@agentic-development.invalid>"
 SETUP_IDENTITY = ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid"]
 OLD_PIN = '[tools]\n"github:sharkdp/hyperfine" = "1.19.0"\n'
 NEW_PIN = '[tools]\n"github:sharkdp/hyperfine" = "2.0.0"\n'
+OLD_PIN_LOCK = FIXTURES / "lock-refresh" / "hyperfine-1.19.0-linux-x64.lock"
 
 
 @dataclass
@@ -128,11 +129,13 @@ def write(root: Path, files: dict[str, str]) -> None:
 
 
 def locked_scratch(tmp_path: Path, extra: dict[str, str] | None = None) -> Scratch:
-    """A repo whose base commit tracks a one-platform lock, and whose PR head bumps the pin."""
-    seed = make_scratch(tmp_path / "seed", {".config/mise/config.toml": OLD_PIN})
-    locked = seed.mise("lock", "--platform", "linux-x64")
-    assert locked.returncode == 0, locked.stderr
-    lock = (seed.work / ".config/mise/mise.lock").read_text()
+    """A repo whose base commit tracks a one-platform lock, and whose PR head bumps the pin.
+
+    The base lock is committed with the tests rather than made by `mise lock`, since the
+    workflow rewrites it. If a mise release stops reading it, remake it with
+    `mise lock --platform linux-x64` from `OLD_PIN`.
+    """
+    lock = OLD_PIN_LOCK.read_text()
     files = {".config/mise/config.toml": OLD_PIN, ".config/mise/mise.lock": lock, **(extra or {})}
     return make_scratch(tmp_path / "pr", files, update={".config/mise/config.toml": NEW_PIN})
 

@@ -37,6 +37,7 @@ SETUP-IGNORE-001 to SETUP-IGNORE-003 are verified with `git check-ignore` on the
 - [x] **SETUP-TASK-001**: The `skills` task shall run `apm install --frozen` in this repo's root.
 - [x] **SETUP-TASK-002**: The `run` list of the `setup` task shall be, in order, `mise install`, `mise run skills` and `prek install -c .config/prek.toml`.
 - [x] **SETUP-TASK-003**: The `depends` list of the `test` task shall include `skills`.
+- [x] **SETUP-TASK-004**: The `run` of the `test` task shall be `uv run --locked pytest -n auto`.
 
 ## LID version gate
 

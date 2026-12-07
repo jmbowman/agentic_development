@@ -435,6 +435,12 @@ def test_tests_install_the_skills_first() -> None:
     assert "skills" in _mise()["tasks"]["test"]["depends"]
 
 
+# @spec SETUP-TASK-004
+def test_tests_run_in_parallel() -> None:
+    """The suite runs across every CPU, locally and in CI, through pytest-xdist."""
+    assert _mise()["tasks"]["test"]["run"] == "uv run --locked pytest -n auto"
+
+
 # --- LID version gate ------------------------------------------------------------------------
 
 

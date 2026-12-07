@@ -92,7 +92,8 @@ outline only.
 Install [mise](https://mise.jdx.dev), then run `mise trust` and `mise run setup`. Setup also
 installs the LID skills that `apm.lock.yaml` pins (they're gitignored, so a fresh clone has none
 until then); run `mise run skills` again after a LID update. `mise run check` runs everything CI
-runs, and needs network access to GitHub the first time it installs the skills. Start with
+runs, and needs network access to GitHub the first time it installs the skills. Its tests run in
+parallel, one worker per CPU; `mise run test -- -n 0` runs them one at a time. Start with
 [`docs/high-level-design.md`](docs/high-level-design.md) for the design.
 
 In a Claude Code cloud session, a SessionStart hook installs mise, the pinned tools and the
