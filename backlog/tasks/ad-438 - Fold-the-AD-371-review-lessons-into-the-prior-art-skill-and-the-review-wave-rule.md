@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-06T13:37:31Z'
+updated_date: '2026-12-07T05:31:56Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -35,3 +36,16 @@ The AD-371 prior-art note took eight review waves and two escalations, mostly re
 
 **Why an agent:** a LID slice over skill text and a working rule, with the developer ruling at checkpoints.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: d6ba4099-5780-4c99-ab21-c552eb23e7fa
+created: 2026-12-07T05:31:56Z
+
+---
+
+This came up again in the AD-336 note (docs/review-log/2026-12-06-prior-art-external-tracker-blockers.md), whose wave 2 escalated on the fix-caused trigger. Fixes weren't carried into every place that restates them, and that includes the session's decision log (a row went stale) and the need record the reviewers read (it was missing a requirement the developer added mid-search). Each wave's fixes.md should also name the rows and sections a fix added or rewrote, so triage can tag fix-caused findings without grepping each snapshot line by line.
+
+---
+<!-- COMMENTS:END -->

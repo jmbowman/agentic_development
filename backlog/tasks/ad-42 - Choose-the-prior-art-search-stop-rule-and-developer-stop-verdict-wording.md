@@ -4,6 +4,7 @@ title: Choose the prior-art-search stop rule and developer-stop verdict wording
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-07T05:31:56Z'
 labels:
   - issue
 milestone: m-3
@@ -29,3 +30,16 @@ SKILL.md step 6 stops when a round adds no new serious candidate, which never fi
 
 **Why the developer:** chooses between competing readings of the stop rule and verdict semantics
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: d6ba4099-5780-4c99-ab21-c552eb23e7fa
+created: 2026-12-07T05:31:56Z
+
+---
+
+The AD-336 external-tracker-blockers search (2026-12-06) hit the same problem again. Rounds 3 to 5 each added serious candidates (more Jira and Linear CLIs, then agent orchestrators with built-in wait conditions), but none changed the leading result. The developer stopped the search after round 5, so the verdict became inconclusive. Each round cost about 170–190k subagent tokens. See docs/prior-art/2026-12-06-external-tracker-blockers.md, Snowball rounds.
+
+---
+<!-- COMMENTS:END -->

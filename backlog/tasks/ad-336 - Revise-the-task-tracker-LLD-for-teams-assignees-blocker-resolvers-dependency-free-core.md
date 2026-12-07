@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-11-21T00:45:00Z'
-updated_date: '2026-11-26T13:02:34Z'
+updated_date: '2026-12-07T05:32:04Z'
 labels: []
 milestone: m-1
 dependencies: []
@@ -30,6 +30,10 @@ sessions:
     id: a20b213e-9cc5-4bd1-8407-62658bae5e42
     role: worked
     date: '2026-11-25'
+  - agent: claude-code
+    id: d6ba4099-5780-4c99-ab21-c552eb23e7fa
+    role: worked
+    date: '2026-12-06'
 ---
 
 ## Description
@@ -54,6 +58,8 @@ Proposals (1) assignees and (4) the outbox Decisions row: LLD drafted, probed an
 2026-11-25, later: assignees were widened to agent tasks (the supervising developer) and session records gained a supervisor, by the developer's ruling at the EARS stop. Edge audit run and its nine forks ruled; review wave run (review log 2026-11-25-task-tracker.md has all three rows; the LLD probe ruled nine forks plus one HLD sentence). Follow-ups: AD-364 (skill text), AD-365 (session wrap-up), notes on AD-5.2 and AD-5.3. Still open here: proposal (2), and two small forks from the review wave.
 
 The two review-wave forks are ruled and applied (an agent asks before taking an assigned task from an unnarrowed queue; the user command needs no backlog). Proposal (2) remains.
+
+Proposal (2), blocker resolvers: the full prior-art search ran on 2026-12-06 (docs/prior-art/2026-12-06-external-tracker-blockers.md). The developer stopped it after round 5, so its verdict is inconclusive. Its leading result is a blend: a reference form and a resolver interface of the task tool's own that keeps unreadable distinct and fails closed, with each scheme's back end replaceable per site; gh for GitHub (release inclusion would need the GitHub lookup extended with a release-containment check, read only in docs); existing CLIs for Jira and others, for sites that allow a token-based CLI (sites that allow a tracker only through an MCP server are AD-452's open lead). The interface's shape (batching, the answer set, who declares the command, caching) is left to the LID walk; the note's Verdict table lists what the prior art shows for each open point. Next: the developer rules on the verdict, and decides whether AD-452 (the open leads, including back ends reachable only through an MCP server) runs before the LID walk for proposal (2).
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -65,6 +71,17 @@ created: 2026-11-26T13:02:34Z
 ---
 
 Proposal (2), blocker resolvers: options sketched on 2026-11-25, before any search. (A) A `<scheme>:<ref>` blocker such as `jira:PROJ-123` is resolved by a command the repo declares, which reads references on standard input and prints each state as JSON, under the `gh:` cache and fail-closed rules. Open point: where the repo declares it; `focus.yml` is already the file agents never edit, which matters because the tool would run the command. (B) The same protocol, with the command declared in the per-machine settings: no tracked file names a command to run, but every developer configures it and CI sees those blockers as unreadable. (C) Nothing built: a blocker in another tracker is a human task or a `defer_until` date. The developer chose a full prior-art search first. The search still needs two inputs from the developer: what they already know of or have dismissed, and the two or three most common uses (assumed so far: a task waiting on a Jira ticket, one waiting on another team's tracker, and CI running `check` with no credentials). Open Question 15 in the LLD (delivery by issue on a forge other than GitHub) waits on the same design.
+
+---
+
+author: d6ba4099-5780-4c99-ab21-c552eb23e7fa
+created: 2026-12-07T05:32:04Z
+
+---
+
+Two inputs for the design walk, not in the 2026-12-06 note:
+- **Maturity (checked 2026-12-06 from GitHub metadata).** Most candidates are 2026 projects with one regular contributor: fogcutter, jr, AngelMsger/jira-cli, pi-dispatch, shoal, onetaskgraph, stale-skips, issue-graph, todo-by and inkling. The mature back ends are gh, glab, ankitpokhrel/jira-cli (7 regular contributors since 2020), the Steampipe Jira plugin (8, company-backed), linear-cli (10), linearis (8), todocheck (9) and Bugwarrior (43). The note's design ideas mostly rest on long-established conventions anyway: git credential helpers, Docker credHelpers, client-go exec plugins, git-annex, Launchpad bug watches and OSLC.
+- **Version ranges.** For a blocker on "a release at or above version X", check purl's companion "vers" version-range spec. This is unverified, from memory.
 
 ---
 <!-- COMMENTS:END -->
