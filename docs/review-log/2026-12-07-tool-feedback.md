@@ -1,0 +1,5 @@
+| Date | Component | Phase | Wave | Lenses | Found | Accepted | Deferred | Rejected | Forks | Fix-caused | Wrong | Tokens | Time |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-07 | tool-feedback (AD-456) | Docs | 1 | one accuracy reviewer (Backlog.md browser refresh-loop entry against v1.57.4 source, #1301, branches, task notes): accepted the wrong function cited for keeping renamed copies apart, the two loop rates disagreeing (frames from two sockets), and AD-285 not carrying the #1301 comment; rejected rerunning the measurements to save their output | 4 | 3 | 0 | 1 | 0 | 0 | 0 | 134k | 3.0 min |
+| 2026-12-07 | tool-feedback (AD-456) | Docs | 2 | one accuracy reviewer (wave 1's batch against snapshots, cited source lines, branch counts and dates, #1301 and #834, task notes and AD-284/AD-285 hand-off): nothing found; loop stopped | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 80k | 2.5 min |
+| 2026-12-07 | tool-feedback (AD-456) | Checkpoint | – | 0 defaults logged; none overturned yet; 0 stops outside checkpoints (intake stated the task and went on; no intent checkpoint, docs-only) | – | – | – | – | – | – | – | – | – |
