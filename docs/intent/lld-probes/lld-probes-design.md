@@ -163,7 +163,7 @@ The review-log README (`docs/review-log/README.md`) says what a *Probe* row's ce
 - *Accepted* counts those fixed in the LLD, held as an EARS line to write, fixed with a new or changed EARS line or a corrected row, and questions settled by editing the passage;
 - *Deferred* counts those recorded under Open Questions with a task;
 - *Rejected* counts those rejected with a reason;
-- *Forks* and *Wrong* are as for a wave, *Fix-caused* holds `–`, and *Tokens* and *Time* are the reader's totals over the run's dispatches.
+- *Forks* and *Wrong* are as for a wave, and *Tokens* and *Time* are the reader's totals over the run's dispatches.
 
 ## Testing
 
