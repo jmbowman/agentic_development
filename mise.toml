@@ -25,7 +25,7 @@ node = "26.14.0"
 # bin folder holds only a launcher for code elsewhere.
 "github:MrLesk/Backlog.md" = { version = "v1.57.4", bin = "backlog" }
 # The task tool's GitHub lookup reads blockers' state through `gh`.
-gh = "2.106.0"
+gh = "2.106.1"
 # Syncs the vendored YAML parser in skills/task-tracker/scripts/_vendor/ from vendir.yml.
 vendir = "0.47.0"
 
