@@ -243,17 +243,11 @@ def test_rule_names_the_probe_phase() -> None:
 # @spec PROBE-RUN-012
 @pytest.mark.parametrize(
     "cell",
-    ["*Wave*", "*Lenses*", "*Found*", "*Accepted*", "*Deferred*", "*Rejected*", "*Fix-caused*"],
+    ["*Wave*", "*Lenses*", "*Found*", "*Accepted*", "*Deferred*", "*Rejected*"],
 )
 def test_log_readme_says_what_each_probe_cell_holds(cell: str) -> None:
     """The review-log README's *Probe* bullet names each cell it defines."""
     assert cell in probe_row_rule()
-
-
-# @spec PROBE-RUN-012
-def test_log_readme_gives_the_fix_caused_placeholder() -> None:
-    """The review-log README's *Probe* bullet gives the dash a *Fix-caused* cell holds."""
-    assert "`\N{EN DASH}`" in probe_row_rule()
 
 
 def test_every_spec_is_cited_here() -> None:

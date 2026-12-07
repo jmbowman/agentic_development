@@ -1,8 +1,7 @@
 ---
 id: AD-370
 title: >-
-  Revisit the review-wave escalation thresholds once the review log can judge
-  them
+  Revisit the review-wave limit once the review log can judge it
 status: To Do
 assignee: []
 created_date: '2026-11-26T14:38:29Z'
@@ -29,11 +28,11 @@ sessions:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-docs/decisions/review-wave-stopping.md escalates a review loop to the developer instead of a sixth wave, or when at least two and over 30% of a wave's accepted findings were caused by the previous wave's fixes. Both thresholds are unmeasured guesses (the 30% is borrowed from deep-review-loop, unmeasured there too), and the decision obligates revisiting them. Trigger: about ten waves logged with the per-wave counts AD-199 adds, or the first escalation under them. Review the counts and confirm or retune both thresholds in the decision doc. Also weigh an incentive seen in the first loop run under the rule: once one accepted fix forces another wave (or, in the last wave before the count limit, an escalation), accepting more looks free, so triage must hold each finding to the worth-a-wave bar on its own. And decide whether a defect introduced by an earlier wave's fix, but first found after the next wave, counts as fix-caused: the trigger now counts only the previous wave's fixes.
+docs/decisions/review-wave-stopping.md escalates a review loop to the developer instead of a sixth wave. The limit is an unmeasured guess, and the decision obligates revisiting it. Trigger: about ten waves logged with the per-wave counts AD-199 adds, or the first escalation under it. Review the counts and confirm or retune the limit in the decision doc. Also weigh an incentive seen in the first loop run under the rule: once one accepted fix forces another wave (or, in the last wave before the limit, an escalation), accepting more looks free, so triage must hold each finding to the worth-a-wave bar on its own. The comments below also record gaps in the loop's counting rules (deferrals fixed by amending a task, a correction with no ruling category, findings rejected with a pointer to an existing task); the parts about a fix-caused trigger no longer apply, since the decision now rejects that trigger.
 
-**Why it matters:** Keeps the escalation triggers from silently over- or under-firing.
+**Why it matters:** Keeps the wave limit from silently over- or under-firing.
 
-**Why the developer:** the thresholds decide when the loop hands off to the developer
+**Why the developer:** the limit decides when the loop hands off to the developer
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Comments
