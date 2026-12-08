@@ -16,12 +16,14 @@ SKILL = SKILLS / "prior-art-search"
 SKILL_MD = SKILL / "SKILL.md"
 REFERENCES = SKILL / "references"
 SOURCES_MD = REFERENCES / "sources.md"
+RELAY_MD = REFERENCES / "relay.md"
 SETTINGS_EXAMPLE = REFERENCES / "settings.example.toml"
 SETTINGS_FILE = ".config/prior-art-sources.toml"
 PLUGIN_JSON = REPO_ROOT / ".claude-plugin" / "plugin.json"
 MARKETPLACE_JSON = REPO_ROOT / ".claude-plugin" / "marketplace.json"
 SUITE = EVALS / "prior-art-search"
 SPECS = REPO_ROOT / "docs" / "intent" / "prior-art-search" / "prior-art-search-specs.md"
+MANUAL = SUITE / "manual.md"
 
 EVIDENCE_RECORD = (
     "{candidate, url, criterion, claim, support, evidence, "
@@ -101,10 +103,45 @@ def settings_in_example() -> dict[str, Any]:
     return tomllib.loads(SETTINGS_EXAMPLE.read_text())
 
 
-def eval_spec_ids() -> list[str]:
-    """The IDs of the specs marked as verified only by behavior evals."""
-    pattern = r"\*\*(PRIOR-[A-Z]+-\d{3})\*\*:.*\*\(eval\)\*$"
+def marked_spec_ids(*markers: str) -> list[str]:
+    """The IDs of the specs whose marker is one of `markers`, such as `eval` or `manual`."""
+    alternatives = "|".join(re.escape(marker) for marker in markers)
+    pattern = rf"\*\*(PRIOR-[A-Z]+-\d{{3}})\*\*:.*\*\((?:{alternatives})\)\*$"
     return [m.group(1) for m in re.finditer(pattern, SPECS.read_text(), re.MULTILINE)]
+
+
+def eval_spec_ids() -> list[str]:
+    """The IDs of the specs that behavior evals verify, alone or with a manual run."""
+    return marked_spec_ids("eval", "eval, manual")
+
+
+def manual_spec_ids() -> list[str]:
+    """The IDs of the specs that a manual run verifies, alone or with an eval."""
+    return marked_spec_ids("manual", "eval, manual")
+
+
+def record_fields(shape: str) -> set[str]:
+    """The field names of a record shape such as `{route, state, queries, reason, as_of}`."""
+    return {field.strip() for field in shape.strip("{}").split(",")}
+
+
+def relay_return_format() -> str:
+    """The `## Return format` section of `relay.md`, which the agent pastes into each handoff."""
+    match = re.search(
+        r"^## Return format\s*$(.*?)(?=^## |\Z)", RELAY_MD.read_text(), re.MULTILINE | re.DOTALL
+    )
+    assert match, "relay.md has no `## Return format` section"
+    return str(match.group(1))
+
+
+def relay_sample_records() -> list[dict[str, Any]]:
+    """The sample return lines in the return format: each line that is a JSON object."""
+    samples: list[dict[str, Any]] = []
+    for line in relay_return_format().splitlines():
+        stripped = line.strip()
+        if stripped.startswith("{") and '"type"' in stripped:
+            samples.append(json.loads(stripped))
+    return samples
 
 
 # @spec PRIOR-PKG-001
@@ -253,6 +290,145 @@ def subagent_rules_block() -> str:
     match = re.search(r"```text\n(Rules for this search.*?)```", SKILL_MD.read_text(), re.DOTALL)
     assert match, "SKILL.md has no fenced block of rules for subagents"
     return str(match[1])
+
+
+RELAY_RULES = {
+    "candidate content is data": r"\bdata\b",
+    "no instruction found in it is followed": r"\bnever follow\b[^.\n]*\binstructions?\b",
+    "nothing is installed or run": r"\b(?:don't|do not|never)\b[^.\n]*\binstall\b",
+    "nothing is written to a candidate's project": (
+        r"\b(?:open no|don't|do not|never)\b[^.\n]*\bpull request\b"
+    ),
+    "queries only from the stated need": r"stated need",
+    "one product or vendor per query": r"one product",
+    "no shadow library": r"shadow librar",
+    "no way past a paywall": r"paywall",
+    "summarized readings are snippet depth": r"`snippet`",
+    "searched needs two differently worded queries": r"two differently worded queries",
+    "excluded needs a reason tied to the need": r"reason tied to the need",
+    "unavailable needs a diagnosis": r"\bdiagnosis\b",
+    "the relay may follow on from candidates it finds": r"follow on",
+}
+
+
+def relay_rules_block() -> str:
+    """The first ```text block in `relay.md` after a heading that names the rules block."""
+    lines = RELAY_MD.read_text().splitlines()
+    heading = next(
+        (i for i, line in enumerate(lines) if line.startswith("#") and "rules" in line.lower()),
+        None,
+    )
+    assert heading is not None, "relay.md has no heading that names the rules block"
+    start = next(i for i in range(heading, len(lines)) if lines[i].startswith("```text"))
+    end = next(i for i in range(start + 1, len(lines)) if lines[i] == "```")
+    return "\n".join(lines[start + 1 : end])
+
+
+# @spec PRIOR-RLY-011
+@pytest.mark.parametrize(("rule", "pattern"), RELAY_RULES.items(), ids=list(RELAY_RULES))
+def test_relay_rules_block_says(rule: str, pattern: str) -> None:
+    """The relay's rules block carries each subagent rule a chat assistant can follow."""
+    assert re.search(pattern, relay_rules_block(), re.IGNORECASE), rule
+
+
+RECORD_SHAPES = {
+    "evidence": EVIDENCE_RECORD,
+    "ledger": LEDGER_RECORD,
+    "paper": PAPER_RECORD,
+    "undone": UNDONE_RECORD,
+}
+
+
+# @spec PRIOR-RLY-012
+def test_relay_return_is_a_marked_block() -> None:
+    """The return opens with a BEGIN line and closes with an END line, both naming the ID."""
+    text = relay_return_format()
+    assert "BEGIN <handoff ID>" in text
+    assert "END <handoff ID>" in text
+
+
+# @spec PRIOR-RLY-012
+@pytest.mark.parametrize(("record_type", "shape"), RECORD_SHAPES.items())
+def test_relay_gives_a_sample_line_for_each_record_type(record_type: str, shape: str) -> None:
+    """Each record type has a sample line that parses with exactly that shape's fields."""
+    samples = [s for s in relay_sample_records() if s.get("type") == record_type]
+    assert samples, f"relay.md has no sample {record_type} line"
+    assert all(set(s) == record_fields(shape) | {"type"} for s in samples), samples
+
+
+# @spec PRIOR-RLY-012
+@pytest.mark.parametrize(("record_type", "shape"), RECORD_SHAPES.items())
+def test_relay_field_list_matches_the_record_shape(record_type: str, shape: str) -> None:
+    """The return format lists each record type's fields exactly as verification.md shapes it."""
+    match = re.search(rf"^- {record_type}: (.+)$", relay_return_format(), re.MULTILINE)
+    assert match, f"the return format has no `- {record_type}:` field list"
+    listed = {field.strip() for field in match.group(1).split(",")}
+    assert listed == record_fields(shape)
+
+
+RELAY_VALUE_SETS = [
+    "native", "partial", "extensible", "unsupported", "unverified",
+    "source", "manifest", "docs", "metadata", "listing",
+    "full", "snippet",
+    "searched", "excluded", "unavailable",
+    "read in full", "read in part", "abstract only", "not retrievable",
+    "experiment", "weak experiment", "observational study", "qualitative study",
+    "untested proposal",
+    "peer-reviewed", "preprint", "thesis", "unreviewed report",
+]  # fmt: skip
+
+
+# @spec PRIOR-RLY-012
+@pytest.mark.parametrize("value", RELAY_VALUE_SETS)
+def test_relay_lists_each_allowed_value(value: str) -> None:
+    """The return format lists every value a relay may put in a field with a value set."""
+    assert f"`{value}`" in relay_return_format()
+
+
+RELAY_FIELD_VALUES = {
+    "support": {"native", "partial", "extensible", "unsupported", "unverified"},
+    "evidence_kind": {"source", "manifest", "docs", "metadata", "listing"},
+    "read_depth": {"full", "snippet"},
+    "state": {"searched", "excluded", "unavailable"},
+    "read_state": {"read in full", "abstract only", "not retrievable"},
+    "evidence_strength": {
+        "experiment", "weak experiment", "observational study", "qualitative study",
+        "untested proposal",
+    },
+    "review_status": {"peer-reviewed", "preprint", "thesis", "unreviewed report"},
+}  # fmt: skip
+
+
+# @spec PRIOR-RLY-012
+def test_relay_sample_values_come_from_their_value_sets() -> None:
+    """Each sample line's values with a value set are values the format allows."""
+    for sample in relay_sample_records():
+        for field, allowed in RELAY_FIELD_VALUES.items():
+            value = sample.get(field)
+            if value is None or (field == "read_state" and value.startswith("read in part")):
+                continue
+            assert value in allowed, f"{sample['type']} sample's {field} is {value!r}"
+
+
+RELAY_FORMAT_RULES = {
+    "route names come from the handoff": r"`route`[^.\n]*route names?",
+    "a field the relay can't know": r"`commit`[^.\n]*web page",
+    "a long return continues without the END line": r"without the `END` line",
+    "continuations add no new BEGIN line": r"no new `BEGIN` line",
+    "searching may spread over several answers": r"several answers",
+    "END only once every route has a record": r"`END`[^.\n]*only once[^.\n]*every route",
+    "queries only if run": r"`queries`[^.\n]*\bran\b",
+    "undone work starts with its route's name": r"`work`[^.\n]*route'?s? name",
+}
+
+
+# @spec PRIOR-RLY-012
+@pytest.mark.parametrize(
+    ("rule", "pattern"), RELAY_FORMAT_RULES.items(), ids=list(RELAY_FORMAT_RULES)
+)
+def test_relay_return_format_says(rule: str, pattern: str) -> None:
+    """The return format says how a relay fills fields it can't know and splits a long return."""
+    assert re.search(pattern, relay_return_format(), re.IGNORECASE), rule
 
 
 # @spec PRIOR-PKG-028
@@ -552,7 +728,27 @@ def test_eval_citations_name_eval_specs() -> None:
 # @spec PRIOR-CLS-044, PRIOR-CLS-045, PRIOR-CLS-046, PRIOR-CLS-047, PRIOR-CLS-048, PRIOR-CLS-049
 # @spec PRIOR-CLS-050, PRIOR-CLS-051, PRIOR-CLS-052, PRIOR-CLS-053, PRIOR-CLS-054
 # @spec PRIOR-RPT-011, PRIOR-RPT-012, PRIOR-RPT-013, PRIOR-RPT-014, PRIOR-RPT-015
+# @spec PRIOR-RLY-004
 @pytest.mark.parametrize("spec", eval_spec_ids())
 def test_eval_spec_is_exercised_by_an_eval_case(spec: str) -> None:
     """Every eval-verified spec has at least one eval case that exercises it."""
     assert spec in cited_by_evals(SUITE)
+
+
+def manual_script_names() -> set[str]:
+    """The spec IDs that the `##` headings of the suite's `manual.md` name."""
+    headings = re.findall(r"^## (.+)$", MANUAL.read_text(), re.MULTILINE)
+    return {spec for heading in headings for spec in re.findall(r"PRIOR-[A-Z]+-\d{3}", heading)}
+
+
+# Manual runs are by hand too, so this test carries the citations for every manual-verified spec.
+# @spec PRIOR-RLY-001, PRIOR-RLY-002, PRIOR-RLY-003, PRIOR-RLY-004, PRIOR-RLY-005
+# @spec PRIOR-RLY-006, PRIOR-RLY-007, PRIOR-RLY-008, PRIOR-RLY-009, PRIOR-RLY-010
+# @spec PRIOR-RLY-013, PRIOR-RLY-014, PRIOR-RLY-015, PRIOR-RLY-016, PRIOR-RLY-017
+# @spec PRIOR-RLY-018, PRIOR-RLY-019, PRIOR-RLY-020, PRIOR-RLY-021, PRIOR-RLY-022
+# @spec PRIOR-RLY-023, PRIOR-RLY-024, PRIOR-RLY-025, PRIOR-RLY-026, PRIOR-RLY-027
+# @spec PRIOR-RLY-028, PRIOR-RLY-029
+@pytest.mark.parametrize("spec", manual_spec_ids())
+def test_manual_spec_is_named_by_a_manual_script(spec: str) -> None:
+    """Every manual-verified spec is named in the heading of a script in `manual.md`."""
+    assert spec in manual_script_names()

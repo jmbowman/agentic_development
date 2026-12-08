@@ -4,17 +4,18 @@ title: Give subagents a way to hand back requests for a service another agent ho
 status: To Do
 assignee: []
 created_date: '2026-11-28T13:42:16Z'
+updated_date: '2026-12-07T05:30:15Z'
 labels: []
 milestone: m-3
 dependencies: []
-priority: low
-type: feature
-ordinal: 62000
 references:
   - skills/prior-art-search/SKILL.md
   - skills/prior-art-search/references/verification.md
   - skills/prior-art-search/references/sources.md
   - AD-325
+priority: low
+type: feature
+ordinal: 62000
 performer: agent
 agent_tier: moderate
 effort: M
@@ -39,3 +40,9 @@ The prior-art-search skill gives each service to one agent at a time and says ot
 - [ ] #3 Rows that send a request through the agent that holds a service (the OpenAlex row's arXiv HTML clause among them) point to that mechanism
 - [ ] #4 The skill says whether a curl retry after a fetch-tool 403 that also meets a 403 or a challenge counts as the refusal
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Related: the relayed routes (LLD Relayed routes; PRIOR-RLY-001 to PRIOR-RLY-029) give a different kind of outside worker, a relay reached through the developer, its own handoff and return. They don't settle how an ordinary subagent reports a request it owes to a service another agent holds, which stays this task's work.
+<!-- SECTION:NOTES:END -->
