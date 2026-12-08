@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-07T03:22:52Z'
-updated_date: '2026-12-07T04:53:56Z'
+updated_date: '2026-12-08T06:09:47Z'
 labels: []
 milestone: m-3
 dependencies: []
@@ -44,3 +44,16 @@ The prior-art skill's relayed routes (LLD Relayed routes; PRIOR-RLY-001 to PRIOR
 <!-- SECTION:NOTES:BEGIN -->
 No manual script yet exercises declining a replacement return (PRIOR-RLY-026's decline path); add one, or name it as unreached.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code:1a433699-d43c-4800-84e8-4156f690bdf6
+created: 2026-12-08T06:09:47Z
+
+---
+
+Unverified: whether Claude Code still lists a tool that a bare-name deny rule blocks, or removes it. PRIOR-RLY-001 handles both (one probe call up front), but which branch the manual scripts exercise depends on it. Note which you saw when you run them.
+
+---
+<!-- COMMENTS:END -->
