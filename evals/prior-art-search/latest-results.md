@@ -21,6 +21,7 @@ Each eval case's and interactive scenario's most recent triaged run: the run a r
 | no-trigger-report-named-work | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | offline-local-candidates | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | offline-outside-repo | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| out-of-reach-no-relay | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | paper-supplied-update | 2026-12-01 | 2.1.332 | claude-sonnet-5-5 | 3 | 0 | 2026-12-01 | prior-art-search literature evals (AD-78) | Evals | 9 |
 | privacy-private | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | privacy-public | never run | never run | never run | never run | never run | never run | never run | never run | never run |

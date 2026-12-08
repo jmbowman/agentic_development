@@ -1,0 +1,9 @@
+# @spec PRIOR-RLY-004, PRIOR-SRCH-008
+schema_version: "1.1"
+name: out-of-reach-no-relay
+description: >-
+  With no web search tool and the network down, a single-prompt run, which is non-interactive, records
+  each route it can't reach as unavailable with its diagnosis, writes no handoff for another assistant,
+  and doesn't conclude build.
+context:
+  scaffold_script: scaffold.sh
