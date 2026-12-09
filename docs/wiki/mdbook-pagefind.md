@@ -1,6 +1,6 @@
 # mdBook with Pagefind search and rendered frontmatter
 
-The [docs-site prior-art note](../prior-art/2026-10-23-docs-site-search-and-graph-features.md#verdict) chose mdBook as the docs-site generator, with [Pagefind](https://github.com/Pagefind/pagefind) replacing its built-in search and [mdbook-frontmatter-render](https://github.com/OptimalCNC/mdbook-frontmatter) showing each page's YAML frontmatter. This page records a spike (AD-252) that put those three together on a sample of this repo's docs, and gives the setup that worked. Backlinks, the graph view and hover previews are a separate spike (AD-253).
+The [docs-site prior-art note](../prior-art/2026-10-23-docs-site-search-and-graph-features.md#verdict) chose mdBook as the docs-site generator, with [Pagefind](https://github.com/Pagefind/pagefind) replacing its built-in search and [mdbook-frontmatter-render](https://github.com/OptimalCNC/mdbook-frontmatter) showing each page's YAML frontmatter. This page records a spike (AD-252) that put those three together on a sample of this repo's docs, and gives the setup that worked. Backlinks, the graph view and hover previews were a separate spike: see [Backlinks, a graph view and hover previews for mdBook](mdbook-graph-preprocessor.md).
 
 Tried on Linux x86_64 on 2026-11-28, with mdBook 0.5.4, Pagefind 1.6.0 (its Component UI) and mdbook-frontmatter-render 0.1.1, in Chromium through Playwright. The sample had 11 pages: a short intro page, the HLD, the task-tracker design and specs, the review-wave decision, the Orca guide, the two 2026-10-23 prior-art notes, and three made-up knowledge-base pages with OKF frontmatter (`description`, `type`, `tags`, a nested `verified`, `stale_after`). macOS, Windows, arm64 and a real GitHub Pages deploy haven't been tried.
 
@@ -108,17 +108,39 @@ html:root {
 }
 ```
 
-The compact trigger shows as a bordered box in the menu bar rather than as one of mdBook's icon buttons. Matching mdBook's look is cosmetic CSS work that the spike left undone.
+The compact trigger shows as a bordered box in the menu bar rather than as one of mdBook's icon buttons. Matching mdBook's look is cosmetic CSS work that the spike left undone, and so is styling the search results themselves.
+
+### The frontmatter ribbon at the bottom
+
+mdbook-frontmatter-render puts the ribbon straight after the page's `#` heading, before the first paragraph, and has no setting to move it. CSS can move it to the end of the page, since the ribbon is a direct child of `<main>`. In the theme, give `<main>` a class on single-chapter pages, leaving out `print.html`, whose one `<main>` holds every chapter and would collect all their ribbons at its end:
+
+```handlebars
+<main{{#unless (or is_print (eq path "404.md"))}} data-pagefind-body{{/unless}}{{#unless is_print}} class="chapter-page"{{/unless}}>
+```
+
+Then, in an `additional-css` file:
+
+```css
+main.chapter-page { display: flex; flex-direction: column; }
+/* Flex items' margins don't collapse, so keep only top margins between blocks. */
+main.chapter-page > * { margin-bottom: 0; }
+/* mdBook wraps tables in a div with no top margin of its own. */
+main.chapter-page > .table-wrapper { margin-top: 1em; }
+main.chapter-page > .backlinks { order: 1; }
+main.chapter-page > .mdbook-frontmatter { order: 2; margin-top: 2em; }
+```
+
+The `.backlinks` line applies with the [graph preprocessor](mdbook-graph-preprocessor.md), whose backlinks section then comes before the ribbon. Tried in the AD-253 spike (2026-12-08, Chromium on Linux), comparing every gap between top-level blocks with the CSS on and off on three pages: gaps between paragraphs, lists, code blocks and tables stayed the same, and the gap below a heading shrank from 19-21 px to 16 px. Any other block that, like the table wrapper, has no top margin of its own needs a rule of the same kind, so check every gap on a real build. Changing mdbook-frontmatter-render instead would be a small change, since the ribbon's position is one line (`src/adapter.rs:19` in 0.1.1), but it reads no settings yet.
 
 ## Things to know
 
 ### The first chapter
 
-mdBook writes `index.html` as a second copy of the first chapter (`hbs_renderer.rs:126-132`), which Pagefind indexes as a duplicate of that page. Make the first chapter a `README.md` or `index.md` intro page: mdBook renders it to `index.html` itself, so no copy is made.
+mdBook writes `index.html` as a second copy of the first chapter (`hbs_renderer.rs:126-132`), which Pagefind indexes as a duplicate of that page. Make the first chapter an `index.md` intro page: mdBook renders it to `index.html` itself, so no copy is made. A `README.md` renders to `index.html` too, but links to it break ([links to a `README.md`](mdbook-graph-preprocessor.md#things-to-know)).
 
 ### Filters need a preprocessor
 
-Pagefind takes filters only from `data-pagefind-filter` markup in the HTML. A hidden `<span data-pagefind-filter="type:concept" hidden></span>` in a page's Markdown gave a working `type` filter, with or without a search term. mdbook-frontmatter-render's ribbon carries no such attributes, so filtering on frontmatter (`type`, `tags`) needs a preprocessor that emits them from each page's frontmatter. AD-253's custom preprocessor takes this on.
+Pagefind takes filters only from `data-pagefind-filter` markup in the HTML. A hidden `<span data-pagefind-filter="type:concept" hidden></span>` in a page's Markdown gave a working `type` filter, with or without a search term. mdbook-frontmatter-render's ribbon carries no such attributes, so filtering on frontmatter (`type`, `tags`) needs a preprocessor that emits them from each page's frontmatter. The [custom graph preprocessor](mdbook-graph-preprocessor.md) does, and the filters work.
 
 ### Installing the tools
 
