@@ -4,6 +4,7 @@ title: Draft the mdbook-frontmatter-render tool-feedback entry (release binaries
 status: To Do
 assignee: []
 created_date: '2026-11-30T12:56:58Z'
+updated_date: '2026-12-07T02:57:35Z'
 labels:
   - tool-feedback
   - upstream
@@ -12,6 +13,7 @@ milestone: m-9
 dependencies: []
 references:
   - docs/wiki/mdbook-pagefind.md
+  - docs/wiki/mdbook-graph-preprocessor.md
 priority: low
 type: upstream
 ordinal: 62000
@@ -29,11 +31,11 @@ sessions:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-mdbook-frontmatter-render (github.com/OptimalCNC/mdbook-frontmatter) publishes only a crate in its GitHub releases, so anyone without a Rust toolchain must build it. The docs-site setup in `docs/wiki/mdbook-pagefind.md` therefore needs Rust or a cache in CI. Its release workflow already attaches files to each release, so adding built binaries, usable by cargo-binstall and mise, would be a small change. Check its issues first. Then add `docs/tool-feedback/mdbook-frontmatter-render.md` proposing release binaries, and list it in `docs/tool-feedback/README.md`.
+mdbook-frontmatter-render (github.com/OptimalCNC/mdbook-frontmatter) publishes only a crate in its GitHub releases, so anyone without a Rust toolchain must build it. The docs-site setup in `docs/wiki/mdbook-pagefind.md` therefore needs Rust or a cache in CI. Its release workflow already attaches files to each release, so adding built binaries, usable by cargo-binstall and mise, would be a small change. Check its issues first. Then add `docs/tool-feedback/mdbook-frontmatter-render.md` proposing release binaries, and list it in `docs/tool-feedback/README.md`. The same entry should note that its dependency `mdbook-structured-core` (github.com/OptimalCNC/mdbook-structured, same maintainers) declares MIT in `Cargo.toml` but has no license file in its crate or repository (docs/wiki/mdbook-graph-preprocessor.md, Things to know), and propose adding one.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `docs/tool-feedback/mdbook-frontmatter-render.md` records the request with its evidence, or the task's notes say why it's already raised or declined upstream
+- [ ] #1 `docs/tool-feedback/mdbook-frontmatter-render.md` records each request (release binaries, and the dependency's license file) with its evidence, or the task's notes say why one is already raised or declined upstream
 - [ ] #2 `docs/tool-feedback/README.md` lists the page
 <!-- AC:END -->

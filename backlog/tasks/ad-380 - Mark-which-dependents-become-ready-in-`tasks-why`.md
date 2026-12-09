@@ -4,7 +4,7 @@ title: Mark which dependents become ready in `tasks why`
 status: To Do
 assignee: []
 created_date: '2026-11-30T12:56:30Z'
-updated_date: '2026-12-05T12:28:48Z'
+updated_date: '2026-12-09T01:02:59Z'
 labels:
   - loose-end
 milestone: m-1
@@ -64,6 +64,15 @@ created: 2026-12-05T12:28:48Z
 ---
 
 On a task that is Done, `why` lists none of its dependents (AD-142, AD-143 and AD-157 printed only their own line), and it never shows tasks that cite the task in prose or references. Review subagents grepped `dependencies:` blocks and task bodies by hand in every wave of the AD-141 to AD-157 loops.
+
+---
+
+author: ab0479fc-3bbf-43b2-bbc5-3fb2097448e8
+created: 2026-12-09T01:02:59Z
+
+---
+
+In AD-253's review loop (2026-12-06 to 2026-12-08), three more review subagents had to work out by hand which of `why`'s dependents would actually become ready, since it lists indirect dependents and those behind outbox drafts alongside direct ones.
 
 ---
 <!-- COMMENTS:END -->

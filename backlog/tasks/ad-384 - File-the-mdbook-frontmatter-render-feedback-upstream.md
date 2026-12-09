@@ -30,10 +30,10 @@ sessions:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-After approving the draft, and once the docs site works locally (AD-254), file the mdbook-frontmatter-render issue upstream. This is an outward-facing action in the developer's name. Done when the issue exists and `docs/tool-feedback/mdbook-frontmatter-render.md` records its URL.
+After approving the draft, and once the docs site works locally (AD-254), file each entry in `docs/tool-feedback/mdbook-frontmatter-render.md` on the repository it concerns: the release-binaries request on github.com/OptimalCNC/mdbook-frontmatter, and the missing license file of its dependency on github.com/OptimalCNC/mdbook-structured. This is an outward-facing action in the developer's name. Done when each entry is raised or marked why not, with its URL recorded on that page.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The issue exists and the page records its URL
+- [ ] #1 Each entry in docs/tool-feedback/mdbook-frontmatter-render.md is raised upstream or marked why not, with the issue link recorded
 <!-- AC:END -->

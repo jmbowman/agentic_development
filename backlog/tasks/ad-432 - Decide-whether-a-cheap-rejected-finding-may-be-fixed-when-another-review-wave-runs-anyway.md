@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:44:52Z'
+updated_date: '2026-12-09T01:03:01Z'
 labels:
   - loose-end
 milestone: m-7
@@ -35,3 +36,16 @@ The review-wave decision says findings triage rejects are not applied in the loo
 <!-- AC:BEGIN -->
 - [ ] #1 The review-wave decision doc says whether a rejected finding may be fixed alongside an accepted one, and the Review waves rule in the instruction file agrees with it.
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: ab0479fc-3bbf-43b2-bbc5-3fb2097448e8
+created: 2026-12-09T01:03:01Z
+
+---
+
+AD-253 wave 1 rejected two known-false figures on a public wiki page ("three" links where there are two, "7 ms" where the arithmetic gives 8), both cheap to fix, in a wave whose accepted findings made another wave certain. They stayed wrong until the developer had them fixed directly after the loop.
+
+---
+<!-- COMMENTS:END -->

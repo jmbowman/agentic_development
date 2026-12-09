@@ -1,7 +1,7 @@
 # Prior art: a docs-site generator with strong search and knowledge-graph features (2026-10-23)
 
 - **Effort:** full method, because the site generator and its plugins would be delivered to every repo through the template, and their configuration is long-lived. The Markdown content itself stays portable.
-- **Already known:** the developer runs mdBook in other repos (for example the public [PortaBase](https://github.com/jmbowman/portabase)), linted with mdbook-lint, and finds its search results basic. Quartz's features appeal, but its Node stack and fork-the-repo install don't. Zensical has been seen. Meilisearch and Turso's Tantivy-backed full-text search were named as possible search backends. The companion note [2026-10-23-progressive-disclosure-knowledge-base.md](2026-10-23-progressive-disclosure-knowledge-base.md) sets the page shape this site must render: plain Markdown with optional OKF-style frontmatter (`description`, `verified`, `stale_after`) and standard relative `.md` links, checked by authoring rules and linters.
+- **Already known:** the developer runs mdBook in other repos (for example the public [PortaBase](https://github.com/jmbowman/portabase)), linted with mdbook-lint, and finds its search results basic. [Quartz](https://github.com/jackyzha0/quartz)'s features appeal, but its Node stack and fork-the-repo install don't. Zensical has been seen. Meilisearch and Turso's Tantivy-backed full-text search were named as possible search backends. The companion note [2026-10-23-progressive-disclosure-knowledge-base.md](2026-10-23-progressive-disclosure-knowledge-base.md) sets the page shape this site must render: plain Markdown with optional OKF-style frontmatter (`description`, `verified`, `stale_after`) and standard relative `.md` links, checked by authoring rules and linters.
 
 ## Need and criteria
 
@@ -36,6 +36,8 @@
 
 **Blend: mdBook + Pagefind + mdbook-frontmatter-render + a custom preprocessor for backlinks, the graph view and hover previews.**
 
+Confirmed on 2026-12-08 (AD-257) after the spikes: search and frontmatter worked ([AD-252](../wiki/mdbook-pagefind.md)), though Pagefind's frontmatter filters needed markup that the custom preprocessor now emits, and installing mdbook-frontmatter-render through mise with Renovate is still untried, since it publishes no release binaries; and the custom code came to 257 lines of Rust and 145 of JavaScript ([AD-253](../wiki/mdbook-graph-preprocessor.md)), inside the threshold below. The refresh triggers still apply.
+
 - **mdBook** stays the base. It is maintained and in mise's registry, already in use, and resolves relative `.md` links natively.
 - **[Pagefind](https://github.com/Pagefind/pagefind)** (MIT, Rust) replaces the built-in search. It runs as a post-build step over the HTML, with `[output.html.search] enable = false` and a theme override, a pattern several public books already use. It brings:
   - BM25 ranking, stemming and highlighted excerpts;
@@ -45,12 +47,12 @@
 
   It is installable from PyPI or as a static binary.
 - **[mdbook-frontmatter-render](https://github.com/OptimalCNC/mdbook-frontmatter)** (MIT) removes the YAML header and renders it as a metadata ribbon. [mdbook-yml-header](https://github.com/dvogt23/mdbook-yml-header) (MPL-2.0) is the fallback if only stripping is needed.
-- **Custom piece:** one preprocessor, which mdBook allows in any language, including a short Python script. It would do three things:
-  1. append a backlinks section to each chapter;
-  2. emit `graph.json` for a small graph-view script;
-  3. add hover previews of linked chapters.
+- **Custom piece:** one preprocessor, which mdBook allows in any language, and a little JavaScript. A spike built the preprocessor in Rust, which lets it parse frontmatter and Markdown with the same crates as mdbook-frontmatter-render and mdBook ([the graph preprocessor guide](../wiki/mdbook-graph-preprocessor.md)). Together they do three things:
+  1. the preprocessor appends a backlinks section to each chapter;
+  2. it puts the graph data inside the graph page, for a small graph-view script, since a preprocessor can't write a `graph.json` into the HTML output;
+  3. a script shows hover previews of linked chapters.
 
-  It would borrow its parsing from [mkdocs-backlinks-section-plugin](https://github.com/six-two/mkdocs-backlinks-section-plugin), its graph from [mkdocs-network-graph-plugin](https://github.com/develmusa/mkdocs-network-graph-plugin), and the behavior of Quartz's popovers. Navigation stays a hand-maintained `SUMMARY.md`, which mdbook-lint's MDBOOK005 check guards, or a generated one.
+  The preprocessor finds links in the Markdown source with mdBook's own parser, not in rendered HTML as [mkdocs-backlinks-section-plugin](https://github.com/six-two/mkdocs-backlinks-section-plugin) does; the graph follows [mkdocs-network-graph-plugin](https://github.com/develmusa/mkdocs-network-graph-plugin)'s D3 design, and the previews follow Quartz's popovers. Navigation stays a hand-maintained `SUMMARY.md`, which mdbook-lint's MDBOOK005 check guards, or a generated one.
 
 **Runner-up: the Python stack.** It covers every Quartz feature today with no custom code:
 - [ProperDocs](https://github.com/ProperDocs/properdocs), an MkDocs 1.6 fork;
@@ -71,7 +73,7 @@ Revisit it if the custom preprocessor proves costly. Revisit [Zensical](https://
 
 Ranked shortlist:
 
-1. **mdBook + Pagefind + frontmatter-render + custom preprocessor.** It has a stable base, the best static search found, and the user's existing setup. The graph features are about a day of custom code, built from known designs. It would drop below the Python stack if that code grows past a small preprocessor and a few hundred lines of JavaScript.
+1. **mdBook + Pagefind + frontmatter-render + custom preprocessor.** It has a stable base, the best static search found, and the user's existing setup. The graph features took 257 lines of Rust and 145 of JavaScript in the AD-253 spike ([the graph preprocessor guide](../wiki/mdbook-graph-preprocessor.md)). It would drop below the Python stack if that code grows past a small preprocessor and a few hundred lines of JavaScript.
 2. **ProperDocs + MaterialX + plugins.** Every feature exists today. But the base is fracturing, and the graph plugins have a packaging conflict. It would move up if Zensical or a maintained Material successor supports the backlinks and graph plugins.
 3. **scraps + Pagefind.** A Rust single binary that reads OKF frontmatter and resolves relative `.md` links, with backlinks and a per-page neighbourhood graph. Its own search covers titles only, and it has no live reload, no hover previews and no folder explorer. It would move up if it gains `serve` with reload.
 4. **Zensical.** It has a Rust core with its own search engine and experimental previews, but no backlinks or graph, and no third-party plugins yet.
@@ -126,7 +128,7 @@ Matrix (✓ native, ◐ partial, ⊕ extensible, ✗ unsupported, ? unverified).
 | Quartz: hover previews | ⊕ custom | ◐ experimental (`extensions/preview.py`) | ✗ not found | ◐ experimental |
 | Quartz: folder explorer | ◐ `SUMMARY.md` | ✓ awesome-nav | ◐ lists and tags | ✓ |
 | Quartz: frontmatter display | ✓ ribbon | ◐ template overrides | ◐ | ◐ |
-| Install via mise and Renovate | ◐ aqua mdBook; Pagefind via `github:` or `pipx:`; mdbook-frontmatter-render ships only a crate, so CI needs a Rust toolchain or a cache, and `cargo:` with Renovate is untried (AD-252) | ✓ `pipx:`/uv with `--with`; dependency override needed | ◐ `github:`/`cargo:` | ✓ PyPI |
+| Install via mise and Renovate | ◐ aqua mdBook; Pagefind via `github:` or `pipx:`; mdbook-frontmatter-render ships only a crate, so CI needs a Rust toolchain or a cache, and `cargo:` with Renovate is untried (AD-252); the custom preprocessor is a second crate to build, and D3 is vendored (AD-253) | ✓ `pipx:`/uv with `--with`; dependency override needed | ◐ `github:`/`cargo:` | ✓ PyPI |
 | Maintained base | ✓ | ✗ MkDocs unmaintained, Material EOL around 2026-11 | ✓ very active, young | ✓ pre-1.0 |
 | Custom code | ◐ one preprocessor plus JavaScript | ✓ none | ◐ reload and previews missing | n/a |
 
@@ -143,13 +145,13 @@ Matrix (✓ native, ◐ partial, ⊕ extensible, ✗ unsupported, ? unverified).
    - mdBook: Pagefind runs as a second mdBook output after the HTML one, so `mdbook build` and each `mdbook serve` rebuild refresh the index before the browser reloads.
    - Python stack: the theme runs Pagefind inside the build, and serve reloads.
 2. *A fresh CI clone publishing to Pages.*
-   - mdBook: mise installs mdBook and Pagefind as pinned binaries, and Renovate updates them. mdbook-frontmatter-render publishes no binaries, so CI builds it from the crate, which needs a Rust toolchain or a cache, with or without mise's `cargo:` backend.
+   - mdBook: mise installs mdBook and Pagefind as pinned binaries, and Renovate updates them. mdbook-frontmatter-render publishes no binaries, so CI builds it from the crate, which needs a Rust toolchain or a cache, with or without mise's `cargo:` backend. The custom preprocessor is a second crate built the same way, and D3 is vendored in the docs source.
    - Python stack: one `uv tool install` with pinned extras. But the dependency override needs a project `pyproject.toml`.
 3. *Upstream breakage.*
    - mdBook: stable, but the preprocessors are maintained by small projects. The custom preprocessor stays under our control.
    - Python stack: Material's end of life and the MkDocs 2.0 split land within a year, so the forks need watching.
 4. *A reader opens a page with OKF frontmatter.*
-   - mdBook: the ribbon shows `description`, `verified` and `stale_after`, and Pagefind filters on `type` once a template emits `data-pagefind-filter`.
+   - mdBook: the ribbon shows `description`, `verified` and `stale_after`, and Pagefind filters on `type` and `tags` from the `data-pagefind-filter` markup the custom preprocessor emits.
    - Python stack: the title, description and tags show natively; the other fields need a template override.
 
 ## Limitations checked in source
@@ -172,11 +174,11 @@ Matrix (✓ native, ◐ partial, ⊕ extensible, ✗ unsupported, ? unverified).
 - kiln matches backlinks by basename. *verified in source (`internal/obsidian/obsidian.go:334-337` at 95372f0, by a subagent)*
 - Meilisearch has no free cloud plan, and Turso's full-text search has no snippets or stemming. *docs only*
 - Pagefind's index refresh fits `mdbook serve`'s rebuild loop with no wrapper script, as a custom mdBook output. *verified by running it and in source (AD-252 spike; see [the mdBook and Pagefind guide](../wiki/mdbook-pagefind.md))*
+- The custom preprocessor for backlinks, graph data and Pagefind filters is 257 lines of Rust, and the graph view and hover previews are 145 lines of JavaScript, with D3 vendored. *verified by building it (AD-253 spike; see [the graph preprocessor guide](../wiki/mdbook-graph-preprocessor.md))*
 
 Could not verify:
 - How MaterialX's preview behaves on large sites.
 - Whether Hugo's `GetPage` resolves `../x.md` from nested pages (forum evidence only).
-- How much the custom preprocessor would cost, which is an estimate until a spike.
 
 ## Coverage ledger
 
@@ -223,4 +225,4 @@ No group hit the round cap while still adding serious candidates.
 - When Zensical's module API ships.
 - When MkDocs 2.0 is released, or when Material for MkDocs reaches end of life (around 2026-11).
 - When scraps gains live reload.
-- After the custom preprocessor spike, if it proves larger than estimated.
+- If the custom code grows past a small preprocessor and a few hundred lines of JavaScript (at the AD-253 spike: 257 lines of Rust and 145 of JavaScript; see [the graph preprocessor guide](../wiki/mdbook-graph-preprocessor.md)).
