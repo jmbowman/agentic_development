@@ -4,7 +4,7 @@ title: Build literature full-text helpers (open-access lookup, arXiv references)
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-11-24T04:00:00Z'
+updated_date: '2026-12-10T12:58:16Z'
 labels:
   - issue
 milestone: m-3
@@ -41,6 +41,15 @@ created: 2026-11-24T04:00:00Z
 ---
 
 From AD-92 (2026-11-23): the fork at 155f360 has ArxivSearcher.download_pdf and read_paper (PDF from arxiv.org, plain text through pypdf, no HTML, math lost). harvest.py cannot carry them as it stands: its transport reads each body whole, saves it under raw/ and judges an arXiv 200 as an Atom feed, and arxiv.org is not an allowed host. arxiv.org robots.txt (read 2026-11-23) sets Crawl-delay: 15 for /abs, /pdf and /html, so the host needs its own 15-second limit, apart from the 3-second API limit. Until this task lands, agents still read arXiv full text themselves, so arXiv is not a harvester-only service.
+
+---
+
+author: f80bed8e-2f54-48ef-93c5-4a29ac4d5c23
+created: 2026-12-10T12:58:16Z
+
+---
+
+In AD-350 (2026-12-09), two ACM papers that OpenAlex listed as open access answered a scripted client with 403. An arXiv title search found the open copies of both: 2608.25241 and 2511.04427. The open-access helper could try an arXiv title search before recording a paper as abstract only.
 
 ---
 <!-- COMMENTS:END -->

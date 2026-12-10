@@ -4,7 +4,7 @@ title: Search for ways to enforce prose agent rules mechanically
 status: To Do
 assignee: []
 created_date: '2026-12-04T12:36:38Z'
-updated_date: '2026-12-05T00:39:16Z'
+updated_date: '2026-12-10T03:50:06Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -13,6 +13,8 @@ references:
   - docs/process-lessons.md
   - AD-400
   - AD-215
+  - docs/wiki/success-stories/README.md
+  - docs/prior-art/2026-12-09-agentic-success-stories.md
 priority: medium
 type: search
 ordinal: 82000

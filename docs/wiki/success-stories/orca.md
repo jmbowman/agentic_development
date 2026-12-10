@@ -19,13 +19,13 @@
 
 Read in the repository unless marked otherwise.
 
-1. **A short root `AGENTS.md` (60 lines)** that points to detail in `docs/agents-md-refs/`, read only when a task touches that area ("If changing code around `git` … read git-workflow.md"). Directories with their own traps keep their own `AGENTS.md`, such as the terminal daemon's, which records 23 defects from seven review rounds and the rules that came out of them.
-2. **One gate, scoped to the change.** `pnpm check:changed` runs format, lint, typecheck, the tests that import the changed files, and the ratchets the paths select, and prints only failures. Agents are told a pass is cached, not to re-run it, and not to run the full suite, which is CI's job.
-3. **Ratchets.** 34 baseline files in `config/` (file length, synchronous file access in the main process, typecheck errors in end-to-end tests, flaky-test patterns and more) list today's violations of a rule; a count may only go down, and `--prune` removes fixed ones. A strict rule applies to new code at once, without first fixing the old.
-4. **Strict rules for tests** (`docs/agents-md-refs/test-antipatterns.md`). A test stays only if it fails when the change is reverted, its expected values are hardcoded rather than computed by production code, and it runs at the one layer that owns the behavior. A long list of anti-patterns is banned: asserting only mock calls, copying inventories, pinning constants, testing third-party libraries, timing. Only `*.performance.test.*` files may count work, and each names the incident it guards and fails when that fix is reverted.
-5. **AI review on every pull request:** CodeRabbit reviews each one, and the pull-request template asks for a summary from the author's coding agent covering cross-platform behavior, remote use, agent compatibility, performance, UI quality and security.
-6. **"First-class citizens":** every change is weighed against macOS, Linux and Windows, remote hosts, mobile, and workspaces that aren't git worktrees.
-7. **Main is always releasable,** with dark-build switches (`config/dark-build-switches.cjs`) for unfinished work, and a broken CI fixed before anything else.
+1. **A short root `AGENTS.md` (60 lines)** that points to detail in `docs/agents-md-refs/`, read only when a task touches that area ("If changing code around `git` … read git-workflow.md"). Directories with their own traps keep their own `AGENTS.md`, such as the terminal daemon's, which records 23 defects from seven review rounds and the rules that came out of them. [instruction-file structure]
+2. **One gate, scoped to the change.** `pnpm check:changed` runs format, lint, typecheck, the tests that import the changed files, and the ratchets the paths select, and prints only failures. Agents are told a pass is cached, not to re-run it, and not to run the full suite, which is CI's job. [single check gate]
+3. **Ratchets.** 34 baseline files in `config/` (file length, synchronous file access in the main process, typecheck errors in end-to-end tests, flaky-test patterns and more) list today's violations of a rule; a count may only go down, and `--prune` removes fixed ones. A strict rule applies to new code at once, without first fixing the old. [mechanical guardrails]
+4. **Strict rules for tests** (`docs/agents-md-refs/test-antipatterns.md`). A test stays only if it fails when the change is reverted, its expected values are hardcoded rather than computed by production code, and it runs at the one layer that owns the behavior. A long list of anti-patterns is banned: asserting only mock calls, copying inventories, pinning constants, testing third-party libraries, timing. Only `*.performance.test.*` files may count work, and each names the incident it guards and fails when that fix is reverted. [test rules]
+5. **AI review on every pull request:** CodeRabbit reviews each one, and the pull-request template asks for a summary from the author's coding agent covering cross-platform behavior, remote use, agent compatibility, performance, UI quality and security. [ai review]
+6. **"First-class citizens":** every change is weighed against macOS, Linux and Windows, remote hosts, mobile, and workspaces that aren't git worktrees. [other: supported-platform checklist]
+7. **Main is always releasable,** with dark-build switches (`config/dark-build-switches.cjs`) for unfinished work, and a broken CI fixed before anything else. [other: releasable main]
 
 ## Fit here
 
@@ -33,7 +33,7 @@ Read in the repository unless marked otherwise.
 |---|---|---|
 | Test criteria: fails on revert, hardcoded expectations, one layer | Good. Its default of adding no tests conflicts with LID's tests-first rule, so borrow the criteria, not the default | AD-141 |
 | Ratchets | Good for copier-python consumers adopting the strict profile | The copier-python outbox draft on a stored named-exception baseline |
-| A short `AGENTS.md` with references read on demand | Likely good: this repo's `AGENTS.md` keeps growing | Not yet taken up |
-| One cached, change-scoped gate for agents | Worth weighing against `mise run check`, which runs everything | Not yet taken up |
-| An agent-written risk summary in each pull request | Cheap; fits copier-python's template | Not yet taken up |
-| AI review on every pull request | Overlaps this repo's review waves, which run before commit | Not yet taken up |
+| A short `AGENTS.md` with references read on demand | Likely good: this repo's `AGENTS.md` keeps growing | AD-478 |
+| One cached, change-scoped gate for agents | Worth weighing against `mise run check`, which runs everything | AD-480 |
+| An agent-written risk summary in each pull request | Cheap; fits copier-python's template | The copier-python outbox draft on a pull request template |
+| AI review on every pull request | Overlaps this repo's review waves, which run before commit | Not taken up |
