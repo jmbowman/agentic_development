@@ -30,7 +30,7 @@ sessions:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Second slice of AD-5: the specified data layer and lint, with each data fix landing in the same change as the rule that requires it, so check passes at the end of the slice. Unblocks AD-13 and AD-329, and the delivery of the copier-python scaffolding draft, since everything that can turn a consumer check red ships here. Scope: the TASK-LAYOUT, TASK-FILE, TASK-MS and TASK-FOCUS specs, TASK-LINT except 043 and 044, all in code with no schema files, TASK-REPO-002 and 004. Data fixes: milestone descriptions (the agent drafts Description; the developer writes each Importance), references to ignored tmp/ files (AD-7, AD-147, AD-219), the AD-31 label and the AD-308 milestone, merging AD-230 into AD-270 and AD-189 into AD-147 and splitting out AD-189 agent drafting. Then, after AD-332, update the copier-python outbox draft that ships the backlog scaffolding.
+Second slice of AD-5: the specified data layer and lint, with each data fix landing in the same change as the rule that requires it, so check passes at the end of the slice. Unblocks AD-13 and AD-329, and the delivery of the copier-python scaffolding draft, since everything that can turn a consumer check red ships here. Scope: the TASK-LAYOUT, TASK-FILE, TASK-MS and TASK-FOCUS specs, TASK-LINT except 043 and 044, all in code with no schema files, TASK-REPO-002 and 004. Data fixes: milestone descriptions (the agent drafts Description; the developer writes each Importance), references to ignored tmp/ files (AD-7, AD-219), the AD-31 label and the AD-308 milestone, merging AD-230 into AD-270. Then, after AD-332, update the copier-python outbox draft that ships the backlog scaffolding.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

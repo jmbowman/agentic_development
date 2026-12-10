@@ -4,7 +4,7 @@ Proposed enhancements and bugs for the tools this repo uses or plans to adopt, k
 
 - [Claude Code](claude-code.md): a SubagentStop block replaces the report, or is ignored after a hand-back; no agent ID in a foreground result outside auto mode; no agent type in a background launch result; a hook's "ask" prompt hides its reason; a resumed subagent told to resend its "full report".
 - [LID](lid.md): suggestions for decision docs and their tooling; setup docs that overstate what the plugins enforce.
-- [lid-tooling (`lidc`)](lid-tooling.md): coverage that passes vacuously under a `test` directory; citations in script files and in tests defined as data (eval cases) ignored; text in string literals counted as citations; six proposed checks.
+- [lid-tooling (`lidc`)](lid-tooling.md): bugs filed upstream among #68 to #79, all fixed in v0.4.0 (coverage that passes vacuously under a `test` directory; citations in script files and in tests defined as data ignored; text in string literals counted as citations); a deleted spec ID offered again as the next free one (a known upstream limit); `lid-mcp` answering from a stale snapshot, with loose filters and failures reported as successes; the spec prefix read from specs files as LID 1.2 placed it, not from the LLD as LID 1.4 does; nine proposed enhancements, among them a project's chosen checks in the editors and Orca, and spec queries from the command line.
 - [mdbook-lint](mdbook-lint.md): decision-record rules that misfire on LID's decision folders.
 - [kontext](kontext.md): the npm package isn't published.
 - [github-repo-meta-fetch](github-repo-meta-fetch.md): no releases; a generated `CLAUDE.md`.

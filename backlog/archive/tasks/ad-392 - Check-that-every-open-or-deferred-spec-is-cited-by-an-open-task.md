@@ -25,7 +25,7 @@ sessions:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The repo rule says an open or deferred spec needs a task that cites its ID, but nothing checks it. Reviewers grep `backlog/tasks` for each ID, and the grep misses IDs that tasks cite as ranges in prose ("PRIOR-SRC-022 to PRIOR-SRC-026").
+The repo rule says an open or deferred spec needs a task that cites its ID, but nothing checks it. Reviewers grep `backlog/tasks` for each ID, and the grep misses IDs that tasks cite as ranges in prose ("PRIOR-SRC-022 to PRIOR-SRC-026"). AD-13 asks for the same check; AD-472 would remove the need for range parsing by having tasks list spec IDs in full.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
