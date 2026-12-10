@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-10T03:50:06Z'
 labels:
   - prior-art
 milestone: m-4
@@ -15,6 +16,7 @@ references:
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#14.
     Learning capture
   - skills/session-wrap-up/references/routing.md
+  - docs/wiki/success-stories/README.md
 priority: medium
 type: feature
 performer: agent

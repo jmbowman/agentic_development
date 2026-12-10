@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:44:52Z'
-updated_date: '2026-12-09T01:03:01Z'
+updated_date: '2026-12-10T12:58:15Z'
 labels:
   - loose-end
 milestone: m-7
@@ -46,6 +46,15 @@ created: 2026-12-09T01:03:01Z
 ---
 
 AD-253 wave 1 rejected two known-false figures on a public wiki page ("three" links where there are two, "7 ms" where the arithmetic gives 8), both cheap to fix, in a wave whose accepted findings made another wave certain. They stayed wrong until the developer had them fixed directly after the loop.
+
+---
+
+author: f80bed8e-2f54-48ef-93c5-4a29ac4d5c23
+created: 2026-12-10T12:58:15Z
+
+---
+
+AD-350 wave 1 (2026-12-09) again rejected cheap fixes on public wiki pages (a line anchor three lines off, an overstatement repeated in three places) in a wave whose accepted findings made another wave certain; the triage agent noted the rule gives no path for them.
 
 ---
 <!-- COMMENTS:END -->
