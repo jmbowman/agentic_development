@@ -4,6 +4,7 @@ title: 'Rule on traceability upgrades: upstream to lidc or a local checker'
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-09T01:03:38Z'
 labels:
   - open-question
 milestone: m-6
@@ -29,3 +30,9 @@ Synthesis Decision 5: file the three lidc bugs and the small proposals first (re
 
 **Why the developer:** choosing upstream versus local fork is the developer's call
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Upstream responded (checked 2026-12-08): after docs/tool-feedback/lid-tooling.md was shared with the maintainer, they filed its bugs among lid-tooling issues #68 to #79 on 2026-12-07, most with a plan, and the repo took 62 commits on 2026-12-07 and 08. The responsiveness test this ruling waits on has its answer; the enhancements are still unfiled (AD-147, AD-148).
+<!-- SECTION:NOTES:END -->

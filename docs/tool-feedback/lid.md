@@ -60,7 +60,7 @@ None of the items below has been raised upstream.
 - **What:** agents rarely read stored context on their own initiative.
 - **Evidence:** one preprint reports zero voluntary memory reads in 114 turns, against reliable delivery by the harness ("Delivery, Not Storage", weak experiment). Two 2026 preprints report better results when past decisions are supplied at coding or review time (abstracts only).
 - **Suggested fix:**
-  - Start with a SessionStart hook that lists both decision folders with each doc's title, building on #39's generated instruction-file block. Titles name the topic, not the outcome, so agents still open the doc.
+  - Start with a SessionStart hook that lists both decision folders with each doc's title, building on #39's generated instruction-file block. Titles name the topic, not the outcome, so agents still open the doc. `lidc decisions` (lid-tooling, present in 0.3.0) already prints that list, so the hook only needs to call it where lidc is installed.
   - Later, an optional `scope:` glob list beside `node:` would let a hook print the decisions governing a file before an edit. That adds a second frontmatter field.
 
 ### 5. Reopening conditions for rejected or deferred options
