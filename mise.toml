@@ -14,7 +14,7 @@ prek = "0.6.0"
 # Held below 0.37, which installs LID as a native plugin: see the repo-setup LLD, Installing skills.
 apm = "0.36.1"
 # Renovate runs as a CLI in the preset tests; keep node within the pinned release's engines.node range.
-node = "26.14.0"
+node = "26.15.0"
 # mise's npm installer (aube) refuses a dependency whose provenance is weaker than an earlier
 # release's. @yarnpkg/libzip 3.2.2 was published by a Yarn maintainer without provenance, from
 # the yarnpkg/berry release commit 2eb9830716 (checked 2026-10-12).
