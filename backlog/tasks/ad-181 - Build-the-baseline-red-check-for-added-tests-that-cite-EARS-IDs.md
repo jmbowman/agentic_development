@@ -4,11 +4,13 @@ title: Build the baseline-red check for added tests that cite EARS IDs
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-10T13:12:41Z'
 labels:
   - prior-art
 milestone: m-6
 dependencies:
   - AD-141
+  - AD-483
 references:
   - >-
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#6. Tests

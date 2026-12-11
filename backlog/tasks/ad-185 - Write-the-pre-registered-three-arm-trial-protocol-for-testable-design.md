@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-10T13:13:59Z'
 labels:
   - prior-art
 milestone: m-6
@@ -36,3 +37,9 @@ The test-first decision (docs/decisions/test-first.md) adopts a testable design,
 
 **Why an agent:** procedure and rule writing through LID; the developer reviews at the checkpoints
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From AD-372's ruling (docs/decisions/process-component.md, Questions 1 and 5): the testable-design procedure stays this repo's rule while on trial, so write its change to the delivery checkpoint as a rule in this repo's AGENTS.md now. Once the checkpoint rule is in the shipped `delivery-loop` core (AD-486), the trial overrides it the Question 5 way: this repo excludes that rule file in its own claudeMdExcludes and states the trial form in full in its own instructions, rather than editing the shipped rule. The procedure moves into the skill only if its trial keeps it, by its own decision.
+<!-- SECTION:NOTES:END -->

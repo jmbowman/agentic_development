@@ -4,13 +4,14 @@ title: Write review lenses as files with closed defect lists
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-03T13:45:09Z'
+updated_date: '2026-12-10T13:24:07Z'
 labels:
   - prior-art
 milestone: m-6
 dependencies:
   - AD-140
   - AD-372
+  - AD-483
 references:
   - >-
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#9. Review
@@ -36,6 +37,12 @@ Slice 6 part 1: lenses as files in the skills package, each a method with a clos
 
 **Why an agent:** prompt and doc authoring
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+The LLD probes stay this repo's rule until AD-489 rules on their trial (docs/decisions/process-component.md, Question 1); a kept probe then moves into the `delivery-loop` skill. So the lens files here may borrow from tools/lld-probes/, but don't move, package or ship those prompts; the 2026-12-03 comment is superseded on that point.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 

@@ -1,0 +1,52 @@
+---
+title: Load the delivery-loop core in rendered repos and offer the checkpoint cadence
+status: To Do
+assignee: []
+created_date: '2026-12-10'
+labels:
+- loose-end
+references:
+- https://github.com/jmbowman/agentic_development/blob/main/docs/decisions/process-component.md
+- https://github.com/jmbowman/agentic_development/blob/main/docs/decisions/checkpoint-cadence.md
+- https://github.com/jmbowman/agentic_development/blob/main/docs/high-level-design.md
+priority: high
+type: feature
+performer: agent
+agent_tier: strong
+effort: M
+priority_set_by: agent
+external_blockers:
+- github.com/jmbowman/agentic_development#AD-486
+- github.com/jmbowman/agentic_development#AD-484
+- github.com/jmbowman/agentic_development#AD-485
+sessions:
+- agent: claude-code
+  id: 55762320-b9ff-4b7d-9688-1e4c795eda1a
+  role: created
+  date: '2026-12-10'
+target: github.com/jmbowman/copier-python
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+agentic_development ships its development process (checkpoint cadences, review loops, commit drafting, the backlog rule) as one skill in its skills package, `delivery-loop`. The skill holds an always-loaded core: a folder of rule files, one rule per file, inside the skill's own directory, which `apm install --frozen` already deploys with the skill into `.config/copier-python/.claude/skills/delivery-loop/`. Rendered repos load it through one template-owned directory link under `.claude/rules/`. The reasoning is in agentic_development's docs/decisions/process-component.md (Questions 2, 3 and 5). The template's part:
+- **The link.** Render `.claude/rules/delivery-loop` → `../../.config/copier-python/.claude/skills/delivery-loop/<core folder>` beside the skill links (the folder name is whatever the `delivery-loop` first slice ships). Have the `skill-links` check also report a dangling link under `.claude/rules/`.
+- **Keep the target readable.** The `skills` task, which `check` (through `skill-links`) and the cloud SessionStart hook both run, today deletes `.claude` under the config folder before installing. Make it skip a tree that already matches the lock, or install aside and swap, so the core's target never disappears while a session may read it.
+- **Cloud print.** Have the cloud SessionStart hook print the whole core as `additionalContext` (within its 10,000-character limit) when the core's link target didn't exist as the hook started, on the session sources agentic_development's AD-485 sets. The hook doesn't parse `claudeMdExcludes`: an excluded rule can reach a cloud session's first context beside the repo's own form until the next re-read from disk, a stated cloud gap.
+- **Overrides.** A repo keeps its own form of one shared rule by listing that rule's file in `claudeMdExcludes` in its own `.claude/settings.json`. Have the `skill-links` check fail on a `claudeMdExcludes` entry that names a path under `.claude/rules/`, or under the core's link target, and matches no file, so a release that renames a rule file stops in CI in exactly the consumers that override it.
+- **Task tracker links.** Link the task tracker skill in `.claude/skills/` and `.agents/skills/` (no draft does yet); the core's backlog rule and its step triggers name it.
+- **Ignores.** Ignore the paths the shipped rules write to: `commit-message.md`, and the scratch folder for review waves and decision logs (whatever the first slice names).
+- **`checkpoint_cadence`.** Add a copier question with four answers: stop at every LID phase (the default), three checkpoints, and two experiments for greenfield repos, delivery only and none. Its help text states each answer's mechanism; the risk LID warns about (phase outputs the developer would have inspected go ahead on review loops and logged defaults, and skipped stops are where LID says its workflow most often degrades into a rush); which answers are experiments; and, for any answer but every phase, the two kinds of judgment LID lets go only when told about that kind: a spec fork is settled by the recommended reading and logged (after the intent checkpoint, or where there is none, the spec is updated and the affected tests named), and a hard-to-undo action, or a question with no defensible default that the work can't go on without, still stops the session. For any answer but every phase, render a small template-owned rule file under `.claude/rules/`, in the form agentic_development's `delivery-loop` leaf defines for the cadence record (github.com/jmbowman/agentic_development#AD-486), that records the chosen cadence and its authorization, spec forks included, and says that it governs over LID's stop at every phase. With every phase the file isn't rendered, and `copier update` deletes it when the answer goes back to every phase.
+- **Onboarding.** Add to the onboarding steps a pointer line in the repo's `AGENTS.md` (and in `CLAUDE.md` where LID's block sits there) naming `.claude/rules/` as where shipped rule sets load, so other agents can find them.
+
+Every piece works where a repo's own hooks are forbidden, except the cloud print, which such an environment doesn't need. Done when a rendered repo loads the core locally after `setup`, the checks above run in `check`, and the question renders its rule file.
+
+**Why it matters:** rendered repos get the skills but none of the process around them.
+
+**Why an agent:** template changes specified by a ruled decision.
+
+**Blockers:** agentic_development's `delivery-loop` first slice (AD-486), the skills package release that carries it, and both halves of the rule-link test (AD-484 local, AD-485 cloud). A local result that warns, fails or prompts on a dangling rule link sends the route back to agentic_development's developer.
+
+**Filed by:** an agent session in agentic_development, 2026-12-10. The receiving repo sets its id and priority.
+<!-- SECTION:DESCRIPTION:END -->

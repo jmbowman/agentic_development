@@ -4,9 +4,11 @@ title: Revisit the checkpoint cadence once the review log can judge it
 status: To Do
 assignee: []
 created_date: '2026-12-03T03:10:48Z'
+updated_date: '2026-12-10T13:13:59Z'
 labels: []
 milestone: m-6
-dependencies: []
+dependencies:
+  - AD-487
 references:
   - docs/decisions/checkpoint-cadence.md
   - docs/review-log/README.md
@@ -35,3 +37,9 @@ When reading the rows: a slice whose session ran with a stop at every phase, at 
 
 **Why the developer:** it governs how the developer reviews
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From AD-372's ruling (docs/decisions/process-component.md, Question 2): judge the cadence from the multi-turn cadence scenarios (AD-487), which check that a session stops where its cadence says and nowhere else, as well as from the review log's Checkpoint rows, which now name the cadence each slice ran under. Once this task keeps the three-checkpoint cadence, copier-python's checkpoint_cadence question can take it as its default (outbox draft copier-python/carry-the-three-checkpoint-session-cadence-to-rendered-repos).
+<!-- SECTION:NOTES:END -->

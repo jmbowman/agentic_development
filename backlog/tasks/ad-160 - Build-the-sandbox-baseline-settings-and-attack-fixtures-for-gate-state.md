@@ -4,12 +4,14 @@ title: Build the sandbox baseline settings and attack fixtures for gate state
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-10T13:12:40Z'
 labels:
   - prior-art
 milestone: m-6
 dependencies:
   - AD-143
   - AD-161
+  - AD-483
 references:
   - >-
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#13.

@@ -6,10 +6,12 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-09T00:49:20Z'
+updated_date: '2026-12-10T13:12:45Z'
 labels: []
 milestone: m-4
 dependencies:
   - AD-372
+  - AD-486
 priority: medium
 type: feature
 ordinal: 99000

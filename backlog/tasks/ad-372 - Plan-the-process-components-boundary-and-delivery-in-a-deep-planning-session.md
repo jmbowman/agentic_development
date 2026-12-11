@@ -1,10 +1,10 @@
 ---
 id: AD-372
 title: Plan the process component's boundary and delivery in a deep-planning session
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-27T21:43:20Z'
-updated_date: '2026-12-06T13:29:27Z'
+updated_date: '2026-12-10T13:15:13Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -14,6 +14,7 @@ references:
   - docs/decisions/review-wave-stopping.md
   - docs/decisions/checkpoint-cadence.md
   - docs/prior-art/2026-12-06-shared-guidance-delivery.md
+  - docs/decisions/process-component.md
 priority: high
 type: decision
 ordinal: 59000
@@ -25,6 +26,10 @@ sessions:
     id: 291b3b59-617c-4179-adfc-3ebe1bfe3b37
     role: created
     date: '2026-11-27'
+  - agent: claude-code
+    id: 55762320-b9ff-4b7d-9688-1e4c795eda1a
+    role: finished
+    date: '2026-12-10'
 ---
 
 ## Description
@@ -101,3 +106,9 @@ The 2026-11-29 lesson above, that the harness blocks subagents from writing repo
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The developer ruled on all five questions (docs/decisions/process-component.md, status accepted): a delivery-process sub-HLD with a leaf per mechanism; one delivery-loop skill with an always-loaded core of rule files; the core installed with the skill and loaded through a directory link under .claude/rules/, with the cloud SessionStart hook printing it as a best effort; tenet 9 clarified rather than given an exception; overrides by claudeMdExcludes in the repo's own settings. The HLD records the ruling (Process guardrails, the Process row, the key design decision on process guidance, tenet 9, Versioning, the zero-hand-edits exceptions), as do the checkpoint and review-wave decisions and the review log README. The obligated tasks were created (AD-483 to AD-490) or re-scoped, and the copier-python draft load-the-delivery-loop-core-and-offer-the-checkpoint-cadence was written. The brief-writing lessons in this task's comments move into the skill with AD-486. Reviewed in a review loop; see docs/review-log/.
+<!-- SECTION:FINAL_SUMMARY:END -->
