@@ -4,7 +4,7 @@ title: Mark which dependents become ready in `tasks why`
 status: To Do
 assignee: []
 created_date: '2026-11-30T12:56:30Z'
-updated_date: '2026-12-09T01:02:59Z'
+updated_date: '2026-12-11T03:40:53Z'
 labels:
   - loose-end
 milestone: m-1
@@ -73,6 +73,15 @@ created: 2026-12-09T01:02:59Z
 ---
 
 In AD-253's review loop (2026-12-06 to 2026-12-08), three more review subagents had to work out by hand which of `why`'s dependents would actually become ready, since it lists indirect dependents and those behind outbox drafts alongside direct ones.
+
+---
+
+author: 55762320-b9ff-4b7d-9688-1e4c795eda1a
+created: 2026-12-11T03:40:53Z
+
+---
+
+`why <ID>` also doesn't say whether the task itself is ready. Three reviewers in AD-372's slice 2 review loop (2026-12-10) worked that out by reading `dependencies` by hand or by checking for a missing "waits on" line. A condition stated only in a task's body, with no edge behind it (AD-488's "once greenfield repos have run…"), shows up nowhere in its output. Print an explicit ready or not-ready line for the task itself.
 
 ---
 <!-- COMMENTS:END -->
