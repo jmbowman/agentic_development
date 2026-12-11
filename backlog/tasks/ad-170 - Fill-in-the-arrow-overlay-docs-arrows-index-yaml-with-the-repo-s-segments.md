@@ -25,7 +25,7 @@ priority_set_by: agent
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-docs/arrows/index.yaml still has `arrows: {}`, so lidc's overlay-dependent checks have nothing to report and an impact query would have no segments. Add the repo's arrow segments (one per leaf LLD under docs/intent/) in lidc's schema. Done when `lidc check` accepts the overlay and the segments match the docs/intent folders.
+docs/arrows/index.yaml still has `arrows: {}`, so lidc's overlay-dependent checks have nothing to report and an impact query would have no segments. Add the repo's arrow segments (one per leaf LLD under docs/intent/) in lidc's schema. Done when `lidc check` accepts the overlay and the segments match the docs/intent folders. docs/intent/delivery-process/ is a sub-HLD node (prefix DLV, owning no specs), not a segment: the overlay records it as the parent of the leaves written beneath it.
 
 **Why it matters:** Enables overlay checks and the future impact query.
 

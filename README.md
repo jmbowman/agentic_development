@@ -84,8 +84,8 @@ prior-art search, and session wrap-up, whose capture of items in an issue and me
 The template delivers skills to a repo, installed from a lock file (copier-python v0.3.0 and
 later). Session wrap-up and the other changes made here since v0.3.1 aren't in a release yet, so
 they don't reach template repos. A third skill, the task tracker, is in progress: its rules and
-tool are usable in this repo, whose backlog it tracks. Process guardrails (review loops, checkpoints, commit gates) are decided in
-outline only ([decision](docs/decisions/process-component.md)): they are to ship as one skill,
+tool are usable in this repo, whose backlog it tracks. Process guardrails (review loops, checkpoints, commit gates) are designed in
+outline only ([decision](docs/decisions/process-component.md), [design](docs/intent/delivery-process/delivery-process-design.md)): they are to ship as one skill,
 `delivery-loop`, with rule files every session loads, and until then they are this repo's
 working rules in `AGENTS.md`, which reach no other repo.
 
