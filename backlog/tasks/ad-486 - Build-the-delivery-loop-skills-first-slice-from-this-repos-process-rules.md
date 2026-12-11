@@ -4,7 +4,7 @@ title: Build the delivery-loop skill's first slice from this repo's process rule
 status: To Do
 assignee: []
 created_date: '2026-12-10T13:11:39Z'
-updated_date: '2026-12-11T12:19:27Z'
+updated_date: '2026-12-11T20:58:14Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -100,6 +100,27 @@ Five more brief-writing lessons, from AD-483's review loop (2026-12-10), for the
 - Tell triage that a gap which arises only under a detail the design leaves to a leaf can be deferred onto that leaf's task rather than fixed in the design: that hint decided two wave-5 rulings.
 - Before drafting a design from decisions, check that the decisions agree on every mode the design covers, and take a disagreement to the developer at intake: the two decisions describe the every-phase cadence differently, and it produced forks in four waves.
 - For a short doc, reviewers found the previous wave's fixes note plus a whole-doc read enough to find the batch, and skipped the snapshot diff. A brief that asks reviewers to check LID's walk points to the installed skill's SKILL.md, since the repo has no docs/lid/workflow.md.
+
+---
+
+author: claude-code 90290d8e-7ecc-48d8-aec1-e8c2cd276ba1
+created: 2026-12-11T14:01:58Z
+
+---
+
+AD-485 confirmed AD-492's local results in a single-repository cloud container on Claude Code 2.1.345: the core loads from disk once the SessionStart hook installs its target (first prompt, /clear, compaction), so the hook's print is a second copy, and one atomic exchange keeps the target readable during a reinstall. The project-thread question is recorded as not testable. docs/decisions/process-component.md, Open question 2 and Evidence. A resumed session wasn't tested. The leaf records these with the version and sets the print's session sources from them.
+
+---
+
+author: claude-code 90290d8e-7ecc-48d8-aec1-e8c2cd276ba1
+created: 2026-12-11T20:58:14Z
+
+---
+
+Three more brief-writing lessons, from the AD-492 and AD-485 review loops (2026-12-11), for the step references:
+- Have triage that writes replacement text grep for every restatement of the requirement it changes, and check each fact in its text against the evidence. In AD-492, wave 2's fix text brought back an overstatement wave 1 had removed and missed one restatement, which cost two more waves.
+- In a reviewer brief, quote the text each earlier accepted finding fixed, not only its ID, so a later fix that brings it back in new words is caught.
+- When two uncommitted slices are stacked in one worktree, snapshot the lower slice's reviewed state as a baseline, and have the upper slice's reviewers diff against it to find their batch.
 
 ---
 <!-- COMMENTS:END -->
