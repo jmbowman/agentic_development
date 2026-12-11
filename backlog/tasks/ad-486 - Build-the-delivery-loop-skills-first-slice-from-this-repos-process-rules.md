@@ -4,7 +4,7 @@ title: Build the delivery-loop skill's first slice from this repo's process rule
 status: To Do
 assignee: []
 created_date: '2026-12-10T13:11:39Z'
-updated_date: '2026-12-11T04:24:14Z'
+updated_date: '2026-12-11T12:19:27Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -36,7 +36,7 @@ docs/decisions/process-component.md (Question 2 and What it obligates) ships the
 - ship the delivery checkpoint's wording as it stands before AD-185's trial; if that trial is running, this repo keeps its trial form by excluding the shipped rule file in `claudeMdExcludes` and stating the trial form in full;
 - write the shipped text to stand in a rendered repo: anything it cites from this repo (the review log's row format, for one) moves into the skill, and a rule or trigger that names something a rendered repo may lack (the backlog, the task tracker, the review log) applies where the repo has it;
 - add single-prompt evals for the core's step triggers, each seeding a repo at one step and checking that the agent reads the reference the trigger names;
-- state the four checkpoint cadences in the core (Question 2, and docs/decisions/checkpoint-cadence.md, Other repos): every phase as the default, three checkpoints, and the experiments delivery only and none with their escalation rules; the two stops that hold under every cadence; how the commit rung applies; and that a cadence other than every phase applies only where an instruction file the repo loads records its developer's choice and says it governs over LID's stop at every phase. The experiments and that condition are new shipped text, not in this repo's `AGENTS.md` today. The leaf also defines the form of the cadence record that a rendered repo's `checkpoint_cadence` rule file carries, which the copier-python draft renders.
+- state the four checkpoint cadences in the core (Question 2, and docs/decisions/checkpoint-cadence.md, Other repos): every phase as the default, three checkpoints, and the experiments delivery only and none with their escalation rules; the two stops that hold under every cadence; how the commit rung applies; and that a cadence other than every phase applies only where an instruction file the repo loads records its developer's choice and says it governs over LID's stop at every phase. The experiments and that condition are new shipped text, not in this repo's `AGENTS.md` today. Under every phase, the leaf also sets which phase stops a review loop inspects in the developer's place: process-component.md says only "LID's own stops", while checkpoint-cadence.md describes a loop standing in at the tests stop and the completion sign-off (the delivery-process sub-HLD leaves this to the leaf). Whichever split it sets, where no developer-inspected checkpoint follows a review loop, the leaf also sets where that loop's escalation goes (the decisions require a person; widen the sub-HLD's *Escalation stop*, now defined for delivery only and none, so the *stop* record has a kind for it), where *Default*'s "the phase's checkpoint" points for a question raised in a loop-inspected phase, and where *Hand-back* falls when no final stop follows the last loop, amending those three entries in the sub-HLD. It also settles, with AD-164, whether a wave's stored triage ruling counts the reading the developer chose for a reviewer-raised fork put to them mid-loop (triage complete only after those rulings), or stands as triage wrote it, with a non-recommended reading treated as a change asked for at a stop that restarts the count, and amends the sub-HLD's restart list or triage-completion rule to match. Under every phase, the *developer ruling* record should also keep the reading or answer the session recommended, for a fork it found itself and for a question asked at a phase checkpoint, so the cadences can be judged by how often the developer departs from it; add that field to the sub-HLD's ledger contract in the same slice. The leaf also defines the form of the cadence record that a rendered repo's `checkpoint_cadence` rule file carries, which the copier-python draft renders.
 Apart from adding the cadences this repo doesn't run, it changes no rule's meaning for this repo; a rule whose meaning should change goes through its own decision. The LLD probes and the testable-design procedure stay this repo's rules while on trial.
 
 **Why it matters:** rendered repos get none of the process today, and this repo's rules can't ship while they live only in its `AGENTS.md`.
@@ -86,6 +86,20 @@ created: 2026-12-11T04:24:14Z
 Two more brief-writing lessons, from AD-484's review loop (2026-12-10), for the step references:
 - Tell reviewers who compare wave snapshots that `git diff --no-index` exits 1 when the files differ, so a comparison that printed its diffs isn't a failed command.
 - Have a triage brief quote the bar in docs/decisions/review-wave-stopping.md (accept no "wording tweaks or trivial smells that aren't worth a wave") along with the definition of accepted, which on its own only says a finding is accepted when triage sorts it fix now.
+
+---
+
+author: 7020dbaf-2b35-4fc4-b9af-b39540d584db
+created: 2026-12-11T12:19:27Z
+
+---
+
+Five more brief-writing lessons, from AD-483's review loop (2026-12-10), for the step references with those above:
+- A brief for a change that defines a contract between components names the tasks that read the contract, and the rules outside the change that already settle cases (the review log README's column rules, AGENTS.md's Checkpoints and Review waves rules), so the reviewer checks them before reporting a gap: two contract findings came from the README's Found and Phase rules, and one claimed harm fell apart against AGENTS.md.
+- After a fix widens or renames a defined term, the next wave's brief asks reviewers to check every passage, in the doc and in the decisions it cites, that used the narrower term: widening "checkpoint" to "stop" in wave 1 caused two wave-2 findings.
+- Tell triage that a gap which arises only under a detail the design leaves to a leaf can be deferred onto that leaf's task rather than fixed in the design: that hint decided two wave-5 rulings.
+- Before drafting a design from decisions, check that the decisions agree on every mode the design covers, and take a disagreement to the developer at intake: the two decisions describe the every-phase cadence differently, and it produced forks in four waves.
+- For a short doc, reviewers found the previous wave's fixes note plus a whole-doc read enough to find the batch, and skipped the snapshot diff. A brief that asks reviewers to check LID's walk points to the installed skill's SKILL.md, since the repo has no docs/lid/workflow.md.
 
 ---
 <!-- COMMENTS:END -->
