@@ -4,16 +4,17 @@ title: Build the delivery-loop skill's first slice from this repo's process rule
 status: To Do
 assignee: []
 created_date: '2026-12-10T13:11:39Z'
+updated_date: '2026-12-11T03:40:53Z'
 labels: []
 milestone: m-6
 dependencies:
   - AD-483
   - AD-484
+references:
+  - docs/decisions/process-component.md
 priority: high
 type: feature
 ordinal: 107000
-references:
-  - docs/decisions/process-component.md
 performer: agent
 agent_tier: strong
 effort: L
@@ -51,3 +52,20 @@ Apart from adding the cadences this repo doesn't run, it changes no rule's meani
 - [ ] #4 The stop-summary rule from AD-180 is in the shipped text
 - [ ] #5 The core states all four cadences with their escalation rules and the condition that a cadence other than every phase applies only where the repo records its developer's choice, and the leaf defines the form of that record
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 55762320-b9ff-4b7d-9688-1e4c795eda1a
+created: 2026-12-11T03:40:53Z
+
+---
+
+Four more brief-writing lessons, from AD-372's slice 2 review loop (2026-12-10), for the step references with the ones held on AD-372:
+- For a change that records a ruling which replaces or renames components, grep for every superseded name (here "review-wave orchestration", "spec-review loop", "lens files (AD-175)"), not only the grep the decision names, and for tasks filed after the decision that cite its task ID. The decision's own grep missed docs/process-lessons.md, the LLD probes' open question and AD-478.
+- Tell triage to check that a suggested fix solves the reported problem, not only that the claim holds: one reviewer's fix (an outbox blocker on AD-488) would have cleared long before the condition it guarded.
+- When a reviewer lists items it considered and didn't report, carry them into the next wave's brief with the ruling or decision-log row that covers them, so they aren't weighed again.
+- For a large doc with one-line paragraphs (the HLD), tell the reviewer to pipe the word-diff through the change-extraction grep from the start and then read the doc whole for context; and to exclude __pycache__ from recursive greps over skills/, where .pyc files match as noise.
+
+---
+<!-- COMMENTS:END -->
