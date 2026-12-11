@@ -506,7 +506,7 @@ The tool's tests build small backlogs in a temporary directory and call the tool
 ### Deferred
 
 1. The portfolio view: several repos' backlogs read together, with a combined ranking and blockers between siblings (AD-16). *Other repos* settles how the tool finds and reads another repo's backlog; the view itself, and how its ranking treats tasks from several repos, are AD-16's.
-2. The SessionStart hook that shows the brief (AD-10), which waits on how hooks reach consumers (the process hooks design), and with it the brief's line budget beside other session-start hooks and how it frames text echoed from task files as data (AD-215, AD-227).
+2. The SessionStart hook that shows the brief (AD-10), which waits on how hooks reach consumers (the process component's gates-and-hooks leaf), and with it the brief's line budget beside other session-start hooks and how it frames text echoed from task files as data (AD-215, AD-227).
 3. The path rule protecting `focus.yml` (AD-11).
 4. Claiming a task when agents pick their own work in parallel, and showing which session is working on what (AD-19). The direction: a claim held under a lock in the git common directory, which every worktree sees, rather than in a task file; and the live view computed, not stored, by joining tasks' session records with the running sessions and their state that `claude agents --json` reports ([parallel-session note](../../prior-art/2026-11-18-parallel-session-and-worktree-management.md)).
 5. A pull mirror of GitHub issues into local files (AD-18): it would show new issues and comments, and let agents inspect other repos' issue data offline. If built, it may answer the GitHub lookup for the repos it mirrors.

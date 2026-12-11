@@ -4,7 +4,7 @@ title: Build the review ledger and generate docs/review-log.md from it
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-11-27T21:44:06Z'
+updated_date: '2026-12-10T13:12:41Z'
 labels:
   - prior-art
 milestone: m-6
@@ -12,6 +12,7 @@ dependencies:
   - AD-140
   - AD-199
   - AD-372
+  - AD-483
 references:
   - >-
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#9. Review

@@ -26,7 +26,7 @@ priority_set_by: agent
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Use Claude Code's native `.claude/rules/*.md` with `paths:` to load compact authoring rules for the files an agent touches. Write each rule as a 'don't', traced to a real failure (a large study found every helpful rule was a negative constraint). Done when rule files exist in the repo and template with a test or eval showing they load.
+Use Claude Code's native `.claude/rules/*.md` with `paths:` to load compact authoring rules for the files an agent touches. Write each rule as a 'don't', traced to a real failure (a large study found every helpful rule was a negative constraint). Done when rule files exist in this repo with a test or eval showing they load. Shipping them to rendered repos is AD-490.
 
 **Why it matters:** Keeps authoring rules small and loaded only where relevant.
 
@@ -36,5 +36,5 @@ Use Claude Code's native `.claude/rules/*.md` with `paths:` to load compact auth
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-The template-delivery part of this task waits on the ruling in AD-372: docs/prior-art/2026-12-06-shared-guidance-delivery.md (Verdict) leaves open how shared rules reach consumer repos (a template-owned .claude/rules/ file, or text in AGENTS.md). The in-repo rule files need not wait.
+AD-372's ruling (docs/decisions/process-component.md, Question 4) amended HLD tenet 9: committed instructions live in the project's AGENTS.md and in rule files that load by default, such as those a template ships at a pinned version, that AGENTS.md points to. A template-shipped rule set chooses its own packaging; the `delivery-loop` skill's route (rule files inside the owning skill, reached through a directory link under .claude/rules/) is one option. The template delivery is split out as AD-490, which waits on the `delivery-loop` first slice (AD-486); the in-repo rule files don't wait.
 <!-- SECTION:NOTES:END -->

@@ -4,11 +4,13 @@ title: Add a test right-sizing step to the slice process
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-10T13:12:44Z'
 labels:
   - issue
 milestone: m-7
 dependencies:
   - AD-236
+  - AD-486
 references:
   - https://github.com/jmbowman/agentic_development/issues/90
   - docs/prior-art/2026-10-27-review-and-comprehension-burden.md

@@ -62,6 +62,8 @@ The loop escalates to the developer instead of starting a sixth wave, with that 
 
 Tenet 10 (compute what can be derived; store only facts and rulings) cuts both ways here: the stop is a triage *ruling*, which is stored rather than computed, while the wave-limit escalation is derivable from the recorded wave numbers and can be computed once the review ledger exists.
 
+An escalation goes to the developer at the checkpoint that follows the loop. The two experimental cadences ([the checkpoint decision](checkpoint-cadence.md#other-repos)) differ. Under "delivery only", the escalation of a loop that runs before tests and code is a stop of its own, and a later loop's escalation goes to the delivery checkpoint. Under "none", the session rules patch on a loop's first escalation in a slice and logs the ruling, and a second escalation in the same slice stops the session for the developer.
+
 What it forecloses: diff-only re-review as the general rule for review waves, and a fixed cap of three. A narrower check is still fine between waves, such as an implementer's re-check of its own fix before the next wave; it is not a wave, so it neither counts toward the five-wave escalation nor replaces a full-scope wave.
 
 What it obligates:

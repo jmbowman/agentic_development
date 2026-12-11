@@ -1,0 +1,53 @@
+---
+id: AD-486
+title: Build the delivery-loop skill's first slice from this repo's process rules
+status: To Do
+assignee: []
+created_date: '2026-12-10T13:11:39Z'
+labels: []
+milestone: m-6
+dependencies:
+  - AD-483
+  - AD-484
+priority: high
+type: feature
+ordinal: 107000
+references:
+  - docs/decisions/process-component.md
+performer: agent
+agent_tier: strong
+effort: L
+priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 55762320-b9ff-4b7d-9688-1e4c795eda1a
+    role: created
+    date: '2026-12-10'
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+docs/decisions/process-component.md (Question 2 and What it obligates) ships the development process as one skill in the skills package, `delivery-loop`: an always-loaded core (a folder of rule files, one rule per file, holding commits, the checkpoint cadences and logged defaults, the review loop's obligation and the backlog, plus a named trigger for each step that has a procedure), an entry point, step references and, later, scripts. Its first slice designs the `delivery-loop` leaf under the `delivery-process` sub-HLD and moves this repo's process rules into the skill as the decision doc's appendix sorts them, so there is one copy:
+- link this repo's `.claude/rules/delivery-loop` to the core in `skills/delivery-loop/`, and leave `AGENTS.md` with this repo's own rules, the cadence's authorization line and the pointer line a consumer gets at onboarding;
+- add the rule link to the repo-setup LLD's skills layout and its specs (a cascade into that segment);
+- bring in AD-180's stop-summary rule (AD-180 is closed with this task) and the brief-writing lessons held in AD-372's comments;
+- ship the delivery checkpoint's wording as it stands before AD-185's trial; if that trial is running, this repo keeps its trial form by excluding the shipped rule file in `claudeMdExcludes` and stating the trial form in full;
+- write the shipped text to stand in a rendered repo: anything it cites from this repo (the review log's row format, for one) moves into the skill, and a rule or trigger that names something a rendered repo may lack (the backlog, the task tracker, the review log) applies where the repo has it;
+- add single-prompt evals for the core's step triggers, each seeding a repo at one step and checking that the agent reads the reference the trigger names;
+- state the four checkpoint cadences in the core (Question 2, and docs/decisions/checkpoint-cadence.md, Other repos): every phase as the default, three checkpoints, and the experiments delivery only and none with their escalation rules; the two stops that hold under every cadence; how the commit rung applies; and that a cadence other than every phase applies only where an instruction file the repo loads records its developer's choice and says it governs over LID's stop at every phase. The experiments and that condition are new shipped text, not in this repo's `AGENTS.md` today. The leaf also defines the form of the cadence record that a rendered repo's `checkpoint_cadence` rule file carries, which the copier-python draft renders.
+Apart from adding the cadences this repo doesn't run, it changes no rule's meaning for this repo; a rule whose meaning should change goes through its own decision. The LLD probes and the testable-design procedure stay this repo's rules while on trial.
+
+**Why it matters:** rendered repos get none of the process today, and this repo's rules can't ship while they live only in its `AGENTS.md`.
+
+**Why an agent:** mostly a move of existing rules through LID, plus the cadence text the decision specifies; the developer rules at the checkpoints
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 skills/delivery-loop/ holds a core folder of rule files, an entry point and step references, and the skill passes the skills package structure tests
+- [ ] #2 This repo loads the core through .claude/rules/delivery-loop, and AGENTS.md keeps no second copy of a moved rule
+- [ ] #3 Single-prompt evals show the agent reads the reference each core trigger names
+- [ ] #4 The stop-summary rule from AD-180 is in the shipped text
+- [ ] #5 The core states all four cadences with their escalation rules and the condition that a cadence other than every phase applies only where the repo records its developer's choice, and the leaf defines the form of that record
+<!-- AC:END -->

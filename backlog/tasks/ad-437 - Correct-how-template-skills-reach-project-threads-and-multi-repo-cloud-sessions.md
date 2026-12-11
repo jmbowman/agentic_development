@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-06T12:38:09Z'
+updated_date: '2026-12-10T13:13:59Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -36,3 +37,9 @@ The HLD (docs/high-level-design.md, the skills install paragraph and the compone
 
 **Why an agent:** a design correction from cited docs; the developer rules on any choice it raises.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Requirement from AD-372's ruling (docs/decisions/process-component.md, Question 3 and Open question 1): the `delivery-loop` skill's always-loaded core reaches repos through a directory link under .claude/rules/ to the installed skill, so where template skills are absent the link dangles. Whatever route this task gives template skills in project threads and multi-repository sessions must also make the core's rule link resolve there and keep the repo's claudeMdExcludes effective there (for example by leaving out the excluded files), or state that the core stays absent or that overrides don't hold there. If project threads come into use in these repos before this task is done, Question 3 goes back to the developer.
+<!-- SECTION:NOTES:END -->

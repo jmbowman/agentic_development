@@ -4,11 +4,13 @@ title: Build the source-only re-run check judged with the base commit's config
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-10T13:12:42Z'
 labels:
   - prior-art
 milestone: m-6
 dependencies:
   - AD-141
+  - AD-483
 references:
   - >-
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#8.

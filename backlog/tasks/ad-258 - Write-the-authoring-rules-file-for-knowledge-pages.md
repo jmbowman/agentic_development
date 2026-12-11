@@ -37,5 +37,5 @@ Write one rules file that each repo's agent instructions point to, covering the 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Where this rules file lives and how each repo points to it waits on the ruling in AD-372: docs/prior-art/2026-12-06-shared-guidance-delivery.md (Verdict) leaves open how shared guidance reaches consumer repos (a template-owned .claude/rules/ file, or text in AGENTS.md, per HLD tenet 9).
+AD-372's ruling (docs/decisions/process-component.md, Question 4) amended HLD tenet 9: committed instructions live in the project's AGENTS.md and in rule files that load by default, such as those a template ships at a pinned version, that AGENTS.md points to. So this file can be a rule file under .claude/rules/ as well as a file AGENTS.md references. This task's done criterion is this repo's file only, which doesn't wait. A template-shipped rule set chooses its own packaging: if this file is later shipped to rendered repos on the `delivery-loop` skill's route (rule files inside the owning skill, reached through a directory link under .claude/rules/), that delivery is its own task and depends on the `delivery-loop` first slice (AD-486).
 <!-- SECTION:NOTES:END -->

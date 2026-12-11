@@ -198,7 +198,7 @@ No test runs a subagent on a prompt. What a reader does with one is judged from 
 ## Open Questions & Future Decisions
 
 ### Deferred
-1. Whether the prompts move into the skills package as lens files, and what consumers' walks then run. It waits on the design of review lenses as files (AD-175).
+1. Whether each probe ships to consumers. The probes stay this repo's rule while on trial; a ruling from the trial's *Probe* rows in the review log decides whether each ships (AD-489), and a kept probe's prompts and the rule that runs them move into the `delivery-loop` skill ([the process-component decision](../../decisions/process-component.md)). The design of review lenses as files (AD-175) bears only on whether the prompts take the lens-file form there.
 2. Seeded cases for the two prompts in the reviewer eval corpus, so a change to a prompt can be measured before it is used (AD-404).
 
 ## References
