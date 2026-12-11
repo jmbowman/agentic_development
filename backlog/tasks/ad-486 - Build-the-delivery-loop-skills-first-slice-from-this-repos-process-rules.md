@@ -4,7 +4,7 @@ title: Build the delivery-loop skill's first slice from this repo's process rule
 status: To Do
 assignee: []
 created_date: '2026-12-10T13:11:39Z'
-updated_date: '2026-12-11T03:40:53Z'
+updated_date: '2026-12-11T04:24:14Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -66,6 +66,26 @@ Four more brief-writing lessons, from AD-372's slice 2 review loop (2026-12-10),
 - Tell triage to check that a suggested fix solves the reported problem, not only that the claim holds: one reviewer's fix (an outbox blocker on AD-488) would have cleared long before the condition it guarded.
 - When a reviewer lists items it considered and didn't report, carry them into the next wave's brief with the ruling or decision-log row that covers them, so they aren't weighed again.
 - For a large doc with one-line paragraphs (the HLD), tell the reviewer to pipe the word-diff through the change-extraction grep from the start and then read the doc whole for context; and to exclude __pycache__ from recursive greps over skills/, where .pyc files match as noise.
+
+---
+
+author: claude-code 90290d8e-7ecc-48d8-aec1-e8c2cd276ba1
+created: 2026-12-11T04:03:20Z
+
+---
+
+AD-484 found that Claude Code 2.1.345 skips a dangling rule link silently in a local session, and loads a rule through the link with no approval once the target exists, gitignored or not (docs/decisions/process-component.md, Evidence, Claude Code 2.1.345). The delivery-loop leaf design records that result with the version it was seen on, as AD-484 asked.
+
+---
+
+author: claude-code 90290d8e-7ecc-48d8-aec1-e8c2cd276ba1
+created: 2026-12-11T04:24:14Z
+
+---
+
+Two more brief-writing lessons, from AD-484's review loop (2026-12-10), for the step references:
+- Tell reviewers who compare wave snapshots that `git diff --no-index` exits 1 when the files differ, so a comparison that printed its diffs isn't a failed command.
+- Have a triage brief quote the bar in docs/decisions/review-wave-stopping.md (accept no "wording tweaks or trivial smells that aren't worth a wave") along with the definition of accepted, which on its own only says a finding is accepted when triage sorts it fix now.
 
 ---
 <!-- COMMENTS:END -->
