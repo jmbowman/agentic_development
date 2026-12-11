@@ -4,7 +4,7 @@ title: Teach the task-tracker skill assignees, supervisors and delivery by issue
 status: To Do
 assignee: []
 created_date: '2026-11-25T18:49:55Z'
-updated_date: '2026-12-06T00:34:53Z'
+updated_date: '2026-12-11T05:28:49Z'
 labels: []
 milestone: m-1
 dependencies:
@@ -44,6 +44,16 @@ The task-tracker design now covers several developers sharing a repo (AD-336): a
 
 <!-- SECTION:NOTES:BEGIN -->
 TASK-SKILL-004 now also covers the focus file's id_ledger key (AD-327's design); AD-421 adds that key to references/task-format.md. Mark TASK-SKILL-004 [x] only once both are in.
+
+2026-12-08: TASK-SKILL-004 now also covers the four blocker forms and that a scheme other than gh must be declared in blocker_schemes (AD-336); this task writes that part of references/task-format.md, and 004 still waits only on AD-421. (AD-463 adds the back-end protocol to the same file under its own spec, TASK-SKILL-059.) TASK-SKILL-034 now covers delivery to a repo with no backlog on any tracker, checking first that a scheme can name the issue.
+
+From AD-336 review wave 3: TASK-SKILL-017 tells agents to name this repo's files by URL in a draft, but nothing tells them how to name another repo's files in a task's or draft's references, and many entries use a <repo>:<path> shorthand that lint now rejects (AD-5.2 rewrites them). Decide whether to widen TASK-SKILL-017 to other repos' files, by URL.
+
+From AD-336 review wave 4 (D3): when TASK-SKILL-034 files nothing because no scheme names the receiving repo's tracker, the deliverer should also tell the developer and show the blocker_schemes entry to add, as TASK-SKILL-052 does; add that clause when writing 034.
+
+From AD-336 review wave 5 (D3): when writing TASK-SKILL-034, judge 'a scheme its focus file declares for that tracker' as TASK-SKILL-052 does (its url links to the tracker's site, or the developer confirms it), and widen 034 to say so.
+
+From the AD-469 slice's review (wave 3). C1: when TASK-SKILL-034 files nothing because no scheme names the receiving repo's tracker and the deliverer shows the blocker_schemes entry to add (wave 4 D3 note above), that scheme is named as TASK-SKILL-061 says (a third-party project's tracker after its project); once 034 gains that clause, have 061 cite 034 too. C2: the format reference's blocker_schemes paragraph (TASK-SKILL-004's scheme part) should say in one sentence that a third-party project's tracker gets a scheme named after the project, since one machine's command serves a scheme name in every repo on it, so developers declaring schemes by hand follow the same convention.
 <!-- SECTION:NOTES:END -->
 
 ## Comments

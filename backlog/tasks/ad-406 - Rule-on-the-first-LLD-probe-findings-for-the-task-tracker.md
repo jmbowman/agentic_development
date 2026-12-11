@@ -4,7 +4,7 @@ title: Rule on the first LLD probe findings for the task tracker
 status: To Do
 assignee: []
 created_date: '2026-12-03T13:26:46Z'
-updated_date: '2026-12-03T13:39:04Z'
+updated_date: '2026-12-09T00:12:00Z'
 labels: []
 milestone: m-1
 dependencies: []
@@ -52,7 +52,7 @@ The probe may not open `backlog/` or `tests/`, so it didn't check the LLD's clai
 
 **Decisions rows no spec reflects**
 
-1. Row 11, *Blocker state, and tasks on GitHub*: nothing says tasks are not copied to GitHub issues. A push-only sync added beside the lookup would pass every spec (nearest: TASK-GH-001, TASK-GH-002, TASK-GH-009).
+1. Row 11, *Blocker state, and tasks on GitHub*: nothing says tasks are not copied to GitHub issues. A push-only sync added beside the lookup would pass every spec (nearest: TASK-LOOK-001, TASK-GH-002, TASK-LOOK-018).
 2. Row 24, *Backlog.md's `modified_files`*: no spec at all (nearest: TASK-FILE-002, TASK-FILE-004, TASK-SKILL-028).
 3. Row 27, *Per-file key rules*: TASK-SKILL-032 limits imports, not the programs the tool starts, so a schema validator binary that `check` runs would pass.
 
@@ -121,3 +121,9 @@ The probe may not open `backlog/` or `tests/`, so it didn't check the LLD's clai
 - [ ] #3 The three uncovered Decisions rows each have a spec, a corrected row, or a recorded reason they need none
 - [ ] #4 The rulings on each run are in the review log, as the description says
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-08: unhandled paths 2 and 3 are also AD-462's items, and paths 9, 11, 16, 18, 25, 27 to 29 and 43 overlap AD-464's list (a later edge-case probe on the same LLD). Rule each once, in whichever task is taken first, and cite that ruling from the other.
+<!-- SECTION:NOTES:END -->

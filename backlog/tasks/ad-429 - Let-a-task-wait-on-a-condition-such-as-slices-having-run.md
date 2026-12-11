@@ -4,6 +4,7 @@ title: Let a task wait on a condition such as slices having run
 status: To Do
 assignee: []
 created_date: '2026-12-05T12:28:49Z'
+updated_date: '2026-12-09T00:31:56Z'
 labels:
   - loose-end
 milestone: m-1
@@ -36,3 +37,9 @@ Some tasks may start only once something has happened outside the backlog, such 
 <!-- AC:BEGIN -->
 - [ ] #1 A task can name a condition that keeps it out of the ready list until the condition is marked met, and `tasks check` validates the form
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-08: external_blockers now also takes <scheme>:<ref> references to items in other trackers, answered by a back end each machine names or by an agent recording what it read through its own tools (AD-336; task-tracker LLD, Task files and Blocker lookup). Weigh them here too, with their limits: an answer expires after blocker_cache_hours, and answer records only what was read from a tracker.
+<!-- SECTION:NOTES:END -->

@@ -4,6 +4,7 @@ title: Read the open leads from the 2026-12-06 external-tracker-blockers search
 status: To Do
 assignee: []
 created_date: '2026-12-07T03:14:48Z'
+updated_date: '2026-12-11T14:01:28Z'
 labels: []
 milestone: m-1
 dependencies: []
@@ -38,3 +39,22 @@ The search in docs/prior-art/2026-12-06-external-tracker-blockers.md stopped aft
 - [ ] #1 The note's Snowball rounds record a round seeded from the round 5 seeds, and its ledger has the MCP Registry and PulseMCP searched for back ends reachable only through an MCP server
 - [ ] #2 The note says whether a back end was found for release inclusion of packages released outside GitHub releases
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-08: AD-336 designed one of this task's leads: answers an agent reads through its own tools (an MCP server) enter the task tool's cache through the lookups and answer commands (task-tracker LLD, Blocker lookup, answers an agent fetched). What this search finds now feeds that design: a back end found for a tracker is one blocker_backends entry on a machine (a command that reads the request object on standard input and prints the response), and an MCP-only route is checked against the agent-fed path. Release inclusion for packages released outside GitHub (acceptance criterion 2) is also what AD-461 needs.
+<!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: d6d9be4f-0b4a-455e-9680-287233bd92c5
+created: 2026-12-11T14:01:28Z
+
+---
+
+The note's refresh trigger ("when AD-336 designs proposal (2)") is met: AD-336 designed it on 2026-12-08. When this task updates the Verdict, record what was designed (scheme references, per-machine command back ends, the agent route through lookups and answer) and check the open leads against it.
+
+---
+<!-- COMMENTS:END -->
