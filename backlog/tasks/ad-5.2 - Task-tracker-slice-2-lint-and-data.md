@@ -4,7 +4,7 @@ title: 'Task tracker slice 2: lint and data'
 status: To Do
 assignee: []
 created_date: '2026-11-20T13:25:00Z'
-updated_date: '2026-12-05T05:39:05Z'
+updated_date: '2026-12-09T00:45:39Z'
 labels: []
 milestone: m-1
 dependencies:
@@ -30,7 +30,7 @@ sessions:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Second slice of AD-5: the specified data layer and lint, with each data fix landing in the same change as the rule that requires it, so check passes at the end of the slice. Unblocks AD-13 and AD-329, and the delivery of the copier-python scaffolding draft, since everything that can turn a consumer check red ships here. Scope: the TASK-LAYOUT, TASK-FILE, TASK-MS and TASK-FOCUS specs, TASK-LINT except 043 and 044, all in code with no schema files, TASK-REPO-002 and 004. Data fixes: milestone descriptions (the agent drafts Description; the developer writes each Importance), references to ignored tmp/ files (AD-7, AD-219), the AD-31 label and the AD-308 milestone, merging AD-230 into AD-270. Then, after AD-332, update the copier-python outbox draft that ships the backlog scaffolding.
+Second slice of AD-5: the specified data layer and lint, with each data fix landing in the same change as the rule that requires it, so check passes at the end of the slice. Unblocks AD-13 and AD-329, and the delivery of the copier-python scaffolding draft, since everything that can turn a consumer check red ships here. Scope: the TASK-LAYOUT and TASK-MS specs, TASK-FILE except 015 and 027, TASK-FOCUS except 009 and 012 (those four are AD-5.3's), TASK-LINT except 043 and 044, all in code with no schema files, TASK-REPO-002 and 004. Data fixes: milestone descriptions (the agent drafts Description; the developer writes each Importance), references to ignored tmp/ files (AD-7, AD-219), the AD-31 label and the AD-308 milestone, merging AD-230 into AD-270, and the `<repo>:<path>` entries in open tasks' `references` (AD-152, AD-22 twice, AD-308, AD-309, AD-71), which TASK-LINT-055 reads as undeclared schemes: rewrite each as a URL to the file in the other repo. Then, after AD-332, update the copier-python outbox draft that ships the backlog scaffolding.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -49,6 +49,10 @@ Edge audit for AD-336 (2026-11-24) left forks in specs this slice implements, to
 AD-336 (2026-11-25) added team support to specs this slice implements: assignee is now read (TASK-FILE-002, TASK-FILE-004, TASK-FILE-020), with TASK-FILE-023 to TASK-FILE-025 (names, who a task is for, no inheritance), a session record supervisor (TASK-FILE-017), and lint rules TASK-LINT-052 to TASK-LINT-054 (also TASK-LINT-001, TASK-LINT-023 and TASK-LINT-045, whose text changed). TASK-LINT-053 applies to Done tasks too, so a backlog with old bare-name assignees turns red.
 
 AD-327 (2026-12-05) added an id_ledger key to the focus file: TASK-FOCUS-001 now lists five keys and TASK-LINT-035 reports an id_ledger that is not a boolean; both are this slice's. TASK-FOCUS-010 (the ledger script reading the key) belongs to AD-420.
+
+AD-336 (2026-12-08) designed blockers in other trackers (LLD: Task files, The focus file, Blocker lookup, Lint). This slice's specs it changed or added: TASK-FILE-012 (four blocker forms), 026 (the scheme-reference grammar, which TASK-LINT-024, 027, 033 and 055 use); TASK-FOCUS-001, 002 and 011 (`blocker_schemes`); TASK-LINT-001 (range now to 056), 004, 023 (advice now names the issue's scheme reference), 024, 027, 033, 035, 055 (undeclared schemes) and 056 (a `:` in an outbox folder or draft file name). The focus key `github_cache_hours` is renamed `blocker_cache_hours`, and the cache file `.cache/github.json` becomes `.cache/blockers.json`: use the new names (the cache itself is AD-5.3's).
+
+From AD-336 review wave 3: besides the six task entries in the description, 34 <repo>:<path> entries in the references of 22 outbox drafts (mostly copier-python ones) would be reported by TASK-LINT-055; they already failed TASK-LINT-033 at the time. Rewrite them as URLs to the files in the other repos too, and never silence them by declaring a repo name as a blocker scheme. List them by scanning the outbox drafts' references for entries TASK-FILE-026 reads as scheme references.
 <!-- SECTION:NOTES:END -->
 
 ## Comments

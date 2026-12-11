@@ -4,6 +4,7 @@ title: Show the task brief at session start
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-09T00:31:56Z'
 labels:
   - prior-art
 milestone: m-1
@@ -27,3 +28,9 @@ Wire `skills/task-tracker/scripts/tasks.py brief` into a SessionStart hook for l
 
 **Why it matters:** Agents find their next task without the developer relaying it.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-08: the brief can now wait on command back ends for blockers in other trackers (30 seconds each, run at the same time as the GitHub lookup), and prints two more count lines: blockers with no back end, and blockers whose back end answers unreadable (AD-336; task-tracker LLD, Blocker lookup and Commands). Budget for both.
+<!-- SECTION:NOTES:END -->

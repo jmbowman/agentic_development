@@ -4,11 +4,12 @@ title: 'Task tracker slice 3: readiness, ranking, GitHub lookup and other repos'
 status: To Do
 assignee: []
 created_date: '2026-11-20T13:25:00Z'
-updated_date: '2026-11-26T13:02:35Z'
+updated_date: '2026-12-09T04:44:58Z'
 labels: []
 milestone: m-1
 dependencies:
   - AD-5.2
+  - AD-469
 parent_task_id: AD-5
 priority: high
 type: feature
@@ -27,7 +28,7 @@ sessions:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Third slice of AD-5: readiness, ranking, the batched GitHub lookup with its two lint findings, reading other repos, and the commands. Unblocks AD-10, AD-16 and AD-19. Reaches consumers as updates that do not change what check reports, apart from the cache-based GitHub findings. Scope: TASK-READY, TASK-RANK, TASK-GH, TASK-XREPO, TASK-CMD, TASK-LINT-043 and 044; forge-qualified blocker parsing, with outbox and private drafts blockers on agentic_development tasks migrated to the forge-qualified form; reduce docs/task-tracking-pilot.md to history. Done when mise run lid covers the tool.
+Third slice of AD-5: readiness, ranking, the blocker lookup (scheme references, command back ends, answers an agent records, the shared cache, and the built-in GitHub lookup) with its lint findings, reading other repos, and the commands. Unblocks AD-10, AD-16 and AD-19. Reaches consumers as updates that do not change what check reports, apart from the cache-based blocker findings. Scope: TASK-READY, TASK-RANK, TASK-LOOK, TASK-GH, TASK-XREPO, TASK-CMD, TASK-FILE-015 and 027, TASK-FOCUS-009 and 012, TASK-LINT-043 and 044 (the scheme-reference grammar, `blocker_schemes` and the scheme lint rules are AD-5.2's); the pilot's `.cache/github.json` and `github_cache_hours` become `.cache/blockers.json` and `blocker_cache_hours`; forge-qualified blocker parsing, with outbox and private drafts blockers on agentic_development tasks migrated to the forge-qualified form; reduce docs/task-tracking-pilot.md to history. Done when mise run lid covers the tool.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -46,6 +47,16 @@ Edge audit for AD-336 (2026-11-24) left a fork in TASK-CMD-022/023 for this slic
 AD-336 (2026-11-25) added team support to specs this slice implements: the per-machine user key (TASK-XREPO-001, TASK-XREPO-003), queues narrowed to a person (TASK-RANK-001, TASK-RANK-003), next --assignee and --mine (TASK-CMD-026 to TASK-CMD-029), assignees in every view (TASK-CMD-003, TASK-CMD-010, TASK-CMD-030), the board and milestone never narrowed (TASK-CMD-031), the brief narrowed to the user (TASK-CMD-032), and the user command (TASK-CMD-001, TASK-CMD-033, TASK-CMD-034). AD-364, the skill text, waits on these commands.
 
 Also from AD-336: TASK-CMD-035, with TASK-LAYOUT-004 and TASK-LAYOUT-018 revised: the user command reads nothing in the repo and needs no backlog.
+
+AD-336 (2026-12-08) turned the GitHub lookup into the blocker lookup (LLD *Blocker lookup*; TASK-LOOK, with TASK-GH keeping only the built-in GitHub back end's answers), added `lookups` and `answer` (TASK-CMD-036 to 039) and two brief counts (TASK-CMD-022), and reopened TASK-CMD-017 because the pilot writes `.cache/github.json`. Builder notes from its review: when a back end's response leaves a ref out or gives an answer outside the five, give the `unreadable` answer a tool-made detail (`no answer from the <scheme> back end`, `an answer that isn't one of the five`), and add that clause to TASK-LOOK-006 when building it. Start each command back end in its own process group, kill the group at the timeout, and don't wait for its output after killing it, since a wrapper's child can hold the pipe open (CPython's `subprocess.run` kills only the direct child); test it with a wrapper whose child outlives the timeout. Escape a ref, like a title or a `detail`, where the board prints it in a Markdown table: a ref may hold `|` or `]` (TASK-LOOK-010 names only `detail`).
+
+From edge-case probe 8 on AD-336: a detail comes from a tracker or an agent, so strip terminal control characters (ANSI escapes) from it, and from refs, in the plain-text views (next, why, milestone, the brief), as TASK-LOOK-010 escapes Markdown on the board.
+
+From AD-336 review wave 6 (builder notes). U1: for a scheme declared without a usable url on a machine whose blocker_backends names a command for it, show the reason as the missing url (the scheme declares no usable url, so no command runs) rather than a bare no back end, and have lint's finding on the rejected url say so; the matching skill message is AD-463's. U2: the 30-second timeout must also cover a command that exits while a child it started still holds its output open (a credential daemon, an ssh ControlMaster): bound the whole call, not only the wait for exit, as with the process-group note above. U3: answer stamps answers with the url the focus file gives when answer runs; consider having the document echo the url lookups printed and refusing a mismatch, so a focus-file change between lookups and answer can't make old-site answers fresh. U4: a failed call's detail is the first line of standard error, which for a crashed Python wrapper is the Traceback header; prefer the last non-blank line, or the first line that isn't a Traceback header.
+
+From AD-336 review wave 7, the specs each wave-6 builder note amends: U1 TASK-LOOK-002 and TASK-LINT-035 (TASK-LINT-035 is AD-5.2's); U2 TASK-LOOK-004; U3 TASK-CMD-037 and 038, with TASK-SKILL-059 through AD-463; U4 TASK-LOOK-007. Amend each spec when building the behaviour. Also (wave 7 U2): write the request as one line ending in a newline, then close the command's standard input, and amend TASK-LOOK-003 to say so.
+
+From AD-336 review wave 8. T1 (completing the wave-6 U2 note): start each command back end with no controlling terminal, so an expired-token wrapper can't prompt on the developer's terminal during brief or next, and test a wrapper that exits 0 after backgrounding a child that holds standard error open. U1: a timeout's detail should say how many refs the call carried.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
