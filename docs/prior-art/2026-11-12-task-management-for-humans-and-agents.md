@@ -412,7 +412,7 @@ Could not verify:
 - licenses marked "pointer only" ([ravenseat](https://github.com/vegardjorg/ravenseat), [mem](https://github.com/nicsuzor/mem), [lattice](https://github.com/salahmyn/lattice), [hve-core](https://github.com/microsoft/hve-core), [software-factory](https://github.com/musicofhel/software-factory)) and bmad-loop's attribution note;
 - [issync](https://github.com/jasonmadigan/issync)'s Projects v2 sync and [gh-md](https://github.com/jackchuka/gh-md)'s comment sync (README depth);
 - Codeberg (unavailable: HTTP 429 in rounds 1, 2 and 5);
-- [A Framework for Governance Policies in Human-Agent Software Development](https://doi.org/10.1145/3844953): its author-hosted open-access copy failed TLS certificate verification, which wasn't bypassed, so it stays abstract only.
+- the policy tools that [A Framework for Governance Policies in Human-Agent Software Development](https://doi.org/10.1145/3844953) cites, named in the paper, read after the search ended, and not searched or classified: repository rules (CODEOWNERS, branch protection), merge-gate rule engines (Mergify, policy-bot), a general policy framework (Open Policy Agent), and governance as code for communities (PolicyKit, which encodes roles, proposals and procedural rules, and Gov4Git, which keeps governance state and protocols in the repo). The repository rules protect files by path, which [the task tracker's design](../intent/task-tracker/task-tracker-design.md) already does for the developer's rulings with a one-line check; PolicyKit and Gov4Git are the closest to piece B.
 
 ## Papers
 
@@ -441,7 +441,7 @@ Claims are paper-reported. "Setting" says whether the paper's situation matches 
 | [An Exploratory Study of Agent Plans](https://arxiv.org/abs/2608.04661) | read in part (§4-6) | observational study | peer-reviewed | borrow ideas | 85 plan files in 10 of 36,710 repos; most were committed once and never revised (paper-reported). Partial match: plan files in repos |
 | [The Agent Board](https://arxiv.org/html/2611.04100) | read in part (§3, §6, §7) | qualitative study | preprint | borrow ideas | The board guarantees attribution and delivery but not exclusive claims or protection from lost updates, which are left to prompts (paper-reported). Mismatch: hosted |
 | [AgenticFlict](https://doi.org/10.1145/3805760.3814923) | abstract only | observational study | peer-reviewed | borrow ideas | The abstract reports textual merge conflicts in 27.67% of agent PRs. Partial match |
-| [A Framework for Governance Policies in Human-Agent Software Development](https://doi.org/10.1145/3844953) | abstract only | untested proposal | peer-reviewed | borrow ideas | The abstract describes a language for roles, votes, deadlines and rationales, with GitHub bindings. Partial match: bears on piece B |
+| [A Framework for Governance Policies in Human-Agent Software Development](https://doi.org/10.1145/3844953) | read in full (from a copy the developer supplied) | weak experiment | peer-reviewed | borrow ideas | A language for per-scope roles, weighted votes, deadlines, defaults and appeals, with an engine for GitHub and GitLab that records each vote's rationale and timestamp. The authors checked it against 75 real governance files and replayed 20 PRs in each of three repos, most ending as they had on GitHub. Agents took part only in an unmeasured playground, as voters weighted by trust scores the authors call gameable (paper-reported). Partial match: it governs approval of PRs and role changes, not who may edit which field. Its answer for agents is weighted votes, which piece B doesn't adopt; the authors' own warning that trust scores can be gamed is a reason for caution, not a test of propose-only |
 
 About 45 further papers were seen and not tabled: parallel-agent coordination benchmarks, model routers, delegation studies and issue-tracker tooling. They point the same way as the rows above:
 - route by a tier and escalate, rather than fix a model up front;
@@ -452,7 +452,7 @@ No paper found studies an LLM prioritizing a backlog under human authority.
 
 ## Worth retrieving manually
 
-[A Framework for Governance Policies in Human-Agent Software Development](https://doi.org/10.1145/3844953) (DOI 10.1145/3844953). It bears on piece B's design for who may change what. OpenAlex reports a green open-access copy in the University of Luxembourg's repository, which failed TLS verification from this machine. Legal ways to get it: that repository's copy from a browser, ACM's page for the DOI, or an author request.
+None.
 
 ## Coverage ledger
 

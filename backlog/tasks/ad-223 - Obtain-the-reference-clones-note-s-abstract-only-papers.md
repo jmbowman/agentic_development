@@ -4,6 +4,7 @@ title: Obtain the reference-clones note's abstract-only papers
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-12T04:40:48Z'
 labels:
   - prior-art
 milestone: m-6
@@ -28,3 +29,9 @@ Retrieve full text, from lawful open routes (arXiv pages): From Approval to Abus
 
 **Why the developer:** obtaining papers is a human task
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-11: The developer supplied Authority Is Not a String (CapScope; the arXiv v1 copy). It was read in full, its row was updated, and it is off the "Worth retrieving manually" list. The 33-to-3 drop comes from scoping each sub-agent to its step, not from fixing capabilities before reading: a shared allowlist also fixed before reading let 33 through. The reader-subagent passage now cites it. The other papers in the description remain.
+<!-- SECTION:NOTES:END -->

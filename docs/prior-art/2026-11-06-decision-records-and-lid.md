@@ -96,7 +96,7 @@
   - About half of decision-record files are never edited after their first commit, and only 42 of 921 repos showed sustained use ([Buchgeher et al. 2023](https://doi.org/10.1109/access.2023.3287654)).
   - 109 repos used 20 inconsistent status labels (Su et al. 2026).
   - Readers rated status as needed only about a quarter of the time ([Falessi, Cantone and Kruchten 2008](https://art.torvergata.it/bitstream/2108/57813/1/2008_WICSA_FCK_Value-Based%20Design%20Decision%20Rationale%20Documentation%20Principles%20and%20empirical%20feasibility%20study.pdf)).
-  - The abstract of [Santana et al. 2026](https://doi.org/10.1109/icsa66085.2026.00040) reports that 63% of records open directly as "accepted", which matches merge-as-acceptance.
+  - [Santana et al. 2026](https://doi.org/10.1109/icsa66085.2026.00040) state, in their abstract only, that about 63% of records open directly as "accepted"; the body gives no denominator or result for it. They read it as skipped deliberation, not as acceptance happening elsewhere, and their method can't see review before merge, so it is no support for merge-as-acceptance. Their one finding on status, that months with accepted or implemented records show slightly fewer defects, is a small correlation that they call exploratory.
 - **Delete and replace: supported, with a real cost.**
   - For: two practitioner posts (web summaries only) report that agents follow stale records more rigidly than people do. Both *keep* superseded records but filter them out of agent context.
   - For: one tool's README says "leaving an obsolete directive in place is worse than removing it" ([adc](https://github.com/dbrattli/adc)).
@@ -106,6 +106,7 @@
 - **Two weights and the cold-reader test.** Independent tools arrived at the same split ([riekelt/technical-writer](https://github.com/riekelt/technical-writer)) and a similar recording bar (houserules), and Falessi et al. recommend tailoring rationale to the reader's purpose. A caveat: a preprint found Nygard's minimal template beat MADR on a combined comprehension, usability and adoption score with 33 students, though the authors' feature analysis ranked MADR slightly higher ([Nogueira et al. 2026](https://arxiv.org/abs/2604.27333)). LID's full template is heavier than MADR, so this is weak evidence against its structure. The two-weights split puts most decisions in a one-line row.
 - **Mandatory options.** Items 3 and 6.
 - **Prose relations.** Readers rated related decisions as needed only 28% of the time, but Falessi et al. expected relations to matter once tools could navigate them. Agents are such tools, so the case for structured relations grows with agent use. LID's prose choice holds for human readers, and a vocabulary such as [gy](https://github.com/aq2bq/gy)'s (narrows, widens, supersedes, completes) stays available.
+- **Decisions placed with the design node.** In an action-research study at one company, practitioners preferred keeping decision records with the code they concern and wanted them joined to the system documentation ([Ahmeti et al. 2024](https://doi.org/10.1007/978-3-031-70797-1_22)). That leans toward LID's placement under a design node, though only from what participants said. The study's open problem was a decision filed locally whose effect reached further than its author knew, the same choice LID makes between `docs/decisions/` and a segment's `decisions/` folder.
 - **Named, unnumbered files.** spec-driven-docs uses slug names because number counters collide across parallel worktrees and agents.
 
 **Already active in LID's tracker:**
@@ -195,7 +196,7 @@ Verified:
 - the source claims above.
 
 Could not verify:
-- the full texts of [Santana et al. 2026](https://doi.org/10.1109/icsa66085.2026.00040) (its server refused scripted downloads) and [Ahmeti et al. 2024](https://doi.org/10.1007/978-3-031-70797-1_22) (paywalled);
+- the online supplementary material of [Santana et al. 2026](https://doi.org/10.1109/icsa66085.2026.00040), so its mapping of status labels and its 63% figure are unchecked;
 - three practice pages central to the supersession question, which returned 404;
 - the practitioner reports on agents and stale records (web summaries only);
 - Mneme's path-scoped delivery (docs only);
@@ -220,15 +221,14 @@ Every claim is paper-reported; preprint claims are the authors' and not establis
 | [Chronos Enables Code Agents to Reason over Software History (Yin et al. 2026)](https://arxiv.org/abs/2610.11578) | abstract only | experiment | preprint | borrow ideas | The abstract reports that distilling merged PRs into linked experience cards, retrieved at coding time, raises agents' resolution rate (paper-reported) |
 | [Benchmarking and Enhancing Design-Aware Code Review (Zhou et al. 2026)](https://arxiv.org/abs/2610.21925) | abstract only | experiment | preprint | borrow ideas | The abstract reports that design-aware review is hard for agents (best baseline F1 0.213), and that design decisions extracted from past review threads improve it (paper-reported) |
 | [Temporal Validity on Real Software Histories (2026)](https://arxiv.org/abs/2608.20685) | abstract only | experiment | preprint | borrow ideas | The abstract reports that retrieval returns superseded values 36-38% of the time, deterministic supersession almost never (paper-reported) |
-| [Architecture Decision Records: Adoption, Impact, and Developer Engagement (Santana et al. 2026)](https://doi.org/10.1109/icsa66085.2026.00040) | abstract only | observational study | peer-reviewed (ICSA 2026) | borrow ideas | The abstract reports that 63% of records open directly as accepted (paper-reported) |
-| [Architecture Decision Records in Practice (Ahmeti et al. 2024)](https://doi.org/10.1007/978-3-031-70797-1_22) | abstract only | qualitative study | peer-reviewed (ECSA 2024) | borrow ideas | The abstract reports that where records are stored strongly affects their perceived usefulness (paper-reported) |
+| [Architecture Decision Records: Adoption, Impact, and Developer Engagement (Santana et al. 2026)](https://doi.org/10.1109/icsa66085.2026.00040) | read in full (from a copy the developer supplied) | observational study | peer-reviewed (ICSA 2026) | borrow ideas | Mined 859 of Buchgeher's 921 repos: adoption, upkeep, length and accepted or implemented status show only small correlations with quality and activity metrics. The abstract alone gives about 63% of records opened directly as accepted, which the authors read as skipped deliberation; they propose, untested, proposal-first templates and flags for stale records (paper-reported) |
+| [Architecture Decision Records in Practice (Ahmeti et al. 2024)](https://doi.org/10.1007/978-3-031-70797-1_22) | read in full (from a copy the developer supplied) | qualitative study | peer-reviewed (ECSA 2024) | borrow ideas | Two teams at one company over three months: records helped documentation culture but not decisions spanning several repositories. Practitioners said storage location strongly affects usefulness, preferred records beside the code they concern, wanted them joined to the system documentation and tagged for search, and found deciding what merits a record the hardest part. No data on status use or upkeep (paper-reported) |
 
 About 25 further papers were seen and not tabled. They are mostly abstracts on classic design rationale (QOC, gIBIS, DRL, Kruchten's ontology) and on LLM-drafted decisions, which are broad but noisy and often miss the why.
 
 ## Worth retrieving manually
 
-- [Architecture Decision Records: Adoption, Impact, and Developer Engagement (Santana et al. 2026)](https://doi.org/10.1109/icsa66085.2026.00040) (DOI 10.1109/icsa66085.2026.00040). It bears on the status-field and acceptance questions. IEEE's server refused scripted downloads. Legal routes: IEEE Xplore's pay-per-article page, a library, or an author request.
-- [Architecture Decision Records in Practice (Ahmeti et al. 2024)](https://doi.org/10.1007/978-3-031-70797-1_22) (DOI 10.1007/978-3-031-70797-1_22). It bears on whether decision docs belong beside design docs. It is paywalled. Legal routes: Springer's pay-per-article page, a library or interlibrary loan, or an author request.
+None.
 
 ## Coverage ledger
 

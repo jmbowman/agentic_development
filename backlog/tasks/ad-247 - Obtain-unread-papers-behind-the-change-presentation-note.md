@@ -4,6 +4,7 @@ title: Obtain unread papers behind the change-presentation note
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-12T04:40:48Z'
 labels:
   - prior-art
 milestone: m-7
@@ -28,3 +29,9 @@ Still abstract-only or unavailable in the note: Alcocer et al. (IEEE blocked the
 
 **Why the developer:** Obtaining papers by lawful means is a human action
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-11: The developer supplied Alcocer et al. (IEEE Access 2023). It was read in full, and the note was updated. Nothing was significant and no test is named; the non-significant trends lean to unified view. It moved to the note's read-in-full list. The rest of the list stays as the description gives it.
+<!-- SECTION:NOTES:END -->
