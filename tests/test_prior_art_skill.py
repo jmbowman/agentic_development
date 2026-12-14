@@ -42,6 +42,7 @@ NOTE_SECTIONS = [
     "Worth retrieving manually",
     "Coverage ledger",
     "Snowball rounds",
+    "Open design questions",
     "Refresh trigger",
 ]
 ROUTE_COLUMNS = {"route", "trigger", "good for", "tactics", "kind", "substitute"}
@@ -283,6 +284,61 @@ def test_note_template_has_a_section_for_near_fits_gaps_and_the_comparison() -> 
     for part in ("class", "route", "receptiveness", "gap comparison"):
         assert part in section, f"the section has no place for: {part}"
     assert '"none"' in section, "the section doesn't say what to write when there was none"
+
+
+# @spec PRIOR-PKG-010
+def test_note_template_open_design_questions_section() -> None:
+    """A note records each open design question with what the design task needs, or says None."""
+    text = (REFERENCES / "note-template.md").read_text()
+    match = re.search(
+        r"^## Open design questions\s*$(.*?)^## ", text, flags=re.MULTILINE | re.DOTALL
+    )
+    assert match, "note-template.md has no Open design questions section"
+    section = match[1].lower()
+    assert '"none"' in section, "the section doesn't say what to write when there was none"
+    assert '"none named"' in section, "the section doesn't say what to write with no design work"
+    header = next((line for line in section.splitlines() if line.startswith("|")), "")
+    for column in ("question", "cost", "options", "settle", "design work"):
+        assert column in header, f"the table has no column for: {column}"
+
+
+def save_checks() -> str:
+    """The `SKILL.md` text from the bold "Before saving a note" to the end of its section."""
+    match = re.search(
+        r"\*\*Before saving a note\*\*(.*?)(?=^## |\Z)",
+        SKILL_MD.read_text(),
+        flags=re.MULTILINE | re.DOTALL,
+    )
+    assert match, "SKILL.md has no list of checks before saving a note"
+    return str(match[1])
+
+
+SAVE_CHECKS = {
+    "each candidate's standing in every place": r"standing[^\n]*reads the same in every place",
+    "path:line citations": r"`path:line` citation",
+    "counts": r"\beach count\b",
+    "what a document says": r"what a document says",
+    "tags and claims no stronger than the reading": r"no stronger than the reading",
+    "missing candidate rows": r"candidate the note classifies has its row",
+    "missing gap rows": r"gaps have their rows",
+    "missing links": r"has its link",
+    "missing open design questions": r"open design question[^\n]*has its row",
+    "passages that work out an open design question": r"works? out a choice",
+}
+
+
+# @spec PRIOR-PKG-029
+@pytest.mark.parametrize(("check", "pattern"), SAVE_CHECKS.items(), ids=list(SAVE_CHECKS))
+def test_skill_lists_a_check_before_saving(check: str, pattern: str) -> None:
+    """Slips that review used to find are checked before the note is saved."""
+    assert re.search(pattern, save_checks()), f"no check before saving for: {check}"
+
+
+# @spec PRIOR-PKG-030
+def test_skill_says_to_write_each_claim_from_its_record() -> None:
+    """A claim written from memory of a reading is where a note's slips start."""
+    text = SKILL_MD.read_text()
+    assert re.search(r"Write each claim from the record[^.\n]*open[^.\n]*not from memory", text)
 
 
 def subagent_rules_block() -> str:
@@ -727,7 +783,11 @@ def test_eval_citations_name_eval_specs() -> None:
 # @spec PRIOR-CLS-038, PRIOR-CLS-039, PRIOR-CLS-040, PRIOR-CLS-041, PRIOR-CLS-042, PRIOR-CLS-043
 # @spec PRIOR-CLS-044, PRIOR-CLS-045, PRIOR-CLS-046, PRIOR-CLS-047, PRIOR-CLS-048, PRIOR-CLS-049
 # @spec PRIOR-CLS-050, PRIOR-CLS-051, PRIOR-CLS-052, PRIOR-CLS-053, PRIOR-CLS-054
+# @spec PRIOR-CLS-055, PRIOR-CLS-056, PRIOR-CLS-057, PRIOR-CLS-058
 # @spec PRIOR-RPT-011, PRIOR-RPT-012, PRIOR-RPT-013, PRIOR-RPT-014, PRIOR-RPT-015
+# @spec PRIOR-RPT-016
+# @spec PRIOR-SAVE-010, PRIOR-SAVE-011, PRIOR-SAVE-012, PRIOR-SAVE-013, PRIOR-SAVE-014
+# @spec PRIOR-SAVE-015
 # @spec PRIOR-RLY-004
 @pytest.mark.parametrize("spec", eval_spec_ids())
 def test_eval_spec_is_exercised_by_an_eval_case(spec: str) -> None:

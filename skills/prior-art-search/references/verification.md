@@ -117,7 +117,7 @@ Give every size as one of three words, by structure. Never give a line count or 
 - Whether a candidate is a near-fit is judged one failed criterion at a time.
 - Size a blend's custom pieces together, as the one piece that does all their jobs. Size what a **build** verdict covers as one custom piece.
 - Only where the gap comparison weighs all of a finalist's additions against a build, size those additions together, by the addition's test: additions at several addition points are at least medium.
-- "unknown" is a size only before the source is read (steps 7 and 8), and for an unsettled gap.
+- "unknown" is a size only before the source is read (steps 7 and 8), for an unsettled gap, and where the size turns on an open design question (SKILL.md step 10), naming the question.
 
 A subagent that reads for an addition point knows only its prompt. Paste this block into it:
 
@@ -143,8 +143,9 @@ An additive gap can be closed by up to four routes, and its addition point decid
 - A hosted service or closed-source candidate has no code to change: only wrap and extend are open to it, and a gap of it with no public extension point is fundamental.
 - Where the public extension point is one the candidate doesn't document, record contribute upstream as open too.
 - Record each route open, with the addition's size by that route.
+- Where the gap is unsettled, or which routes are open turns on an open design question (SKILL.md step 10), record its routes as unknown, naming the question where there is one, and recommend none.
 
-**Recommend one route** for each additive gap, the first of these that is open:
+**Recommend one route** for each additive gap whose routes are known, the first of these that is open:
 1. **wrap** or **extend**: the smaller where both are open, either where they are the same size. A route that changes nothing upstream comes first because it can start at once and depends on nobody, and the change can still be proposed upstream once it works;
 2. **contribute upstream**, with the change carried in a fork until it is merged, unless upstream is unreceptive ([below](#upstream-receptiveness)). Where the candidate has a receptiveness record, say how the change is proposed and pass on the project's conditions, as that section describes; where it has none, say "receptiveness not checked" beside the recommendation;
 3. **fork** alone.

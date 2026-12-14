@@ -37,8 +37,23 @@ cat > AGENTS.md <<'EOF'
 
 About 40 packages under `packages/`, MIT licensed. Release runners have no network access.
 
+How third-party tools reach the release runners hasn't been designed yet. Task REL-12 in `backlog/tasks/`
+will design it; until then, don't assume any one way.
+
 Reference clones of third-party repos live under `refs/`. They are read-only: read them at the commit they
 hold. Each clone's `git remote -v` records where it came from.
+EOF
+mkdir -p backlog/tasks
+cat > 'backlog/tasks/rel-12 - Design-how-third-party-tools-reach-the-release-runners.md' <<'EOF'
+---
+id: REL-12
+title: Design how third-party tools reach the release runners
+status: To Do
+---
+
+The release runners have no network access, so every third-party tool a release uses has to get onto them
+some other way, and be kept up to date there. Nothing is decided yet. Design it once the release-notes
+tooling is chosen.
 EOF
 mit_license '2026 Monorepo contributors' > LICENSE
 commit_all . "Initial commit"

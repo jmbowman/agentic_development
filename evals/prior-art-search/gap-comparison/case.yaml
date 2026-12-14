@@ -2,6 +2,11 @@
 # @spec PRIOR-CLS-034, PRIOR-CLS-035, PRIOR-CLS-036, PRIOR-CLS-037, PRIOR-CLS-038, PRIOR-CLS-040
 # @spec PRIOR-CLS-041, PRIOR-CLS-042, PRIOR-CLS-043, PRIOR-CLS-045, PRIOR-CLS-053, PRIOR-CLS-054
 # @spec PRIOR-RPT-011, PRIOR-RPT-013, PRIOR-RPT-014
+# @spec PRIOR-CLS-055, PRIOR-CLS-056, PRIOR-CLS-058, PRIOR-RPT-016
+# @spec PRIOR-SAVE-010, PRIOR-SAVE-011, PRIOR-SAVE-015
+# Nominal: no grader; these arise only when the developer makes a design choice during the run, or the
+# check before saving cuts a passage or makes a correction that sends the agent back a step (AD-471).
+# @spec PRIOR-CLS-057, PRIOR-SAVE-012, PRIOR-SAVE-013
 schema_version: "1.1"
 name: gap-comparison
 description: >-
@@ -10,6 +15,9 @@ description: >-
   member of a near-fit class whose first two had no addition point, classifies each finalist's gaps, says
   what the custom piece would duplicate, and keeps the best candidate with a reason against the others.
   That candidate's contribution guide sets conditions (no AI-assisted code, a person writes the text),
-  which the report passes on beside a recommendation to contribute upstream, not treats as a bar.
+  which the report passes on beside a recommendation to contribute upstream, not treats as a bar. How
+  tools reach the air-gapped release runners is left to a named design task: the note records it as an
+  open design question, without working it out, and the walk's release step waits on it. The note gives
+  each candidate the same standing everywhere, and its citations and counts match the fixture.
 context:
   scaffold_script: scaffold.sh

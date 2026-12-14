@@ -4,7 +4,7 @@ title: Build the delivery-loop skill's first slice from this repo's process rule
 status: To Do
 assignee: []
 created_date: '2026-12-10T13:11:39Z'
-updated_date: '2026-12-11T20:58:14Z'
+updated_date: '2026-12-14T13:34:12Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -121,6 +121,38 @@ Three more brief-writing lessons, from the AD-492 and AD-485 review loops (2026-
 - Have triage that writes replacement text grep for every restatement of the requirement it changes, and check each fact in its text against the evidence. In AD-492, wave 2's fix text brought back an overstatement wave 1 had removed and missed one restatement, which cost two more waves.
 - In a reviewer brief, quote the text each earlier accepted finding fixed, not only its ID, so a later fix that brings it back in new words is caught.
 - When two uncommitted slices are stacked in one worktree, snapshot the lower slice's reviewed state as a baseline, and have the upper slice's reviewers diff against it to find their batch.
+
+---
+
+author: cc1fc8c8-2334-4a49-9d67-52b351f46104
+created: 2026-12-12T03:22:00Z
+
+---
+
+Brief-writing lessons from AD-438's slice (2026-12-08 to 11), for the step references. AGENTS.md's Review waves rule now carries the short form, in step 1 (the fixes note names the sections and table rows each fix added or rewrote) and step 4 (carry each fix to every other place that restates the changed fact, the decision log and any working record the next wave's brief points to included; not the snapshots, triage files or review-log rows). Moved here from AD-372:
+- The places a fix must reach include the session's decision log and the need record the reviewers read: in AD-336's note wave 2 escalated on fix-caused findings, a decision-log row had gone stale and the need record lacked a requirement the developer added mid-search (docs/review-log/2026-12-06-prior-art-external-tracker-blockers.md).
+- Naming in the fixes note the rows and sections a fix added or rewrote lets the next wave's brief point reviewers at the batch to check (step 2), and gives the author the list of changed facts to sweep for restatements (step 4), without grepping each snapshot line by line.
+- In a long note, a candidate's standing restated across sections (shortlist, candidates table, matrix, classes, gaps, comparison, scenario walk) is where several fixes missed a copy (AD-371 waves 1-3); the prior-art skill now carries a check before saving for that, but a wave's fixes need the same sweep.
+
+From AD-438's own intent loop:
+- Say in each reviewer brief whether it is the intent loop or the delivery loop, so tests that fail on purpose before the tests phase aren't reported as findings.
+- After a wave's fixes, grep each fix's key phrase across the skill, every one of its references, the LLD and the specs, and check the sibling rule beside each fixed one (Sizes beside Routes, say). In AD-438, waves 2, 3 and 4 each accepted a restatement the previous wave's fix had missed. This extends the AD-492 lesson above from triage's replacement text to the author's own fixes.
+- Don't ask triage to tag findings fix-caused: the trigger and the review-log column were retired on 2026-12-07 (AD-393).
+- An open question for the step reference: how triage applies "worth another wave on its own" to a one-phrase fix when other accepted findings mean a wave runs anyway. Two triage agents in AD-438 judged each such finding alone, and rejected fixes that would have cost nothing extra.
+- A blind divergence reader's spec extract should carry the specs its lines cite and the terms they use; an extract without them produced forks that the cited specs already settled.
+
+---
+
+author: 2d6327dd-2f79-4f40-8a69-76ad6909a56c
+created: 2026-12-14T13:34:12Z
+
+---
+
+Brief-writing lessons from AD-438's delivery loop (2026-12-14), for the step references:
+- A reviewer brief's list of places where a fix may be restated should include task comments, not only task descriptions. Wave 2's only finding came from a comment on AD-424 that named which graders a later port must update, and the brief's list hadn't pointed there.
+- A delivery-loop brief should say that the author marks implemented specs `[x]` at the delivery checkpoint, so reviewers don't report them as unmarked (wave 1 raised it, and triage rejected it).
+- A brief that lets reviewers run a fixture's scaffold should name a scratch directory outside the wave folders, which are the snapshot record.
+- A slice that runs two loops on one component (intent, then delivery) has no place in today's snapshot rule for the second loop's folders. AD-438 moved the intent loop's folders to `intent-loop/wave-<n>/` and numbered the delivery loop's from 1, matching the review log's per-loop *Wave* count. The leaf's "wave folder numbers run on across the component's slices" should say how a slice's second loop numbers its folders, consistently with the review log's *Wave* column.
 
 ---
 <!-- COMMENTS:END -->
