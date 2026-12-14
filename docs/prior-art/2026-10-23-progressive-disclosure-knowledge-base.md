@@ -63,7 +63,7 @@
    - each area has a one-screen overview page;
    - each page carries a one-line `description`.
 
-   OKF's optional fields (`description`, `verified: {by: human:<id>}`, `stale_after`) are kept where useful, without requiring OKF's `type`.
+   OKF's optional fields (`description`, `verified: {by: human:<id>}`, `stale_after`) are kept where useful, without requiring OKF's `type`. A later ruling (AD-476, 2026-12-13, recorded in [the graph-views note](2026-12-09-useful-docs-site-graph-views.md#okf-compatibility)) does require a `type` and a `description` on `docs/` pages, with the type values chosen in the docs-site design (AD-251).
 6. **A capture skill of our own,** borrowing the design of IWE's distill skill:
    - candidates are staged in an inbox, each with quoted evidence;
    - one question first (keep all, skip all, or pick);

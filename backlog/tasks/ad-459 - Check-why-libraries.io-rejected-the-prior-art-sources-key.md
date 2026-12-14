@@ -4,6 +4,7 @@ title: Check why libraries.io rejected the prior-art-sources key
 status: To Do
 assignee: []
 created_date: '2026-12-07T05:32:02Z'
+updated_date: '2026-12-09T13:56:08Z'
 labels:
   - loose-end
 milestone: m-3
@@ -33,3 +34,9 @@ On 2026-12-06, every libraries.io search request with the key from .config/prior
 <!-- AC:BEGIN -->
 - [ ] #1 libraries.io answers a search with the configured key, or the settings file drops the key.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-09 (AD-460 session): the developer found that libraries.io now redirects to sonarsource.com; its API answered 403 again that day (librariesio/libraries.io#3625). The key isn't the cause: the service appears withdrawn. AD-477 revises the route in sources.md; dropping the key from the settings file meets this task's criterion.
+<!-- SECTION:NOTES:END -->

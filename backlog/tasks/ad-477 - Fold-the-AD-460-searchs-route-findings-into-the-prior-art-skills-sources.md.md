@@ -1,0 +1,61 @@
+---
+id: AD-477
+title: Fold the AD-460 search's route findings into the prior-art skill's sources.md
+status: To Do
+assignee: []
+created_date: '2026-12-09T13:55:39Z'
+updated_date: '2026-12-14T04:32:09Z'
+labels:
+  - loose-end
+milestone: m-3
+dependencies: []
+references:
+  - docs/prior-art/2026-12-09-useful-docs-site-graph-views.md
+  - skills/prior-art-search/references/sources.md
+  - https://github.com/librariesio/libraries.io/issues/3625
+priority: medium
+type: chore
+ordinal: 100000
+performer: agent
+agent_tier: moderate
+effort: S
+priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 786845d7-ef32-4b71-b4e6-122a29991978
+    role: created
+    date: '2026-12-09'
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The AD-460 search (docs/prior-art/2026-12-09-useful-docs-site-graph-views.md) found route facts that skills/prior-art-search/references/sources.md gets wrong or leaves out: OpenAIRE's /graph/v1/researchProducts answers 405 and /graph/v2/researchProducts works with the same parameters; libraries.io is withdrawn (API 403, site redirects to Sonar, librariesio/libraries.io#3625), so its route, the libraries.io trigger for Python and multi-ecosystem needs, and AD-375's jq fix need revising; gh search can't set the skill's user agent, while gh api search/repositories can and returns total_count; gh search repos --topic stops at --limit (default 100) without saying so, so a topic listed in full needs total_count first; npm's search rejects a text over 64 characters.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 sources.md states each of these facts, or says why it leaves one out
+- [ ] #2 mise run check passes
+<!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 786845d7-ef32-4b71-b4e6-122a29991978
+created: 2026-12-14T04:32:09Z
+
+---
+
+From the AD-460 search's subagent notes, more route facts for sources.md:
+- npm's `keywords:` qualifier finds more than free text, though its `backlinks` keyword returns mostly SEO spam.
+- In scripts, pass a `topic:` qualifier and the search words to `gh search repos` as separate arguments (or use `--topic`), since one quoted string is searched as a phrase.
+- Quote `pushed:>DATE`, since an unquoted `>` is a shell redirect.
+- GitHub searches took about 30 s each in practice, well beyond the spacing the rate limits imply.
+- crates.io's `keyword=` listings (adr, traceability, specification) found the most candidates, while its `q=` full-text search returned thousands of loosely ranked hits.
+- Short candidate names (okq, graphops, mdroots) make poor GitHub code-search terms.
+- Put a Semantic Scholar batch's most important seed first, and run lookups before recommendations, since a rate limit mid-batch skips the rest.
+- Check each downloaded full text with `file`, since a bot-challenge page gets saved under the .pdf name.
+
+---
+<!-- COMMENTS:END -->
