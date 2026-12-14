@@ -4,6 +4,7 @@ title: Revise the LLD probe prompts from the prior-art-search slice's runs
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:44:56Z'
+updated_date: '2026-12-12T03:14:59Z'
 labels:
   - loose-end
 milestone: m-6
@@ -37,3 +38,25 @@ Fifteen probe runs on the prior-art-search LLD (AD-47, AD-46) left the same note
 - [ ] #1 The decision-coverage prompt says how to rule on a row that records a permission.
 - [ ] #2 Each note above is either answered in a prompt or rejected with a reason in the task's final summary.
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: cc1fc8c8-2334-4a49-9d67-52b351f46104
+created: 2026-12-09T01:03:51Z
+
+---
+
+From AD-438 (2026-12-08): AD-467 restructures the edge-case probe into a core method with use-specific wrappers, and takes over this task's notes on the edge-case probe (whole sections in a brief putting nearly the whole LLD in scope; coverage counts as estimates; the rule for opening other files). This task keeps the decision-coverage notes.
+
+---
+
+author: cc1fc8c8-2334-4a49-9d67-52b351f46104
+created: 2026-12-12T03:14:59Z
+
+---
+
+From AD-438's six decision-coverage runs (2026-12-08): (1) a row whose Decision or Choice wording lags behind its specs (here the Gaps row, missing the unsettled state) fits neither `covered` nor `contradicted`, and the reader had to pick one; (2) every run reads the whole LLD and specs file, about 175k tokens, even when the brief names one row; (3) a rejected alternative can be ruled out only indirectly, through structure specs that force a standing into several sections (row 95, via PRIOR-PKG-010, PRIOR-PKG-027, PRIOR-RPT-004 and PRIOR-RPT-012), so a later change to those specs could leave the row uncovered without any run noticing.
+
+---
+<!-- COMMENTS:END -->

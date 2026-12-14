@@ -2,12 +2,12 @@
 
 <Use this for a report given in the conversation: a quick pass, including one whose verdict is unaudited or findings. A full-method run's report is the saved note (note-template.md); its reply only summarises the note. Copy the headings and tables, fill every placeholder, and delete the placeholder lines. Leave out a section only where its placeholder says so.>
 
-**Verdict:** <exactly one verdict, on this first line: adopt X; build on X; findings (only for an approach-only need: nothing is being built or extended); inconclusive (only when the developer stopped the search); or unaudited (quick pass by developer choice). If none of these fits, or two candidates both meet every hard criterion on the evidence read so far, or the best candidate leaves part of the core need unmet and no other candidate covers that part, or, for an approach-only need, a triggered literature route is unavailable and its substitute wasn't searched, don't use this template: switch to the full method (SKILL.md, "Switching up"), unless the developer chose the quick pass, in which case the verdict is unaudited. Never one verdict per stack or condition: give the one the evidence supports now, and ask about the unknown below.>
+**Verdict:** <exactly one verdict, on this first line: adopt X; build on X; findings (only for an approach-only need: nothing is being built or extended); inconclusive (only when the developer stopped the search); or unaudited (quick pass by developer choice). If none of these fits, or two candidates both meet every hard criterion on the evidence read so far, or the best candidate leaves part of the core need unmet and no other candidate covers that part, or, for an approach-only need, a triggered literature route is unavailable and its substitute wasn't searched, don't use this template: switch to the full method (SKILL.md, "Switching up"), unless the developer chose the quick pass, in which case the verdict is unaudited. Never one verdict per stack or condition: give the one the evidence supports now, and ask about the unknown below, except a choice of the host's own design, which is named there and not asked about.>
 
 - **Effort:** quick pass, because <the developer chose it, or a one-line reason>.
 - **Already known:** <what the developer already knew about or had dismissed, or "asked; unanswered (non-interactive run)">
 - **Common uses:** <the developer's two or three, or "asked; unanswered", then the uses inferred from the need, each labeled inferred>
-- **Open question:** <what the verdict depends on that you don't know, such as the language; or omit this item>
+- **Open question:** <what the verdict depends on that you don't know, such as the language, asked about; or a choice of the host's own design that the verdict turns on, named as left to that design and not asked about; or omit this item>
 
 ## Candidates
 

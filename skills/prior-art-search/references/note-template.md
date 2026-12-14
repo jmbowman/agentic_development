@@ -11,7 +11,7 @@
 
 ## Verdict
 
-<Exactly one: adopt X; build on X; blend (its parts); build (borrowing ideas from named candidates, or none). When the verdict is build on or blend and leaves an additive gap open in a candidate it names, name each such addition and its recommended route here, in the verdict statement. Or: findings (for a need about approaches with nothing being built: the approaches found, with their papers and tags); inconclusive (what's missing, and the open leads if the round cap was reached); or unaudited (quick pass by developer choice).>
+<Exactly one: adopt X; build on X; blend (its parts); build (borrowing ideas from named candidates, or none). When the verdict is build on or blend and leaves an additive gap open in a candidate it names, name each such addition and its recommended route here, in the verdict statement; where an addition's routes are unknown (an unsettled gap, or routes that turn on an open design question), say so and why. Or: findings (for a need about approaches with nothing being built: the approaches found, with their papers and tags); inconclusive (what's missing, and the open leads if the round cap was reached); or unaudited (quick pass by developer choice).>
 
 ## Candidates and matrix
 
@@ -24,7 +24,7 @@
 
 <Name each candidate in every table row, and at its first mention in each section, as a Markdown link: its repository, or its official page when it has no repository; "no link found" if none.>
 
-<The matrix: one row per serious candidate, one column per criterion, each cell a support value (native, partial, extensible, unsupported, unverified) with its source or "not found". An extensible cell also gives the addition's size (small, medium or large; an estimate or "unknown" until the source is read) and its addition point (what the docs suggest it attaches to, or path:line at a commit once read), and says so when the point is one the candidate doesn't document. Then the blends considered and the scenario walk.>
+<The matrix: one row per serious candidate, one column per criterion, each cell a support value (native, partial, extensible, unsupported, unverified) with its source or "not found". An extensible cell also gives the addition's size (small, medium or large; an estimate or "unknown" until the source is read; "unknown", naming the question, where it turns on an open design question) and its addition point (what the docs suggest it attaches to, or path:line at a commit once read), and says so when the point is one the candidate doesn't document. Then the blends considered and the scenario walk.>
 
 ## Near-fits and gaps
 
@@ -42,7 +42,7 @@
 
 | Candidate | Gap | Class of gap | Addition point or evidence | Size | Routes open (size by each) | Recommended |
 |---|---|---|---|---|---|---|
-| [<name>](<link>) | <the hard criterion or requirement it doesn't meet> | <additive; fundamental; unsettled; or "not classified: the reason against this finalist was already given"> | <additive: every place the addition attaches, as path:line at a commit, and "public extension point" or "place in its code". Fundamental: the evidence. Tag "docs only" for a candidate with no source to read> | <small, medium, large, or "unknown" for an unsettled gap> | <each of wrap, extend, contribute upstream, fork that is open; "unknown" for an unsettled gap; "none" for a fundamental one> | <one route. For contribute upstream: "as a pull request" or "as an issue", "with a fork until it is merged", and each condition the project's policy sets (a person writes the issue and pull-request text; no AI-assisted code, so the change is for a person to write: <its size>); or "receptiveness not checked". For the developer's own project: "change it in its own repo"> |
+| [<name>](<link>) | <the hard criterion or requirement it doesn't meet> | <additive; fundamental; unsettled; or "not classified: the reason against this finalist was already given"> | <additive: every place the addition attaches, as path:line at a commit, and "public extension point" or "place in its code". Fundamental: the evidence. Tag "docs only" for a candidate with no source to read> | <small, medium, large, or "unknown" for an unsettled gap or one whose size turns on an open design question (name it)> | <each of wrap, extend, contribute upstream, fork that is open; "unknown" for an unsettled gap or where the routes turn on an open design question (name it); "none" for a fundamental one> | <one route; or "none: the routes are unknown" for an unsettled gap or one whose routes turn on an open design question. For contribute upstream: "as a pull request" or "as an issue", "with a fork until it is merged", and each condition the project's policy sets (a person writes the issue and pull-request text; no AI-assisted code, so the change is for a person to write: <its size>); or "receptiveness not checked". For the developer's own project: "change it in its own repo"> |
 
 <One row per gap: each hard criterion that a verified near-fit fails; each gap the verdict leaves open in a candidate it builds on or blends in; and, when the gap comparison ran, each gap of each finalist.>
 
@@ -91,6 +91,14 @@ Could not verify:
 ## Snowball rounds
 
 <Each round, with the serious candidates it added. Say whether the search stopped because a round added nothing, or because the round cap was reached.>
+
+## Open design questions
+
+<Each choice about how the host repo would use a candidate, or build a custom piece, that the host's design hasn't made, and on which a cost in this note turns: a gap's class, size or routes, or another cost the verdict weighs. Record the question; don't work out its answer in this note or any other section. "None" if no cost turned on such a choice.>
+
+| Question | Candidate or custom piece, and the cost it bears on | Options seen | What would settle it | Design work that will decide it |
+|---|---|---|---|---|
+| <the choice, in a few words> | [<name>](<link>): <the gap or cost, as named in the section that gives it> | <each option, in a few words> | <the evidence or decision that would settle it> | <the task or design doc the host repo's instructions or backlog name, or "none named"> |
 
 ## Refresh trigger
 
