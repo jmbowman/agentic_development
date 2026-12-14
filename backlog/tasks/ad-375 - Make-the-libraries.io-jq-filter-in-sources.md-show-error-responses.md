@@ -4,7 +4,7 @@ title: Make the libraries.io jq filter in sources.md show error responses
 status: To Do
 assignee: []
 created_date: '2026-11-28T13:42:14Z'
-updated_date: '2026-11-29T00:00:38Z'
+updated_date: '2026-12-09T14:08:22Z'
 labels: []
 milestone: m-3
 dependencies: []
@@ -36,6 +36,12 @@ The libraries.io row of skills/prior-art-search/references/sources.md tells the 
 - [ ] #1 The libraries.io row's filter passes a response that is not an array through unchanged, or the row says to read an error object as it is
 - [ ] #2 An agent following the row sees a rejected-key or rate-limit message from libraries.io
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-09: libraries.io appears withdrawn (API 403, site redirects to sonarsource.com; librariesio/libraries.io#3625). AD-477 revises the libraries.io route in sources.md; check it before doing this task, which may no longer be needed.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 

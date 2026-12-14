@@ -4,6 +4,7 @@ title: Fold the AD-336 search's subagent process notes into prior-art-search's b
 status: To Do
 assignee: []
 created_date: '2026-12-07T05:31:59Z'
+updated_date: '2026-12-14T04:32:09Z'
 labels:
   - loose-end
 milestone: m-3
@@ -43,3 +44,23 @@ Fold the ones worth keeping into skills/prior-art-search (the rules block, verif
 <!-- AC:BEGIN -->
 - [ ] #1 Each lesson listed is either reflected in the skill text or rejected with a reason in the task's notes.
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 786845d7-ef32-4b71-b4e6-122a29991978
+created: 2026-12-14T04:32:09Z
+
+---
+
+From the AD-460 search's subagent notes, more friction a brief could prevent:
+- Software records key on `candidate` and paper records on `paper`, with the text in `claim`.
+- A docs-only question needs `evidence_kind`, not `read_depth`.
+- Guard jq `test()` with `select(.candidate != null)`, since route and undone records have no `candidate`.
+- Claude Code's Bash blocks a bare foreground `sleep`, so run query batches as background scripts with absolute paths and wait on the process exiting.
+- Never `pkill` a pattern the command itself matches.
+- A brief's one-line summary of a paper, taken from its abstract, misled the reader three times (Alrebdi & Ruddle, Schwarzer et al., Müller-Kalthoff). Give readers the claim to check, not the conclusion.
+- When briefing readers of text extracts, say which file is which paper.
+
+---
+<!-- COMMENTS:END -->

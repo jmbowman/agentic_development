@@ -52,7 +52,7 @@ Confirmed on 2026-12-08 (AD-257) after the spikes: search and frontmatter worked
   2. it puts the graph data inside the graph page, for a small graph-view script, since a preprocessor can't write a `graph.json` into the HTML output;
   3. a script shows hover previews of linked chapters.
 
-  The preprocessor finds links in the Markdown source with mdBook's own parser, not in rendered HTML as [mkdocs-backlinks-section-plugin](https://github.com/six-two/mkdocs-backlinks-section-plugin) does; the graph follows [mkdocs-network-graph-plugin](https://github.com/develmusa/mkdocs-network-graph-plugin)'s D3 design, and the previews follow Quartz's popovers. Navigation stays a hand-maintained `SUMMARY.md`, which mdbook-lint's MDBOOK005 check guards, or a generated one.
+  The preprocessor finds links in the Markdown source with mdBook's own parser, not in rendered HTML as [mkdocs-backlinks-section-plugin](https://github.com/six-two/mkdocs-backlinks-section-plugin) does; the graph follows [mkdocs-network-graph-plugin](https://github.com/develmusa/mkdocs-network-graph-plugin)'s D3 design, and the previews follow Quartz's popovers. Which graph and link views to build is settled by [the graph-views note](2026-12-09-useful-docs-site-graph-views.md#verdict): a health page, a Related section and a one-hop neighbourhood view, and no whole-site force graph by default. Navigation stays a hand-maintained `SUMMARY.md`, which mdbook-lint's MDBOOK005 check guards, or a generated one.
 
 **Runner-up: the Python stack.** It covers every Quartz feature today with no custom code:
 - [ProperDocs](https://github.com/ProperDocs/properdocs), an MkDocs 1.6 fork;
