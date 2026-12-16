@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-10T13:13:59Z'
+updated_date: '2026-12-16T03:35:53Z'
 labels:
   - prior-art
 milestone: m-6
@@ -42,4 +42,8 @@ The test-first decision (docs/decisions/test-first.md) adopts a testable design,
 
 <!-- SECTION:NOTES:BEGIN -->
 From AD-372's ruling (docs/decisions/process-component.md, Questions 1 and 5): the testable-design procedure stays this repo's rule while on trial, so write its change to the delivery checkpoint as a rule in this repo's AGENTS.md now. Once the checkpoint rule is in the shipped `delivery-loop` core (AD-486), the trial overrides it the Question 5 way: this repo excludes that rule file in its own claudeMdExcludes and states the trial form in full in its own instructions, rather than editing the shipped rule. The procedure moves into the skill only if its trial keeps it, by its own decision.
+
+Under AD-486's delivery-loop skill, the core's rules/cadence.md holds the cadences whole, the delivery checkpoint's wording among them (DLV-LOOP-CAD-007, CAD-011). Overriding it the Question 5 way means excluding rules/cadence.md and stating the whole cadence, with the trial's form of the delivery checkpoint, in this repo's own instructions. The trial may bring a narrower route to the developer when it runs.
+
+AD-486 moved the delivery checkpoint into the shipped core: skills/delivery-loop/rules/cadence.md (three checkpoints, Delivery). The trial form overrides it by listing that file in claudeMdExcludes and stating the cadence in full in AGENTS.md, not by editing the shipped file.
 <!-- SECTION:NOTES:END -->

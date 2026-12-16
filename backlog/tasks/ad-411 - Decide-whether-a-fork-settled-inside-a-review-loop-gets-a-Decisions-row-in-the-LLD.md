@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-04T03:27:51Z'
+updated_date: '2026-12-16T03:35:54Z'
 labels:
   - inference
 milestone: m-6
@@ -35,3 +36,9 @@ An unchecked conclusion from AD-179's review loops, for the developer to rule on
 <!-- AC:BEGIN -->
 - [ ] #1 The Review waves or Checkpoints rule says whether a settled fork's fix includes a Decisions row, or the question is closed with a reason
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AD-486 moved AGENTS.md's Review waves and Checkpoints rules into the delivery-loop skill: forks in references/review-loop.md (The rulings) and rules/cadence.md, the decision log in references/stops.md; a ruling here changes those files.
+<!-- SECTION:NOTES:END -->

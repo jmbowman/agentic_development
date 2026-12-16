@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-06T21:27:35Z'
+updated_date: '2026-12-16T03:46:19Z'
 labels:
   - loose-end
 milestone: m-6
@@ -37,3 +38,9 @@ Triage in the AD-327 LLD slice met three cases the review-wave rules don't settl
 - [ ] #1 the review-log README states one rule for counting a finding fixed in passing
 - [ ] #2 the review-wave decision or AGENTS.md says how triage rules on bookkeeping findings, ride-along fixes and deferrals recorded in tasks inside the change
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AD-486 moved the rules this task's criteria name: triage's rulings are in skills/delivery-loop/references/review-loop.md (The rulings) and the rules for a wave's review-log row in skills/delivery-loop/references/review-log.md. A ruling here changes those files (or the review-wave decision), not AGENTS.md or docs/review-log/README.md, which keeps only this repo's probe, eval and scenario rows.
+<!-- SECTION:NOTES:END -->

@@ -14,6 +14,9 @@ Design: [repo-setup-design.md](repo-setup-design.md). "This repo" is agentic_dev
 - [x] **SETUP-LAYOUT-008**: If a link in `.claude/skills/` or `.agents/skills/` doesn't resolve to a directory, then the layout tests shall fail with a message that names the link and says to run `mise run skills`.
 - [x] **SETUP-LAYOUT-009**: If a link SETUP-LAYOUT-003, SETUP-LAYOUT-004 or SETUP-LAYOUT-005 requires is missing or has another target, or an entry SETUP-LAYOUT-006 or SETUP-LAYOUT-007 doesn't allow is present, then the layout tests shall fail with a message naming each such entry.
 - [x] **SETUP-LAYOUT-010**: No name shall be both an own skill's and one of LID's skills, and if one is, the layout tests shall fail with a message naming it.
+- [x] **SETUP-LAYOUT-011**: This repo's `.claude/rules` shall be a real directory that contains a link named `delivery-loop` whose target is the relative path `../../skills/delivery-loop/rules`.
+- [x] **SETUP-LAYOUT-012**: If the `.claude/rules/delivery-loop` link is missing, has another target, or doesn't resolve to a directory, then the layout tests shall fail with a message naming the link and what is wrong with it.
+- [x] **SETUP-LAYOUT-013**: This repo's `.gitignore` shall not ignore `.claude/rules/delivery-loop`.
 
 ## Ignore rule
 

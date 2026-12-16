@@ -4,10 +4,12 @@ title: Script the review-wave snapshot step
 status: To Do
 assignee: []
 created_date: '2026-12-09T13:04:36Z'
+updated_date: '2026-12-16T03:35:55Z'
 labels:
   - loose-end
 milestone: m-6
-dependencies: []
+dependencies:
+  - AD-486
 references:
   - docs/decisions/review-wave-stopping.md
 priority: low
@@ -33,3 +35,11 @@ Review-wave step 1 (AGENTS.md, Review waves) copies the files a change touches, 
 
 **Why an agent:** a small script with tests
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+The wave snapshot this task scripts is specified through the delivery-loop leaf (docs/intent/delivery-process/delivery-loop/delivery-loop-design.md, Open Questions, Deferred item 3) and ships in the delivery-loop skill's scripts/, not as a repo-only mise task; the step it replaces is in the skill's references/review-loop.md once AD-486's first slice lands (AGENTS.md's Review waves step 1 moves there).
+
+AD-486 moved AGENTS.md's Review waves step 1 (the snapshot) into skills/delivery-loop/references/review-loop.md (A wave, step 2); the script replaces that manual step there.
+<!-- SECTION:NOTES:END -->

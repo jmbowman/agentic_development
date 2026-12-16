@@ -4,7 +4,7 @@ title: Build the review-wave stop and escalation check over the ledger
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-11-26T14:03:47Z'
+updated_date: '2026-12-11T14:04:36Z'
 labels:
   - prior-art
 milestone: m-6
@@ -35,3 +35,11 @@ A pure function over the ledger returning continue, stop or escalate for the loo
 
 **Why an agent:** pure code with fixtures
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Settled with AD-486 (delivery-loop LLD, Decisions row on the developer's reading of a reviewer-raised fork; delivery-process sub-HLD, Ledger records): a wave's stored triage ruling stands as triage wrote it, and a reading the developer chooses other than triage's recommended one is a change asked for at a stop, which restarts the count.
+
+Scope of this description's 'no fork waits on the developer': that holds under the cadences that take defaults. Under every phase a reviewer-raised fork goes to the developer once triage has ruled on its wave, before the next wave; the stop check's result is unchanged (the wave's triage ruling stands as written, and a non-recommended reading restarts the count as a change asked for at a stop).
+<!-- SECTION:NOTES:END -->

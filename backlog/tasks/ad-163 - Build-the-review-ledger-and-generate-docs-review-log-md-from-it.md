@@ -4,7 +4,7 @@ title: Build the review ledger and generate docs/review-log.md from it
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-10T13:12:41Z'
+updated_date: '2026-12-16T03:35:53Z'
 labels:
   - prior-art
 milestone: m-6
@@ -39,6 +39,12 @@ Slice 2: one JSON Lines record per review finding with fingerprint (category plu
 
 **Why an agent:** a coding agent can design and build the schema and generator through LID
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AD-486 moved AGENTS.md's Review waves, Checkpoints and Review log rules into the delivery-loop skill: the wave procedure is skills/delivery-loop/references/review-loop.md, the cadences and logged defaults rules/cadence.md, the decision log references/stops.md, and the wave and Checkpoint rows references/review-log.md (probe, eval and scenario rows stay in docs/review-log/README.md). Under the every-phase cadence a slice has one review loop, over its tests and code, so the ledger's writers record one loop there where three checkpoints records two.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
