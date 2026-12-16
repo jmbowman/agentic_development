@@ -1,0 +1,140 @@
+# Prior art: a text-similarity signal for a docs site's Related section (2026-12-14)
+
+- **Effort:** quick pass, because the developer chose it. The route is a two-way door: the signal sits behind one function of the docs-site preprocessor, and any of the routes below can replace another.
+- **Already known:** the developer knew of no further routes and had dismissed none. [The graph-views note](2026-12-09-useful-docs-site-graph-views.md) had found, aimed at other uses, [internal-link-suggester](https://github.com/mohammad-abbasi-sh/internal-link-suggester) and [Internal Link Optimizer](https://github.com/hasnaat-anjum/internal-link-optimizer), which rank page pairs by TF-IDF, and [okq](https://github.com/mikevalstar/okq), which carries a Tantivy BM25 index; it didn't look for Rust text-similarity crates. All three were re-checked here as candidates.
+- **Related:** [the graph-views note](2026-12-09-useful-docs-site-graph-views.md) (verdict item 2 and "Related lists need both link and text signals") sets the design this signal serves; [the docs-site note](2026-10-23-docs-site-search-and-graph-features.md) chose the base and holds the size trigger this signal counts against. Neither is superseded.
+
+## Need and criteria
+
+| Requirement | Underlying need |
+|---|---|
+| A text-similarity score between every pair of pages | Pages with few or no body links still get Related entries, since link signals find nothing for them |
+| Computed at build time, with no client script | The Related section is plain HTML in each page, like the rest of the preprocessor's output |
+| Inside the custom Rust mdBook preprocessor, or beside it | One component owns the Related list; the preprocessor already holds each chapter's text, parsed with `mdbook-markdown` |
+| A reason per entry ("similar wording") | Readers see why a page is listed |
+| Stable between builds | Related lists don't churn in diffs or between CI runs |
+
+**Common uses,** as the developer gave them:
+1. A Related list on each page, combining a text score with link signals, each entry with its reason.
+2. Other good uses of the same signal that the search turns up. Found by the search, not given:
+   - **Near-duplicate pages flagged** on the docs-health page under a one-home-per-fact rule: [internal-link-suggester](https://github.com/mohammad-abbasi-sh/internal-link-suggester) treats pairs at a cosine of 0.95 or more as a canonicalization problem rather than a link to suggest, and [gaoya](https://github.com/serega/gaoya) is a MinHash and SimHash library built for deduplication.
+   - **Naming the shared terms as the reason:** [relatinator](https://github.com/DBozhinovski/relatinator)'s `explainRelated` returns the terms that give a related page its score, which could turn "similar wording" into "similar wording: *stemmer*, *frontmatter*".
+   - **Related pages for text that isn't a page yet:** relatinator's `findRelatedToText` ranks pages against any text, which an agent writing a new page could use to find the pages it should link to.
+
+**Hard criteria:**
+- **H1:** an OSI-approved license compatible with an Apache-2.0 project that distributes the result in prebuilt binaries.
+- **H2:** runs at build time inside or beside an mdBook build, offline: no server, hosted service or network access during the build.
+- **H3:** deterministic: the same input gives the same scores across builds and platforms.
+
+**Preferences:** Rust; pure Rust with no C or system dependencies (the preprocessor ships prebuilt binaries for several platforms); a small dependency footprint and binary-size cost; fast at a few thousand pages (the spike's preprocessor took 0.43 s at 3000 pages, and mdBook's rendering about 8 ms a page); maintained and mature; updatable by Renovate (crates.io via Cargo is fine); English stemming and stop words, or a way for the caller to supply them.
+
+**Left open for the design,** as the brief asked: the scoring method, the weighting, and whether a minimum-score cut-off applies to the text score. What the candidates chose for each is under [Findings for the design](#findings-for-the-design).
+
+## Verdict
+
+**Unaudited (quick pass by developer choice).** The quick pass's switch-up condition holds: on the evidence read, at least two candidates meet every hard criterion as they stand, in competition for the same part of the signal. The preprocessor's own code and the [bm25](https://github.com/Michael-JB/bm25) crate's embedder both turn chapter text into term weights, and [frostem](https://github.com/Xuanwo/frostem) and [rust-stemmers](https://github.com/CurrySoftware/rust-stemmers) both supply the English stemmer. Under the skill's developer override, the quick pass finishes and reports this verdict instead of switching to the full method; the full method would rank those candidates against each other and read the near-fits' addition points.
+
+Where the evidence read so far points, without ranking it as a verdict:
+- **The preprocessor's own code (route 1)** is the smallest route that meets H1 and H2, and meets H3 when written with a fixed summation order and platform-independent logarithms (see Determinism under [Findings for the design](#findings-for-the-design)): a TF-IDF cosine over each chapter's prose, computed once per build, after [starlight-related-articles](https://github.com/yshmarov/starlight-related-articles), whose whole scorer is one 161-line TypeScript file (`libs/similarity.ts` at 38c2771) doing sublinear term frequency, IDF, L2 normalization, cosine over every pair, and ties broken by key. Ported to Rust it is a **small** custom piece (one job, no interface of its own beyond the score the Related scorer reads); if it stems, the stemmer and stop words come from crates rather than being written.
+- **A crate (route 2)** brings more than the need. [bm25](https://github.com/Michael-JB/bm25)'s scorer orders tied documents by hash-set iteration, but `matches` returns each document's id and score and `score` is public (`src/scorer.rs:70-97` at af0c82c), so a **small** wrapper that re-sorts by score and then id closes that H3 gap at its public interface. The reasons against its scorer are that it scores a whole page used as a query in time proportional to the product of the two pages' lengths (see [Limitations](#limitations-checked-in-source)), and that only its tokenizer is needed: the tokenizer, which chains Unicode normalization, word splitting, stop words and stemming, is the useful part and is a small dependency. [Tantivy](https://github.com/quickwit-oss/tantivy) carries a whole search engine, its more-like-this query picks its terms in hash-map order inside its own term selection, before any result reaches the caller, so closing that H3 gap means a fork, and its default features pull in zstd: using it would be a **medium** addition at least, plus a large dependency.
+- **Reusing the search index (route 3)** doesn't fit: Pagefind runs as a second mdBook output, after the HTML output has rendered every chapter, so its index for this build doesn't exist while the preprocessor runs, and reading the previous build's index would tie each build's Related lists to the one before it (H3). Getting the index in the same build means a second pass over the book or running Pagefind's indexer on HTML that isn't rendered yet: **large**, and against the base's size trigger.
+
+On the size trigger in [the docs-site note](2026-10-23-docs-site-search-and-graph-features.md), route 1 adds a small piece of Rust and no JavaScript.
+
+## Candidates
+
+The candidates classified, by route. Licenses were read whole from the file named and compared with the canonical text (`gh api licenses/<id>`, whitespace ignored), unless the cell says otherwise; none adds terms.
+
+| Candidate | Class | License (file at commit) | Reason |
+|---|---|---|---|
+| **Route 1: the preprocessor's own code** | | | |
+| The docs-site preprocessor ([AD-253 spike](../wiki/mdbook-graph-preprocessor.md)) | build on | this repo's own design (see [the graph-views note](2026-12-09-useful-docs-site-graph-views.md)) | Holds every chapter's text from mdBook's own parser; a TF-IDF cosine over it is a small custom piece that meets H1 and H2, and H3 when written with a fixed summation order and platform-independent logarithms (see Determinism) |
+| [frostem](https://github.com/Xuanwo/frostem) | build on (library) | BSD-3-Clause (`LICENSE` in the frostem 2.20261213.0 crate; the Snowball project's wording of the template, no added terms; `LICENSE-SNOWBALL` the same text) | Snowball stemmers, pure Rust with no dependencies, tracking upstream Snowball; Tantivy 0.27 uses it (`Cargo.toml:40` at ce201d5). Its minor version moves when a stemming algorithm changes, so an upgrade can change stems and with them Related lists (README, Versioning); it publishes whenever upstream Snowball's main branch advances, checked daily, so Renovate would propose updates often. Four months old |
+| [rust-stemmers](https://github.com/CurrySoftware/rust-stemmers) | build on (library) | MIT (`LICENSE` at 1fde09d, exact match); `Cargo.toml` says "MIT/BSD-3-Clause", the Snowball-generated code being BSD | The long-standing Snowball port that bm25 and elasticlunr-rs use; last release 1.2.0 in 2019, last commit 2021-05-13 |
+| [stop-words](https://github.com/cmccomb/rust-stop-words) | build on (library) | MIT OR Apache-2.0 (`LICENSE.md` exact MIT, `LICENSE-APACHE` exact Apache-2.0, at 970d350) | Static stop-word lists from Stopwords ISO and NLTK, no runtime dependencies; the lists' own licenses weren't read. Its default feature is `iso`, whose English list holds 1,298 words, among them content words a docs page is about (`test`, `system`, `state`); the NLTK English list, which bm25 selects (`bm25/Cargo.toml:40` at af0c82c), holds 198 |
+| [starlight-related-articles](https://github.com/yshmarov/starlight-related-articles) | borrow ideas | MIT (`LICENSE` at 38c2771, exact match) | The closest prior art: a Starlight plugin that renders a "Related articles" section from build-time TF-IDF cosine with no client script; the algorithm to port (verified in `libs/similarity.ts:60-161`) |
+| [relatinator](https://github.com/DBozhinovski/relatinator) | borrow ideas | MIT (`packages/relatinator/LICENSE.md` at 692d04b; no root license file) | Related documents by BM25 or TF-IDF with one page's text as the query; shared terms as the explanation; pure and synchronous (README) |
+| [internal-link-suggester](https://github.com/mohammad-abbasi-sh/internal-link-suggester) | borrow ideas | MIT (`LICENSE` at bb2af8a, exact match) | TF-IDF cosine over a site's pages, title weighted twice; drops pairs below 0.05 and treats 0.95 and above as near-duplicates (README). Python |
+| [khive-bm25](https://github.com/ohdearquant/khive/tree/main/crates/khive-bm25) | borrow ideas | Apache-2.0 (root `LICENSE` at 2416eb2, exact match) | BM25 with fixed-point `i64` scores for determinism across platforms (README, *docs only*); a query index inside an agent-memory project, with no stemmer |
+| **Route 2: a crate** | | | |
+| [bm25](https://github.com/Michael-JB/bm25) | build on (library) for its tokenizer; borrow ideas for its scorer | MIT (`LICENSE` at af0c82c, exact match) | Its `DefaultTokenizer` chains deunicode, Unicode word splitting, stop-words and rust-stemmers (`src/default_tokenizer.rs`), pure Rust. Its `Scorer` is a near-fit for H3: ties come out in hash-set order, which a small wrapper re-sorting `matches`'s public ids and scores by (score, id) closes (`src/scorer.rs:70-97`); it stays borrow ideas because it is slow for whole pages as queries and only the tokenizer is needed; last release 2.3.2 on 2025-09-07 |
+| [Tantivy](https://github.com/quickwit-oss/tantivy) | borrow ideas | MIT (`LICENSE` at ce201d5, exact match) | Its `MoreLikeThisQuery` (after Lucene's) picks a page's top terms by tf × idf and runs them as a query; a near-fit for H3 whose addition point is inside its own term selection (`more_like_this.rs:299-370`), so a fork, which with a search engine's dependencies and zstd on by default, for one job, keeps it at borrow ideas |
+| [gaoya](https://github.com/serega/gaoya) | borrow ideas | MIT (`LICENSE` at b70ca1f, exact match) | MinHash and SimHash for deduplication, for the near-duplicate use; depends on `rand`, so whether its hashes are seeded the same each build is `unverified` |
+| [tf-idf-vectorizer](https://github.com/371tti/tf-idf-vectorizer) | reject | MIT (`LICENSE` at fabd5a5, exact match) | Built for term and boolean-query search over large corpora, with no page-to-page call in its README; one author; `ahash` and `dashmap` keyed maps, so H3 is `unverified` |
+| [lexir](https://github.com/arclabs561/lexir) | reject | MIT OR Apache-2.0 (`LICENSE-MIT` and `LICENSE-APACHE` exact at e9f6d87; `LICENSE` names the choice) | BM25 retrieval over postings of tokens the caller supplies, its scoring functions from the same author's rankfns crate; experimental API (README); a search index rather than page-to-page scores, so it still needs a tokenizer and repeats bm25's scorer; H3 `unverified` |
+| [flux-index-rs](https://github.com/SuperInstance/flux-index-rs) | reject | MIT (`LICENSE` at a5a26a9, exact match) | TF-IDF cosine search over an inverted index, pure Rust with no dependencies, "`std` + `HashMap` only" (README), so H3 `unverified`; a query-search API with one 0.1.0 release (crates.io `flux-index`, 2026-05-27); repeats what route 1 would write, with less behind it |
+| [okq](https://github.com/mikevalstar/okq) | reject | Apache-2.0 (`LICENSE` at e4c8de5, exact match) | Uses Tantivy 0.27 for ranked full-text search over a bundle (README; `Cargo.toml:53`), not page-to-page similarity; repeats Tantivy |
+| [model2vec-rs](https://github.com/MinishLab/model2vec-rs) | reject | MIT (`LICENSE` at c64f680, exact match) | Static embeddings need a model file downloaded from the Hugging Face hub or shipped beside the binary, under the model's own license, and the `tokenizers` crate: far past a small preprocessor (README; `Cargo.toml:32-43`) |
+| [Internal Link Optimizer](https://github.com/hasnaat-anjum/internal-link-optimizer) | reject | MIT (`LICENSE` at 695d13e, exact match) | Repeats internal-link-suggester's TF-IDF suggestions inside a site audit. Python |
+| **Route 3: the site's search index, and mdBook's own** | | | |
+| [Pagefind](https://github.com/Pagefind/pagefind) | reject (for this signal; it stays the site's search) | MIT (`LICENSE` at 189c45f; matches but for "Copyright 2022 Pagefind" without "(c)") | Runs after the HTML output, so its index can't feed this build's Related lists; it has no related-pages feature; its index holds per-word page and position lists (`pagefind/src/index/index_words.rs:1-41`), from which term counts could be rebuilt only after rendering |
+| [elasticlunr-rs](https://github.com/mattico/elasticlunr-rs) | reject | MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE` exact at e436da3; `LICENSE-JS` and `LICENSE-WORDS` MIT for ported code and word lists) | mdBook's built-in search index, built by the HTML renderer; passively maintained, and its README sends new users to Pagefind or tinysearch |
+
+Seen, not classified: [hexo-related-posts](https://github.com/sergeyzwezdin/hexo-related-posts), [gatsby-remark-related-posts](https://github.com/sititou70/gatsby-remark-related-posts), [jekyll-related-posts](https://github.com/alfanick/jekyll-related-posts), [Contextual Related Posts](https://github.com/WebberZone/contextual-related-posts), [prelims](https://github.com/takuti/prelims), [tiny-tfidf](https://github.com/kerryrodden/tiny-tfidf), [tfidf_sparsevec](https://github.com/SextantAI/tfidf_sparsevec), [rust-tfidf](https://github.com/ferristseng/rust-tfidf), [probly-search](https://github.com/quantleaf/probly-search), [keyword-extraction-rs](https://github.com/tugascript/keyword-extraction-rs), [SeekStorm](https://github.com/SeekStorm/SeekStorm), [obsidian-similar-notes](https://github.com/joybro/obsidian-similar-notes), [fingerprint-rs](https://github.com/grahambrooks/fingerprint-rs), [mkdocs-material-footer-tags](https://github.com/ruanformigoni/mkdocs-material-footer-tags), [rankfns](https://github.com/arclabs561/rankfns), [bm25x](https://github.com/lightonai/bm25x), [backlinks4hugo](https://github.com/goulu/backlinks4hugo) (a link signal, not text), [jekyll-ai-related](https://github.com/pirafrank/jekyll-ai-related).
+
+## Findings for the design
+
+What the candidates chose for the questions the brief left open, as read in the sources cited:
+
+| Question | What candidates chose |
+|---|---|
+| Scoring method | TF-IDF cosine: [starlight-related-articles](https://github.com/yshmarov/starlight-related-articles) (`libs/similarity.ts:90-124`), [internal-link-suggester](https://github.com/mohammad-abbasi-sh/internal-link-suggester) (README). BM25 with a page as the query: [relatinator](https://github.com/DBozhinovski/relatinator) (default; TF-IDF as an option, README). Lucene-style more-like-this, top terms by tf × idf run as a query: [Tantivy](https://github.com/quickwit-oss/tantivy) (`src/query/more_like_this/more_like_this.rs:299-370`). MinHash or SimHash for near-duplicates: [gaoya](https://github.com/serega/gaoya). Static embeddings: [model2vec-rs](https://github.com/MinishLab/model2vec-rs) |
+| Weighting | Sublinear tf (1 + ln count) × ln(N / df), L2-normalized, title repeated three times into the term stream; no stemming, about 50 structural stop words, since IDF drives words on every page to zero (`libs/similarity.ts:15-23,60-112`). Title weighted twice ([internal-link-suggester](https://github.com/mohammad-abbasi-sh/internal-link-suggester), README). Tantivy keeps at most 25 terms per page, each seen at least twice on the page and on at least 5 pages (`more_like_this.rs:67-80`), defaults that leave a small book's short pages with no query at all |
+| A minimum-score cut-off | starlight-related-articles keeps any pair scoring above 0 by default, a configurable `minScore`, and advises raising it on sites under about 30 pages (README; `libs/similarity.ts:142`). internal-link-suggester drops pairs below 0.05 and above 0.95. hexo-related-posts defaults its threshold to 0.2 (web search summary, *docs only*) |
+| What text counts | starlight-related-articles strips frontmatter, fenced code, HTML tags, URLs, digits and punctuation, and keeps inline code, which its author measured as moving the top six on 27% of pages when stripped (`libs/similarity.ts:60-75`) |
+| Determinism | starlight-related-articles breaks ties by page key "so the output is deterministic across builds" (`libs/similarity.ts:144-145`). khive-bm25 scores in fixed-point integers (README). Rust's standard library documents `f64::ln` and the other logarithms as having unspecified precision that "varies by platform, Rust version" ([`f64` docs](https://doc.rust-lang.org/std/primitive.f64.html), read through a summarizing fetch, *docs only*), while `sqrt` is exactly rounded; so a Rust port that wants identical scores across platforms computes IDF some other way (a pure-Rust math library; rounding scores before ranking makes platform differences rarer but doesn't remove them) and sums in a fixed term order, never hash-map order. The logarithm caveat applies to every route, not only a port: [bm25](https://github.com/Michael-JB/bm25)'s scorer computes IDF with `(1f32 + …).ln()` (`src/scorer.rs:99-106` at af0c82c) |
+| Speed | starlight-related-articles compares every pair once per build and reports a couple of seconds on about 1,200 pages, in JavaScript (README) |
+
+## Limitations checked in source
+
+- [bm25](https://github.com/Michael-JB/bm25)'s `Scorer::matches` collects candidates into a `HashSet` and sorts them by score with a stable sort, so tied documents keep the set's iteration order, which the standard library seeds randomly per process. *verified in source (`src/scorer.rs:79-96` at af0c82c)*
+- bm25 scores a query against a document by looking each query token up with a linear search of the document's token list, and an embedding holds one entry per token occurrence, so a whole page used as the query costs time proportional to the product of the two pages' lengths. *verified in source (`src/scorer.rs:109-123`, `src/embedder.rs:137-173` at af0c82c)*
+- bm25 maps each token to a 32-bit FxHash by default, so two different words that collide count as one; the mapping is the same on every platform. *verified in source (`src/embedder.rs:96-101` at af0c82c)*
+- [Tantivy](https://github.com/quickwit-oss/tantivy)'s more-like-this collects term frequencies in a `HashMap` and keeps the top 25 terms by iterating it, so which of several tied terms make the cut can differ between runs. *verified in source (`src/query/more_like_this/more_like_this.rs:152-156,299-370` at ce201d5)*
+- Tantivy's default features include columnar zstd compression, which pulls in the `zstd` crate (`Cargo.toml:142,151`, `columnar/Cargo.toml:73` and `sstable/Cargo.toml:19,22` at ce201d5, the last two read through `gh api`); that the crate builds the C zstd library wasn't read here. *verified in source for the feature; the C dependency unverified*
+- [Pagefind](https://github.com/Pagefind/pagefind)'s docs describe no related-pages feature: a search of `docs/content/` for "related" and "similar" finds only its term- and diacritic-similarity ranking settings. *verified in source (`grep -rn -i -e related -e similar docs/content` at 189c45f)*
+- Pagefind runs as an mdBook output after the HTML output, which has already rendered every chapter. *docs only (this repo's [Pagefind guide](../wiki/mdbook-pagefind.md), Setup, which cites mdBook's source)*
+
+Verified:
+- Every license in the table, as its cell says.
+- [starlight-related-articles](https://github.com/yshmarov/starlight-related-articles)'s algorithm, `libs/similarity.ts` read whole at 38c2771.
+
+Could not verify:
+- The licenses of the stop-word lists that [stop-words](https://github.com/cmccomb/rust-stop-words) bundles (Stopwords ISO, NLTK).
+- Whether [gaoya](https://github.com/serega/gaoya) and [tf-idf-vectorizer](https://github.com/371tti/tf-idf-vectorizer) give the same results on every run (H3).
+- Binary-size costs: no candidate was built, as the skill forbids.
+
+## Coverage ledger
+
+| Route | State | Queries or reason |
+|---|---|---|
+| The stack itself | searched | mdBook's built-in search (elasticlunr-rs, built by the HTML renderer); Pagefind's place in the build ([Pagefind guide](../wiki/mdbook-pagefind.md)) and its source and docs at 189c45f; the preprocessor's inputs ([graph preprocessor guide](../wiki/mdbook-graph-preprocessor.md)) |
+| Earlier notes and decisions | searched | [The graph-views note](2026-12-09-useful-docs-site-graph-views.md) and [the docs-site note](2026-10-23-docs-site-search-and-graph-features.md); after each round, `docs/` and `backlog/` searched for every serious candidate's name (bm25, tantivy, tf-idf, relatinator, starlight-related, frostem, rust-stemmers, stop-words, minhash, model2vec, elasticlunr, gaoya, lexir, rankfns, flux-index, bm25x): only the docs-site note's Pagefind, Tantivy and elasticlunr-rs readings, which this note doesn't contradict |
+| crates.io | searched | Round 1: "bm25", "tf-idf", "tfidf", "document similarity", "text similarity", "minhash", "more like this", "related documents". Round 2: "sparse vector cosine", "bm25 embedder", "similar documents", "near duplicate". Crate records (flux-index, lexir, rankfns and bm25x among them) and the frostem 2.20261213.0 crate read through the API, sparse index and static downloads |
+| GitHub repository search | searched | Round 1, stars and pushed-in-12-months: "related posts tfidf", "document similarity rust", "mdbook related", "related pages similarity", "more like this rust", "related posts", "bm25 rust", "tfidf rust", "minhash rust", "hugo related content". Round 2: "related articles", "related content build", "similar notes" |
+| GitHub topics | searched | Round 1 lookups: related-posts, document-similarity, text-similarity. Searches, both sorts: `topic:related-posts`, `topic:document-similarity`, `topic:text-similarity`, `topic:bm25`. Round 2 lookups for each serious candidate's name: bm25, tantivy, frostem, rust-stemmers, stop-words, starlight-related-articles, relatinator, gaoya, khive-bm25, tf-idf-vectorizer, model2vec-rs, internal-link-suggester, internal-link-optimizer, okq, pagefind, elasticlunr, lexir, flux-index, rankfns. Variants first found then, searched both ways: `topic:bm25-scoring`, `topic:bm25-ranking`, `topic:tf-idf-vectorizer`, `topic:stop-words`, and `topic:tfidf` (from lexir's and flux-index-rs's own topics) |
+| ecosyste.ms | searched | Keyword lookups `bm25` and `tf-idf` (30 packages each): agent-memory and search packages, with crates.io's bm25x, tfidf and vtext the only Rust ones |
+| npm (as prior art) | searched | "related posts tfidf", "related content similarity", "starlight related" |
+| General web search | searched | "mdbook related pages preprocessor similarity", "static site generator related posts tf-idf build time rust", "rust crate tf-idf cosine similarity documents stemming stop words", "pagefind related pages similar pages feature", "tantivy MoreLikeThisQuery similar documents", "starlight related articles TF-IDF build time plugin" |
+| Cross-language equivalents | searched | Two of the web queries above sought Rust equivalents of the JavaScript and Python related-post tools ("…tf-idf build time rust", "rust crate tf-idf cosine similarity…"); they found tfidf_sparsevec and tf-idf-vectorizer |
+| lib.rs | excluded | Blocks scripted clients; crates.io, which holds its data, was searched |
+| Codeberg search | excluded | Quick pass (it also blocks scripted clients; no `site:codeberg.org` query was run) |
+| GitLab search | excluded | Quick pass |
+| PyPI | excluded | Quick pass; Python related-post tools surfaced through GitHub and web search, and only Rust can be adopted |
+| Awesome lists | excluded | Quick pass |
+| GitHub code search | excluded | Quick pass |
+| LibHunt | excluded | Quick pass |
+| Literature routes (arXiv, OpenAlex, OpenAIRE, Semantic Scholar) | excluded | Quick pass; the brief leaves the scoring method to the design, and [the graph-views note](2026-12-09-useful-docs-site-graph-views.md) already holds the papers on link and text signals |
+
+## Snowball rounds
+
+1. Round 1 (the queries above) added the serious candidates bm25, Tantivy, frostem, rust-stemmers, stop-words, starlight-related-articles, relatinator, gaoya, khive-bm25, tf-idf-vectorizer and model2vec-rs, and, from the pushed-in-12-months runs of "tfidf rust", lexir and flux-index-rs, beside the three re-checked from the graph-views note and Pagefind and elasticlunr-rs from the stack.
+2. Round 2, seeded by their vocabulary ("related articles", "similar notes", "bm25 embedder", "sparse vector cosine", "near duplicate"), GitHub topic lookups for every serious candidate's name and searches of the variants they found (see the ledger), ecosyste.ms keyword lookups for `bm25` and `tf-idf`, and the search of earlier notes for their names, added no serious candidate. The search stopped there.
+
+## Open design questions
+
+Not recorded: a quick pass leaves these to AD-251's design. The choices the evidence above bears on are the scoring method, the weighting and the cut-off; whether to stem, and whether to drop a general stop-word list or only structural words; how the preprocessor computes logarithms and orders sums so scores agree across platforms; whether the near-duplicate use is wanted on the health page; and whether the reason names shared terms.
+
+## Refresh trigger
+
+The text-similarity route in [the wayfinding design](../intent/knowledge-base/wayfinding/wayfinding-design.md) (its Decisions row "Text-similarity route") rests on this note. Search again if the built signal (AD-453) misses related pages that readers expect or exceeds the docs-site note's size trigger, if a maintained Rust crate appears that gives page-to-page similarity with a deterministic order, or if Pagefind gains a related-pages feature.
