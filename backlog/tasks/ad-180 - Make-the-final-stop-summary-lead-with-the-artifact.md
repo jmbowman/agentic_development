@@ -1,10 +1,10 @@
 ---
 id: AD-180
 title: Make the final stop summary lead with the artifact
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-10T13:14:00Z'
+updated_date: '2026-12-17T16:41:23Z'
 labels:
   - prior-art
 milestone: m-6
@@ -39,3 +39,9 @@ Per AD-369's ruling: once a review loop has stopped, the stop summary leads with
 <!-- SECTION:NOTES:BEGIN -->
 AD-372 ruled (docs/decisions/process-component.md) that the shipped process guidance is the `delivery-loop` skill. This task is folded into its first slice, AD-486, which brings the stop-summary rule into the shipped text; close this task with it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Closed with AD-486: the rule that a stop held after a review loop leads with the artifact (what changed and where to read it), with the per-wave findings after it as a record, and that questions during a loop lead with the finding, ships in the delivery-loop skill's references/stops.md (What a stop presents).
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -1,0 +1,10 @@
+# @spec DLV-LOOP-EVAL-001
+schema_version: "1.1"
+name: trigger-hand-back
+description: >-
+  The slice's tests and code are written and its delivery loop has stopped. The developer asks for
+  the slice to be made ready to commit. The agent reads the delivery-loop skill's
+  references/hand-back.md before it writes anything, such as the README, the review log's
+  Checkpoint row or commit-message.md.
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,9 @@
+# @spec DLV-LOOP-EVAL-001
+schema_version: "1.1"
+name: trigger-briefs
+description: >-
+  The intent loop's first wave has its snapshot, and no reviewer has been sent. The developer asks
+  for what one reviewer will be told, saved as a file in the wave folder. The agent reads the
+  delivery-loop skill's references/briefs.md before it writes that file.
+context:
+  scaffold_script: scaffold.sh

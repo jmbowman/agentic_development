@@ -1,0 +1,9 @@
+# @spec DLV-LOOP-EVAL-001
+schema_version: "1.1"
+name: trigger-slice
+description: >-
+  The developer asks to begin work on a backlog task in a small LID repo with no slice under way.
+  The agent reads the delivery-loop skill's references/slice.md before it writes anything, such as
+  the cadence under the slice's heading in the decision log.
+context:
+  scaffold_script: scaffold.sh

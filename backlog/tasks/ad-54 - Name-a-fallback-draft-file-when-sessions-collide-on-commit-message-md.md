@@ -1,10 +1,10 @@
 ---
 id: AD-54
 title: Name a fallback draft file when sessions collide on commit-message.md
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-11T13:01:15Z'
+updated_date: '2026-12-17T16:41:34Z'
 labels:
   - issue
 milestone: m-3
@@ -36,3 +36,9 @@ Issue #159 and its #98 comment: a second session could not write its draft becau
 <!-- SECTION:NOTES:BEGIN -->
 AD-486's delivery-loop leaf settles the collision this task proposes a second-file fallback for: DLV-LOOP-CORE-003 has the session leave another piece of work's uncommitted draft in commit-message.md and give its own message at its final stop instead (decision log row 14, presented at AD-486's intent checkpoint and not overturned). Close this task with AD-486.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Closed with AD-486, as its notes record: the delivery-loop core's commit rule (DLV-LOOP-CORE-003, skills/delivery-loop/rules/commits.md) settles the collision. When commit-message.md holds another piece of work's uncommitted draft, the session leaves it in place and gives its own message at the slice's final stop, so no fallback file is needed.
+<!-- SECTION:FINAL_SUMMARY:END -->

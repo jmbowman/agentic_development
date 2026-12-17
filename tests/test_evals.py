@@ -27,6 +27,7 @@ PROMPT_KEYS = {
     "max_turns",
     "timeout_seconds",
     "allowed_tools",
+    "disallowed_tools",
     "append_system_prompt",
     "env",
 }

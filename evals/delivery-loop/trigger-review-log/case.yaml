@@ -1,0 +1,9 @@
+# @spec DLV-LOOP-EVAL-001
+schema_version: "1.1"
+name: trigger-review-log
+description: >-
+  The intent loop's first wave is triaged and its fix applied. The developer asks for the wave's
+  yield and cost to be put on record under docs/review-log/. The agent reads the delivery-loop
+  skill's references/review-log.md before it writes the row.
+context:
+  scaffold_script: scaffold.sh
