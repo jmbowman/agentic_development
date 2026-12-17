@@ -1,10 +1,10 @@
 ---
 id: AD-251
 title: Walk LID's arrow for a docs-site feature in the project template
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-14T04:32:09Z'
+updated_date: '2026-12-15T07:13:21Z'
 labels:
   - issue
 milestone: m-8
@@ -26,6 +26,15 @@ performer: agent
 agent_tier: strong
 effort: L
 priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: e0dd7666-ec60-4d8b-8f57-a1be7081cb09
+    role: worked
+    date: '2026-12-14'
+  - agent: claude-code
+    id: e0dd7666-ec60-4d8b-8f57-a1be7081cb09
+    role: finished
+    date: '2026-12-15'
 ---
 
 ## Description
@@ -59,3 +68,9 @@ From the AD-460 review (wave 10): docs/prior-art/2026-10-23-docs-site-search-and
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Designed the knowledge base and docs site (docs/intent/knowledge-base/: a sub-HLD and the pages, site and wayfinding leaves, with KB-PAGE, KB-SITE and KB-WAY specs) and the HLD's Knowledge base section. Pages carry an OKF type from nine reader-question kinds (overview, design, spec, decision-record, prior-art, guide, explanation, reference, log; task for generated task pages) and a one-sentence description; machine-written records live in data folders. The site is mdBook + Pagefind + mdbook-mermaid with merman's lint, every tool from prebuilt binaries. mdbook-wayfinding, a general preprocessor in its own repository, draws the per-page Links (one-hop SVG drawing and lists), Related (links, co-citation, coupling, TF-IDF text similarity from docs/prior-art/2026-12-14-related-pages-text-similarity.md), the frontmatter ribbon, filters, previews and a docs-health page; no whole-site graph. Specs live in the repo whose tests evidence them, so the wayfinding and site leaves move out when their builds start. Follow-on tasks: AD-502 (backfill), AD-503, AD-504 (view preprocessor), AD-505 (create the repository), AD-508 and AD-509 (repoint after the moves), comments on AD-145, 254, 258, 259, 326, 384 and 453, and the copier-python and mdbook-wayfinding outbox drafts. Reviewed as recorded in docs/review-log/2026-12-14-knowledge-base.md and 2026-12-15-knowledge-base.md.
+<!-- SECTION:FINAL_SUMMARY:END -->
