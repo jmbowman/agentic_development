@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
           version: 2026.12.7
       - shell: bash
@@ -56,7 +56,7 @@ jobs:
           # Keep mise from reading config above the working directory.
           echo "MISE_CEILING_PATHS=$(dirname "$(pwd -P)")" >> "$GITHUB_ENV"
       - id: mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
           version: 2026.12.7
           working_directory: tests/fixtures/failing
@@ -108,7 +108,7 @@ jobs:
           # Keep mise from reading config above the working directory.
           echo "MISE_CEILING_PATHS=$(dirname "$(pwd -P)")" >> "$GITHUB_ENV"
       - id: mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
           version: 2026.12.7
           working_directory: tests/fixtures/override-check
@@ -151,7 +151,7 @@ jobs:
           # Keep mise from reading config above the working directory.
           echo "MISE_CEILING_PATHS=$(dirname "$(pwd -P)")" >> "$GITHUB_ENV"
       - id: mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
           version: 2026.12.7
           working_directory: tests/fixtures/override-test
