@@ -24,6 +24,9 @@ MISE_TOML = REPO_ROOT / "mise.toml"
 # NUL-separated, to a new file in $STUB_CALLS. With $STUB_LOCK set it also records, in
 # $STUB_LOCK_STATE, whether that lock was held while it ran. The other STUB_* variables make it
 # create results, delete a path, wait for a release file, end by a signal or exit with a status.
+# The wait counts in bash rather than looping over $(seq …): a SIGINT sent just after
+# $STUB_STARTED appears was sometimes lost during the substitution, and the stub then ran out its
+# wait and exited 0.
 STUB_CLAUDE = """#!/usr/bin/env bash
 set -u
 trap 'exit 130' INT
@@ -36,7 +39,7 @@ for result in ${STUB_RESULTS:-}; do mkdir -p "$result" && echo report > "$result
 if [ -n "${STUB_DELETE:-}" ]; then rm -rf "$STUB_DELETE"; fi
 if [ -n "${STUB_STARTED:-}" ]; then : > "$STUB_STARTED"; fi
 if [ -n "${STUB_RELEASE:-}" ]; then
-  for _ in $(seq 400); do [ -e "$STUB_RELEASE" ] && break; sleep 0.05; done
+  for ((i = 0; i < 400; i++)); do [ -e "$STUB_RELEASE" ] && break; sleep 0.05; done
 fi
 if [ -n "${STUB_SIGNAL:-}" ]; then kill -"$STUB_SIGNAL" $$; fi
 exit "${STUB_EXIT:-0}"
