@@ -1,9 +1,10 @@
 ---
 id: AD-513
 title: Make the interrupt test's stub runner signal readiness only inside its wait
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-17T03:52:26Z'
+updated_date: '2026-12-17T04:54:50Z'
 labels:
   - loose-end
 milestone: m-5
@@ -20,6 +21,10 @@ sessions:
     id: e0dd7666-ec60-4d8b-8f57-a1be7081cb09
     role: created
     date: '2026-12-16'
+  - agent: claude-code
+    id: 512ecee3-2455-4dfa-bddf-f12bf30485b7
+    role: finished
+    date: '2026-12-16'
 ---
 
 ## Description
@@ -30,7 +35,13 @@ tests/test_run_evals.py::test_interrupt_still_copies_results_back (SETUP-EVAL-01
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The stub's wait loop uses no command substitution, and the started file is written only when the stub is ready to be interrupted
-- [ ] #2 test_interrupt_still_copies_results_back passes 200 consecutive local runs
-- [ ] #3 mise run check passes
+- [x] #1 The stub's wait loop uses no command substitution, and the started file is written only when the stub is ready to be interrupted
+- [x] #2 test_interrupt_still_copies_results_back passes 200 consecutive local runs
+- [x] #3 mise run check passes
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The STUB_CLAUDE stub in tests/test_run_evals.py now waits with a bash counter loop, for ((i = 0; i < 400; i++)), instead of looping over $(seq 400), and a comment above the stub says why. The cause differed from the guess in the description: stress runs that sent SIGINT 0-3 ms after the started file appeared (tmp/ad-513/stress_stub.py) failed 2 times in 1,800 on the old stub, and each failure exited 0 only after the full ~20 s wait. So the signal was lost during the substitution; the loop did not get an empty list. The counter-loop stub passed all 10,000 stress runs. Verified: the test passed 200 consecutive runs and mise run check passed. The other STUB_STARTED test sends no signal and is unaffected. Risk: the exact bash mechanism behind the lost signal was not pinned down; the fix removes the substitution from the window in which the signal can arrive.
+<!-- SECTION:FINAL_SUMMARY:END -->
