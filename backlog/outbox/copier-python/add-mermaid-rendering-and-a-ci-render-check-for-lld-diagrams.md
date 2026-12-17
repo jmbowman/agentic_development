@@ -1,13 +1,14 @@
 ---
-title: Add Mermaid rendering and a CI render check for LLD diagrams
+title: Add Mermaid diagrams beside the prose of copier-python's own LLDs
 status: To Do
 assignee: []
 created_date: '2026-11-16'
 labels:
 - prior-art
 references:
-- docs/prior-art/2026-10-27-review-and-comprehension-burden.md#Verdict
-- docs/prior-art/2026-10-27-review-and-comprehension-burden.md#Follow-up quick passes (2026-10-28)
+- https://github.com/jmbowman/agentic_development/blob/main/docs/prior-art/2026-10-27-review-and-comprehension-burden.md#verdict
+- https://github.com/jmbowman/agentic_development/blob/main/docs/intent/knowledge-base/pages/pages-design.md
+- https://github.com/jmbowman/agentic_development/blob/main/docs/intent/knowledge-base/pages/pages-specs.md
 priority: medium
 type: feature
 performer: agent
@@ -22,11 +23,11 @@ target: github.com/jmbowman/copier-python
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Add mdbook-mermaid (MPL-2.0; renders only for the html renderer and does not validate syntax) to the book setup and a CI check that fails on a Mermaid block that does not parse, using merman's lint or batch mode (MIT OR Apache-2.0) or mermaid-cli. Then use state, sequence-with-alt and flowchart diagrams beside LLD prose. Done when a malformed diagram fails CI and a good one renders in mdBook and on GitHub.
+Once the template renders the docs site, with mdbook-mermaid and merman's lint (the wiring draft, copier-python/wire-the-docs-site-pieces-into-the-template-mise-build-tasks, does that), add Mermaid diagrams to copier-python's own LLDs where they help the prose, following agentic_development's diagram guidance (https://github.com/jmbowman/agentic_development/blob/main/docs/intent/knowledge-base/pages/pages-design.md, Diagrams; jmbowman/agentic_development KB-PAGE-014): a diagram adds to the prose and never replaces it; a state diagram for a lifecycle, a sequence diagram with alt branches for a call chain with failure paths, a flowchart for the edges between components; drawn top-down with short labels, and nothing told by colour alone. Done when the LLDs with a lifecycle, a call chain with failure paths or component edges carry such a diagram, and copier-python's check passes on them.
 
 **Why it matters:** Diagrams in specs cut review time for experienced readers.
 
-**Why an agent:** Tool wiring after the book setup exists
+**Why an agent:** Diagram drafting from the LLDs' own text; the developer reviews
 
 **Filed by:** an agent session in agentic_development, 2026-11-16. The receiving repo sets its id and priority.
 <!-- SECTION:DESCRIPTION:END -->

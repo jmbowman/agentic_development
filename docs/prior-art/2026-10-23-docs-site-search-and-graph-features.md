@@ -1,7 +1,7 @@
 # Prior art: a docs-site generator with strong search and knowledge-graph features (2026-10-23)
 
 - **Effort:** full method, because the site generator and its plugins would be delivered to every repo through the template, and their configuration is long-lived. The Markdown content itself stays portable.
-- **Already known:** the developer runs mdBook in other repos (for example the public [PortaBase](https://github.com/jmbowman/portabase)), linted with mdbook-lint, and finds its search results basic. [Quartz](https://github.com/jackyzha0/quartz)'s features appeal, but its Node stack and fork-the-repo install don't. Zensical has been seen. Meilisearch and Turso's Tantivy-backed full-text search were named as possible search backends. The companion note [2026-10-23-progressive-disclosure-knowledge-base.md](2026-10-23-progressive-disclosure-knowledge-base.md) sets the page shape this site must render: plain Markdown with optional OKF-style frontmatter (`description`, `verified`, `stale_after`) and standard relative `.md` links, checked by authoring rules and linters.
+- **Already known:** the developer runs mdBook in other repos (for example the public [PortaBase](https://github.com/jmbowman/portabase)), linted with mdbook-lint, and finds its search results basic. [Quartz](https://github.com/jackyzha0/quartz)'s features appeal, but its Node stack and fork-the-repo install don't. Zensical has been seen. Meilisearch and Turso's Tantivy-backed full-text search were named as possible search backends. The companion note [2026-10-23-progressive-disclosure-knowledge-base.md](2026-10-23-progressive-disclosure-knowledge-base.md) sets the page shape this site must render: plain Markdown with optional OKF-style frontmatter (`description`, `verified`, `stale_after`) and standard relative `.md` links, checked by authoring rules and linters. (Since superseded: every `docs/` page is to carry an OKF `type` and a `description`, as [the knowledge-base pages design](../intent/knowledge-base/pages/pages-design.md) sets out.)
 
 ## Need and criteria
 
@@ -46,7 +46,7 @@ Confirmed on 2026-12-08 (AD-257) after the spikes: search and frontmatter worked
   - an index split into chunks, loaded on demand.
 
   It is installable from PyPI or as a static binary.
-- **[mdbook-frontmatter-render](https://github.com/OptimalCNC/mdbook-frontmatter)** (MIT) removes the YAML header and renders it as a metadata ribbon. [mdbook-yml-header](https://github.com/dvogt23/mdbook-yml-header) (MPL-2.0) is the fallback if only stripping is needed.
+- **[mdbook-frontmatter-render](https://github.com/OptimalCNC/mdbook-frontmatter)** (MIT) removes the YAML header and renders it as a metadata ribbon. [mdbook-yml-header](https://github.com/dvogt23/mdbook-yml-header) (MPL-2.0) is the fallback if only stripping is needed. (The design later moved the ribbon into the custom preprocessor, dropping this tool: see [the wayfinding design](../intent/knowledge-base/wayfinding/wayfinding-design.md).)
 - **Custom piece:** one preprocessor, which mdBook allows in any language, and a little JavaScript. A spike built the preprocessor in Rust, which lets it parse frontmatter and Markdown with the same crates as mdbook-frontmatter-render and mdBook ([the graph preprocessor guide](../wiki/mdbook-graph-preprocessor.md)). Together they do three things:
   1. the preprocessor appends a backlinks section to each chapter;
   2. it puts the graph data inside the graph page, for a small graph-view script, since a preprocessor can't write a `graph.json` into the HTML output;

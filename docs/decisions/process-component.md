@@ -349,7 +349,7 @@ Each working rule in this repo's `AGENTS.md` (as of this decision), sorted under
 | README | step (hand-back) | General, one step |
 | Tasks | core for "outstanding work goes in the backlog", with the general parts the task tracker doesn't hold (an open or deferred spec has a task; a question the developer can answer is asked in the session); repo for this repo's own conventions; the task tracker skill already carries the rest | The task tracker already carries the procedure; the always-on part is short ([`delivery-loop` leaf](../intent/delivery-process/delivery-loop/delivery-loop-design.md), Decisions) |
 | Which segment owns a file | step (starting a change) | LID navigation, one step |
-| Knowledge base, tool feedback, supplied papers | repo | This repo's conventions, not yet part of the shipped process |
+| Wiki, tool feedback, supplied papers | repo | This repo's conventions, not yet part of the shipped process |
 | Public content only | repo | This repo is public; another repo's rule differs |
 | Subagents | step (briefs), with the harness lessons held on AD-372 | Long, and needed only while writing a brief |
 | Script tests | repo, until path-scoped rule files are designed | A code-authoring convention, the HLD's planned path-scoped rules |

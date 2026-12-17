@@ -1,6 +1,6 @@
 # LID feedback
 
-Suggestions for [LID](https://github.com/jszmajda/lid) (in use at v1.4.5; the evidence below was gathered at v1.4.0), mostly about decision docs. The evidence is in [the decision-records note](../prior-art/2026-11-06-decision-records-and-lid.md). Related open upstream threads:
+Suggestions for [LID](https://github.com/jszmajda/lid) (in use at v1.4.7; the evidence below was gathered at v1.4.0), mostly about decision docs. The evidence is in [the decision-records note](../prior-art/2026-11-06-decision-records-and-lid.md). Related open upstream threads:
 - [#39](https://github.com/jszmajda/lid/issues/39): tenets in the instruction file.
 - [#79](https://github.com/jszmajda/lid/issues/79): an eval for offering decision docs.
 - [#90](https://github.com/jszmajda/lid/issues/90): a table of pending decisions at each stop.
@@ -84,6 +84,13 @@ None of the items below has been raised upstream.
 - **What:** the plugins ship no hooks. The only script is an optional reference `coherence-check.mjs` that always exits 0. The phase gates are skill instructions the agent follows, not mechanical checks. A reader choosing LID for enforcement would be misled.
 - **Evidence:** a listing of the plugins at that commit, from [the process prior-art note](../prior-art/2026-11-09-agentic-development-process.md).
 - **Suggested fix:** reword to say the skills guide the agent through the phase stops, and point to where mechanical checks can be added (`lidc` in hooks and CI).
+
+### 8. Project-declared frontmatter keys in the doc templates
+
+- **Where:** the `linked-intent-dev` skill's templates (`references/lld-templates.md`, `references/hld-template.md`, `references/decision-doc-template.md`; spec files have no frontmatter in `references/ears-syntax.md`), at v1.4.7.
+- **What:** a project whose docs folder is also an Open Knowledge Format bundle needs every page to carry `type` and `description` keys ([the knowledge-base pages design](../intent/knowledge-base/pages/pages-design.md)). LID's templates give designs only `parent` and `prefix`, and spec files no frontmatter, so every LID-written page lacks the keys until an agent adds them by a project rule, and a check catches the ones it forgets.
+- **Evidence:** the templates as installed here; `lidc` 0.4.1's configured checks pass with `type` and `description` added to a design and a spec file (tried 2026-12-14 on a scratch copy), so the keys conflict with nothing.
+- **Suggested fix:** let the instruction file's `## LID` block declare extra frontmatter keys, with a value per doc kind (design, spec, decision), that the templates add; or say in each template that a project may add its own keys, which LID's tools ignore.
 
 ## What the evidence says about LID's existing choices
 

@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-18T12:55:00Z'
-updated_date: '2026-12-14T03:20:48Z'
+updated_date: '2026-12-15T05:26:01Z'
 labels: []
 milestone: m-8
 dependencies:
@@ -43,6 +43,33 @@ created: 2026-11-23T00:03:00Z
 ---
 
 The task-tracker design's open item 13 (docs/intent/task-tracker/task-tracker-design.md:411) still says the generated-views note recommends a preprocessor "borrowing mdbook-cmdrun's marker". The note now recommends a small view tool that runs only an allowlist of views, with its own `<!-- view: <name> -->` marker, and never runs a command written in a page. Updating that design is part of this task's done criteria.
+
+---
+
+author: e0dd7666-ec60-4d8b-8f57-a1be7081cb09
+created: 2026-12-15T04:45:15Z
+
+---
+
+AD-251's design fixes these for the view preprocessor: it runs before mdBook's index and links preprocessors (KB-SITE-003); each generated task page starts with a frontmatter block carrying type: task, a description from the task, and the task's category under a key other than type (KB-PAGE-009), plus its title; the book marks task as generated-only and excludes task pages and the board from the health lists and Related lists (KB-SITE-025). The board's own kind is yours to choose. The review log's daily files are a data folder (pages design): docs/review-log/README.md should show them through one of your views. The view preprocessor is pinned and installed by the same rule as the site's other tools (site design).
+
+---
+
+author: e0dd7666-ec60-4d8b-8f57-a1be7081cb09
+created: 2026-12-15T05:02:45Z
+
+---
+
+From AD-251's review. (1) Links into a data folder: a page that refers to one record links to the record's file (docs/review-log/<date>-<component>.md), which works on GitHub and for agents, but mdBook copies no .md file that isn't a chapter, so the link breaks on the site. The view preprocessor gives each record its own id (anchor) in the folder's generated view, and rewrites each body link into a data folder, in the built book only, to that record's anchor in the folder's view (pages design, data folders; site design, Data folders). Design that here; AD-504 builds the tool. (2) When this task updates the task-tracker design for open item 13, also update docs/intent/task-tracker/task-tracker-design.md:36, whose example of moving the backlog "under docs/ so a docs site can render it" is a reason the knowledge-base design rules out (task pages are generated into the book, and backlog/ stays outside the docs/ bundle; knowledge-base-design.md, Key Design Decisions): pick another example, or drop it.
+
+---
+
+author: e0dd7666-ec60-4d8b-8f57-a1be7081cb09
+created: 2026-12-15T05:26:01Z
+
+---
+
+From AD-251's second review. (1) Your results include the view preprocessor's LLD and EARS specs, in a named design segment, and say where the tool lives and how it is released. A spec lives in the repo whose tests are its evidence (docs/intent/knowledge-base/knowledge-base-design.md, Where the pieces live), so if the tool is built outside this repo, its specs go there, and KB-PAGE-009, KB-PAGE-023 and KB-PAGE-024 move with them. If it needs a new repository, create a performer: human task like AD-505 to create it, and make AD-504 depend on that task. (2) Correcting the earlier comment: each generated task page's frontmatter carries type: task, the task's title as description, and its category under category (KB-PAGE-009).
 
 ---
 <!-- COMMENTS:END -->
