@@ -10,6 +10,7 @@ labels:
 milestone: m-1
 dependencies:
   - AD-5.1
+  - AD-6.1
 references:
   - skills/session-wrap-up/SKILL.md
   - docs/intent/session-wrap-up/session-wrap-up-specs.md

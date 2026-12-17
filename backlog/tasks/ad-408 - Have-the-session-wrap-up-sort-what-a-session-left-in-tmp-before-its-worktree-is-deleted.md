@@ -6,9 +6,11 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-04T03:27:14Z'
+updated_date: '2026-12-17T05:13:00Z'
 labels: []
 milestone: m-4
 dependencies: []
+parent_task_id: AD-517
 priority: medium
 type: feature
 ordinal: 80000
@@ -34,3 +36,16 @@ Deleting an Orca worktree (or any worktree) removes its gitignored files, and tm
 - [ ] #1 At wrap-up, the report lists each item the session left in tmp/ with its class (regenerable, summarised elsewhere, worth keeping) and the reason
 - [ ] #2 Items worth keeping are proposed as approved moves to a named durable location; nothing is moved or deleted without the developer confirming it
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 512ecee3-2455-4dfa-bddf-f12bf30485b7
+created: 2026-12-17T05:13:00Z
+
+---
+
+From the AD-513 session (2026-12-17): the durable home for what is worth keeping is the main checkout's tmp/, under the same path. A component's tmp/review-waves/<component>/decisions.md there may already hold earlier slices, so the slice's section is appended rather than the file replaced, and wave folders are copied only where the name is free. Copy, compare, then delete from the worktree. commit-message.md stays, since the developer commits from the worktree.
+
+---
+<!-- COMMENTS:END -->
