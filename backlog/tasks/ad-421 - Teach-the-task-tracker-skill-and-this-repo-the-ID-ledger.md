@@ -4,15 +4,17 @@ title: Teach the task-tracker skill and this repo the ID ledger
 status: To Do
 assignee: []
 created_date: '2026-12-05T05:29:23Z'
+updated_date: '2026-12-11T13:01:15Z'
 labels: []
 milestone: m-1
 dependencies:
   - AD-420
+  - AD-486
+references:
+  - docs/intent/task-tracker/task-tracker-design.md
 priority: medium
 type: feature
 ordinal: 83000
-references:
-  - docs/intent/task-tracker/task-tracker-design.md
 performer: agent
 agent_tier: moderate
 effort: M
@@ -35,3 +37,9 @@ Once the ledger script exists (AD-420), agents in a repo that opts in must reser
 - [ ] #1 the skill's eval case for running ids reserve after backlog task create passes
 - [ ] #2 a test shows the CI guard job failing on a fixture repo that opts in and adds an unreserved task ID
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AD-486 (delivery-loop first slice) moved AGENTS.md's Checkpoints and Commits rules into the delivery-loop skill's core and deleted TASK-REPO-018, since a repo line contradicting a shared rule may lose (Claude Code defines no precedence between instruction files). When this task ships the ledger, add the exemption to the core instead: a clause in the skill's rules/commits.md that the ID reservation's commit to the ledger's own ref is outside the commit rule, and one in rules/cadence.md that its push to that ref doesn't stop the session, with specs in the delivery-loop leaf (docs/intent/delivery-process/delivery-loop/). Superseded in this task's description: the line in AGENTS.md's Checkpoints rule, TASK-REPO-018 in its spec range, and carrying the exemption into the three-checkpoint copier-python draft.
+<!-- SECTION:NOTES:END -->

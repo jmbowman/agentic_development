@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-09T13:04:32Z'
+updated_date: '2026-12-16T03:38:53Z'
 labels:
   - loose-end
 milestone: m-1
@@ -35,3 +36,9 @@ Tasks cite specs as prose ranges ("PRIOR-SRC-017 to PRIOR-SRC-021"), slash forms
 
 **Why an agent:** a format change and a re-listing, walked through LID
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AD-486 moved the rule that an open or deferred spec needs a task citing its ID from AGENTS.md's Tasks rule into the delivery-loop skill's core, skills/delivery-loop/rules/backlog.md.
+<!-- SECTION:NOTES:END -->

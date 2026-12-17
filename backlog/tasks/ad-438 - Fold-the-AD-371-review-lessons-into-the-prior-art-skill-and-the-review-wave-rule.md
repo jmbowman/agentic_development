@@ -6,7 +6,7 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-12-06T13:37:31Z'
-updated_date: '2026-12-14T13:34:12Z'
+updated_date: '2026-12-16T03:35:55Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -47,6 +47,8 @@ The AD-371 prior-art note took eight review waves and two escalations, mostly re
 Intent phase done (2026-12-08): lessons 1, 3, 5 in the prior-art skill (step 10 open design questions; check before saving), lesson 4 in AGENTS.md Review waves steps 1 and 4 with detail on AD-486, lesson 2 split to AD-467. Probes: edge-case 3 runs, decision coverage 6 runs; edge audit; intent loop 5 waves, stopped. Decision log rows 1-28; intent checkpoint ruled 2026-12-14, all defaults upheld, lesson 4 stays in AGENTS.md.
 
 Delivery (2026-12-14): structure tests for the Open design questions section, the checks before saving and the write-from-the-record rule (PRIOR-PKG-010, 029, 030 marked); the gap-comparison case stages an undesigned runner delivery (task REL-12 in its fixture) with graders open-design-question, walk-waits-on-design and note-consistent; unstaged clauses nominal, carried by AD-471. Delivery loop 2 waves, stopped; one finding deferred as a note on AD-424. Evals not yet run: AD-423 runs them.
+
+AD-486 moved AGENTS.md's Review waves rule, this task's additions included, into the delivery-loop skill: the wave procedure (the fixes note naming sections and rows, deferred tasks carrying triage's fix, carrying each fix to every restatement) in skills/delivery-loop/references/review-loop.md, and the brief clause for a lint rule or reference grammar in references/briefs.md.
 <!-- SECTION:NOTES:END -->
 
 ## Comments

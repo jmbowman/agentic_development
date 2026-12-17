@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:44:52Z'
-updated_date: '2026-12-10T12:58:15Z'
+updated_date: '2026-12-16T03:35:55Z'
 labels:
   - loose-end
 milestone: m-7
@@ -36,6 +36,12 @@ The review-wave decision says findings triage rejects are not applied in the loo
 <!-- AC:BEGIN -->
 - [ ] #1 The review-wave decision doc says whether a rejected finding may be fixed alongside an accepted one, and the Review waves rule in the instruction file agrees with it.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AD-486 moved AGENTS.md's Review waves rule into skills/delivery-loop/references/review-loop.md, where the triage bar and the ruling definitions now sit (The rulings); a ruling here changes that file.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 

@@ -304,6 +304,101 @@ def test_name_clash_is_named(tmp_path: Path) -> None:
     assert any("lid is the name of both" in p for p in problems), problems
 
 
+# --- Rule link -------------------------------------------------------------------------------
+
+RULE_LINK_TARGET = "../../skills/delivery-loop/rules"
+
+
+def rule_link_problems(root: Path) -> list[str]:
+    """Return each way a repo's `.claude/rules/delivery-loop` link differs from the specs.
+
+    Args:
+        root: The repo root.
+
+    Returns:
+        One message per problem; empty when the link is right.
+    """
+    rules = root / ".claude" / "rules"
+    if rules.is_symlink() or not rules.is_dir():
+        return [".claude/rules must be a real directory, not a link or missing"]
+    link = rules / "delivery-loop"
+    if not link.is_symlink():
+        return [f".claude/rules/delivery-loop is missing: link it to {RULE_LINK_TARGET}"]
+    if str(link.readlink()) != RULE_LINK_TARGET:
+        return [f".claude/rules/delivery-loop points to {link.readlink()}, not {RULE_LINK_TARGET}"]
+    if not link.is_dir():
+        return [".claude/rules/delivery-loop doesn't resolve to a directory"]
+    return []
+
+
+def _rule_link_fixture(root: Path, target: str | None) -> Path:
+    """Build a repo with the delivery-loop core and, when `target` is given, a link to it.
+
+    Args:
+        root: The directory to build in.
+        target: The link's target, or None for no link.
+
+    Returns:
+        `root`.
+    """
+    (root / "skills" / "delivery-loop" / "rules").mkdir(parents=True)
+    (root / ".claude" / "rules").mkdir(parents=True)
+    if target is not None:
+        (root / ".claude" / "rules" / "delivery-loop").symlink_to(target)
+    return root
+
+
+# @spec SETUP-LAYOUT-011
+def test_rule_link_loads_the_core() -> None:
+    """This repo runs on the rule files the delivery-loop skill ships."""
+    problems = rule_link_problems(REPO_ROOT)
+    assert not problems, "\n".join(problems)
+
+
+def test_good_rule_link_fixture_passes(tmp_path: Path) -> None:
+    """The fixture the rule-link tests break is itself a correct link."""
+    assert rule_link_problems(_rule_link_fixture(tmp_path, RULE_LINK_TARGET)) == []
+
+
+# @spec SETUP-LAYOUT-012
+@pytest.mark.parametrize(
+    ("target", "wrong"),
+    [
+        (None, "is missing"),
+        ("../../skills/delivery-loop", "points to ../../skills/delivery-loop"),
+        ("../../skills/delivery-loop/gone", "points to"),
+        ("../../skills/other/rules", "points to"),
+    ],
+    ids=["missing", "wrong-target", "dangling", "other-skill"],
+)
+def test_rule_link_problem_is_named(tmp_path: Path, target: str | None, wrong: str) -> None:
+    """A missing or mistargeted link is reported by its path and what is wrong."""
+    problems = rule_link_problems(_rule_link_fixture(tmp_path, target))
+    assert any(".claude/rules/delivery-loop" in p and wrong in p for p in problems), problems
+
+
+# @spec SETUP-LAYOUT-012
+def test_dangling_rule_link_is_named(tmp_path: Path) -> None:
+    """A link with the right target that resolves to nothing is reported as not resolving."""
+    root = _rule_link_fixture(tmp_path, RULE_LINK_TARGET)
+    (root / "skills" / "delivery-loop" / "rules").rmdir()
+    problems = rule_link_problems(root)
+    assert any(".claude/rules/delivery-loop" in p and "doesn't resolve" in p for p in problems), (
+        problems
+    )
+
+
+# @spec SETUP-LAYOUT-011
+def test_rules_directory_must_be_real(tmp_path: Path) -> None:
+    """A linked `.claude/rules/` would make every rule file in it come from elsewhere."""
+    (tmp_path / "elsewhere").mkdir()
+    (tmp_path / ".claude").mkdir()
+    (tmp_path / ".claude" / "rules").symlink_to("../elsewhere")
+    assert rule_link_problems(tmp_path) == [
+        ".claude/rules must be a real directory, not a link or missing"
+    ]
+
+
 # --- Ignore rule -----------------------------------------------------------------------------
 
 
@@ -345,6 +440,12 @@ def test_own_skill_links_are_not_ignored() -> None:
     names = own_skills()
     assert names
     assert [name for name in names if _ignored(f".claude/skills/{name}")] == []
+
+
+# @spec SETUP-LAYOUT-013
+def test_rule_link_is_not_ignored() -> None:
+    """The rule link is committed, so a fresh clone loads the core."""
+    assert not _ignored(".claude/rules/delivery-loop")
 
 
 # @spec SETUP-IGNORE-004

@@ -24,6 +24,7 @@ apm_modules/
 
 # Skills APM installs from apm.lock.yaml; links to this repo's own skills stay tracked.
 /.claude/skills/*
+!/.claude/skills/delivery-loop
 !/.claude/skills/prior-art-search
 !/.claude/skills/session-wrap-up
 !/.claude/skills/task-tracker

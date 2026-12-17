@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-04T03:27:49Z'
+updated_date: '2026-12-16T03:35:54Z'
 labels:
   - loose-end
 milestone: m-7
@@ -35,3 +36,9 @@ The review-log README says a finding fixed by an edit the change itself makes, "
 <!-- AC:BEGIN -->
 - [ ] #1 The review-log README and the Review waves rule say how a finding fixed by a record edit that needs no wave is ruled and counted
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AD-486 moved the review-log row rules for waves out of AGENTS.md and the review log README into skills/delivery-loop/references/review-log.md (A wave's row), and the review-wave procedure into references/review-loop.md; a ruling here changes those files.
+<!-- SECTION:NOTES:END -->
