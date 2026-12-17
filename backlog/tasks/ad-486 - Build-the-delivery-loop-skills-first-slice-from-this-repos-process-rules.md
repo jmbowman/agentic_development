@@ -4,7 +4,7 @@ title: Build the delivery-loop skill's first slice from this repo's process rule
 status: In Progress
 assignee: []
 created_date: '2026-12-10T13:11:39Z'
-updated_date: '2026-12-17T00:14:32Z'
+updated_date: '2026-12-17T01:14:15Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -208,6 +208,22 @@ Brief and triage lessons from slice 1's intent loop after the rework (2026-12-11
 - Tell triage to read each review file separately, and to read large docs with Read and allow_large: a combined `cat` overflows the output limit.
 
 Build note for the delivery phase: write the every-phase cadence's name so it can't be read as "in each phase". Reviewers and probes misread "under every phase" twice.
+
+---
+
+author: 9b745ed2-f99b-4caa-b066-3b4d75ba4f0a
+created: 2026-12-17T01:14:15Z
+
+---
+
+Brief and triage lessons from slice 1's delivery loop (2026-12-15 to 16, waves 19–24, before and after the rebase onto main), for references/briefs.md and references/review-loop.md:
+- State check results with the run they came from (log path, and the tree state it ran against), and rerun the checks after the last edit before briefing: wave 19's brief said `mise run check` passed, but spec markers set after that run failed lidc's coverage check.
+- Save each lens brief and the triage brief in the wave folder beside brief-common.md: reviewers couldn't check whether a wave's briefs asked for what review-loop.md requires (the README check), since those briefs existed only in dispatch prompts.
+- When the slice is already committed (after a rebase), name the old base for main's changes: `git diff <commit>~1` shows only the slice's own diff, and a reviewer had to find main's changes through the reflog.
+- Exclude `.venv/` and eval scaffolds (`evals/*/scaffold.sh`, which hold deliberate injected text) from recursive greps; skip non-regular files before `cmp -s`; inside `xargs` use `/usr/bin/grep`, since `command` is a shell builtin.
+- A decision row's cascade list can miss restatements main added since the branch point: grep the fact's wording across the docs before closing the cascade (wave 22 found the HLD's Components row still describing the cloud print).
+- Tell triage that decision records and closed-task summaries own their facts: "carry each fix to every restatement" doesn't pull them in (wave 22, C22-2).
+- Point reviewers at earlier waves' "considered and not reported" lists: most of a late wave's effort went into re-checking items already weighed.
 
 ---
 <!-- COMMENTS:END -->

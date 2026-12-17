@@ -4,7 +4,7 @@ title: Script the review-wave snapshot step
 status: To Do
 assignee: []
 created_date: '2026-12-09T13:04:36Z'
-updated_date: '2026-12-16T03:35:55Z'
+updated_date: '2026-12-17T01:14:16Z'
 labels:
   - loose-end
 milestone: m-6
@@ -43,3 +43,16 @@ The wave snapshot this task scripts is specified through the delivery-loop leaf 
 
 AD-486 moved AGENTS.md's Review waves step 1 (the snapshot) into skills/delivery-loop/references/review-loop.md (A wave, step 2); the script replaces that manual step there.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 9b745ed2-f99b-4caa-b066-3b4d75ba4f0a
+created: 2026-12-17T01:14:16Z
+
+---
+
+From AD-486's delivery loop (2026-12-15): copy only regular files into a wave snapshot. Waves 19–21 copied the `.claude/rules/delivery-loop` link with `cp -P --parents`; inside the snapshot its relative target resolved to the snapshot's own copy of the core, and Claude Code loaded that copy as rules whenever an agent read or wrote a file in the folder. The links also made `cmp -s` comparisons fail on directories. Waves 22–24 left the three links out of files.txt.
+
+---
+<!-- COMMENTS:END -->
