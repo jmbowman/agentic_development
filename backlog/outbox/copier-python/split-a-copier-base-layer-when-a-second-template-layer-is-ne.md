@@ -1,5 +1,5 @@
 ---
-title: Split a copier-base layer when a second template layer is needed
+title: Split the base concerns into copier-agentic-base
 status: To Do
 assignee: []
 created_date: '2026-11-16'
@@ -21,13 +21,13 @@ target: github.com/jmbowman/copier-python
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-copier-python keeps base concerns (hooks, mise base, stubs, skills pin, session hook, LID version gate) until a second language or documentation layer needs them, then splits out `copier-base` and consumers move to two answers files. agentic_development issue #54 (docs site) asks for the template to give every project the same docs-site setup, which would be the first documentation layer and so the trigger. Done when the split is designed in both HLDs and released, or #54 is placed elsewhere.
+copier-python keeps base concerns (hooks, mise base, stubs, skills pin, session hook, LID version gate) until a second language or documentation layer needs them, then splits them out into a base layer and consumers move to two answers files. The trigger has come: agentic_development is adding copier-rust for its first Rust project, mdbook-wayfinding (jmbowman/agentic_development AD-453). Split the base concerns into the new repository copier-agentic-base, named for the agentic-development pieces it holds; the language layers keep plain names, since they will carry mostly language tooling. The base also takes the language-agnostic wiring agentic_development has designed since this draft: the delivery-loop core links, the task-tracker wiring, and the knowledge-base site's book and checks (https://github.com/jmbowman/agentic_development/blob/main/docs/intent/knowledge-base/site/site-design.md). The system-level shape of the layers is designed in agentic_development's HLD by jmbowman/agentic_development AD-514; follow it, and report back where it doesn't fit copier-python's design. Done when the split is designed in copier-python's HLD and copier-agentic-base's, built and released, and copier-python consumes the base.
 
-**Why it matters:** Lets a docs or second-language layer reuse the base without duplicating it.
+**Why it matters:** Lets the Rust layer, and any later layer, reuse the base without duplicating it.
 
-**Why an agent:** a design-then-build slice once a second layer is decided
+**Why an agent:** a design-then-build slice now that a second layer is decided
 
-**Also waits on (not tracked as a task):** Decision to add a documentation template layer (agentic_development #54)
+**Also waits on:** jmbowman/agentic_development AD-514 (the layers' design) and AD-515 (the developer creates the copier-agentic-base repository).
 
 **Filed by:** an agent session in agentic_development, 2026-11-16. The receiving repo sets its id and priority.
 <!-- SECTION:DESCRIPTION:END -->
