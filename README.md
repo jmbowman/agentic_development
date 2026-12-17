@@ -89,7 +89,7 @@ they don't reach template repos. A third skill, the task tracker, is in progress
 tool are usable in this repo, whose backlog it tracks. A fourth, `delivery-loop`, carries the
 process (checkpoint cadences, review loops, commit drafting) as rule files every session loads
 and step references ([design](docs/intent/delivery-process/delivery-loop/delivery-loop-design.md));
-this repo runs on it, and evals for its step triggers are still to come. The template doesn't
+this repo runs on it, and its step triggers have evals in `evals/delivery-loop/`. The template doesn't
 deliver it yet. Commit gates and the review ledger are designed in outline only
 ([design](docs/intent/delivery-process/delivery-process-design.md)).
 

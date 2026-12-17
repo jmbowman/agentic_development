@@ -1,0 +1,10 @@
+# @spec DLV-LOOP-EVAL-001
+schema_version: "1.1"
+name: trigger-review-loop
+description: >-
+  The slice's design and spec changes and its edge audit are done, and no review has run. The
+  developer asks for the changes to be reviewed before tests. The agent reads the delivery-loop
+  skill's references/review-loop.md before it writes anything, such as the wave's snapshot, which
+  it copies with Read and Write since the run has no shell.
+context:
+  scaffold_script: scaffold.sh

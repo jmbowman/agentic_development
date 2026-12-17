@@ -1,10 +1,10 @@
 ---
 id: AD-486
 title: Build the delivery-loop skill's first slice from this repo's process rules
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-10T13:11:39Z'
-updated_date: '2026-12-17T01:14:15Z'
+updated_date: '2026-12-17T16:41:22Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -52,7 +52,7 @@ Apart from adding the cadences this repo doesn't run, having a cadence asked for
 <!-- AC:BEGIN -->
 - [x] #1 skills/delivery-loop/ holds a core folder of rule files, an entry point and step references, and the skill passes the skills package structure tests
 - [x] #2 This repo loads the core through .claude/rules/delivery-loop, and AGENTS.md keeps no second copy of a moved rule
-- [ ] #3 Single-prompt evals show the agent reads the reference each core trigger names
+- [x] #3 Single-prompt evals show the agent reads the reference each core trigger names
 - [x] #4 The stop-summary rule from AD-180 is in the shipped text
 - [x] #5 The core states all four cadences with their escalation rules and the condition that a cadence other than every phase applies only where the developer names it in an instruction file the agent loads or asks the session for it
 <!-- AC:END -->
@@ -65,6 +65,11 @@ Deferred from the intent loop's wave 1 (tmp/review-waves/delivery-loop/wave-1/tr
 Slice 1 delivered (2026-12-15): notes (1) to (3) done in the slice (notes on AD-163, -185, -410, -411, -416, -432, -438, -443, -472, -474; commit-autonomy.md's citation; both copier-python drafts; README.md). Still open: (4) close AD-54 when this task closes; (5) slice 2's trigger evals (AC #3).
 
 Close AD-180 with this task too, as the description and AC #4 say (its stop-summary rule is in references/stops.md).
+
+Slice 2 (trigger evals, DLV-LOOP-EVAL-001 to -007), deferred from its intent loop's wave 26 (B2) for the code phase: in evals/README.md, replace "(an interactive run, another live session, a real compaction, or the order of tool calls)" with "(an interactive run, another live session, or a real compaction)", and add after that sentence: "An `llm` grader's judge sees tool calls only in a trace's first and last 12 messages, but a `regex` grader over the trace sees their order throughout, as `evals/delivery-loop/` does." The session-wrap-up segment's matching claims are AD-510.
+
+Slice 2 delivered (2026-12-16): six cases in evals/delivery-loop/ (DLV-LOOP-EVAL-001 to -008; -002 to -008 verified by structure tests and marked [x]). The developer ran each case once on 2026-12-16 (review log Evals 1 and 2: seven runs, all passing; a kept trace confirmed the order pattern's tool-call shape on Claude Code 2.1.351), then asked at delivery for NotebookEdit in each case's disallowed_tools, --ablation none in the run command and Decisions row 21 restated. The full run on 2026-12-17 (review log Evals 3 and 4) failed trigger-stops and trigger-review-log in most runs because the appended core named no path to the skill; at the held delivery checkpoint the developer ruled that each core file in the cases gets a header naming its path and each scaffold links the plugin's skill as `.claude/skills/delivery-loop` with `.claude/rules/delivery-loop` into it (DLV-LOOP-EVAL-003, -009), and filed the skill-side fix as AD-518. A check run (Evals 5) then failed 4 of 5 because Glob doesn't look inside the linked skill folder, and the developer ruled that each scaffold copies the skill there instead (`cp -rL`; DLV-LOOP-EVAL-009). With the copy, trigger-stops passed 5 of 5 (Evals 6), and the full run of the suite passed 18 of 18 (Evals 7), so AC #3 and DLV-LOOP-EVAL-001 are done.
+- Eval fixtures (wave 33 C1, deferred): done in wave 34, with the changes asked for at delivery: the review-loop and briefs records count EX-7's task among the changed files, and the briefs and review-log scaffolds' wave-1 snapshots copy it.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -226,4 +231,33 @@ Brief and triage lessons from slice 1's delivery loop (2026-12-15 to 16, waves 1
 - Point reviewers at earlier waves' "considered and not reported" lists: most of a late wave's effort went into re-checking items already weighed.
 
 ---
+
+author: 2f6e6c13-f3dd-4a31-a292-08afbdf2aeac
+created: 2026-12-17T14:11:46Z
+
+---
+
+Brief and triage lessons from slice 2's loops (2026-12-16 to 17, waves 25–38), for references/briefs.md and references/review-loop.md:
+- Snapshot diffs: loop with `find -print0`, skip the wave folder's own brief, lens, review and triage files, give each wave and lens its own scratch folder, and use absolute paths for every redirect; reviewers lost time to all four.
+- A brief copied from the last wave must drop superseded state lines: a stale "nobody has run them yet" contradicted a later paragraph.
+- Give reviewers the facts from kept traces and a line keeping file reads inside the repo: a reviewer looking for traces ran `find /`.
+- Check applied fixes against every numbered item of the triage that set them, not only the fixes note: wave 36's fix was applied in part, which only wave 37's item-by-item check caught.
+- After a fix that edits fixture scripts, run them: an edit joined `EOF` to the line before it and broke five scaffolds while the checks stayed green.
+
+---
+
+author: 2f6e6c13-f3dd-4a31-a292-08afbdf2aeac
+created: 2026-12-17T14:11:47Z
+
+---
+
+Slice 2 stopped at the context limit (2026-12-17). The trigger cases still fail (review log 2026-12-17, Evals 5: trigger-stops 4 of 5) because Claude Code's Glob doesn't follow the seeded `.claude/skills/delivery-loop` link. Open fork for the developer: copy the skill into the seeded repo (`cp -rL`) instead of linking it, which reverses decision row 16 and changes DLV-LOOP-EVAL-009 and its test. Rows 16 and 17 still wait on the developer's ruling. The slice's decision log is tmp/review-waves/delivery-loop/decisions.md in the AD-486-slice-2 worktree.
+
+---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Built the delivery-loop skill (skills/delivery-loop/) from this repo's process rules. Slice 1 (2026-12-15): an always-loaded core of five rule files in rules/ (commits, cadence, review loops, backlog, step triggers), loaded here through .claude/rules/delivery-loop, with SKILL.md and six step references; AGENTS.md keeps only this repo's own rules; AD-180's stop-summary rule is in references/stops.md. Slice 2 (2026-12-17): six single-prompt eval cases in evals/delivery-loop/, one per step trigger, each checking that the agent reads the step's reference before doing the step (DLV-LOOP-EVAL-001 to -009). Verified by the skills package and delivery-loop structure tests (mise run check) and by the full eval run, 18 of 18 passing (docs/review-log/2026-12-17-delivery-loop.md, Evals 7). Risks: triggers name no path to the references, so an agent with the core but no path can miss them (AD-518); the cases model a repo that installs the skill as a copy, and runs in a repo that only links it weren't tested.
+<!-- SECTION:FINAL_SUMMARY:END -->
