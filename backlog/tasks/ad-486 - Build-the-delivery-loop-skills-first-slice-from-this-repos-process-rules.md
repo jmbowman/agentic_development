@@ -4,7 +4,7 @@ title: Build the delivery-loop skill's first slice from this repo's process rule
 status: In Progress
 assignee: []
 created_date: '2026-12-10T13:11:39Z'
-updated_date: '2026-12-16T03:58:50Z'
+updated_date: '2026-12-17T00:14:32Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -63,6 +63,8 @@ Apart from adding the cadences this repo doesn't run, having a cadence asked for
 Deferred from the intent loop's wave 1 (tmp/review-waves/delivery-loop/wave-1/triage.md): (1) when AGENTS.md is edited, add a note to each task naming a moved AGENTS.md rule (AD-163, AD-185, AD-410, AD-411, AD-416, AD-432, AD-438, AD-474; AD-372 is Done) giving the skill file that now holds it; for AD-416 say rung 1 means excluding commits.md, for AD-163 that every phase has one loop; leave commit-autonomy.md:9 as a dated record or update its citation; (2) at delivery, fill the copier-python draft load-the-delivery-loop-core-and-offer-the-checkpoint-cadence's placeholders (core folder rules/, scratch folder tmp/review-waves/, commit-message.md) and its every-phase help text from the ruled cadence, saying why an unseen default meets LID's express authorization; have that draft render docs/review-log/ (with a README pointing at the skill's references/review-log.md) for the delivery only and none answers, or have the help text say an experiment needs a review log; and correct the "stop at every LID phase" wording in the carry-the-three-checkpoint-session-cadence-to-rendered-repos draft (wave 2's X2 and X3); and have the load-the-core draft render a rule file that isn't path-scoped and names the chosen cadence, which the core defines (DLV-LOOP-CAD-002), for every answer, every phase included, so the repo's choice wins over a user-level line (replacing the draft's sentence that every phase renders no file and that `copier update` deletes it); and correct that draft's claim that the core's step triggers name the task tracker (only backlog.md does, where the repo has it; wave 4's W4-O3); (3) at hand-back, update README.md's status, its section on this repo itself and its components table for the shipped skill; (4) close AD-54 with this task, since DLV-LOOP-CORE-003 settles its collision (row 14); (5) slice 2 delivers DLV-LOOP-EVAL-001 and DLV-LOOP-EVAL-002 (docs/intent/delivery-process/delivery-loop/delivery-loop-specs.md).
 
 Slice 1 delivered (2026-12-15): notes (1) to (3) done in the slice (notes on AD-163, -185, -410, -411, -416, -432, -438, -443, -472, -474; commit-autonomy.md's citation; both copier-python drafts; README.md). Still open: (4) close AD-54 when this task closes; (5) slice 2's trigger evals (AC #3).
+
+Close AD-180 with this task too, as the description and AC #4 say (its stop-summary rule is in references/stops.md).
 <!-- SECTION:NOTES:END -->
 
 ## Comments

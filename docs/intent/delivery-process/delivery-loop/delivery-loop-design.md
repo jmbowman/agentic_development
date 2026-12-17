@@ -41,7 +41,7 @@ Each file in `rules/` holds one rule. A repo that wants its own form of a rule e
 | `backlog.md` | Where the repo keeps a backlog, outstanding work goes in it (in the task tracker's format where the repo has that skill), not only in an issue, a closing section, a spec marker or a report; an open or deferred spec has a task citing its ID; a question the developer can answer in the session is asked there, or taken as a logged default between stops, and becomes a decision task only if still open when the session ends. Without a backlog, outstanding work is listed at the slice's final stop |
 | `steps.md` | The step triggers: for each step with a procedure, a line naming the step and the reference to read before doing it |
 
-The core's files together stay under 8,000 characters: about a page, as the process-component decision sizes it, and within the 10,000 characters the template's cloud hook prints.
+The core's files together stay under 8,000 characters, this leaf's bound for the page the process-component decision allows the core.
 
 Each trigger is one line, "Before <step>, read the `delivery-loop` skill's `references/<file>`", the one form of pointer the process-component decision found evidence for. Rule files hold no relative links, since they are read through a link from `.claude/rules/`; they name each reference by its path in the skill. A slice's **final stop** is the stop at which it ends (its delivery checkpoint, or a stop where the developer rules stop), or, under none, the session's last message of the slice.
 
@@ -121,13 +121,13 @@ The session reads the cadence at intake and writes it under the slice's heading 
 
 **Platforms.** The route was tried on Linux. On Windows a committed link checks out as a text file unless git's `core.symlinks` is on, and then the core doesn't load; that is a stated gap.
 
-**In a fresh cloud container** the target likely doesn't exist when rules load, since the SessionStart hook installs the skills, so the template's hook prints the whole core as `additionalContext` when the target was missing as the hook started (Open Questions). Where repo hooks don't run, the core is absent, as the skills are: a stated gap of those sessions.
+**In a fresh cloud container** the template's SessionStart hook, which runs synchronously, installs the skills, and with them the core's target; the template's `skills` task keeps that target readable while it reinstalls (copier-python's draft). On Claude Code 2.1.345 the first prompt waits for a synchronous SessionStart hook and its context holds a rule whose target the hook created, and `/clear` and compaction re-read the core from disk (process-component decision, Evidence, AD-492 and AD-485). So the hook doesn't print the core: at startup a print was a second copy, and since `/clear` and compaction re-read the core, a print there would be one too. A resumed session wasn't tested, and a later version could change the order; both are stated gaps. Where repo hooks don't run, the core is absent, as the skills are: a stated gap of those sessions.
 
 **Paths the rules write.** `commit-message.md` at the repo root, and the slice's scratch files under `tmp/review-waves/<component>/`: the decision log and the wave folders. A repo that loads the core ignores both. A slice names its component at intake, the segment it mainly changes. Wave folder numbers run on across the component's slices, so a new slice's waves continue the numbering and nothing is moved; two slices of one component at once run in separate worktrees.
 
 **Other agents** find the core through a pointer line in the repo's `AGENTS.md`, added at onboarding, that names `.claude/rules/` as where shipped rule sets load. This repo carries the same line.
 
-**Overrides.** A repo that wants its own form of a shared rule lists that rule's file in `claudeMdExcludes` and states its own form in its own instructions; `SKILL.md` says that wherever it or a step reference restates or applies an excluded rule, the repo's form governs. A repo that excludes `cadence.md` and states no cadence runs every phase. A step reference can't be excluded alone, since it isn't loaded from `.claude/rules/`: a repo that wants its own procedure for a step excludes `steps.md` and states the triggers it keeps. Another agent following the pointer line doesn't apply `claudeMdExcludes`, and the cloud hook prints the whole core; both are stated gaps.
+**Overrides.** A repo that wants its own form of a shared rule lists that rule's file in `claudeMdExcludes` and states its own form in its own instructions; `SKILL.md` says that wherever it or a step reference restates or applies an excluded rule, the repo's form governs. A repo that excludes `cadence.md` and states no cadence runs every phase. A step reference can't be excluded alone, since it isn't loaded from `.claude/rules/`: a repo that wants its own procedure for a step excludes `steps.md` and states the triggers it keeps. Another agent following the pointer line doesn't apply `claudeMdExcludes`, a stated gap.
 
 **This repo's own rules** stay in its `AGENTS.md`: its cadence line, the pointer line, the particulars of checking its staged tree, the LLD probes and the testable-design procedure while they are on trial, tenet citations, the knowledge base, tool feedback, supplied papers, public content, script tests, scratch runs of pinned tools, Clash prompts, the probe, eval and scenario parts of the review log, the specs-before-search rule until the prior-art search skill carries it, and the parts of its task rule particular to it (tool feedback's tasks, GitHub issues as the public way in, where its outbox and private drafts go, its `mise run tasks -- check` command, and that agents never edit its focus file). Every other part of a working rule in `AGENTS.md` before the move is in the core or a step reference, and no longer in `AGENTS.md`.
 
@@ -151,6 +151,7 @@ pytest tests in `tests/test_delivery_loop_skill.py` cover the skill's structure:
 | A ruling of stop at an escalation | Ends the slice, with no commit message unless asked for | Go on to the final stop | The developer has ruled the loop not worth continuing; what to keep is theirs to say |
 | A repo that lets agents commit | Excludes `commits.md` and states its own rule | The core reads the repo's commit rung | The rung policy belongs to the gates-and-hooks leaf, which isn't built |
 | Overriding one step's procedure | Exclude `steps.md` and restate the triggers kept | A trigger per rule file | References are read on demand, so only the trigger can be dropped; one file keeps that to one exclusion |
+| The cloud SessionStart hook's print of the core | No print: the hook installs the target before the first prompt, and the core loads from disk | Print at startup; at startup, `/clear` and compaction | The cloud test found the core loaded from disk at the first prompt and after `/clear` and compaction, so a print at startup was a second copy and one at the others would be, and a print also lets an excluded rule in beside the repo's own form |
 | Rules that need what a repo may lack | Stated as applying where the repo has it | Per-repo-shape core files; requiring a backlog and review log everywhere | One text for every repo |
 | The task rule's parts the task tracker doesn't hold | The general ones in the core's backlog rule; this repo's conventions stay in its `AGENTS.md` | All to the task tracker; all into the core | The general parts hold in any repo with a backlog; the rest name this repo's issues, drafts and commands |
 | The review log's rules | Wave and *Checkpoint* rows in the skill; probe, eval and scenario rows in this repo's README | All of the README into the skill | Those three kinds record this repo's own trials and suites |
@@ -159,9 +160,8 @@ pytest tests in `tests/test_delivery_loop_skill.py` cover the skill's structure:
 
 ### Deferred
 
-1. **When the cloud hook prints the core.** Which SessionStart sources print it, and whether to print again after compaction or `/clear`, are set from the cloud half of the link test (AD-485); copier-python's draft carries the hook.
-2. **Single-prompt evals for the step triggers** come in this leaf's second slice (AD-486).
-3. **Scripts.** The wave snapshot is the first mechanic this leaf will script (AD-474).
+1. **Single-prompt evals for the step triggers** come in this leaf's second slice (AD-486).
+2. **Scripts.** The wave snapshot is the first mechanic this leaf will script (AD-474).
 
 ## References
 
