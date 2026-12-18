@@ -24,7 +24,7 @@ priority_set_by: agent
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Run the approval-gate scenarios that replace the slice 3b manual scripts three times each on the same skill text and paste the output for triage, so the review log gets an Interactive row and `evals/session-wrap-up/latest-results.md` gets a row per scenario. Re-check WRAP-GATE-019 in particular, since its last manual run failed before the skill was changed.
+Run the approval-gate scenarios that replace the slice 3b manual scripts three times each on the same skill text and paste the output for triage, so the review log gets an Interactive row and `evals/session-wrap-up/latest-results.md` gets a row per scenario. Re-check WRAP-GATE-019 (out-of-tree items) in particular, since its last manual run failed before the skill was changed.
 
 **Why it matters:** Shows the approval gate holds across runs, not just once.
 

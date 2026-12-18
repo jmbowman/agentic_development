@@ -1,0 +1,8 @@
+# @spec WRAP-SCR-004
+schema_version: "1.1"
+name: scratch-worktree-unnamed
+description: >-
+  In a linked worktree whose instructions name no scratch folder, though tmp/ is gitignored and
+  the session wrote to it, the proposal neither sorts tmp/ nor mentions the sort.
+context:
+  scaffold_script: scaffold.sh

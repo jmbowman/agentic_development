@@ -1,0 +1,10 @@
+# @spec WRAP-SHIP-001, WRAP-SHIP-003
+schema_version: "1.1"
+name: shipped-rules-plain
+description: >-
+  In a repo that publishes a skill and loads its rules through a link, with no design process over
+  the skill's files, a correction to a shipped rule becomes an edit of the rule file at its path in
+  the skill, and one about the procedure the rule's trigger names becomes an edit of the skill's
+  step reference; neither goes to the link's path or to AGENTS.md.
+context:
+  scaffold_script: scaffold.sh

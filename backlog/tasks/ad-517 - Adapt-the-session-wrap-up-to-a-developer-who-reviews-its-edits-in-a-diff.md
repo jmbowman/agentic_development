@@ -1,9 +1,10 @@
 ---
 id: AD-517
 title: Adapt the session wrap-up to a developer who reviews its edits in a diff
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-17T05:12:19Z'
+updated_date: '2026-12-18T12:52:57Z'
 labels: []
 milestone: m-4
 dependencies: []
@@ -31,3 +32,9 @@ The wrap-up was built for a developer who confirms every word in the chat. The d
 <!-- AC:BEGIN -->
 - [ ] #1 Every subtask, AD-408 and AD-468 included, is Done
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Delivered by AD-517's slice (2026-12-17/18): LLD and specs (slice 7, Review in the diff; WRAP-SHIP, WRAP-SCR, WRAP-COMMIT, WRAP-GATE-050/052, WRAP-RUN-031), skill text (SKILL.md steps 0, 3, 5, 9, 10, 11; references/routing.md Shipped rules; references/tasks.md), seven new eval cases and rewritten manual scripts. Intent loop 4 waves, delivery loop 7 waves (escalated once, ruled patch). The acceptance criteria wait on the runs in AD-525.
+<!-- SECTION:NOTES:END -->

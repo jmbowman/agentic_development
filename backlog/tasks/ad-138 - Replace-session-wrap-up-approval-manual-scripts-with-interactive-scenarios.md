@@ -11,7 +11,7 @@ dependencies:
   - AD-134
   - AD-136
 references:
-  - docs/intent/session-wrap-up/session-wrap-up-specs.md:185
+  - docs/intent/session-wrap-up/session-wrap-up-specs.md#Approval (slice 3b)
   - evals/session-wrap-up/manual.md:5
   - evals/session-wrap-up/manual.md:100-103
   - docs/intent/interactive-evals/interactive-evals-design.md:85-88
@@ -34,7 +34,7 @@ priority_set_by: agent
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The approval-gate specs of slice 3b (WRAP-GATE-001 to -048 marked *(manual)*, plus WRAP-RUN-013) are carried by the skill but their manual scripts in `evals/session-wrap-up/manual.md` (from 'Setting up the approval runs' on) have never passed; one run failed WRAP-GATE-019 and the skill was then changed. The specs file says they wait for the interactive harness to replace them. Write scenarios in `evals/session-wrap-up/interactive/` that each replace one script (with `replaces` markers per IEVAL-MARK-005/-006), delete replaced scripts and move their result lines to the review log. Done when `mise run check` collects them and each replaced script is gone.
+The approval-gate specs of slice 3b (the *(manual)* specs in the specs' Approval section, WRAP-GATE-050 and -052 included, plus WRAP-RUN-013) are carried by the skill but their manual scripts in `evals/session-wrap-up/manual.md` (from 'Setting up the approval runs' on) have never passed; one run failed WRAP-GATE-019 and the skill was then changed. AD-517 limited the exact-text confirmation to out-of-tree items (WRAP-GATE-003, -050) and rewrote the step-9 scripts to match. The specs file says they wait for the interactive harness to replace them. Write scenarios in `evals/session-wrap-up/interactive/` that each replace one script (with `replaces` markers per IEVAL-MARK-005/-006), delete replaced scripts and move their result lines to the review log. Done when `mise run check` collects them and each replaced script is gone.
 
 **Why it matters:** Turns the riskiest part of the wrap-up skill (where it starts writing) from unrun manual scripts into repeatable tests.
 

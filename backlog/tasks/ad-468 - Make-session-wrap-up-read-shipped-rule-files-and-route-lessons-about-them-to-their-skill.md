@@ -3,15 +3,14 @@ id: AD-468
 title: >-
   Make session wrap-up read shipped rule files and route lessons about them to
   their skill
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-09T00:49:20Z'
-updated_date: '2026-12-10T13:12:45Z'
+updated_date: '2026-12-18T12:52:58Z'
 labels: []
 milestone: m-4
 dependencies:
   - AD-372
-  - AD-486
 parent_task_id: AD-517
 priority: medium
 type: feature
@@ -36,6 +35,12 @@ If AD-372 rules as docs/decisions/process-component.md recommends, the process c
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Wrap-up reads the rule files under .claude/rules/ alongside the instruction files it reads today
-- [ ] #2 A lesson about a shipped rule or step is routed to the skill that owns it: in the skills package repo its step reference, in a consumer an outbox draft to the skills package
-- [ ] #3 A lesson that reverses a shipped rule for one repo is proposed as that repo's override (an exclusion in its settings plus its own form of the rule), not as a contradicting instruction-file line
+- [ ] #2 A lesson about a shipped rule or step is routed to the skill that owns it: a task item where the publishing repo puts the skill's files under a design process, otherwise an edit of its rule file or step reference; in a consumer, an outbox draft to the skills package
+- [ ] #3 A lesson that reverses a shipped rule is a Decide item between changing the skill and that repo's override (an exclusion in its settings plus its own form of the rule), not a contradicting instruction-file line
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Delivered by AD-517's slice (2026-12-17/18): LLD and specs (slice 7, Review in the diff; WRAP-SHIP, WRAP-SCR, WRAP-COMMIT, WRAP-GATE-050/052, WRAP-RUN-031), skill text (SKILL.md steps 0, 3, 5, 9, 10, 11; references/routing.md Shipped rules; references/tasks.md), seven new eval cases and rewritten manual scripts. Intent loop 4 waves, delivery loop 7 waves (escalated once, ruled patch). The acceptance criteria wait on the runs in AD-525.
+<!-- SECTION:NOTES:END -->

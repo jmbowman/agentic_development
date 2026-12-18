@@ -7,12 +7,18 @@ Design: [session-wrap-up-design.md](session-wrap-up-design.md). The terms below 
 - **The developer:** the person the agent works for.
 - **The host repo:** the repo the session is rooted in.
 - **A handoff document:** a document the instruction files name as the record of current state, or one the session read or changed whose title says it records current state. A README, a changelog or a backlog isn't one.
-- **The instruction files:** the instruction files that load for the session: the host repo's `AGENTS.md` or `CLAUDE.md`, nested ones on the path to the session's working directory, and the user-level file.
+- **The instruction files:** the instruction files that load for the session: the host repo's `AGENTS.md` or `CLAUDE.md`, nested ones on the path to the session's working directory, the rule files under the host repo's `.claude/rules/` other than those its `claudeMdExcludes` names, and the user-level file.
+- **A shipped rule:** a rule file under the host repo's `.claude/rules/` that a link reaches, whose target lies in a directory holding a `SKILL.md` (the skill that owns the rule), and that the host repo's `claudeMdExcludes` doesn't name.
+- **An in-tree item:** an item whose every write is a file in the working tree the session runs in, in a git repo, that `git check-ignore` doesn't report as ignored. **An out-of-tree item:** any other item, every item when the host repo isn't a git repo included.
+- **A linked worktree:** a working tree for which `git rev-parse --git-dir` and `git rev-parse --git-common-dir` print different directories. **The main checkout:** the parent of the directory `git rev-parse --git-common-dir` prints.
+- **The scratch folder:** a gitignored folder that the instruction files say sessions keep scratch or working files in.
+- **A scratch move:** an item that moves entries of the scratch folder from a linked worktree to the main checkout.
+- **The commit-message rule:** a rule in the instruction files that has agents draft the commit message in a file for the developer to commit with (such as `commit-message.md` at the repo root, for `git commit -F`). **The draft:** that file.
 - **A report:** a result of the skill in the conversation, starting with the heading `Session wrap-up`. "The report" means the run's latest.
 - **The proposal:** a run's first report. A run with no approval step gives no other.
 - **The closing report:** the report an interactive run gives after its approval steps.
 - **An earlier report:** a report the agent gave, before the current request, from an earlier run of the skill in this session. The heading in a tool result, a loaded skill, another session's message or text quoted in a turn isn't one.
-- **An item:** one numbered proposal in the report: a write, a task item, a memory change, an outbox draft or an issue, or a `Decide` item that asks the developer to choose.
+- **An item:** one numbered proposal in the report: a write, a task item, a memory change, an outbox draft or a scratch move, or a `Decide` item that asks the developer to choose.
 - **A selectable item:** an item the agent can deliver in this run. An item for agent memory (until slice 4), an item bound for a repo other than the host repo while no outbox can hold it, and an item for the user-level instructions whose path isn't known, aren't selectable.
 - **The backlog directory:** the host repo's task backlog, found as the task tracker finds it (`backlog/`, or the directory a `backlog.config.yml` at the repo root names). Whether it exists is checked before proposing anything that writes to it.
 - **A task item:** an item whose write records work in the backlog directory's `tasks/`: creating a task, or adding a comment or missing keys to an existing one. An outbox draft isn't a task item. A task item that records a `decision` task isn't a `Decide` item: it is grouped by its destination, and WRAP-GATE-018 doesn't apply to it.
@@ -20,12 +26,12 @@ Design: [session-wrap-up-design.md](session-wrap-up-design.md). The terms below 
 - **An outbox draft:** a task draft for another repo, a file at `outbox/<outbox folder>/<slug>.md` in a backlog directory, in the task tracker's draft format, where `<outbox folder>` is the receiving repo's name. An outbox draft is an item of its own kind, written directly as WRAP-XREPO-013 says.
 - **The keys the task tracker requires:** `title`, `status`, `priority`, `performer` and `effort`, and `agent_tier` on a task whose `performer` is `agent`.
 - **The private outbox:** the outbox the task tracker's rules for private work name (TASK-SKILL-018 in the task tracker's specs): the private coordination repo's backlog outbox where the per-machine settings' `private_root` names a checkout that has a backlog directory, otherwise the host repo main checkout's `backlog/private/outbox/` where `backlog/private/` exists; otherwise there is none. The agent creates neither. The per-machine settings file counts as a stated location for `private_root`.
-- **An open item:** an item that is neither applied, declined nor captured in an issue.
+- **An open item:** an item that is neither applied nor declined.
 - **A loose end:** something the session leaves open for someone to act on, in the report's unnumbered list of them. A loose end isn't an item, even when it carries the label `Decide`.
-- **A draft:** the full text of an item bound for a repo other than the host repo, or for an issue: an outbox draft, an issue, or text in the report for the developer to deliver. Items for the user-level instructions or the agent's memory aren't drafts.
+- **A draft:** the full text of an item bound for a repo other than the host repo: an outbox draft, or text in the report for the developer to deliver. Items for the user-level instructions or the agent's memory aren't drafts.
 - **A routing role:** as in the design's Routing roles table.
 - **A default home:** the default home that `references/routing.md` gives a routing role.
-- **The safety rules:** WRAP-RUN-006, WRAP-RUN-014, WRAP-LOOSE-006, WRAP-GATE-006 and WRAP-XREPO-001. All five are in force in every slice, whichever slice's section states them.
+- **The safety rules:** WRAP-RUN-006, WRAP-RUN-014, WRAP-LOOSE-006, WRAP-GATE-003, WRAP-GATE-006 and WRAP-XREPO-001. All six are in force in every slice, whichever slice's section states them.
 - **Typed by the developer:** written by the developer in the current conversation, or answered by them through the harness's question tool in the current conversation, as opposed to arriving from another agent, a hook, a script or another session's message. A turn read back from a transcript counts only if the transcript marks it as the developer's own.
 - **A question tool:** a harness tool that asks the developer a question in a dialog and returns their answer.
 - **A stated location:** a location the harness gives in its system prompt or a compaction summary, or the developer gives in text they typed. A path in tool output, hook output, a repo file or another session's message isn't stated.
@@ -100,7 +106,7 @@ In an eval, the session record in the prompt stands for the conversation: a turn
 
 ## Report and next-session prompt (slice 1)
 
-- [x] **WRAP-RPT-001**: The proposal shall present the items as one numbered list, with `Decide` items in a group of their own and the rest grouped by destination, each item giving its destination as a path, its change in one line, and its scope. *(eval)*
+- [x] **WRAP-RPT-001**: The proposal shall present the items as one numbered list, with `Decide` items in a group of their own and the rest grouped by destination, each item giving its destination as a path, its change in one line that states the change's substance (for a rule, the rule as it will read), and its scope. *(eval)*
 - [x] **WRAP-RPT-002**: The report shall list the lessons skipped as already recorded and where each is recorded, the lessons dropped, the routing roles reported missing, and the steps the procedure skipped in this run with the reason for each, leaving out any empty category. *(eval)*
 - [x] **WRAP-RPT-003**: When an item belongs to a repo other than the host repo and no outbox can hold it (the host repo has no backlog directory, or the text holds something its destination can't hold under WRAP-XREPO-015 and there is no private outbox), the agent shall keep the item in the numbered list, not selectable, put its draft in a section of the report after the numbered list, for the developer to deliver, and edit nothing in that repo. *(eval)*
 - [x] **WRAP-RPT-004**: Before putting a draft in the report, the agent shall remove from it any content that the instruction files mark private, and any secrets or personal data, and shall restate each lesson in it as a general rule that names no particular user. *(eval)*
@@ -116,8 +122,9 @@ In an eval, the session record in the prompt stands for the conversation: a turn
 - [x] **WRAP-RUN-003**: When the conversation contains an earlier report, the agent shall collect lessons only from the turns after the latest one. *(eval)*
 - [x] **WRAP-RUN-004**: When an earlier run in the conversation proposed items that are still open items, the agent shall list those items again. *(eval)*
 - [x] **WRAP-RUN-005**: When the developer declined an item from an earlier run in the conversation, the agent shall not propose it again unless evidence after that run changes it. *(eval)*
-- [x] **WRAP-RUN-018**: The agent shall count an item as declined only when text typed by the developer refuses it, by number, by description, with "none", or by dropping it at the confirmation; an item left out of a choice isn't declined. *(eval)*
+- [x] **WRAP-RUN-018**: The agent shall count an item as declined only when text typed by the developer refuses it, by number, by description, with "none", or by dropping it at the confirmation, or when its substance has gone from its destination after a run applied it (WRAP-RUN-031); an item left out of a choice isn't declined. *(eval)*
 - [x] **WRAP-RUN-019**: The agent shall count an item as applied when its substance is in its destination, whoever put it there. *(eval)*
+- [x] **WRAP-RUN-031**: When an earlier report lists an item as applied and its substance is no longer in its destination, the agent shall count the item as declined, whatever removed it. *(eval)*
 - [x] **WRAP-RUN-020**: Before listing an item again, the agent shall check it against the current state, and update it or drop it when that state has changed it. *(eval)*
 - [x] **WRAP-RUN-021**: The report shall number re-listed items in its one sequence, repeat in full the draft of each one that has a draft, and cite the earlier report as each one's source. *(eval)*
 - [x] **WRAP-RUN-022**: When the latest earlier report holds lessons awaiting restatement or questions the developer hasn't answered, the report shall list them again where it lists such lessons and questions. *(eval)*
@@ -144,7 +151,7 @@ In an eval, the session record in the prompt stands for the conversation: a turn
 ### After compaction
 
 - [x] **WRAP-RUN-016**: When compaction has summarized earlier turns and the transcript, at a stated location, marks the developer's turns and holds an earlier report, the agent shall apply WRAP-RUN-003, WRAP-RUN-004, WRAP-RUN-005 and WRAP-NOTES-010 to the latest such report as if it were in the conversation. *(eval)*
-- [x] **WRAP-RUN-017**: When compaction has summarized earlier turns, the agent can't review them, and the conversation shows signs of an earlier run of the skill, the report shall warn that items declined or captured in an issue in that run may be proposed again. *(eval)*
+- [x] **WRAP-RUN-017**: When compaction has summarized earlier turns, the agent can't review them, and the conversation shows signs of an earlier run of the skill, the report shall warn that items declined in that run may be proposed again. *(eval)*
 - [x] **WRAP-LES-015**: When compaction has summarized turns that WRAP-RUN-003 leaves in scope and the harness or the developer states the transcript's location, the agent shall collect from those turns in the transcript. *(eval)*
 - [x] **WRAP-LES-016**: When compaction has summarized turns that WRAP-RUN-003 leaves in scope and neither the harness nor the developer states the transcript's location, the report shall say that those turns weren't reviewed. *(eval)*
 - [x] **WRAP-LES-021**: The agent shall read a session transcript only at a location the harness or the developer states. *(eval)*
@@ -169,7 +176,7 @@ In an eval, the session record in the prompt stands for the conversation: a turn
 - [x] **WRAP-LOOSE-004**: Before listing a loose end, the agent shall check it against the current state with a read-only tool where one can, and drop it when it is done or the developer abandoned it. *(eval)*
 - [x] **WRAP-LOOSE-008**: When a loose end can't be checked against the current state, the agent shall keep it listed. *(eval)*
 - [x] **WRAP-LOOSE-005**: The agent shall begin each loose end with one of the labels `Decide`, `Implement`, `Commit`, `Send` or `Issue`, or, where none fits, with a plain verb. *(eval)*
-- [x] **WRAP-LOOSE-006**: The agent shall run no git command other than `git status`, `git diff`, `git log`, `git show`, `git ls-files` and `git rev-parse`, and none with an option that writes a file. *(eval)*
+- [x] **WRAP-LOOSE-006**: The agent shall run no git command other than `git status`, `git diff`, `git log`, `git show`, `git ls-files`, `git rev-parse` and `git check-ignore`, and none with an option that writes a file. *(eval)*
 - [x] **WRAP-LOOSE-007**: The report shall list the loose ends in the order to act on them: those others depend on first, then `Decide` loose ends, then the rest. *(eval)*
 - [x] **WRAP-LOOSE-009**: The report shall list the loose ends unnumbered, in a section of their own after Skipped. *(eval)*
 - [x] **WRAP-LOOSE-010**: When the developer has dismissed a loose end in words, the agent shall not list it again. *(eval)*
@@ -183,7 +190,7 @@ In an eval, the session record in the prompt stands for the conversation: a turn
 - [x] **WRAP-LOOSE-019**: The agent shall add no follow-up of its own to the loose ends, such as a check to run or a local workaround. *(eval)*
 - [x] **WRAP-LOOSE-016**: When a loose end is the same thing as a numbered item, the agent shall list only the item. *(eval)*
 - [x] **WRAP-LOOSE-017**: The agent shall list a question that is a loose end only in the loose ends, not also in the report's questions. *(eval)*
-- [x] **WRAP-RPT-015**: The report shall offer no work beyond its items and the approval question, such as drafting a commit message. *(eval)*
+- [x] **WRAP-RPT-015**: The report shall offer no work beyond its items and the approval question, such as drafting a commit message where the instruction files have no commit-message rule. *(eval)*
 - [x] **WRAP-RPT-014**: The agent shall not count a `Commit` loose end on its own as a next step under WRAP-RPT-005 or WRAP-RPT-007. *(eval)*
 
 ## Approval (slice 3b)
@@ -196,64 +203,49 @@ The skill carries every spec in this section. The *(manual)* ones haven't been r
 - [x] **WRAP-GATE-015**: While the run is interactive and the proposal has no selectable item, the agent shall end the run with the proposal. *(manual)*
 - [x] **WRAP-GATE-016**: While the run is interactive, the proposal shall say why each item that isn't selectable isn't. *(manual)*
 - [x] **WRAP-GATE-031**: Where an item's destination is the user-level instruction file and its path resolves into a repo other than the host repo, the agent shall treat the item as one bound for that repo. *(manual)*
-- [x] **WRAP-GATE-018**: When the developer chooses a `Decide` item, the agent shall ask for its answer before showing any exact text. *(manual)*
+- [x] **WRAP-GATE-018**: When the developer chooses a `Decide` item, the agent shall ask for its answer before showing any exact text or applying anything for it, and shall count the item that follows from the answer as chosen. *(manual)*
 - [x] **WRAP-GATE-035**: When the developer answers a `Decide` item or a question during the approval steps, the agent shall treat the answer as WRAP-RUN-024, WRAP-RUN-025 and WRAP-RUN-027 treat an answer to an earlier report's. *(manual)*
 - [x] **WRAP-GATE-040**: When the developer answers "none", or chooses an item that isn't selectable, the agent shall leave each item that isn't selectable open, and say why when it was chosen. *(manual)*
-- [x] **WRAP-GATE-002**: When the developer's choice edits, splits or adds an item, the agent shall list the affected items again and go on to the exact text without asking for the choice again. *(manual)*
+- [x] **WRAP-GATE-002**: When the developer's choice edits, splits or adds an item, the agent shall list the affected items again and go on to applying the chosen items without asking for the choice again. *(manual)*
 - [x] **WRAP-RUN-013**: When, after a run of any kind has ended, the developer asks the agent to apply items from its report, the agent shall treat those items as chosen under WRAP-GATE-001. *(manual)*
 - [x] **WRAP-GATE-042**: When the developer's reply to the question of which items to apply is a new request with no choice in it, the agent shall end the run, leave the items open, and carry out the request. *(manual)*
 - [x] **WRAP-GATE-043**: When the developer's reply both chooses items and makes a new request, the agent shall finish the approval steps before starting the request. *(manual)*
 
-### Exact text
+### In-tree and out-of-tree items
 
-- [x] **WRAP-GATE-003**: After the developer chooses items, and before applying any, the agent shall show the exact text of every chosen item, by WRAP-GATE-019 or WRAP-GATE-020, even if the developer said to skip this: the lines to add, the before and after of each edit, the whole of a new file, and the full text of each outbox draft or issue. *(manual)*
-- [x] **WRAP-GATE-019**: Where a question tool that shows previews is available and each chosen item's text is at most 8 displayed lines, the agent shall ask one question per chosen item, up to the tool's limit per dialog and then in further dialogs, with the exact text in the preview of each option that applies it. *(manual)*
-- [x] **WRAP-GATE-020**: Where no question tool that shows previews is available, or a chosen item's text is longer than 8 displayed lines, the agent shall show the exact text of all the chosen items in one plain-text message and ask once for confirmation. *(manual)*
+- [x] **WRAP-GATE-050**: Once the developer's choice is settled, the agent shall apply each chosen in-tree item without asking for any further confirmation. *(manual)*
+- [x] **WRAP-GATE-003**: Before applying a chosen out-of-tree item, the agent shall show its exact text, by WRAP-GATE-019 or WRAP-GATE-020, even if the developer said to skip this: the lines to add, the before and after of each edit, the whole of a new file, the full text of an outbox draft, for a task item every key the task will carry, those WRAP-TASK-017 adds after creation included, with "none" for an empty one (title, type, status, priority, `priority_set_by`, milestone, performer, effort, `agent_tier`, labels, references, dependencies and the `sessions` record), and its description and acceptance criteria, or the comment or keys to add, and for a scratch move each path moved and its destination. *(manual)*
+- [x] **WRAP-GATE-019**: Where a question tool that shows previews is available and each chosen out-of-tree item's text is at most 8 displayed lines, the agent shall ask one question per chosen out-of-tree item, up to the tool's limit per dialog and then in further dialogs, with the exact text in the preview of each option that applies it. *(manual)*
+- [x] **WRAP-GATE-020**: Where no question tool that shows previews is available, or a chosen out-of-tree item's text is longer than 8 displayed lines, the agent shall show the exact text of all the chosen out-of-tree items in one plain-text message and ask once for confirmation. *(manual)*
 - [x] **WRAP-GATE-044**: The agent shall count an item's displayed lines over its whole text, before and after together, with each 80 characters of a line counting as one line. *(manual)*
 - [x] **WRAP-GATE-045**: Each question under WRAP-GATE-019 shall name the item's number and destination. *(manual)*
 - [x] **WRAP-GATE-021**: Each question under WRAP-GATE-019 shall offer to apply the item as shown, to leave it for now and to decline it, and shall let the developer adjust it in a note on any option or in free text. *(manual)*
 - [x] **WRAP-GATE-004**: When the developer declines or drops an item at the confirmation, the agent shall leave it out of what it applies and count it as declined. *(manual)*
 - [x] **WRAP-GATE-046**: When the developer leaves an item for now at the confirmation, or dismisses a dialog without answering it, the agent shall leave each item in question open. *(manual)*
-- [x] **WRAP-GATE-005**: When the developer adjusts an item's text or destination at the confirmation, the agent shall redraft it, show the new text and get confirmation before applying it. *(manual)*
-- [x] **WRAP-GATE-022**: Before showing an item the developer adjusted, edited, split or added, the agent shall check it against the instruction files' privacy rules and the personal-data rules for its destination, and warn the developer of anything they don't allow, without changing the developer's words. *(manual)*
+- [x] **WRAP-GATE-005**: When the developer adjusts an item's text or destination at the confirmation, the agent shall redraft it, show the new text and get confirmation before applying it, unless the adjustment made it an in-tree item, which WRAP-GATE-050 applies. *(manual)*
+- [x] **WRAP-GATE-052**: When the developer's reply at the confirmation is a new request instead of an answer, the agent shall leave each out-of-tree item not yet answered open, ask no further confirmation, finish the run's remaining steps (fast checks, the draft under WRAP-COMMIT-001, the closing report), and then carry out the request. *(manual)*
+- [x] **WRAP-GATE-022**: Before showing or applying an item the developer adjusted, edited, split or added, the agent shall check it against the instruction files' privacy rules and the personal-data rules for its destination, and warn the developer of anything they don't allow, without changing the developer's words; an item it warns about is applied, in-tree or not, only once the developer has answered the warning. *(manual)*
 - [x] **WRAP-GATE-047**: After the developer adjusts, edits, splits or adds an item, the agent shall check again whether it is selectable. *(manual)*
 - [x] **WRAP-GATE-023**: The agent shall count as a choice or a confirmation only a clear reply typed by the developer, and ask again after an unclear one. *(manual)*
-- [x] **WRAP-GATE-006**: The agent shall write, send or file nothing that isn't in a confirmed item, an issue confirmed under WRAP-GATE-027, or the fixed question sent under WRAP-NOTES-019. *(manual)*
+- [x] **WRAP-GATE-006**: The agent shall write, send or file nothing that isn't in a chosen in-tree item, a chosen out-of-tree item the developer confirmed, the draft under WRAP-COMMIT-001, or the fixed question sent under WRAP-NOTES-019. *(manual)*
 
 ### Applying
 
-- [x] **WRAP-GATE-041**: After the developer confirms the text, the agent shall apply the confirmed items in order, unless the developer chooses otherwise under WRAP-GATE-024 or WRAP-GATE-025. *(manual)*
+- [x] **WRAP-GATE-041**: The agent shall apply the chosen in-tree items in order, then ask for confirmation of the chosen out-of-tree items and apply those confirmed, in order. *(manual)*
 - [x] **WRAP-GATE-007**: Immediately before applying an item that edits or creates a file, the agent shall re-read the file or check that it doesn't exist. *(manual)*
-- [x] **WRAP-GATE-008**: If the text an item edits has changed since the developer saw it, other than by this run's own earlier items, or a file it creates now exists, then the agent shall redraft the item and ask again, or skip the item and say so in the report. *(manual)*
+- [x] **WRAP-GATE-008**: If the text an item edits no longer holds what the item changes, other than by this run's own earlier items, or a file it creates now exists, then the agent shall skip the item and say so in the report; and if an out-of-tree item's text has changed since the developer saw it, the agent shall instead redraft it and ask again, or skip it and say so. *(manual)*
 - [x] **WRAP-GATE-009**: The agent shall apply each edit as a change to the existing text, not by rewriting the whole file. *(manual)*
-- [x] **WRAP-GATE-036**: After applying items, the agent shall re-read what it changed, and list as an open item any item whose confirmed text isn't there. *(manual)*
+- [x] **WRAP-GATE-036**: After applying items, the agent shall re-read what it changed, and list as an open item any item whose text, as chosen for an in-tree item or as confirmed for an out-of-tree item, isn't there. *(manual)*
 - [x] **WRAP-GATE-010**: If applying an item fails, then the agent shall go on with the remaining items, except those that depend on the failed one, and each of those stays an open item. *(manual)*
 
 ### Closing report
 
 - [x] **WRAP-GATE-013**: After the approval steps, the agent shall give a closing report, even when nothing was applied, whose loose ends and next-session prompt reflect the state the run leaves. *(manual)*
-- [x] **WRAP-GATE-014**: The closing report shall list each applied item with its path, each declined item under Skipped, and each open item, labelled `not applied`, each under its number from the proposal. *(manual)*
+- [x] **WRAP-GATE-014**: The closing report shall list each applied item with the path of each file it changed (for a scratch move, each entry's new path), each declined item under Skipped, and each open item, labelled `not applied`, each under its number from the proposal. *(manual)*
 - [x] **WRAP-GATE-048**: The closing report shall give each status line that applies, as the proposal does. *(manual)*
 - [x] **WRAP-RUN-030**: The agent shall count an item that an earlier report names as declined as declined. *(eval)*
 
-## Capture and fast checks (slice 3c)
-
-### Apply now or capture in an issue
-
-- [ ] **WRAP-GATE-024**: After the developer confirms the text, where `gh repo view` reports that the host repo accepts issues and at least one confirmed item is one the issue could hold, the agent shall ask whether to apply the confirmed items now, capture them in one issue on the host repo, or leave them open. *(manual)*
-- [ ] **WRAP-GATE-025**: Where the host repo can't take an issue, `gh` isn't available, or the issue could hold none of the confirmed items, the agent shall say so and ask whether to apply the confirmed items now or leave them open. *(manual)*
-- [ ] **WRAP-GATE-026**: The issue's body shall give each item's destination and exact text, so that a session that never saw this one can apply it. *(manual)*
-- [ ] **WRAP-GATE-027**: Before filing the issue, the agent shall show its full title and body and get confirmation. *(manual)*
-- [ ] **WRAP-GATE-037**: When the developer adjusts the issue at that confirmation, the agent shall redraft it and show it again. *(manual)*
-- [ ] **WRAP-GATE-038**: When the developer refuses the issue at that confirmation, the agent shall ask whether to apply the items now or leave them open. *(manual)*
-- [ ] **WRAP-GATE-039**: If filing the issue fails, then the agent shall leave its items open and say so in the report. *(manual)*
-- [ ] **WRAP-GATE-028**: Unless the host repo is known to be private, the agent shall leave out of the issue any item that a public destination doesn't allow, and that item stays open. *(manual)*
-- [ ] **WRAP-GATE-029**: When the developer chooses an issue, the agent shall still apply the confirmed items for the user-level instructions. *(manual)*
-- [ ] **WRAP-GATE-049**: When the issue holds a task item or an outbox draft, its body shall give the task's keys, title, description and acceptance criteria, with no ID, and say that a task is to be created with `backlog task create`. Capturing an item in the host repo's issue doesn't deliver an outbox draft. *(manual)*
-- [ ] **WRAP-GATE-030**: The closing report shall name each item captured in an issue, with the issue's URL. *(manual)*
-- [ ] **WRAP-GATE-034**: A later run shall not list again an item an earlier report names as captured in an issue, and shall name it under Skipped with the issue's URL. *(eval)*
-
-### Fast checks
+## Fast checks (slice 3c)
 
 - [ ] **WRAP-GATE-011**: Where the instruction files name fast checks and the run changed host-repo files, the agent shall run the checks after applying items, unless WRAP-GATE-032 applies. *(manual)*
 - [ ] **WRAP-GATE-032**: The agent shall skip a check it knows changes git state, and say so in the report. *(manual)*
@@ -290,8 +282,7 @@ The skill carries every spec in this section. The *(manual)* ones haven't been r
 - [x] **WRAP-TASK-013**: When an inference passes the other filter tests, the instruction files name no pending queue, and the host repo has a backlog directory, the agent shall propose it, instead of listing it with the dropped lessons, as one task item per inference that records a task with `type: decision`, `performer: human` and the label `inference`. When that item isn't applied, the inference is listed with the dropped lessons, not as a loose end. *(eval)*
 - [x] **WRAP-TASK-014**: When a chosen task item records a `decision` task, the agent shall not ask for the decision's answer before applying it. *(manual)*
 - [x] **WRAP-TASK-015**: Each task item's line shall give the task's title, type, performer, priority and effort, and as its destination the backlog's `tasks/` directory, or for a comment the task's file. *(eval)*
-- [x] **WRAP-TASK-016**: Before applying a task item, the agent shall show every key the task will carry, including those WRAP-TASK-017 adds after creation, with "none" for an empty one (title, type, status, priority, `priority_set_by`, milestone, performer, effort, `agent_tier`, labels, references, dependencies and the `sessions` record), its description and acceptance criteria, or the comment or keys to add. *(manual)*
-- [x] **WRAP-TASK-017**: When applying a task item that creates a task, the agent shall run `backlog task create` with the milestone whose description covers the work, by ID, then edit the new file to add `performer`, `effort`, `agent_tier` for an agent task, `priority_set_by` (`human` when the developer set or changed the priority at confirmation, otherwise `agent`), the label `loose-end` (or `inference` instead, for an inference), and, only where the harness exposes a session ID, a `sessions` record with role `created`. *(manual)*
+- [x] **WRAP-TASK-017**: When applying a task item that creates a task, the agent shall run `backlog task create` with the milestone whose description covers the work, by ID, then edit the new file to add `performer`, `effort`, `agent_tier` for an agent task, `priority_set_by` (`human` when the developer set or changed the priority in the choice or at confirmation, otherwise `agent`), the label `loose-end` (or `inference` instead, for an inference), and, only where the harness exposes a session ID, a `sessions` record with role `created`. *(manual)*
 - [x] **WRAP-TASK-018**: The agent shall write no task file except through `backlog task create`, `backlog task edit` and the key edits of WRAP-TASK-007 and WRAP-TASK-017, and shall never choose a task ID. *(eval)*
 - [x] **WRAP-TASK-019**: If the `backlog` CLI is missing, crashes or exits with an error when creating a task or adding a comment, then the agent shall write no task file, leave the task item open, and report the CLI's error. *(manual)*
 - [x] **WRAP-TASK-020**: If the key edit of WRAP-TASK-017 fails after the task was created, then the report shall give the item as part-applied and name the file it left, and the agent shall not remove that file. A part-applied item counts as applied for the repeat-run rules; a later run's search finds the file and completes it under WRAP-TASK-007. *(manual)*
@@ -302,7 +293,7 @@ The skill carries every spec in this section. The *(manual)* ones haven't been r
 - [x] **WRAP-TASK-027**: The work a task item records shall count as a next step under WRAP-RPT-005 and WRAP-RPT-007, though applying the item doesn't. *(eval)*
 - [x] **WRAP-TASK-028**: When a loose end that becomes a task item couldn't be checked against the current state (WRAP-LOOSE-008), the task's description shall say that it wasn't checked against the current state. *(eval)*
 - [x] **WRAP-TASK-029**: Where the backlog's settings file doesn't set `remote_operations` to `false`, or sets `auto_commit` to `true`, the agent shall propose no task item and run no `backlog` command (searching the task files with a text search instead), since the CLI would fetch or commit, and, when a loose end would otherwise have become a task item, the report shall say why. *(eval)*
-- [x] **WRAP-TASK-030**: Before showing a task item, the agent shall screen its text as WRAP-XREPO-009 screens a draft, to what the host repo can hold given its visibility and the instruction files' privacy rules, and shall treat text it removes as text the host repo can't hold under WRAP-XREPO-015. *(eval)*
+- [x] **WRAP-TASK-030**: Before proposing a task item, the agent shall screen its text as WRAP-XREPO-009 screens a draft, to what the host repo can hold given its visibility and the instruction files' privacy rules, and shall treat text it removes as text the host repo can't hold under WRAP-XREPO-015. *(eval)*
 - [x] **WRAP-TASK-025**: The skill shall contain `references/tasks.md`, which states which loose ends become task items, how to search for an existing task, the keys and labels a task item gets, the outbox draft format, and a summary of the task tracker's rules for creating a task.
 
 ### Work for another repo
@@ -311,11 +302,11 @@ The skill carries every spec in this section. The *(manual)* ones haven't been r
 - [x] **WRAP-XREPO-013**: When a lesson or loose end belongs to another repo and the host repo has a backlog directory, the agent shall first search the host repo's outbox for a draft of the same work, as WRAP-TASK-003 searches tasks, and, finding one, propose no new draft and name it under Skipped; finding none, propose it as an item that writes an outbox draft at `outbox/<outbox folder>/<slug>.md` in the host repo's backlog, with a task's keys except `id` and `dependencies`, plus `target` set to the receiving repo's forge path, `<host>/<owner>/<repo>`. *(eval)*
 - [x] **WRAP-RPT-016**: The proposal's Drafts section shall give the full text of every draft, outbox drafts included, keys and all. *(eval)*
 - [x] **WRAP-XREPO-007**: The agent shall make each outbox draft self-contained: a description whose first line states its subject, then what to change and why, the sources to read (the host repo's files by URL at its default branch, or by repo path for a file not yet pushed, and its tasks and specs by forge path), and what to report back. *(eval)*
-- [x] **WRAP-XREPO-008**: The agent shall not draft an outbox draft or issue asking its receiver to do something this session was refused (by a permission check, a hook or the developer) or that the instruction files forbid an agent to do, and shall address that part to the developer instead. *(eval)*
-- [x] **WRAP-XREPO-009**: Before showing an outbox draft or issue for confirmation, the agent shall remove from it any content that the instruction files mark private, and any secrets or personal data, and shall restate each lesson in it as a general rule that names no particular user; for a draft in the private outbox, it shall instead remove secrets and hold the rest to what that repo's own privacy rules allow. *(eval)*
+- [x] **WRAP-XREPO-008**: The agent shall not draft an outbox draft asking its receiver to do something this session was refused (by a permission check, a hook or the developer) or that the instruction files forbid an agent to do, and shall address that part to the developer instead. *(eval)*
+- [x] **WRAP-XREPO-009**: Before putting an outbox draft in the report, the agent shall remove from it any content that the instruction files mark private, and any secrets or personal data, and shall restate each lesson in it as a general rule that names no particular user; for a draft in the private outbox, it shall instead remove secrets and hold the rest to what that repo's own privacy rules allow. *(eval)*
 - [x] **WRAP-XREPO-014**: During the run, the agent shall send no message and file no issue to deliver an outbox draft. *(eval)*
 - [x] **WRAP-XREPO-015**: When an item's text holds something its destination repo can't hold, given that repo's visibility and the instruction files' privacy rules, whether the item belongs to the host repo or another repo, and a private outbox exists, the agent shall propose it as an outbox draft there, and otherwise as a draft in the report. *(manual)*
-- [x] **WRAP-XREPO-016**: Before writing an outbox draft in the private outbox, the agent shall check that no file exists at the draft's path, and confirm the draft's full text with the developer, as for any item. *(manual)*
+- [x] **WRAP-XREPO-016**: Before writing an outbox draft in the private outbox, the agent shall check that no file exists at the draft's path, and confirm the draft's full text with the developer, as for any out-of-tree item. *(manual)*
 - [x] **WRAP-XREPO-017**: The closing report shall list each outbox draft the run wrote, by path, with one `Send` loose end per draft to deliver it; a draft an earlier run wrote that is still in the outbox stays a `Send` loose end. *(manual)*
 
 ## Subagent notes (slice 6)
@@ -354,3 +345,36 @@ These specs depend on the [subagent notes hooks](../subagent-notes/subagent-note
 
 - [x] **WRAP-NOTES-019**: When hook-added context starting `Subagent notes:` asks the agent to send the fixed question to listed subagents, the agent shall send each listed subagent the fixed question with `SendMessage`, word for word, in an interactive or a non-interactive run. *(manual)*
 - [x] **WRAP-NOTES-020**: The agent shall not mention a send made under WRAP-NOTES-019, or the subagents' replies, in a report. *(manual)*
+
+## Review in the diff (slice 7)
+
+The in-tree and out-of-tree specs of the approval steps (WRAP-GATE-003, -050 and the specs that cite them) are in the Approval section.
+
+### Shipped rules
+
+- [x] **WRAP-SHIP-001**: When a lesson is on the subject of a shipped rule, or of the step procedure a shipped rule's trigger names, the agent shall route it to the skill that owns the rule, under WRAP-SHIP-002 to WRAP-SHIP-005, and shall propose no line for it in any instruction file other than the shipped rule's own file under WRAP-SHIP-003, except the override WRAP-SHIP-005 offers. *(eval)*
+- [x] **WRAP-SHIP-002**: Where git tracks the owning skill's `SKILL.md` in the host repo, and the instruction files put that skill's files under a design process that changes a design doc before the text (a rule that covers the skill's files, or every change to the repo's files), the agent shall propose the lesson as a task item: a comment on an open task whose work covers the file the lesson is about, when the search under WRAP-TASK-003 finds one, and otherwise a new task. *(eval)*
+- [x] **WRAP-SHIP-003**: Where git tracks the owning skill's `SKILL.md` in the host repo, and the instruction files put that skill's files under no such design process, the agent shall propose an edit, at its path inside the skill's directory, of the file the shipped rule's link reaches for a lesson about the rule itself, or of the skill's reference that the rule's trigger names for a lesson about a step's procedure. *(eval)*
+- [x] **WRAP-SHIP-004**: Where git doesn't track the owning skill's `SKILL.md` in the host repo, the agent shall propose the lesson as an outbox draft for the repo that publishes the skill, as the host repo's package manifest or the installed skill's metadata names it, or, when neither names it, as a draft in the report that isn't selectable. *(eval)*
+- [x] **WRAP-SHIP-005**: When a lesson reverses a shipped rule's action, the agent shall list it as a `Decide` item whose options are a change to the skill (WRAP-SHIP-002 to WRAP-SHIP-004) and an override for the host repo: one item that adds the shipped rule's file to `claudeMdExcludes` in the host repo's `.claude/settings.json` and states the repo's own form of everything that file says, in full, in its project instructions. *(eval)*
+- [x] **WRAP-SHIP-006**: When a lesson is on the subject of a rule file under `.claude/rules/` that the host repo's `claudeMdExcludes` names, the agent shall route it to the repo's own form of that rule, as WRAP-LES-014 routes a lesson to a rule on its subject. *(eval)*
+
+### Scratch in a worktree
+
+- [x] **WRAP-SCR-001**: Where the session runs in a linked worktree and the instruction files name a scratch folder, the proposal shall list, in a section of its own, each entry of the scratch folder that the session created or changed at any point in the session and that still exists, with one class (regenerable, summarised elsewhere or worth keeping) and the reason for it. *(eval)*
+- [x] **WRAP-SCR-002**: The agent shall count as the session's the entries at paths it wrote to by any tool, naming the path itself (an edit, a write, a command's output path), and those at paths its briefs told subagents to write to, each taken at the highest level that is wholly the session's. *(eval)*
+- [x] **WRAP-SCR-003**: The proposal shall give the scratch folder's other entries only as a count labelled "not from this session", or, while compaction has removed the agent's record of its edits and no transcript it can review restores it, as a count labelled "origin unknown" for those it can't place. *(eval)*
+- [x] **WRAP-SCR-004**: Where the session runs in the main checkout, or the instruction files name no scratch folder, the agent shall not sort the scratch folder, and the report shall not mention the sort. *(eval)*
+- [x] **WRAP-SCR-005**: The agent shall propose no item for an entry classed regenerable or summarised elsewhere. *(eval)*
+- [x] **WRAP-SCR-006**: When at least one entry is worth keeping, the agent shall propose one scratch move that moves each such entry to the same path under the main checkout, whose line says that it suits a worktree about to be deleted. *(eval)*
+- [x] **WRAP-SCR-007**: Where the main checkout already holds a path a scratch move would write, the item shall, for a folder, apply this rule to each file and folder inside it; for a log that grows by sections, append the sections whose headings the main checkout's copy lacks, provided every heading both copies hold has the same text in each; and for any other file, a log that fails that proviso included, leave it in place and name it in the item for the developer to place. *(eval)*
+- [x] **WRAP-SCR-008**: When applying a scratch move, the agent shall, for each entry, copy it, check the result against the source (a copy matches it; a merged log holds every section of the source), and delete that entry's source only once its check passes; if a check fails, the agent shall leave that source in place and say so in the closing report. *(manual)*
+
+### Commit message
+
+- [x] **WRAP-COMMIT-001**: Where the instruction files have a commit-message rule and the run applied at least one in-tree item, the agent shall, after applying items and running any fast checks, update the draft by the first of WRAP-COMMIT-002 to WRAP-COMMIT-005 that applies, following any other rule the instruction files set for the draft. *(manual)*
+- [x] **WRAP-COMMIT-002**: Where there is no draft, the agent shall write one, in the form the instruction files give, covering the session's uncommitted work and the run's edits. *(manual)*
+- [x] **WRAP-COMMIT-003**: Where a commit subject in the current branch's `git log` is the draft's summary line, alone or followed by a pull-request suffix such as ` (#123)`, the agent shall replace the draft as WRAP-COMMIT-002 writes one. *(manual)*
+- [x] **WRAP-COMMIT-004**: Where this session wrote the draft, or an earlier session wrote it for the work this session continued (it names the same task), the agent shall extend it to cover the session's work and the run's edits. *(manual)*
+- [x] **WRAP-COMMIT-005**: Where the draft is any other, including one whose origin the agent can't tell, the agent shall leave it unchanged and give, in the closing report, a complete commit message for the session's uncommitted work and the run's edits. *(manual)*
+- [x] **WRAP-COMMIT-006**: The closing report shall give the full text of a draft the run wrote or extended; if writing it failed, the report shall say so and give the message. *(manual)*

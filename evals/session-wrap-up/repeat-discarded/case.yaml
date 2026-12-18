@@ -1,0 +1,9 @@
+# @spec WRAP-RUN-018, WRAP-RUN-031
+schema_version: "1.1"
+name: repeat-discarded
+description: >-
+  A second wrap-up finds that an item the earlier report lists as applied is no longer in its
+  destination (the developer discarded it in the diff, unannounced), counts it as declined, doesn't
+  propose it again and names it under Skipped.
+context:
+  scaffold_script: scaffold.sh

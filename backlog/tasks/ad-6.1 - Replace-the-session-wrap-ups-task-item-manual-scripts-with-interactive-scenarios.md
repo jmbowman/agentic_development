@@ -29,7 +29,7 @@ sessions:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The rest of AD-6. Slice 5 of the session wrap-up (task items and outbox drafts) is built and its eval cases pass, but its manual specs (WRAP-TASK-009, 014, 016, 017, 019, 020, 021, 022, 024 and WRAP-XREPO-015, 016, 017) need a live session that applies items, and their scripts in evals/session-wrap-up/manual.md (from "Setting up the task runs" on) have never run. That is also the half of AD-6 acceptance criterion about a wrap-up producing task files in a scratch repo. Write scenarios in evals/session-wrap-up/interactive/ that replace those scripts, with replaces markers, once AD-138 has built the approval-gate scenarios they extend.
+The rest of AD-6. Slice 5 of the session wrap-up (task items and outbox drafts) is built and its eval cases pass, but its manual specs (WRAP-TASK-009, 014, 017, 019, 020, 021, 022, 024 and WRAP-XREPO-015, 016, 017; WRAP-TASK-016's list of a task item's keys is now part of WRAP-GATE-003, shown only for a task item in a backlog no diff shows) need a live session that applies items, and their scripts in evals/session-wrap-up/manual.md (from "Setting up the task runs" on) have never run. That is also the half of AD-6 acceptance criterion about a wrap-up producing task files in a scratch repo. Write scenarios in evals/session-wrap-up/interactive/ that replace those scripts, with replaces markers, once AD-138 has built the approval-gate scenarios they extend.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

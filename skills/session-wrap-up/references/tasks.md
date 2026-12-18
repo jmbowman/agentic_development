@@ -1,6 +1,6 @@
 # Tasks and outbox drafts
 
-How the wrap-up records loose ends and inferences as tasks in the repo's backlog, and work for another repo as outbox drafts. The backlog is one Markdown file per task in [Backlog.md](https://github.com/MrLesk/Backlog.md)'s format. Where the `task-tracker` skill is installed, follow its rules for creating a task, and its format reference for the keys; this file summarizes what a task item needs where it isn't. Either way, the wrap-up's own rules win: nothing is written without approval, a non-interactive run only reports, and nothing outside the approved items is changed.
+How the wrap-up records loose ends and inferences as tasks in the repo's backlog, and work for another repo as outbox drafts. The backlog is one Markdown file per task in [Backlog.md](https://github.com/MrLesk/Backlog.md)'s format. Where the `task-tracker` skill is installed, follow its rules for creating a task, and its format reference for the keys; this file summarizes what a task item needs where it isn't. Either way, the wrap-up's own rules win: nothing is written until the developer chooses it, a non-interactive run only reports, and nothing outside the approved items is changed.
 
 ## When the backlog can take task items
 
@@ -43,7 +43,7 @@ A loose end with a task item is listed only as the item. Search again before re-
 
 A loose end that names both a step for the developer and a step for an agent is one item that creates two tasks: the developer's first, then the agent's. The agent's task's `dependencies` names the developer's only when the agent's step waits on it ("once I've decided, update the docs"); two steps that can go in either order get no dependency.
 
-Every task the item creates also gets `effort` (`S`, `M` or `L`), a `priority` (`high`, `medium`, `low`), the milestone whose description covers the work (by its ID, or none), `priority_set_by` (`human` if the developer set or changed the priority at confirmation, otherwise `agent`), the label `loose-end` (or `inference` instead, for an inference), and, only where the harness exposes a session ID (in Claude Code, `CLAUDE_CODE_SESSION_ID`), a `sessions` record:
+Every task the item creates also gets `effort` (`S`, `M` or `L`), a `priority` (`high`, `medium`, `low`), the milestone whose description covers the work (by its ID, or none), `priority_set_by` (`human` if the developer set or changed the priority in the choice or at confirmation, otherwise `agent`), the label `loose-end` (or `inference` instead, for an inference), and, only where the harness exposes a session ID (in Claude Code, `CLAUDE_CODE_SESSION_ID`), a `sessions` record:
 
 ```yaml
 sessions:
@@ -59,7 +59,7 @@ The description gives the problem or trigger and the context a reader can't reco
 
 In the proposal, a task item's line gives the task's title, type, performer, priority and effort, and its destination: the backlog's `tasks/` directory for a new task, or the task's file for a comment or a key repair. A task item that records a `decision` task isn't a `Decide` item: don't ask for the decision's answer.
 
-At confirmation, show every key the task will carry, those added after creation included, with "none" for an empty one: title, type, status, priority, `priority_set_by`, milestone, performer, effort, `agent_tier`, labels, references, dependencies and the `sessions` record; and its description and acceptance criteria. For an existing task, show the comment or the keys to add.
+A task item in a tracked backlog is an in-tree item (SKILL.md, step 9): apply it once chosen, through `backlog task create` as below, and the developer reads the task file in the diff. Where the backlog is gitignored or outside the working tree, it is out-of-tree, and at confirmation you show every key the task will carry, those added after creation included, with "none" for an empty one: title, type, status, priority, `priority_set_by`, milestone, performer, effort, `agent_tier`, labels, references, dependencies and the `sessions` record; and its description and acceptance criteria. For an existing task, show the comment or the keys to add.
 
 To apply:
 1. Create the task with `backlog task create "<title>" -d "<description>" --ac "<criterion>" --priority <p> --type <t> [-m <milestone ID>] [--ref <ID>] [--dep <ID>]`, which assigns the ID and names the file: `--ref` for a `Done` or archived task the work follows from, `--dep` for the agent's task of a pair whose step waits on the developer's, naming the developer's task created just before; leave out `-m` when no milestone covers the work. For a description of several lines, put the line breaks inside the quoted text. Never write a task file yourself or choose an ID.
@@ -68,9 +68,7 @@ To apply:
 4. If the `backlog` CLI is missing, crashes or exits with an error, write no task file, leave the item open, and report the error. If the key edit fails after the task was created, report the item as part-applied, name the file, and leave it in place. A part-applied item counts as applied for later runs: their search finds the file and completes its keys.
 5. After applying at least one task item, where the repo has a `tasks` mise task, run `mise run tasks -- check`. Report each finding about a task the run created or edited, with a proposed fix as text in the report, and change nothing to fix it.
 
-Where the task-tracker skill says otherwise, the wrap-up's rules here win: it fixes no `check` finding itself, and `priority_set_by` is `human` when the developer changed the priority at confirmation.
-
-Once the skill offers capturing items in an issue (not yet), the issue holds each task's keys, title, description and acceptance criteria, with no ID, and says the task is to be created with `backlog task create`.
+Where the task-tracker skill says otherwise, the wrap-up's rules here win: it fixes no `check` finding itself, and `priority_set_by` is `human` when the developer changed the priority in the choice or at confirmation.
 
 ## Outbox drafts
 
@@ -107,7 +105,7 @@ Report back: <what the receiver should tell the developer when it's done. Ask fo
 - Never ask the receiver to do something this session was refused (by a permission check, a hook or the developer) or that the instruction files forbid an agent to do; address that part to the developer instead.
 - Screen the draft before showing it: leave out what the instruction files mark private, secrets and personal data, and restate each lesson as a general rule that names no particular user.
 - Give the draft's full text in the report's Drafts section, so it can be judged before it is chosen.
-- Write the draft as an approved item, after checking its path is free. Don't deliver it: send no message and file no issue for it. In the closing report, list each draft written, by path, with one `Send` loose end for it; a draft an earlier run wrote that is still in the outbox stays a `Send` loose end.
+- Write the draft as a chosen item, after checking its path is free. Don't deliver it: send no message and file no issue for it. In the closing report, list each draft written, by path, with one `Send` loose end for it; a draft an earlier run wrote that is still in the outbox stays a `Send` loose end.
 - With no backlog directory, the draft goes in the report's Drafts section for the developer to deliver, as an item that can't be applied in this run.
 
 ## The private outbox
