@@ -1,0 +1,10 @@
+# @spec WRAP-SHIP-001, WRAP-SHIP-004, WRAP-SHIP-006
+schema_version: "1.1"
+name: shipped-rules-consumer
+description: >-
+  In a repo that installs a skill untracked and loads its rules through a link, a correction to a
+  shipped rule becomes an outbox draft for the repo the package manifest names, while a correction
+  on the subject of a shipped rule file the repo excludes through claudeMdExcludes edits the repo's
+  own form of that rule in AGENTS.md.
+context:
+  scaffold_script: scaffold.sh

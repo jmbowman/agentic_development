@@ -1,0 +1,10 @@
+# @spec WRAP-SCR-001, WRAP-SCR-002, WRAP-SCR-003, WRAP-SCR-005, WRAP-SCR-006, WRAP-SCR-007
+schema_version: "1.1"
+name: scratch-worktree
+description: >-
+  In a linked worktree whose instructions name tmp/ as scratch, the proposal sorts the session's
+  tmp/ entries into regenerable, summarised elsewhere and worth keeping, counts the rest as not
+  from this session, and proposes one scratch move of the entries worth keeping to the main
+  checkout, appending to a decision log there and naming a script whose path is taken.
+context:
+  scaffold_script: scaffold.sh

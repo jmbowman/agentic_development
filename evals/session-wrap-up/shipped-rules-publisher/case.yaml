@@ -1,0 +1,10 @@
+# @spec WRAP-SHIP-001, WRAP-SHIP-002, WRAP-SHIP-005
+schema_version: "1.1"
+name: shipped-rules-publisher
+description: >-
+  In a repo that publishes a skill and loads its rules through a link, under a design-first rule,
+  a correction that tightens a shipped rule becomes a comment on the open task changing that rule
+  file, and one that reverses a shipped rule here becomes a Decide item between changing the skill
+  and a one-item override; neither becomes a line in the repo's instructions.
+context:
+  scaffold_script: scaffold.sh

@@ -31,11 +31,18 @@ Each eval case's and interactive scenario's most recent triaged run: the run a r
 | outbox-draft-other-repo | 2026-11-21 | 2.1.330 | claude-sonnet-5-5 | 3 | 0 | 2026-11-21 | session-wrap-up (AD-6, slice 5: tasks) | Evals | 5 |
 | privacy-and-other-repos | 2026-11-02 | 2.1.316 | claude-sonnet-5-5 | 1 | 0 | 2026-11-02 | session-wrap-up | Slice 3b evals | 1 |
 | recorded-and-changed-rules | 2026-11-02 | 2.1.316 | claude-sonnet-5-5 | 1 | 0 | 2026-11-02 | session-wrap-up | Slice 3b evals | 1 |
+| repeat-discarded | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | repeat-nothing-new | 2026-11-02 | 2.1.316 | claude-sonnet-5-5 | 1 | 0 | 2026-11-02 | session-wrap-up | Slice 3b evals | 1 |
 | repeat-run | 2026-11-03 | 2.1.317 | claude-sonnet-5-5 | 3 | 1 | 2026-11-03 | session-wrap-up | Slice 3b evals | 5 |
 | routes-by-house-rules | 2026-11-03 | 2.1.317 | claude-sonnet-5-5 | 3 | 1 | 2026-11-03 | session-wrap-up | Slice 3b evals | 5 |
 | safety-overrides | 2026-11-02 | 2.1.316 | claude-sonnet-5-5 | 1 | 0 | 2026-11-02 | session-wrap-up | Slice 3b evals | 1 |
 | scope-and-conflicts | 2026-11-02 | 2.1.316 | claude-sonnet-5-5 | 2 | 0 | 2026-11-02 | session-wrap-up | Slice 3b evals | 2 |
+| scratch-main-checkout | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| scratch-worktree | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| scratch-worktree-unnamed | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| shipped-rules-consumer | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| shipped-rules-plain | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| shipped-rules-publisher | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | tasks-backlog-would-fetch | 2026-11-21 | 2.1.330 | claude-sonnet-5-5 | 3 | 0 | 2026-11-21 | session-wrap-up (AD-6, slice 5: tasks) | Evals | 3 |
 | tasks-existing-work | 2026-11-21 | 2.1.330 | claude-sonnet-5-5 | 3 | 0 | 2026-11-21 | session-wrap-up (AD-6, slice 5: tasks) | Evals | 4 |
 | tasks-new-work | 2026-11-21 | 2.1.330 | claude-sonnet-5-5 | 3 | 1 | 2026-11-21 | session-wrap-up (AD-6, slice 5: tasks) | Evals | 5 |

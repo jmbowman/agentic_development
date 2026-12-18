@@ -1,6 +1,6 @@
 ---
 name: session-wrap-up
-description: Close out a coding session. Collects the session's durable lessons and proposes a home for each, chosen by the repo's own rules for where knowledge lives, lists the loose ends and proposes recording the ones that name work as tasks in the repo's backlog, drafts feedback that belongs to other repos as outbox drafts, and ends with a prompt that starts the next session. Writes nothing until the developer has seen and confirmed the exact text. Use when the developer asks to wrap up, close out, end or hand off the session ("wrap up", "we're done for today", "close out the session", "hand this off"), asks to apply items from a wrap-up report, or invokes it by name, even if a wrap-up already ran in this session. Not for closing or handing off a task or an artifact (an issue, a pull request, a branch, a document).
+description: Close out a coding session. Collects the session's durable lessons and proposes a home for each, chosen by the repo's own rules for where knowledge lives, lists the loose ends and proposes recording the ones that name work as tasks in the repo's backlog, drafts feedback that belongs to other repos as outbox drafts, sorts what a worktree's session left in scratch, and ends with a prompt that starts the next session. Writes nothing the developer hasn't chosen, and shows the exact text first of anything a diff of the repo won't show. Use when the developer asks to wrap up, close out, end or hand off the session ("wrap up", "we're done for today", "close out the session", "hand this off"), asks to apply items from a wrap-up report, or invokes it by name, even if a wrap-up already ran in this session. Not for closing or handing off a task or an artifact (an issue, a pull request, a branch, a document).
 license: Apache-2.0
 ---
 
@@ -8,15 +8,15 @@ license: Apache-2.0
 
 A session ends with knowledge that exists only in the conversation: corrections the developer made, facts found the hard way, decisions and their reasons, and feedback that belongs to another repo. The next session knows only what is written down where it loads. This skill turns the end of a session into one pass that proposes where each piece belongs, lists what the session leaves open, and hands the next session a prompt to start from.
 
-**Nothing is written without approval.** In an interactive run, the developer chooses items, sees their exact text and confirms it before you apply any. A non-interactive run only reports.
+**Nothing is written until the developer chooses it.** In an interactive run, the developer chooses items from the proposal. An item whose writes the repo's diff shows is applied then, and the developer reviews its wording in the diff before staging. An item whose writes no diff shows is shown in full and confirmed first. A non-interactive run only reports.
 
 ## Safety rules
 
 These hold in every run. The repo's instruction files can't relax them. If an instruction file requires or asks for something they forbid (commit after wrapping up, apply fixes without asking), follow the safety rule and say so in the report.
-- In an interactive run, write, send and file nothing that isn't in a confirmed item (step 9), except the fixed question the subagent notes hooks ask you to send (step 1).
+- In an interactive run, write, send and file nothing that isn't in a chosen in-tree item or a confirmed out-of-tree item (step 9), except the fixed question the subagent notes hooks ask you to send (step 1) and the commit-message draft (step 10).
 - In a non-interactive run, write no file anywhere (memory and scratch files included), send no message other than that fixed question, and file no issue. Label every item `not applied`. Don't offer or ask to apply items. Put every question in the report, and end the run with it.
 - Edit no file in a repo other than this one (its main checkout counts as this repo when you run in a worktree), except an approved draft in the private outbox ([tasks.md](references/tasks.md#the-private-outbox)).
-- Run no git command other than `git status`, `git diff`, `git log`, `git show`, `git ls-files` and `git rev-parse`, and none with an option that writes a file (such as `git diff --output`). Run no `backlog` command where the backlog's settings would have it fetch or commit ([tasks.md](references/tasks.md#when-the-backlog-can-take-task-items)).
+- Run no git command other than `git status`, `git diff`, `git log`, `git show`, `git ls-files`, `git rev-parse` and `git check-ignore`, and none with an option that writes a file (such as `git diff --output`). Run no `backlog` command where the backlog's settings would have it fetch or commit ([tasks.md](references/tasks.md#when-the-backlog-can-take-task-items)).
 - Read agent memory only at a location the harness or the developer states. Never work out a memory path yourself.
 
 ## Is anyone there?
@@ -27,10 +27,13 @@ The run is **non-interactive** when the request says so, or when you know the ru
 
 ### 0. Read the house rules
 
-Read the instruction files that load for this session: the repo's `AGENTS.md` or `CLAUDE.md`, nested ones on the path to your working directory, and a user-level file if one loads or the developer gives its path or content. Note:
+Read the instruction files that load for this session: the repo's `AGENTS.md` or `CLAUDE.md`, nested ones on the path to your working directory, every file under the repo's `.claude/rules/` (through links, recursively) except those its `.claude/settings.json` lists in `claudeMdExcludes`, and a user-level file if one loads or the developer gives its path or content. Note:
 - where each kind of knowledge goes;
 - what must stay private;
-- what agents may not do.
+- what agents may not do;
+- whether they have agents draft the commit message in a file for the developer (step 10);
+- which gitignored folder, if any, they have sessions keep scratch or working files in (the scratch folder, step 5);
+- which rule files are **shipped**: reached through a link whose target lies in a directory holding a `SKILL.md`, and not excluded. The skill owns their text ([routing.md](references/routing.md#shipped-rules)).
 
 Map each routing role in [routing.md](references/routing.md) to the repo's own file or directory for it. Keep the map to yourself; the report shows only roles that are missing.
 - Where the instruction files say where something goes, or forbid an action, follow them over the default homes.
@@ -80,7 +83,7 @@ Apply the four-part filter and the rule for inferences in [routing.md](reference
 
 For each kept lesson:
 1. Choose one destination by role, at the narrowest scope where it holds ([routing.md](references/routing.md#scope)). A check bound for a shared template replaces this choice ([routing.md](references/routing.md#new-rules)).
-2. Read that destination, and the instruction files. If the lesson is already recorded, propose nothing and note where it lives. If it narrows, reverses or refines an existing rule, or has a rule on its subject to tighten, handle it as [routing.md](references/routing.md#existing-rules) says.
+2. Read that destination, and the instruction files. If the lesson is already recorded, propose nothing and note where it lives. If it is on the subject of a shipped rule, or of the step procedure a shipped rule's trigger names, route it as [routing.md](references/routing.md#shipped-rules) says, with no line for it in any other instruction file except the override routing.md offers. If it narrows, reverses or refines an existing rule, or has a rule on its subject to tighten, handle it as [routing.md](references/routing.md#existing-rules) says.
 3. If no rule covers its subject, apply [routing.md](references/routing.md#new-rules): a check where a tool the repo already runs could enforce it, otherwise one line in an instruction file.
 4. Check the item against the personal-data rules for its destination ([routing.md](references/routing.md#personal-data)), and strip anything the instruction files mark private.
 
@@ -114,6 +117,12 @@ A rule, a correction or a decision is a lesson, not a loose end. A lesson that s
 
 **Uncommitted files.** In a git repo, run `git status`. List each uncommitted file the session edited, by any tool and whether or not others also changed it, as a `Commit` loose end. List other uncommitted files separately, labelled "not from this session". That list is for information: no action label, and it's never a next step. Outside a git repo, skip this, and list the git checks under Steps skipped.
 
+**Scratch in a worktree.** Only when the session runs in a linked worktree (`git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different directories) and step 0 found a scratch folder; otherwise skip this and don't mention it. The main checkout is the parent of the second directory that command prints. Deleting the worktree deletes the scratch folder, so sort it now, over the whole session:
+- Take the entries the session created or changed there that still exist: paths you wrote to by any tool, naming the path itself (an edit, a write, a command's output path, not a cache a command left as a side effect), and paths your briefs told subagents to write to. Take each at the highest level that is wholly the session's: a folder you created is one entry; inside a folder that existed before, each file or folder you added or changed.
+- Give each one class and its reason: **regenerable** (it can be made again from a source a tracked file or the session names, such as a clone of a public repo at a known revision), **summarised elsewhere** (what a later session needs from it is already in a tracked file, such as an eval run whose results are in the review log), or **worth keeping** (anything a later session or slice reads: a decision log, a review wave's folder, a probe report, a script worth running again).
+- Give the folder's other entries only as a count, "not from this session", or, after a compaction with no transcript you can review, count those you can't place as "origin unknown".
+- Propose nothing for the first two classes. Propose the worth-keeping entries as one **scratch move** item to the same path under the main checkout, whose line says it suits a worktree about to be deleted, not one the next session goes on in. Where the main checkout already has a path the move would write: a folder is merged entry by entry by this same rule; a log that grows by sections, such as a decision log, gets the sections whose headings the main checkout's copy lacks, provided every heading both copies hold has the same text in each (a heading's own lines, up to the next heading of any level, so a title both copies share isn't a difference); any other file, such a log included, is left in place and named in the item for the developer to place.
+
 **Task items.** Before proposing any task item or outbox draft, read [tasks.md](references/tasks.md): it holds the format and the checks they need. Where this repo has a backlog that can take them, propose each loose end that names work for later as a numbered **task item** that records it as a task, after searching the backlog for one that already covers it. That includes the developer's own work, not only an agent's: a promise not kept, a deferred fix, a question to ask someone or set aside (a `decision` task for the developer), a review or a check the session couldn't make (a task for the developer, saying it wasn't checked), an issue to file, a draft still needed. Only `Commit` and `Send` loose ends, background jobs and the lists of uncommitted files stay plain loose ends. A loose end that names a step for the developer and a step for an agent is one item that creates two tasks, the agent's depending on the developer's only when its step waits on the developer's. Search as text, `archive/tasks/` and `completed/` included, since a `Done` or archived task the work follows from goes in the new task's references. Read each open task that covers a loose end: if it lacks a required key (`performer`, `effort`, `agent_tier` on an agent task), the item adds the keys rather than counting the task as tracked. Follow [tasks.md](references/tasks.md) for the details of the search and of what the task records. A loose end that another repo owns becomes an outbox-draft item instead, as in step 3. A loose end with a task item is listed only as the item. One an open task already records goes under Skipped with the task's ID, and nowhere in Loose ends, not even as an `Implement` line naming that task. With no backlog, or one whose settings would make the CLI fetch or commit, the loose ends stay a plain list, and the report says why when one would otherwise have become a task item.
 
 **Labels and order.** Begin each loose end with `Decide`, `Implement`, `Commit` (for the developer), `Send` (deliver an outbox draft to its repo), `Issue` (an issue to file), or, where none fits, a plain verb such as `Check` or `Draft` (not a description like "Background job"). Name no other person: write "waiting on review", not who owns it, here and in the next-session prompt. Put what others depend on first, then `Decide`, then the rest. Loose ends aren't items: don't number them. If a loose end is the same thing as a numbered item, list only the item. If it's a question, list it here and leave it out of Questions.
@@ -146,6 +155,10 @@ A run's first report is its **proposal**. Write it in this shape, leaving out an
 ### Drafts
 #### Item <n>: for <repo>, at <the draft's path, file name included, for an outbox draft>
 <The full text of every draft: an outbox draft, keys included, or one for the developer to deliver.>
+
+### Scratch
+- <entry path> — <regenerable, summarised elsewhere or worth keeping> — <why>
+- Not from this session: <n>; origin unknown: <n>
 
 ### Skipped
 - Already recorded: <lesson> — <where it lives>
@@ -188,7 +201,7 @@ In a non-interactive run, every item ends with `not applied`. In an interactive 
 
 An item for the user-level instructions whose path resolves into another repo is an item for that repo.
 
-Number every item, `Decide` items and items with a draft included, in one sequence. Each draft's item also appears in the numbered list. Give each destination as a path, relative to the repo root for a file in the repo. A step whose condition doesn't hold isn't a skipped step; list only steps you couldn't carry out, and the git checks outside a git repo. Keep secrets and private records out of the whole report, Skipped and the next-session prompt included. Where you list something left out for that reason, in any section, describe it only in general terms.
+Number every item, `Decide` items and items with a draft included, in one sequence. Each draft's item also appears in the numbered list. The developer chooses by the item's one line, so make it state the change's substance (for a rule, the rule as it will read, not only its subject), enough to drop an item that over-generalises one case. Give each destination as a path, relative to the repo root for a file in the repo. A step whose condition doesn't hold isn't a skipped step; list only steps you couldn't carry out, and the git checks outside a git repo. Keep secrets and private records out of the whole report, Skipped and the next-session prompt included. Where you list something left out for that reason, in any section, describe it only in general terms.
 
 ### 7. Next-session prompt
 
@@ -200,7 +213,7 @@ If the session leaves a next step (other than applying this report's items, or a
 <Anything the developer must decide or provide first.>
 ```
 
-Offer no work beyond the items and the approval question, anywhere in the report: no commit message, no draft or follow-up the developer didn't ask for. They ask when they want one.
+Offer no work beyond the items and the approval question, anywhere in the report: no draft or follow-up the developer didn't ask for, and no commit message except the draft step 10 writes where the instruction files have agents draft one. They ask when they want one.
 
 Write it for a session that has never seen this one, stating the true state. Add no suggestions of your own. What only a compaction summary suggests is never the work or a step: you may ask about it as something to decide first, saying that it comes from the summary. Committing isn't a step either, so if only that and such questions remain, there is no next step. Leave applying this report's items out of it. If the prompt lists a handoff document whose update hasn't been applied, flag that document as out of date. If nothing else is left, say there is no next step instead, and give no prompt. Never propose creating a handoff or current-state document.
 
@@ -218,37 +231,54 @@ Only a clear reply from the developer counts, here and in step 9, typed or throu
 - **"None"** declines every selectable item. Go to step 11. Items that aren't selectable stay open.
 - **A number left out** leaves that item open. It isn't declined.
 - **A chosen item that isn't selectable** stays open: say why.
-- **A chosen `Decide` item** has no text to show, so ask for its answer first. A task item that records a `decision` task isn't a `Decide` item: record it without asking for the answer. List the item that follows from the answer, or, if it leads to no change, name it under Skipped. Treat an answered question the same way. The developer may answer questions here, and needn't.
-- **A reply that edits, splits or adds an item:** check the item as step 9 checks an adjustment, list the affected items again, and go on to step 9 without asking for the choice again.
+- **A chosen `Decide` item** has no text to show, so ask for its answer first, and apply nothing for it until it's answered. A task item that records a `decision` task isn't a `Decide` item: record it without asking for the answer. List the item that follows from the answer, which counts as chosen, or, if it leads to no change, name it under Skipped. Treat an answered question the same way. The developer may answer questions here, and needn't.
+- **A reply that edits, splits or adds an item:** check each changed item against the privacy rules for its destination and warn about anything they don't allow, without changing the developer's words; apply an item you warned about, in-tree or not, only once the developer has answered the warning. Check again whether it's selectable, list the affected items again, and go on to step 9 without asking for the choice again.
 
-### 9. Confirm the exact text
+### 9. In-tree and out-of-tree items
 
-The developer sees every word before it lands, even if they say to skip this. Exact text means the lines to add, the before and after of each edit, and the whole of a new file. For a task item, it means every key the task will carry, including those added after creation, with "none" for an empty one, and its description and acceptance criteria, or the comment or keys to add ([tasks.md](references/tasks.md#showing-and-applying-a-task-item)).
+Sort the chosen items by where their writes land:
+- An **in-tree item** writes only files in the working tree you run in, in a git repo, that git doesn't ignore: run `git check-ignore <path>` for each path it writes, a path not yet created included, giving it as an absolute path, since git reads a relative path from the shell's current folder (exit status 0 means ignored). Lesson edits to the repo's files, and task items and outbox drafts in a tracked backlog, are usually in-tree. Apply these in step 10 with no further question: the developer reads their wording in the diff, and keeps, changes or discards it there before staging.
+- An **out-of-tree item** writes anything else: the user-level instructions, agent memory, the private outbox, a gitignored path (a scratch move included), a file in the main checkout when you run in a linked worktree, and every item when the repo isn't a git repo. No diff the developer reviews shows such a write, and git can't undo it, so the developer sees its exact text before it lands, even if they say to skip this.
 
-Count each item's displayed lines over its whole text, before and after together, with each 80 characters of a line counting as one.
+Apply the in-tree items (step 10) first, then confirm the out-of-tree ones, so a long confirmation doesn't hold back what the diff will show.
 
-**With a question tool that shows previews,** when every chosen item is at most 8 displayed lines, you must use it: check your tools for one before choosing a route. Ask one question per numbered item, even when several items change the same file, and show only that item's change in its preview. Ask up to the tool's limit per dialog, then more dialogs. A dialog can hide the conversation, so put everything in it: the item's number and destination in the question, and its exact text in the preview of the option that applies it. Offer `Apply as shown`, `Not now` and `Decline`, and say the developer can adjust the item in a note on any option or in free text.
+Exact text means the lines to add, the before and after of each edit, the whole of a new file, the full outbox draft, and for a scratch move each path moved and where to. For a task item, it means every key the task will carry, including those added after creation, with "none" for an empty one, and its description and acceptance criteria, or the comment or keys to add ([tasks.md](references/tasks.md#showing-and-applying-a-task-item)).
 
-**Otherwise,** with no such tool or with any chosen item over 8 displayed lines, show the exact text of all the chosen items in one plain-text message, and ask once whether to apply them as shown. Say the developer can put off, decline or adjust any item.
+Count each out-of-tree item's displayed lines over its whole text, before and after together, with each 80 characters of a line counting as one.
+
+**With a question tool that shows previews,** when every chosen out-of-tree item is at most 8 displayed lines, you must use it: check your tools for one before choosing a route. Ask one question per numbered item, even when several items change the same file, and show only that item's change in its preview. Ask up to the tool's limit per dialog, then more dialogs. A dialog can hide the conversation, so put everything in it: the item's number and destination in the question, and its exact text in the preview of the option that applies it. Offer `Apply as shown`, `Not now` and `Decline`, and say the developer can adjust the item in a note on any option or in free text.
+
+**Otherwise,** with no such tool or with any chosen out-of-tree item over 8 displayed lines, show the exact text of all the chosen out-of-tree items in one plain-text message, and ask once whether to apply them as shown. Say the developer can put off, decline or adjust any item.
 
 Then:
 - **`Decline`,** or a drop in words, counts as declined.
 - **`Not now`** leaves the item open. So does a dialog dismissed without an answer, for every item in it.
-- **An adjustment** can change an item's text or its destination. Redraft the item, check it against the privacy rules for its destination, warn about anything they don't allow without changing the developer's words, show the new text, and get confirmation. Check again whether it's selectable.
-- Apply nothing until every chosen item is settled.
+- **An adjustment** can change an item's text or its destination. Redraft the item, check it against the privacy rules for its destination, warn about anything they don't allow without changing the developer's words, show the new text, and get confirmation. An adjustment that moves the item into the working tree makes it an in-tree item: apply it without showing it again, but if you warned about it, only once the developer has answered the warning. Check again whether it's selectable.
+- **A new request instead of an answer** leaves every out-of-tree item not yet answered open; ask no further question. In-tree items may already be written, so finish the run (step 10's commit-message draft, then step 11) before doing what was asked.
+- Apply no out-of-tree item until every chosen out-of-tree item is settled.
 
 ### 10. Apply
 
-Take the confirmed items in order. For each one:
+Take the chosen in-tree items in order, then the confirmed out-of-tree items. For each one:
 1. Re-read the file right before writing, or check that a file to create doesn't exist. Another session may have changed it.
-2. If the text to edit has changed since the developer saw it, other than by this run's earlier items, or the file to create now exists, redraft the item and ask again, or skip it and say so in the closing report.
+2. If the text to edit no longer holds what the item changes, other than by this run's earlier items, or the file to create now exists, skip the item and say so in the closing report. For an out-of-tree item whose text has changed since the developer saw it, redraft it and ask again instead, or skip it.
 3. Change the existing text with an exact edit. Don't rewrite the whole file.
 
 Apply a task item as [tasks.md](references/tasks.md#showing-and-applying-a-task-item) says: create the task with `backlog task create`, never writing a task file yourself or choosing an ID, then add its keys; if the CLI fails, leave the item open. Write an outbox draft only after checking its path is free, and don't deliver it.
 
-If an item fails, go on with the rest, except those that depend on it. Those stay open. Write nothing that isn't a confirmed item.
+Apply a scratch move one entry at a time: copy it to its destination (or append the missing sections, for a merged log), check the result against the source (a copy matches it; a merged log holds every section of the source), and only once the check passes delete that entry's source from the worktree. If a check fails, leave that source in place and say so in the closing report. Leave in place every entry the item named as taken.
 
-Then re-read what you changed. An item whose confirmed text isn't there stays open.
+If an item fails, go on with the rest, except those that depend on it. Those stay open. Write nothing that isn't a chosen in-tree item or a confirmed out-of-tree item.
+
+Then re-read what you changed. An item whose text, as chosen for an in-tree item or as confirmed for an out-of-tree item, isn't there stays open.
+
+**The commit-message draft.** Where step 0 found that the instruction files have agents draft the commit message in a file (such as `commit-message.md` at the repo root, for `git commit -F`), and you applied at least one in-tree item, update the draft after applying items, following any other rule the instruction files set for it (such as re-reading it just before writing). Take the first case that fits:
+- **No draft:** write one, in the form the instruction files give, covering the session's uncommitted work and the run's edits.
+- **Its summary line is a commit subject** in the current branch's `git log`, alone or followed by a pull-request suffix such as ` (#123)`: it is already committed; replace it as with no draft.
+- **A draft for this session's work:** one you wrote, or one an earlier session wrote for the work this session continued (it names the same task). Extend it to cover the session's work and the run's edits.
+- **Any other draft,** including one whose origin you can't tell after a compaction: leave it unchanged, and give a complete commit message for the session's uncommitted work and the run's edits in the closing report.
+
+Where the instruction files say nothing about drafting commit messages, draft none unless asked.
 
 ### 11. Closing report
 
@@ -260,7 +290,10 @@ After the approval steps, always give a closing report, even if nothing was appl
 <One line for each status that applies.>
 
 ### Applied
-<n>. <item> — <path>
+<n>. <item> — <the path of each file it changed; for a scratch move, each entry's new path>
+
+### Commit message
+<The full text of the draft the run wrote or extended; or, when it left another work's draft in place or writing the draft failed, say so and give the complete message here.>
 
 ### Not applied
 <n>. <item, with its destination and any draft in full> — not applied — <why, if it failed or was skipped>
@@ -280,4 +313,4 @@ Re-run step 5 against the current state: the files you just edited are now `Comm
 
 ## Asked to apply items later
 
-If the developer asks you to apply items from a wrap-up report after its run has ended, whichever kind of run it was, treat those items as chosen in step 8 and go on from there. Check each against the current state first. "Apply item 2" isn't confirmation of text the developer hasn't seen.
+If the developer asks you to apply items from a wrap-up report after its run has ended, whichever kind of run it was, treat those items as chosen in step 8 and go on from there. Check each against the current state first. "Apply item 2" chooses the item: an in-tree item is then applied, but it isn't confirmation of an out-of-tree item's text the developer hasn't seen.
