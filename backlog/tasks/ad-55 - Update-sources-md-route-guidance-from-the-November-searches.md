@@ -4,7 +4,7 @@ title: Update sources.md route guidance from the November searches
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-11-28T13:43:20Z'
+updated_date: '2026-12-17T17:53:14Z'
 labels:
   - issue
   - partly-done
@@ -35,6 +35,12 @@ Issue #158 and comments list route behavior to fold into skills/prior-art-search
 
 **Status when filed (partly-done):** commits 2d835c7 and aec8b25 changed sources.md; lib.rs, aitoolnet trigger and marketplaces rows already exist, but arXiv HTML reference workaround and Zenodo guidance were not found by grep
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-17 (AD-99): libraries.io is withdrawn, so drop the "use libraries.io" item. PyPI's keyword search is now pipseek's index, with PyPI's BigQuery table for classifier, date, dependency and README searches (docs/prior-art/2026-12-17-pypi-and-cross-ecosystem-search-routes.md). AD-99 writes that route into sources.md, and AD-477 removes the libraries.io route. The ecosyste.ms dependents item is unaffected.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 

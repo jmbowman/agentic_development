@@ -4,7 +4,7 @@ title: Fold the AD-460 search's route findings into the prior-art skill's source
 status: To Do
 assignee: []
 created_date: '2026-12-09T13:55:39Z'
-updated_date: '2026-12-14T04:32:09Z'
+updated_date: '2026-12-17T17:57:30Z'
 labels:
   - loose-end
 milestone: m-3
@@ -18,7 +18,7 @@ type: chore
 ordinal: 100000
 performer: agent
 agent_tier: moderate
-effort: S
+effort: M
 priority_set_by: agent
 sessions:
   - agent: claude-code
@@ -38,6 +38,20 @@ The AD-460 search (docs/prior-art/2026-12-09-useful-docs-site-graph-views.md) fo
 - [ ] #1 sources.md states each of these facts, or says why it leaves one out
 - [ ] #2 mise run check passes
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-17: AD-521 supplies the replacement for the libraries.io route, and AD-99 rewrites sources.md's PyPI row, putting the pipseek and BigQuery route in place of its libraries.io sentence. This task removes the rest of libraries.io from the skill: its sources.md row and its triggers for Python and multi-ecosystem needs, its Access settings and Rate limits entries, and AD-375's jq fix. The removal reaches past sources.md:
+- `[librariesio]` in settings.example.toml;
+- the `librariesio` entry in tests/test_prior_art_skill.py's SETTING_SERVICES;
+- the settings-required-missing and settings-canary evals, and evals/README.md's libraries.io permission;
+- README.md's list of free keys.
+
+libraries.io is the skill's only route with a `required` setting. Without it, PRIOR-ACC-002, PRIOR-RLY-005, the design's text on required settings and the settings-required-missing eval have no subject. Walk the change through LID and decide there whether they take a new subject (such as a Google Cloud project setting, if AD-99 adds one) or are revised. Dropping the key also meets AD-459's criterion.
+
+2026-12-17 (AD-99 review): the lists above aren't exhaustive. Two more places name the route: sources.md's npm row ("When libraries.io is selected, its latest-release sort also finds npm tools this search misses") and evals/prior-art-search/manual.md's relay scenario (its blank `librariesio.api_key` and its check that libraries.io stays unavailable and isn't relayed). The design's route-choice row also gives libraries.io's disabled dependents as the reason for the ecosyste.ms route. Before finishing, grep the repo for `libraries.io` and `librariesio` outside backlog/, docs/prior-art/ and docs/review-log/, and remove or revise each hit.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
