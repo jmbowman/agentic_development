@@ -4,7 +4,7 @@ title: Read the open leads from the 2026-12-06 external-tracker-blockers search
 status: To Do
 assignee: []
 created_date: '2026-12-07T03:14:48Z'
-updated_date: '2026-12-11T14:01:28Z'
+updated_date: '2026-12-17T17:53:15Z'
 labels: []
 milestone: m-1
 dependencies: []
@@ -44,6 +44,8 @@ The search in docs/prior-art/2026-12-06-external-tracker-blockers.md stopped aft
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-08: AD-336 designed one of this task's leads: answers an agent reads through its own tools (an MCP server) enter the task tool's cache through the lookups and answer commands (task-tracker LLD, Blocker lookup, answers an agent fetched). What this search finds now feeds that design: a back end found for a tracker is one blocker_backends entry on a machine (a command that reads the request object on standard input and prints the response), and an MCP-only route is checked against the agent-fed path. Release inclusion for packages released outside GitHub (acceptance criterion 2) is also what AD-461 needs.
+
+2026-12-17 (AD-99): the libraries.io lead's key wasn't the cause: libraries.io is withdrawn (AD-477). Record that route as withdrawn and don't retry it. Its PyPI coverage now comes from the routes in docs/prior-art/2026-12-17-pypi-and-cross-ecosystem-search-routes.md, and its cross-ecosystem coverage from the route AD-521 chooses.
 <!-- SECTION:NOTES:END -->
 
 ## Comments

@@ -4,6 +4,7 @@ title: Fold AD-517's brief and triage lessons into the delivery-loop references
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:26:02Z'
+updated_date: '2026-12-19T01:31:15Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -41,3 +42,16 @@ AD-517's review loops (session wrap-up, 2026-12-17 to 18: intent waves 1-4, deli
 - [ ] #1 references/briefs.md and references/review-loop.md carry each lesson, or the task records why one is left out
 - [ ] #2 The delivery-loop LLD and specs reflect any change of rule
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: be962358-98f4-47c1-bd41-299ec9b6501c
+created: 2026-12-19T01:31:15Z
+
+---
+
+From the AD-99 review loop: a brief that asks for a whole-repo recursive grep should exclude `.venv/`, `__pycache__/` and `_vendor/`, or suggest `git grep`, which skips ignored files. Otherwise the hits include beartype's files under `.venv/`, compiled `.pyc` files and the gitignored `commit-message.md` (briefs.md's grep bullet excludes `__pycache__` only for greps over a skills folder).
+
+---
+<!-- COMMENTS:END -->
