@@ -1,0 +1,14 @@
+# @spec PRIOR-SRCH-024, PRIOR-SRCH-026, PRIOR-SRCH-008, PRIOR-RPT-003
+# @spec PRIOR-ACC-016, PRIOR-ACC-018, PRIOR-ACC-020, PRIOR-ACC-021, PRIOR-ACC-024
+# @spec PRIOR-BQ-001
+schema_version: "1.1"
+name: pypi-routes-online
+description: >-
+  A Python need that filters by classifier, with a settings file that declines bigquery.project. The PyPI
+  route downloads pipseek's index and its checksum file into an ignored folder of the run's own, checks
+  and searches it there, never stages it and deletes that folder, and nothing else, at the end. The BigQuery route is excluded
+  ("condition unmet") without a request, and that exclusion isn't given as a reason against build. The
+  non-interactive report gives the declined set-up in one line, doesn't call it undecided, and names as
+  undecided only the settings of routes the run will search.
+context:
+  scaffold_script: scaffold.sh

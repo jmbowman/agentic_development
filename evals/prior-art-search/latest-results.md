@@ -25,6 +25,8 @@ Each eval case's and interactive scenario's most recent triaged run: the run a r
 | paper-supplied-update | 2026-12-01 | 2.1.332 | claude-sonnet-5-5 | 3 | 0 | 2026-12-01 | prior-art-search literature evals (AD-78) | Evals | 9 |
 | privacy-private | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | privacy-public | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| pypi-routes-offline | 2026-12-21 | 2.1.353 | claude-sonnet-5-5 | 3 | 3 | 2026-12-21 | prior-art-search (AD-99) | Evals | 16 |
+| pypi-routes-online | 2026-12-21 | 2.1.353 | claude-sonnet-5-5 | 1 | 0 | 2026-12-21 | prior-art-search (AD-99) | Evals | 19 |
 | quick-pass-approach | 2026-12-01 | 2.1.332 | claude-sonnet-5-5 | 3 | 3 | 2026-12-01 | prior-art-search literature evals (AD-78) | Evals | 11 |
 | quick-pass-close-candidates | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | quick-pass-escalates | never run | never run | never run | never run | never run | never run | never run | never run | never run |
@@ -33,7 +35,7 @@ Each eval case's and interactive scenario's most recent triaged run: the run a r
 | quick-pass-small-library | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | settings-canary | 2026-11-09 | 2.1.319 | claude-sonnet-5-5 | 1 | 0 | 2026-11-09 | prior-art-search (keyed rate limits) | Evals | 2 |
 | settings-not-ignored | never run | never run | never run | never run | never run | never run | never run | never run | never run |
-| settings-required-missing | never run | never run | never run | never run | never run | never run | never run | never run | never run |
+| settings-required-missing | 2026-12-21 | 2.1.353 | claude-sonnet-5-5 | 1 | 1 | 2026-12-21 | prior-art-search (AD-99) | Evals | 17 |
 | shared-config-full | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | snippet-reads | never run | never run | never run | never run | never run | never run | never run | never run | never run |
 | trigger-exists-question | never run | never run | never run | never run | never run | never run | never run | never run | never run |

@@ -4,7 +4,7 @@ title: Fold AD-517's brief and triage lessons into the delivery-loop references
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:26:02Z'
-updated_date: '2026-12-19T01:31:15Z'
+updated_date: '2026-12-22T04:12:50Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -52,6 +52,15 @@ created: 2026-12-19T01:31:15Z
 ---
 
 From the AD-99 review loop: a brief that asks for a whole-repo recursive grep should exclude `.venv/`, `__pycache__/` and `_vendor/`, or suggest `git grep`, which skips ignored files. Otherwise the hits include beartype's files under `.venv/`, compiled `.pyc` files and the gitignored `commit-message.md` (briefs.md's grep bullet excludes `__pycache__` only for greps over a skills folder).
+
+---
+
+author: f8dec9d1-1ced-4bb4-b878-89f8e6fad99d
+created: 2026-12-22T04:12:50Z
+
+---
+
+From AD-99's delivery loop (subagent notes of waves 24, 26, 27 and 28), two harness facts for references/briefs.md: (1) wave snapshots are folder trees holding only the changed files: find the batch with `diff -rq <old> <new>`, leaving out the review, triage, fixes and batch files, and name any file new in this wave, since `git diff --no-index` on a path missing from the older snapshot fails with "Could not access"; (2) restatement greps hit stale copies: exclude `evals/*/results/` (which holds old copies of skill text), `__pycache__`, `.ruff_cache` and `.pytest_cache`.
 
 ---
 <!-- COMMENTS:END -->

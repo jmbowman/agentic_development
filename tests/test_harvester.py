@@ -779,6 +779,7 @@ SECRET = 739182465
     [
         (f'[openalex\napi_key = "{SECRET}"\n', "TOML"),
         (f"[openalex]\napi_key = {SECRET}\n", "string"),
+        ("[openalex]\napi_key = true\n", "string"),
     ],
 )
 def test_broken_settings_file_exits_4_without_values(h: Harness, body: str, kind: str) -> None:
@@ -791,6 +792,26 @@ def test_broken_settings_file_exits_4_without_values(h: Harness, body: str, kind
     assert "prior-art-sources.toml" in message
     assert kind.lower() in message.lower()
     assert str(SECRET) not in message
+
+
+# @spec PRIOR-SCR-149, PRIOR-SCR-032
+def test_declined_key_is_not_set(h: Harness) -> None:
+    """A key the developer declined with `false` runs the search without credentials."""
+    h.settings("[openalex]\napi_key = false\n")
+    h.server.route(OA, "/works", Reply(200, openalex_page(1)))
+    assert h.run("search", "openalex", "q").code == 0
+    assert "Authorization" not in h.server.sent[0].headers
+
+
+# @spec PRIOR-SCR-149, PRIOR-SCR-030
+def test_declined_setting_is_not_redacted(h: Harness) -> None:
+    """`false` isn't a value, so the word stays readable wherever it is written."""
+    h.settings("[openalex]\napi_key = false\n[bigquery]\nproject = false\n")
+    h.server.route(OA, "/works", Reply(500, {"echo": "false False"}))
+    h.run("search", "openalex", "q")
+    written = h.written()
+    assert "[redacted:" not in written
+    assert "false False" in written
 
 
 # @spec PRIOR-SCR-032
