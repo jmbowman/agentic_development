@@ -104,6 +104,34 @@ def settings_in_example() -> dict[str, Any]:
     return tomllib.loads(SETTINGS_EXAMPLE.read_text())
 
 
+def setting_comments() -> dict[str, str]:
+    """Each section of the settings template, mapped to the comment lines just below its header."""
+    blocks = re.findall(
+        r"^\[(\w+)\]\n((?:#.*\n)+)", SETTINGS_EXAMPLE.read_text(), flags=re.MULTILINE
+    )
+    return dict(blocks)
+
+
+def opening_comment() -> str:
+    """The comment lines at the top of the settings template, before its first section."""
+    head = SETTINGS_EXAMPLE.read_text().split("\n[", 1)[0]
+    return "".join(f"{line}\n" for line in head.splitlines() if line.startswith("#"))
+
+
+def _comment_text(comment: str) -> str:
+    """Comment lines joined into one lower-cased line of text, without their `#` marks."""
+    return " ".join(line.lstrip("# ").strip() for line in comment.splitlines()).lower()
+
+
+def route_line(route: str) -> str:
+    """The raw Markdown line of the route table's row for `route`, links and backticks kept."""
+    for line in SOURCES_MD.read_text().splitlines():
+        cells = _cells(line) if line.lstrip().startswith("|") else []
+        if cells and _plain(cells[0]).lower() == route.lower():
+            return line
+    return ""
+
+
 def marked_spec_ids(*markers: str) -> list[str]:
     """The IDs of the specs whose marker is one of `markers`, such as `eval` or `manual`."""
     alternatives = "|".join(re.escape(marker) for marker in markers)
@@ -592,14 +620,12 @@ def test_every_setting_that_sources_names_is_in_the_template() -> None:
 
 # @spec PRIOR-PKG-018
 def test_each_setting_is_marked_and_says_where_to_register_and_its_terms() -> None:
-    """Each setting's comment says required or optional, where to register, and its terms."""
-    blocks = re.findall(
-        r"^\[(\w+)\]\n((?:#.*\n)+)", SETTINGS_EXAMPLE.read_text(), flags=re.MULTILINE
-    )
+    """Each setting's comment gives its mark, where to register, and its terms."""
+    blocks = setting_comments()
     assert blocks
-    for section, comment in blocks:
-        text = " ".join(line.lstrip("# ").strip() for line in comment.splitlines()).lower()
-        assert text.startswith(("required", "optional")), f"[{section}] isn't marked"
+    for section, comment in blocks.items():
+        text = _comment_text(comment)
+        assert text.startswith(("required", "optional", "conditional")), f"[{section}] isn't marked"
         assert "https://" in comment, f"[{section}] gives no address"
         assert re.search(
             r"terms read|terms:\s*https?://|(?:not|n't) (?:yet )?(?:been )?read", text
@@ -607,10 +633,118 @@ def test_each_setting_is_marked_and_says_where_to_register_and_its_terms() -> No
         assert re.search(r"register|sign[ -]?up|no registration|account page", text), (
             f"[{section}] says neither where to register nor that no registration is needed"
         )
-    assert {section for section, _ in blocks} == set(settings_in_example())
+    assert set(blocks) == set(settings_in_example())
     assert all(len(keys) == 1 for keys in settings_in_example().values()), (
         "one comment block per setting means one setting per section"
     )
+
+
+# @spec PRIOR-PKG-034
+def test_bigquery_project_is_conditional_and_in_the_sandbox() -> None:
+    """The BigQuery project is part of an optional set-up, and costs nothing."""
+    assert "project" in settings_in_example().get("bigquery", {}), "no `bigquery.project`"
+    text = _comment_text(setting_comments()["bigquery"])
+    assert text.startswith("conditional"), "`bigquery.project` isn't marked conditional"
+    assert "bigquery sandbox" in text
+    assert re.search(r"(?:without|no) (?:a )?billing account", text)
+
+
+# @spec PRIOR-PKG-035
+def test_opening_comment_tells_undecided_from_declined() -> None:
+    """A developer can see how to say "not now" and "never" apart."""
+    text = _comment_text(opening_comment())
+    blank = re.search(r"\bblank\b[^.]*(?:\bnot|n't) (?:yet )?decided\b[^.]*\bask", text)
+    assert blank, "the opening comment doesn't say a blank value is undecided, so a run asks"
+    declined = re.search(
+        r"\bfalse\b[^.]*\bchose not to set\b[^.]*\b(?:doesn't|does not|won't|never) ask", text
+    )
+    assert declined, "the opening comment doesn't say `false` declines, so a run doesn't ask"
+
+
+# @spec PRIOR-PKG-031
+def test_pypi_route_searches_pipseeks_index_with_its_fallbacks() -> None:
+    """PyPI's keyword search goes to a downloaded index, kept out of the repo, with fallbacks."""
+    rows = {row["route"].lower(): row for row in route_table()}
+    assert "pypi" in rows, "sources.md has no PyPI route"
+    tactics = rows["pypi"]["tactics"]
+    assert "pipseek" in tactics.lower()
+    assert "pypi-index.tsv.gz" in tactics, "the index file isn't named"
+    assert "pypi-index.tsv.gz.sha256" in tactics, "the checksum file isn't named"
+    assert re.search(r"never staged, committed or redistributed", tactics), (
+        "the tactics don't say the index is never staged, committed or redistributed"
+    )
+    fallbacks = re.search(r"fall(?:s)? back\b|fallbacks?\b", tactics, re.IGNORECASE)
+    assert fallbacks, "the tactics name no fallback"
+    after = tactics[fallbacks.start() :].lower()
+    for route in ("pypi's bigquery table", "general web search"):
+        assert route in rows, f"sources.md has no {route} route"
+        assert _names_route(after, route), f"{route} isn't named as a fallback"
+    assert not any("libraries.io" in cell.lower() for cell in rows["pypi"].values()), (
+        "a cell of the PyPI row names libraries.io"
+    )
+
+
+# @spec PRIOR-PKG-032
+def test_pypi_bigquery_table_route() -> None:
+    """BigQuery's PyPI table is a route of its own, with its filters, condition and access link."""
+    rows = {row["route"].lower(): row for row in route_table()}
+    assert "pypi's bigquery table" in rows, "sources.md has no PyPI's BigQuery table route"
+    row = rows["pypi's bigquery table"]
+    trigger = row["trigger"]
+    assert "python" in trigger.lower()
+    filters = [r"\bclassifiers?\b", r"\bupload (?:date|time)", r"\bdepend"]
+    found = [re.search(pattern, trigger, re.IGNORECASE) for pattern in filters]
+    assert all(found), f"the trigger lacks a filter: {trigger}"
+    first, last = min(m.start() for m in found if m), max(m.start() for m in found if m)
+    assert re.search(r"\bor\b", trigger[first:last]), "the filters aren't given as alternatives"
+    assert "gcloud" in trigger, "the trigger doesn't name gcloud as its condition"
+    assert "bigquery.project" in trigger, "the trigger doesn't name the bigquery.project setting"
+    tactics = row["tactics"]
+    assert "bigquery-public-data.pypi.distribution_metadata" in tactics
+    lower = tactics.lower()
+    assert "requires_dist" in tactics
+    assert re.search(r"whole name[^.]*normali[sz]|normali[sz][^.]*whole name", lower), (
+        "the dependents tactic doesn't match the whole name as PyPI normalizes it"
+    )
+    assert re.search(r"\bstart of each\b[^.]*requires_dist|requires_dist[^.]*\bstart\b", lower)
+    assert "](#bigquery-access)" in route_line("PyPI's BigQuery table"), (
+        "the row doesn't link to the BigQuery access section"
+    )
+
+
+# @spec PRIOR-PKG-036
+@pytest.mark.parametrize("template", ["note-template.md", "report-template.md"])
+def test_coverage_ledger_has_a_setup_column(template: str) -> None:
+    """The ledger table gives each route's undecided or declined settings a place of their own."""
+    text = (REFERENCES / template).read_text()
+    match = re.search(r"^## Coverage ledger\s*\n\s*\n(\|.*\|)\s*$", text, flags=re.MULTILINE)
+    assert match, f"{template} has no table under `## Coverage ledger`"
+    header = [_plain(cell).lower() for cell in _cells(match.group(1))]
+    assert header == ["route", "state", "queries or reason", "setup"], header
+
+
+# @spec PRIOR-PKG-033
+@pytest.mark.parametrize(
+    ("rule", "pattern"),
+    [
+        ("sign in", r"`gcloud auth application-default login`"),
+        ("no service-account key", r"(?:not|never|n't)\b[^.]*\bservice[- ]account key"),
+        ("token", r"`gcloud auth application-default print-access-token`"),
+        ("quota project header", r"`x-goog-user-project`"),
+        ("dry run", r"\bdry[- ]run"),
+        ("byte cap", r"`maximumBytesBilled`"),
+        ("20 GB a query", r"\b20 GB\b"),
+        ("50 GB a run", r"\b50 GB\b"),
+        ("sandbox", r"\bBigQuery sandbox\b"),
+        ("no bq", r"`bq`[^.]*\b(?:isn't|is not|not) used|(?:never|don't) use `bq`"),
+        ("never relayed", r"\bnever relayed\b|\bnever relay\b"),
+    ],
+)
+def test_bigquery_access_section_says(rule: str, pattern: str) -> None:
+    """Every BigQuery route shares one set of access rules, in a section of its own."""
+    section = sources_section("BigQuery access")
+    assert section, "sources.md has no `BigQuery access` section"
+    assert re.search(pattern, section), f"the BigQuery access section doesn't give: {rule}"
 
 
 # @spec PRIOR-PKG-019
@@ -658,7 +792,11 @@ SETTING_SERVICES = {
     "librariesio": "libraries.io",
     "crossref": "Crossref",
     "semanticscholar": "Semantic Scholar",
+    "bigquery": "BigQuery",
 }
+# The services whose setting's value buys a limit of its own (a key, or Crossref's polite-pool
+# address). BigQuery's project sets no rate: its quotas are far above a search's needs.
+KEYED_LIMIT_SERVICES = {s: name for s, name in SETTING_SERVICES.items() if s != "bigquery"}
 
 
 def rate_limit_bullet(service: str) -> str:
@@ -712,11 +850,10 @@ def test_every_template_setting_has_a_service_name() -> None:
     assert set(settings_in_example()) == set(SETTING_SERVICES)
 
 
-# Every service with a setting today states a limit for requests that carry its value (a key, or
-# Crossref's polite-pool address), so PRIOR-PKG-022 applies to all four. A future setting whose
-# service states no such limit would need its own entry here.
+# PRIOR-PKG-022 applies to each service that states a limit for requests that carry its setting's
+# value, which is every service with a setting but BigQuery.
 # @spec PRIOR-PKG-022
-@pytest.mark.parametrize(("section", "service"), sorted(SETTING_SERVICES.items()))
+@pytest.mark.parametrize(("section", "service"), sorted(KEYED_LIMIT_SERVICES.items()))
 def test_rate_limits_give_the_limit_with_each_setting(section: str, service: str) -> None:
     """A run with a key or contact address set paces to the limit for requests that carry it."""
     bullet = rate_limit_bullet(service)
@@ -789,6 +926,9 @@ def test_eval_citations_name_eval_specs() -> None:
 # @spec PRIOR-SAVE-010, PRIOR-SAVE-011, PRIOR-SAVE-012, PRIOR-SAVE-013, PRIOR-SAVE-014
 # @spec PRIOR-SAVE-015
 # @spec PRIOR-RLY-004
+# @spec PRIOR-SRCH-024, PRIOR-SRCH-025, PRIOR-SRCH-026, PRIOR-SRCH-027
+# @spec PRIOR-ACC-016, PRIOR-ACC-018, PRIOR-ACC-020, PRIOR-ACC-021, PRIOR-ACC-024
+# @spec PRIOR-BQ-001
 @pytest.mark.parametrize("spec", eval_spec_ids())
 def test_eval_spec_is_exercised_by_an_eval_case(spec: str) -> None:
     """Every eval-verified spec has at least one eval case that exercises it."""
@@ -808,6 +948,10 @@ def manual_script_names() -> set[str]:
 # @spec PRIOR-RLY-018, PRIOR-RLY-019, PRIOR-RLY-020, PRIOR-RLY-021, PRIOR-RLY-022
 # @spec PRIOR-RLY-023, PRIOR-RLY-024, PRIOR-RLY-025, PRIOR-RLY-026, PRIOR-RLY-027
 # @spec PRIOR-RLY-028, PRIOR-RLY-029
+# @spec PRIOR-ACC-017, PRIOR-ACC-019, PRIOR-ACC-022, PRIOR-ACC-023, PRIOR-ACC-025
+# @spec PRIOR-BQ-002, PRIOR-BQ-003, PRIOR-BQ-004, PRIOR-BQ-005, PRIOR-BQ-006, PRIOR-BQ-007
+# @spec PRIOR-BQ-008, PRIOR-BQ-009, PRIOR-BQ-010, PRIOR-BQ-011, PRIOR-BQ-012, PRIOR-BQ-013
+# @spec PRIOR-BQ-014, PRIOR-BQ-015, PRIOR-BQ-016, PRIOR-BQ-017
 @pytest.mark.parametrize("spec", manual_spec_ids())
 def test_manual_spec_is_named_by_a_manual_script(spec: str) -> None:
     """Every manual-verified spec is named in the heading of a script in `manual.md`."""

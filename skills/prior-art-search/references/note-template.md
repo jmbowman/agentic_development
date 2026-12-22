@@ -85,8 +85,10 @@ Could not verify:
 
 ## Coverage ledger
 
-| Route | State | Queries or reason |
-|---|---|---|
+| Route | State | Queries or reason | Setup |
+|---|---|---|---|
+
+<Setup: for each setting the route's row names that is undecided (not asked about, or skipped this run), the setting, what it enables and where to register, from its comment in settings.example.toml, and any tool the route lacks; for a declined one (declined in the file, or in answer to the settings question), "declined" and what the route would need; when the settings file exists but wasn't read (git doesn't ignore it, or no Python can read it), name no setting as undecided or declined, and give "settings file not read: <why>"; otherwise "—". Fill it only for a route the run will search (one selected and not excluded as "quick pass" or for a reason tied to the need), whatever state it ended in; name no setting whose routes weren't selected.>
 
 ## Snowball rounds
 

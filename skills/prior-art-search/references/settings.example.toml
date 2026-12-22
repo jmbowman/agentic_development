@@ -2,9 +2,15 @@
 #
 # To use it, copy this file to `.config/prior-art-sources.toml` in your repo, fill in the values you
 # want, and make sure that path is in your `.gitignore`. Reading it needs Python 3.11 or later. The
-# agent reads the file only when git ignores it, and never stages, commits, prints or logs a value. With no file or no value, a route whose setting
-# is marked `optional` is searched without credentials, and a route whose setting is marked `required`
-# is recorded as unavailable and not searched.
+# agent reads the file only when git ignores it, and never stages, commits, prints or logs a value,
+# or writes to the file. With no file or no value, a route whose setting is marked `optional` is
+# searched without credentials, a route whose setting is marked `required` is recorded as unavailable
+# and not searched, and a route whose setting is marked `conditional` (part of a set-up the route
+# needs, such as a Google Cloud project) is excluded as "condition unmet" and not searched.
+#
+# A blank value (or a missing key, or no file) means you haven't decided yet, so a run that will search
+# its route asks you about it before searching. Write `false` (no quotes) when you chose not to set the
+# setting up, so a run doesn't ask again and names that set-up in one line instead.
 #
 # Register yourself, after reading the service's terms. The agent never registers for you.
 # Each comment below gives: the mark, what the setting buys, where to register, the terms (link and the
@@ -46,3 +52,18 @@ mailto = ""
 # "Semantic Scholar" in published materials; don't redistribute the API or share the key outside your
 # organization; the data carries its own licenses, such as CC BY-NC.
 api_key = ""
+
+[bigquery]
+# conditional (the PyPI's BigQuery table route runs only for a developer who has set BigQuery up).
+# The ID of a Google Cloud project in the BigQuery sandbox, without a billing account: the free tier
+# of 1 TiB of queries a month, so no query can be charged. It lets the agent search PyPI by
+# classifier, upload date and dependents; it travels in the request path and the
+# `x-goog-user-project` header. Sign up at https://console.cloud.google.com/bigquery with a Google
+# account and create a project there (the sandbox needs no card); then install `gcloud`, run
+# `gcloud auth application-default login` yourself, and set the project as the credentials' quota
+# project (`gcloud auth application-default set-quota-project <project>`). Don't create a
+# service-account key. Terms: https://cloud.google.com/terms (Google Cloud's terms) and
+# https://cloud.google.com/bigquery/docs/sandbox (the sandbox's limits) were not read in full; PyPI's
+# table, `bigquery-public-data.pypi.distribution_metadata`, is CC BY 4.0
+# (https://docs.pypi.org/api/bigquery/).
+project = ""

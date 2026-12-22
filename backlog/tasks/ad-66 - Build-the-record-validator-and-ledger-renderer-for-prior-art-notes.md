@@ -34,6 +34,12 @@ Issue #157 item 5: a script that checks subagent records, renders the ledger, ma
 **Why an agent:** scripted tooling with written requirements
 <!-- SECTION:DESCRIPTION:END -->
 
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-21 (from AD-99): the coverage ledger now has a Setup column (references/note-template.md and report-template.md; PRIOR-PKG-036, PRIOR-ACC-020, PRIOR-ACC-025): per route, its undecided settings with what each enables and where to register, its declined set-ups with what the route would need, "settings file not read: <why>", or "—". In AD-99's eval runs agents often put these lines elsewhere (a list above the table, a "Limitations" section) or named settings of routes the run didn't search; the pypi-routes-offline and settings-required-missing graders failed on it (docs/review-log/2026-12-20 and 2026-12-21-prior-art-search.md, Evals rows 12-17). Rendering the ledger from records should include this column, fed from the settings states of the routes the run searched, so these specs move from eval graders to tests.
+<!-- SECTION:NOTES:END -->
+
 ## Comments
 
 <!-- COMMENTS:BEGIN -->

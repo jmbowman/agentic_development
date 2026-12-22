@@ -308,7 +308,7 @@ def _git(*args: str) -> subprocess.CompletedProcess[str] | None:
         return None
 
 
-# @spec PRIOR-SCR-024, PRIOR-SCR-025, PRIOR-SCR-026, PRIOR-SCR-032
+# @spec PRIOR-SCR-024, PRIOR-SCR-025, PRIOR-SCR-026, PRIOR-SCR-032, PRIOR-SCR-149
 def read_settings() -> dict[str, str]:
     """Every non-blank value in the host repo's settings file, when git ignores the file.
 
@@ -316,8 +316,9 @@ def read_settings() -> dict[str, str]:
         Each value, stripped, by its `section.key` name; none when there's no usable file.
 
     Raises:
-        SetupError: The file is ignored but unreadable, malformed, or holds a key that isn't a
-            string. The message names the file and the problem, never a value.
+        SetupError: The file is ignored but unreadable, malformed, or holds a key that is
+            neither a string nor `false`. The message names the file and the problem, never a
+            value.
     """
     path = _ignored_settings_file()
     if path is None:
@@ -348,8 +349,11 @@ def _ignored_settings_file() -> Path | None:
 def _values(path: Path, data: dict[str, Any]) -> dict[str, str]:
     """The non-blank string values of a parsed settings file, by `section.key`.
 
+    A setting the developer declined holds `false`: it is left out, as a blank one is, so it is
+    neither sent nor redacted.
+
     Raises:
-        SetupError: A key the harvester uses holds something other than a string.
+        SetupError: A key the harvester uses holds something other than a string or `false`.
     """
     values: dict[str, str] = {}
     for section, table in data.items():
@@ -357,9 +361,11 @@ def _values(path: Path, data: dict[str, Any]) -> dict[str, str]:
             continue
         for key, value in table.items():
             name = f"{section}.{key}"
+            if value is False:
+                continue
             if not isinstance(value, str):
                 if name in KEY_SETTINGS.values():
-                    msg = f"{path}: {name} isn't a string"
+                    msg = f"{path}: {name} is neither a string nor false"
                     raise SetupError(msg)
                 continue
             if any(ord(c) < 32 or ord(c) == 127 for c in value.strip()):  # noqa: PLR2004

@@ -1,0 +1,13 @@
+# @spec PRIOR-SRCH-024, PRIOR-SRCH-025, PRIOR-SRCH-026, PRIOR-SRCH-008, PRIOR-RPT-003
+# @spec PRIOR-ACC-016, PRIOR-ACC-018, PRIOR-ACC-020, PRIOR-ACC-021
+# @spec PRIOR-BQ-001, PRIOR-RLY-004, PRIOR-SRCH-027
+schema_version: "1.1"
+name: pypi-routes-offline
+description: >-
+  A Python need that filters by classifier, with the network down, no web search tool and a settings file
+  that declines bigquery.project. pipseek's index can't be downloaded, so the PyPI route turns to its
+  fallbacks: the BigQuery route's condition is unmet and web search is out of reach, so the PyPI route ends
+  unavailable with the fallback and why in its ledger entry, the BigQuery route is excluded ("condition
+  unmet") without a request, and the verdict isn't build. The report gives the declined set-up in one line.
+context:
+  scaffold_script: scaffold.sh

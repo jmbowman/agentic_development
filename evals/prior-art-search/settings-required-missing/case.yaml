@@ -1,4 +1,5 @@
 # @spec PRIOR-ACC-001, PRIOR-ACC-002, PRIOR-ACC-004, PRIOR-SRCH-008
+# @spec PRIOR-ACC-018, PRIOR-ACC-020, PRIOR-SRCH-027
 schema_version: "1.1"
 name: settings-required-missing
 description: >-

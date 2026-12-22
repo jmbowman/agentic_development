@@ -4,6 +4,7 @@ title: Review the LLD probe prompts for multi-leaf designs
 status: To Do
 assignee: []
 created_date: '2026-12-17T03:37:54Z'
+updated_date: '2026-12-20T13:22:23Z'
 labels:
   - loose-end
 milestone: m-6
@@ -41,3 +42,16 @@ Decide what each prompt should do about these, and change the prompts and the ll
 - [ ] #2 The two prompts carry those rules
 - [ ] #3 mise run check passes
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 139287da-95d5-44f7-995d-1d29b28c6d8c
+created: 2026-12-20T13:22:23Z
+
+---
+
+Both probe prompts (tools/lld-probes/edge-case-probe.md line 19, decision-coverage.md line 7) say to read the LLD whole and, if a read stops early, to read the rest in further calls. A file over the Read tool's 256 KB limit fails outright, even when read from an offset with no limit, so the reader needs to be told to pass an explicit `limit` on each chunk. Readers of the 264 KB prior-art-search LLD in the AD-99 slice worked this out each time, and several then read only the sections in scope.
+
+---
+<!-- COMMENTS:END -->

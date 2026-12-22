@@ -4,6 +4,7 @@ title: Decide whether to promote the prior-art-search LLD to a sub-HLD
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-20T13:22:23Z'
 labels:
   - open-question
 milestone: m-3
@@ -26,3 +27,16 @@ The prior-art-search LLD is about 115 KB, and the design says promoting it to a 
 
 **Why the developer:** a structural choice about the design tree that renames every spec ID
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 139287da-95d5-44f7-995d-1d29b28c6d8c
+created: 2026-12-20T13:22:23Z
+
+---
+
+The prior-art-search LLD is now about 264 KB, up from the 115 KB this task's description gives, and over the Read tool's 256 KB limit. In the AD-99 slice every probe reader and reviewer had to read it in offset/limit chunks, and some read only the sections in scope. Its Access configuration bullet is a single line of several thousand characters.
+
+---
+<!-- COMMENTS:END -->

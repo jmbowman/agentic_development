@@ -4,7 +4,7 @@ title: Choose the cross-ecosystem package search route that replaces libraries.i
 status: To Do
 assignee: []
 created_date: '2026-12-17T17:40:33Z'
-updated_date: '2026-12-19T01:31:15Z'
+updated_date: '2026-12-20T13:22:24Z'
 labels:
   - loose-end
 milestone: m-3
@@ -45,6 +45,8 @@ libraries.io is withdrawn (its site redirects to Sonar, and its API answered 403
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-17: if deps.dev is chosen, its route reuses the BigQuery access tactics that AD-99 writes into sources.md (sandbox only, dry runs, `maximumBytesBilled`, interactive sign-in) and adds no access block or setting of its own. A session that starts this task before AD-99's sources.md change lands coordinates with it.
+
+2026-12-18 (from AD-99's design): under the BigQuery access guards (PRIOR-BQ-006, 007, 009), deps.dev's description search on one snapshot (18.95 GB dry run on 2026-12-14) is 5% under the 20 GB limit on a dry run and carries a cap of about 20.85 GB, so a run admits two such searches, and none once a snapshot passes 20 GB. Adopting deps.dev means narrowing its queries (per ecosystem: `System = 'NPM'` was 8.75 GB) or revisiting the guards through the LLD's BigQuery access row.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -65,6 +67,15 @@ created: 2026-12-19T01:31:15Z
 ---
 
 An idea from AD-99, not yet raised upstream: patent's PyPI source scrapes the bot-walled search page and reports itself unreachable (src/sources/pypi.rs:1-11 at 4116aad); pipseek's published index could serve as its PyPI data. Raising that with patent is the developer's call, once the routes work locally.
+
+---
+
+author: 139287da-95d5-44f7-995d-1d29b28c6d8c
+created: 2026-12-20T13:22:24Z
+
+---
+
+BigQuery's docs now live at docs.cloud.google.com; WebFetch on a cloud.google.com docs URL gets only a 301. The plain-text pages are exact: https://docs.cloud.google.com/bigquery/docs/errors.md.txt (the error-reason table) and .../bigquery/docs/reference/rest/v2/jobs/query.md.txt. The least BigQuery bills for a query is 10 MiB (10,485,760 bytes): a real query's totalBytesBilled in the AD-99 run was an exact multiple of 2^20. This matters if deps.dev is adopted under the BigQuery access guards.
 
 ---
 <!-- COMMENTS:END -->

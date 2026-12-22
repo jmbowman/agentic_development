@@ -4,7 +4,7 @@ title: Fold the AD-460 search's route findings into the prior-art skill's source
 status: To Do
 assignee: []
 created_date: '2026-12-09T13:55:39Z'
-updated_date: '2026-12-17T17:57:30Z'
+updated_date: '2026-12-20T13:22:24Z'
 labels:
   - loose-end
 milestone: m-3
@@ -51,6 +51,8 @@ The AD-460 search (docs/prior-art/2026-12-09-useful-docs-site-graph-views.md) fo
 libraries.io is the skill's only route with a `required` setting. Without it, PRIOR-ACC-002, PRIOR-RLY-005, the design's text on required settings and the settings-required-missing eval have no subject. Walk the change through LID and decide there whether they take a new subject (such as a Google Cloud project setting, if AD-99 adds one) or are revised. Dropping the key also meets AD-459's criterion.
 
 2026-12-17 (AD-99 review): the lists above aren't exhaustive. Two more places name the route: sources.md's npm row ("When libraries.io is selected, its latest-release sort also finds npm tools this search misses") and evals/prior-art-search/manual.md's relay scenario (its blank `librariesio.api_key` and its check that libraries.io stays unavailable and isn't relayed). The design's route-choice row also gives libraries.io's disabled dependents as the reason for the ecosyste.ms route. Before finishing, grep the repo for `libraries.io` and `librariesio` outside backlog/, docs/prior-art/ and docs/review-log/, and remove or revise each hit.
+
+2026-12-18 (from AD-99's design): `bigquery.project` is a `conditional` setting (PRIOR-ACC-016, PRIOR-PKG-034), and the prior-art-search design rejects making it `required` (Decisions & Alternatives, row "Required, optional and conditional settings"), so it can't be the subject of PRIOR-ACC-002, PRIOR-RLY-005 or the settings-required-missing eval. Once libraries.io goes, those take another subject or are revised.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -70,6 +72,15 @@ From the AD-460 search's subagent notes, more route facts for sources.md:
 - Short candidate names (okq, graphops, mdroots) make poor GitHub code-search terms.
 - Put a Semantic Scholar batch's most important seed first, and run lookups before recommendations, since a rate limit mid-batch skips the rest.
 - Check each downloaded full text with `file`, since a bot-challenge page gets saved under the .pdf name.
+
+---
+
+author: 139287da-95d5-44f7-995d-1d29b28c6d8c
+created: 2026-12-20T13:22:24Z
+
+---
+
+Until libraries.io's row and its `required` key go, every Python need selects libraries.io, and with its key undecided or declined it ends unavailable, so no such run can conclude **build**. Because of this, the AD-99 eval case "PyPI routes without BigQuery" asserts only that the BigQuery exclusion isn't a reason the verdict can't be **build**. Once the row is gone, that case can assert **build** outright.
 
 ---
 <!-- COMMENTS:END -->
