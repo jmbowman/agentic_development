@@ -4,7 +4,7 @@ title: Triage the prior-art full-method eval runs and mark the specs
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-05T05:34:09Z'
+updated_date: '2026-12-23T07:03:47Z'
 labels:
   - spec
 milestone: m-3
@@ -31,6 +31,12 @@ Triage the output of shared-config-full and lock-refresh-full, fix skill or grad
 
 **Why an agent:** triage and doc updates are agent work
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: runs triaged (review log 2026-12-23-prior-art-search.md, Evals 20-24); no spec marked. shared-config-full ran no GitHub search and called the route unavailable. In lock-refresh-full, consider whether the outcome grader should still require the aquaproj workflow now that jdx/renovate-config ships mise-lock.yml.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 

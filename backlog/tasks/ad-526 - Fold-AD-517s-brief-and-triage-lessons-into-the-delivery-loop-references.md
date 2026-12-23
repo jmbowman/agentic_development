@@ -4,7 +4,7 @@ title: Fold AD-517's brief and triage lessons into the delivery-loop references
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:26:02Z'
-updated_date: '2026-12-23T15:16:37Z'
+updated_date: '2026-12-23T18:05:35Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -101,6 +101,15 @@ Brief lessons from the reviewers of AD-119's waves 21 to 29 (2026-12-21 to 22), 
 - Eval verdicts: say where the per-grader verdicts are (`evals/<skill>/results/<UTC time>/aggregate-result.json`), and how a kept trace maps to its case and run (the `kept temp:` line just before each `run n/m` line in the runner's output).
 - Shared graders: list the graders that are identical across cases (compare checksums), so each is read once.
 - Decisions rows: quote the row's first cell, since the rows have no numbers.
+
+---
+
+author: 2cc364ba-e943-4ff2-8b06-57788966c965
+created: 2026-12-23T18:05:35Z
+
+---
+
+From a review wave on 2026-12-23: `briefs.md` suggests `command grep`, but `xargs command grep` fails because `command` is a shell builtin. After `xargs`, use plain `grep`, which is GNU grep there.
 
 ---
 <!-- COMMENTS:END -->

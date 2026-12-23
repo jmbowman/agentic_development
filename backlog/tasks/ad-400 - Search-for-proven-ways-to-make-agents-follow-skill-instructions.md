@@ -4,7 +4,7 @@ title: Search for proven ways to make agents follow skill instructions
 status: To Do
 assignee: []
 created_date: '2026-12-02T11:21:48Z'
-updated_date: '2026-12-02T11:22:57Z'
+updated_date: '2026-12-23T07:03:51Z'
 labels: []
 milestone: m-5
 dependencies: []
@@ -45,4 +45,6 @@ Run the prior-art-search skill on it, literature routes included: techniques for
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-02 evidence from AD-78: with a literal report template, five of six runs filled it in, yet all failed; the re-judge found each run added a free-form prose section the template lacks, and the rule breaks (unlinked or unrowed papers, untagged claims) sat there. Prose rewording and a pre-send checklist before it did not move the 1-in-3 pass rate either. Run traces are kept under ~/.cache/agentic-development/eval-tmp (developer's machine).
+
+2026-12-23 evidence (review log 2026-12-23-prior-art-search.md, Evals 20-24): with the skill loaded, 0 of 9 quick passes switched up although several named the condition; subagent briefs dropped blocks the skill says to paste whole; ledger states were misused; late steps (gap comparison, scenario walk, receptiveness) were skipped. A description change did move triggering, from 0/9 to 7/9.
 <!-- SECTION:NOTES:END -->

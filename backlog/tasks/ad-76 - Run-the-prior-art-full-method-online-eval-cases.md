@@ -1,10 +1,10 @@
 ---
 id: AD-76
 title: Run the prior-art full-method online eval cases
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-05T05:34:09Z'
+updated_date: '2026-12-23T18:05:33Z'
 labels:
   - spec
   - partly-done
@@ -35,6 +35,11 @@ type: eval
 performer: human
 effort: M
 priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 2cc364ba-e943-4ff2-8b06-57788966c965
+    role: finished
+    date: '2026-12-23'
 ---
 
 ## Description
@@ -49,6 +54,12 @@ Run with `mise run eval` the online full-method cases shared-config-full and loc
 **Status when filed (partly-done):** skill text carries them (commit 2d835c7, `search/topics` and `pushed:>` in references/sources.md); cases never run
 <!-- SECTION:DESCRIPTION:END -->
 
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: both cases run once at the developer's request (review log 2026-12-23-prior-art-search.md, Evals 20-24); both failed.
+<!-- SECTION:NOTES:END -->
+
 ## Comments
 
 <!-- COMMENTS:BEGIN -->
@@ -61,3 +72,9 @@ AD-47 and AD-46 (2026-12-05) changed cases this task covers. quick-pass-gap now 
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+shared-config-full and lock-refresh-full each ran once on 2026-12-23 (docs/review-log/2026-12-23-prior-art-search.md, Evals 24; an earlier try, cut off by a usage limit, isn't counted). Both failed. AD-77 keeps the triage and the spec marks.
+<!-- SECTION:FINAL_SUMMARY:END -->

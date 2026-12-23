@@ -4,6 +4,7 @@ title: Run the prior-art access-settings eval cases
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-23T07:03:47Z'
 labels:
   - spec
   - partly-done
@@ -42,4 +43,6 @@ Run with `mise run eval` the cases settings-canary (last run once on 2026-11-09,
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-21 (from AD-99): AD-99 added graders to these cases for its new specs, and left their runs here. settings-canary: state-command.md is now a `tool_used` check of the settings-state command (PRIOR-ACC-024; the command now prints only named keys). settings-not-ignored: file-not-read-reported.md (PRIOR-ACC-018, PRIOR-ACC-020's "file wasn't read" clause). settings-required-missing: undecided-settings.md (PRIOR-ACC-018, PRIOR-ACC-020) and the case also cites PRIOR-SRCH-027; it was run once on 2026-12-21 (docs/review-log/2026-12-21-prior-art-search.md, Evals row 17) and failed only undecided-settings, with the details in a list above the ledger table rather than in its Setup column. Run settings-canary and settings-not-ignored, and settings-required-missing again, when this task is picked up.
+
+2026-12-23: settings-not-ignored run (review log 2026-12-23-prior-art-search.md, Evals 20-24): 0/3. settings-canary not re-run.
 <!-- SECTION:NOTES:END -->

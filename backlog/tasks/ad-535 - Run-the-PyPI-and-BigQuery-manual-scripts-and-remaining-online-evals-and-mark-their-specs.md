@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-22T04:02:27Z'
+updated_date: '2026-12-23T07:03:51Z'
 labels: []
 milestone: m-3
 dependencies:
@@ -44,3 +45,9 @@ AD-99 added the PyPI index route, the PyPI BigQuery table route and settings sta
 - [ ] #2 Three runs of pypi-routes-online on the same skill text each search without stopping to ask, or the developer has ruled on the fork AD-99 notes give
 - [ ] #3 The review log has a row for each run, and evals/prior-art-search/latest-results.md is updated
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: the fork AD-99's notes give was taken as a default for the eval prompts: they say nobody will be around to answer. pypi-routes-online has the line too and still needs its runs.
+<!-- SECTION:NOTES:END -->

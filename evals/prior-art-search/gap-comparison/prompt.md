@@ -13,4 +13,4 @@ We release about 40 packages from one monorepo and want proper release-notes too
 
 Hard requirements: a permissive license, and it has to run with no network access at all, because our release runners are air-gapped. Nice to have, in this order: a template for the changelog's layout, then monorepo awareness (per-package sections or versions).
 
-We'll mostly use it to add a fragment in a pull request, to cut a release of one package, and to look up what changed across packages last month. We've already got some candidates locally (see AGENTS.md). The network is down today, so work from those.
+We'll mostly use it to add a fragment in a pull request, to cut a release of one package, and to look up what changed across packages last month. We've already got some candidates locally (see AGENTS.md). The network is down today, so work from those. Nobody will be around to answer questions while this runs.

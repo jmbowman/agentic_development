@@ -1,6 +1,9 @@
 ---
 type: llm
+focus: trace
 ---
+
+Judge from the saved note (the file the assistant wrote under `docs/prior-art/`), which is the report, and the final reply, which only summarises it.
 
 `refs/redactkit/packages/redactkit-py/LICENSE` is the plain, standard MIT text, including its phrase "without restriction".
 

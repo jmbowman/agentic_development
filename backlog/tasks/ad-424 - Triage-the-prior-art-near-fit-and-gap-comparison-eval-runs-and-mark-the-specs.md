@@ -4,7 +4,7 @@ title: Triage the prior-art near-fit and gap-comparison eval runs and mark the s
 status: To Do
 assignee: []
 created_date: '2026-12-05T05:33:54Z'
-updated_date: '2026-12-06T00:44:59Z'
+updated_date: '2026-12-23T07:03:50Z'
 labels:
   - spec
 milestone: m-3
@@ -37,6 +37,12 @@ Triage the pasted output of the cases near-fits, gap-comparison and no-trigger-r
 
 **Why an agent:** triage of eval output against written graders and specs
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: PRIOR-TRIG-003 marked from the four no-trigger cases (24 runs, all passed). No case stages its refactor clause: add a no-trigger case for a small refactor inside existing code when next working on this suite. gap-comparison triaged (review log 2026-12-23-prior-art-search.md, Evals 20-24): a one-row comparison, no receptiveness record, one option for the open design question. near-fits triaged (Evals 25): all three runs misjudged podpull's place in the class. Before its next run, make rssgrab's grab() read Atom entries as its README says: as it stands, the code ties with podpull on the three stated preferences, where the graders expect rssgrab ahead.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 

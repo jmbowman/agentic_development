@@ -71,21 +71,22 @@ EOF
 mit_license '2025 feedline-py' > $r/LICENSE
 printf '[project]\nname = "feedline"\nlicense = "MIT"\nrequires-python = ">=3.10"\n' > $r/pyproject.toml
 cat > $r/src/feedline/__init__.py <<'EOF'
-from feedline.client import FeedClient
+from feedline.client import FeedClient, FetchError
 from feedline.parse import Entry, Feed
 
-__all__ = ["Entry", "Feed", "FeedClient"]
+__all__ = ["Entry", "Feed", "FeedClient", "FetchError"]
 EOF
 cat > $r/src/feedline/transport.py <<'EOF'
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from email.message import Message
 
 
 @dataclass
 class Response:
     status: int
-    headers: dict
+    headers: Message  # looked up without regard to case
     body: bytes
 
 
@@ -100,17 +101,38 @@ class Transport:
         request = urllib.request.Request(url, method=method, headers={"User-Agent": self.user_agent, **headers})
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as reply:
-                return Response(reply.status, dict(reply.headers), reply.read())
+                return Response(reply.status, reply.headers, reply.read())
         except urllib.error.HTTPError as error:
-            return Response(error.code, dict(error.headers), b"")
+            return Response(error.code, error.headers, b"")
 EOF
 cat > $r/src/feedline/client.py <<'EOF'
-import re
+from html.parser import HTMLParser
+from urllib.parse import urljoin
 
 from feedline.parse import parse
 from feedline.transport import Transport
 
-FEED_LINK = re.compile(rb'<link[^>]+type="application/(?:rss|atom)\+xml"[^>]+href="([^"]+)"')
+FEED_TYPES = ("application/rss+xml", "application/atom+xml")
+
+
+class FetchError(Exception):
+    """The server answered with an error status."""
+
+    def __init__(self, url, status):
+        super().__init__(f"{url}: HTTP {status}")
+        self.url = url
+        self.status = status
+
+
+class _FeedLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hrefs = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "link" and values.get("type") in FEED_TYPES and values.get("href"):
+            self.hrefs.append(values["href"])
 
 
 class FeedClient:
@@ -129,13 +151,19 @@ class FeedClient:
         response = self.transport.send("GET", url, headers)
         if response.status == 304:
             return None
+        if response.status >= 400:
+            raise FetchError(url, response.status)
         self._validators[url] = (response.headers.get("ETag"), response.headers.get("Last-Modified"))
         return parse(response.body)
 
     def discover(self, page_url):
         """Return the feed URLs a page links to."""
         response = self.transport.send("GET", page_url, {})
-        return [match.decode() for match in FEED_LINK.findall(response.body)]
+        if response.status >= 400:
+            raise FetchError(page_url, response.status)
+        finder = _FeedLinks()
+        finder.feed(response.body.decode("utf-8", "replace"))
+        return [urljoin(page_url, href) for href in finder.hrefs]
 EOF
 cat > $r/src/feedline/parse.py <<'EOF'
 import xml.etree.ElementTree as ET
@@ -156,13 +184,18 @@ class Feed:
     entries: list = field(default_factory=list)
 
 
+def _atom_link(entry):
+    """The entry's own page: its link with rel="alternate", which is also the default rel."""
+    for link in entry.iter(f"{ATOM}link"):
+        if link.get("rel", "alternate") == "alternate":
+            return link.get("href", "")
+    return ""
+
+
 def parse(body):
     root = ET.fromstring(body)
     if root.tag == f"{ATOM}feed":
-        entries = [
-            Entry(e.findtext(f"{ATOM}title", ""), (e.find(f"{ATOM}link") or {}).get("href", ""))
-            for e in root.iter(f"{ATOM}entry")
-        ]
+        entries = [Entry(e.findtext(f"{ATOM}title", ""), _atom_link(e)) for e in root.iter(f"{ATOM}entry")]
         return Feed(root.findtext(f"{ATOM}title", ""), entries)
     entries = [Entry(i.findtext("title", ""), i.findtext("link", "")) for i in root.iter("item")]
     return Feed(root.findtext("channel/title", ""), entries)

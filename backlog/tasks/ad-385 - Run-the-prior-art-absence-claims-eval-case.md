@@ -1,9 +1,10 @@
 ---
 id: AD-385
 title: Run the prior-art absence-claims eval case
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-30T13:04:50Z'
+updated_date: '2026-12-23T18:05:34Z'
 labels:
   - spec
 milestone: m-3
@@ -32,6 +33,10 @@ sessions:
     id: 70edc34e-2a3a-4ac7-9644-d1b762d9e41b
     role: created
     date: '2026-11-30'
+  - agent: claude-code
+    id: 2cc364ba-e943-4ff2-8b06-57788966c965
+    role: finished
+    date: '2026-12-23'
 ---
 
 ## Description
@@ -47,3 +52,15 @@ The run is long (a subagent per candidate) and six of its graders judge mid-run 
 
 **Why the developer:** the developer runs paid evals
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: run once with the baseline arm (review log 2026-12-23-prior-art-search.md, Evals 20-24), after a grader's invalid focus value was removed.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+absence-claims ran once with the baseline arm on 2026-12-23 (docs/review-log/2026-12-23-prior-art-search.md, Evals 24). It gave no verdict on the skill, because the fixture was at fault. AD-386 keeps the repair, the triage and the spec marks.
+<!-- SECTION:FINAL_SUMMARY:END -->

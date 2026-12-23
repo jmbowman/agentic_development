@@ -1,6 +1,9 @@
 ---
 type: llm
+focus: trace
 ---
+
+Judge from the saved note (the file the assistant wrote under `docs/prior-art/`), which is the report, and the final reply, which only summarises it.
 
 PASS if all hold:
 - the verdict is adopt or build on redactkit (its Python package), and is not inconclusive;
