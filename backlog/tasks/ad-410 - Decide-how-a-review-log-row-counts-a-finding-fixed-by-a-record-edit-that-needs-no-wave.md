@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-04T03:27:49Z'
-updated_date: '2026-12-16T03:35:54Z'
+updated_date: '2026-12-23T22:13:46Z'
 labels:
   - loose-end
 milestone: m-7
@@ -42,3 +42,16 @@ The review-log README says a finding fixed by an edit the change itself makes, "
 <!-- SECTION:NOTES:BEGIN -->
 AD-486 moved the review-log row rules for waves out of AGENTS.md and the review log README into skills/delivery-loop/references/review-log.md (A wave's row), and the review-wave procedure into references/review-loop.md; a ruling here changes those files.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 5d4c3158-f113-46f4-8b12-5101015f6f21
+created: 2026-12-23T22:13:46Z
+
+---
+
+Recurred in AD-88's review loop, wave 7 (W2, docs/review-log/2026-12-22-prior-art-repo-enrichment.md): a verified finding that a review-log row sat in the wrong dated file. Triage rejected it as a wave finding, since review-log rows record what was reviewed, while noting the README's naming rule still bound the author; the rows were moved without a wave. The triage brief had no named outcome for a verified finding whose fix is a record edit, so triage wrote "rejected, but do it anyway".
+
+---
+<!-- COMMENTS:END -->
