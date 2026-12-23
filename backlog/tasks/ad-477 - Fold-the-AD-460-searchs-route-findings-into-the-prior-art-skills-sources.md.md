@@ -75,6 +75,22 @@ From the AD-460 search's subagent notes, more route facts for sources.md:
 
 ---
 
+author: 9973ae3b-4d79-4bf9-b2a7-03e1d13482bc
+created: 2026-12-15T11:59:54Z
+
+---
+
+From the AD-68 prior-art note (docs/prior-art/2026-12-15-github-and-registry-search-clients.md): libraries.io, its API included, shut down on 2026-11-30 (the shutdown email quoted in badges/shields#12320; https://libraries.io/ now serves Sonar's product page). Beyond the route and its trigger, these rely on it:
+- sources.md: the npm row's libraries.io sentence (line 14), the rate-limit bullet (line 77) and the librariesio.api_key access-settings bullet (line 93), as of b13411d. AD-99 has already moved the PyPI row to pipseek's index, which AD-68's harvester will use.
+- settings.example.toml's [librariesio] section (from line 28): the template's only required setting, so removing it leaves PRIOR-ACC-002, PRIOR-RLY-005 and SKILL.md's required-setting rules with no instance.
+- README.md (free keys 'OpenAlex, libraries.io and others').
+- Evals that use libraries.io as the required-setting example: settings-required-missing/graders/ledger-diagnoses.md, settings-canary/scaffold.sh and graders/setting-value-use.md, evals/prior-art-search/manual.md, and the WebFetch(domain:libraries.io) permission in evals/README.md.
+- tests/test_prior_art_skill.py's SETTING_SERVICES (maps librariesio), which changes with the settings template.
+- AD-375 is moot.
+- Open question for this change: no ledger state fits a withdrawn service. 'Excluded' needs a reason tied to the need, and 'unavailable' blocks build.
+
+---
+
 author: 139287da-95d5-44f7-995d-1d29b28c6d8c
 created: 2026-12-20T13:22:24Z
 
