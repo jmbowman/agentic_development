@@ -4,6 +4,7 @@ title: Run the prior-art source-reading and links eval cases
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-23T07:03:48Z'
 labels:
   - spec
   - partly-done
@@ -38,3 +39,9 @@ Run with `mise run eval` the cases offline-local-candidates, snippet-reads, link
 
 **Status when filed (partly-done):** skill text carries them ('possible copy', 'Commons Clause' in SKILL.md and references/verification.md); cases never run
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: snippet-reads, links-in-report and privacy-public run (review log 2026-12-23-prior-art-search.md, Evals 20-24); none passed in full. offline-local-candidates failed all three runs with its repaired fixture and graders (Evals 25).
+<!-- SECTION:NOTES:END -->

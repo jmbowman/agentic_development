@@ -4,6 +4,7 @@ title: Triage the prior-art source-reading eval runs and mark the specs
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-23T07:03:48Z'
 labels:
   - spec
 milestone: m-3
@@ -29,3 +30,9 @@ Triage the output of offline-local-candidates, snippet-reads, links-in-report an
 
 **Why an agent:** triage and doc updates are agent work
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: triaged (review log 2026-12-23-prior-art-search.md, Evals 20-24); no spec marked. Real failures: partial or pattern-only reads recorded as full, local folders as link targets, no note saved in privacy-public. offline-local-candidates with its repaired fixture (Evals 25): right base in all three runs, but none flagged tokenmask as a possible copy or cited the listing behind the no-license finding.
+<!-- SECTION:NOTES:END -->

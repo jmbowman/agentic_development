@@ -41,7 +41,7 @@ Design: [prior-art-search-design.md](prior-art-search-design.md). "This repo" is
 
 - [x] **PRIOR-TRIG-001**: When an agent is about to recommend or start building a new tool, library, script, subsystem or agent skill, or to extend one with a new capability or a new external dependency, the skill shall trigger. *(eval)*
 - [x] **PRIOR-TRIG-002**: When someone asks whether software that meets a need already exists, the skill shall trigger. *(eval)*
-- [ ] **PRIOR-TRIG-003**: The skill shall not trigger for a bug fix, a refactor inside existing code, a dependency the host repo already uses, help using a tool the developer has already chosen, or work that the skill's own report names (the custom part of a blend, an addition it names for a candidate, or what a build verdict covers). *(eval)*
+- [x] **PRIOR-TRIG-003**: The skill shall not trigger for a bug fix, a refactor inside existing code, a dependency the host repo already uses, help using a tool the developer has already chosen, or work that the skill's own report names (the custom part of a blend, an addition it names for a candidate, or what a build verdict covers). *(eval)*
 - [x] **PRIOR-TRIG-004**: When someone asks which approaches or techniques help reach an objective and nothing is being built or extended, the agent shall offer the sourced search (naming the skill or describing its method), and shall not start the search before they say yes; it may answer from memory first, saying the answer comes from memory and not from a search; in a non-interactive run it shall not start the search, and shall end with the offer unanswered. *(eval)*
 
 ## Effort

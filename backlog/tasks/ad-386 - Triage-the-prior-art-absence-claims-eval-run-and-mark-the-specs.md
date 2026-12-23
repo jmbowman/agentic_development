@@ -4,7 +4,7 @@ title: Triage the prior-art absence-claims eval run and mark the specs
 status: To Do
 assignee: []
 created_date: '2026-11-30T13:04:55Z'
-updated_date: '2026-11-30T13:05:13Z'
+updated_date: '2026-12-23T07:03:49Z'
 labels:
   - spec
 milestone: m-3
@@ -40,3 +40,9 @@ Judge the `focus: trace` graders (`command-reference`, `dependency-writes`, `bun
 
 **Why an agent:** triage and doc updates are agent work
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: triaged (review log 2026-12-23-prior-art-search.md, Evals 20-24); no spec marked. Before the next run: make viewgen's export print a page's own table of contents and give it an entry point, and reword AGENTS.md's 'read clones at the commit they hold', which steered the run away from cachelib v1.2.0. The linters ruling was read before any dispatch, so PRIOR-SRCH-023's condition wasn't met. For PRIOR-SRC-017 and PRIOR-SRC-018 the run did claim an absence from a full reading, recorded as code rather than listing: rule on whether that counts.
+<!-- SECTION:NOTES:END -->

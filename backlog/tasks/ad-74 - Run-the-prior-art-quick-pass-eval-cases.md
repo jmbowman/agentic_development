@@ -4,7 +4,7 @@ title: Run the prior-art quick-pass eval cases
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-05T05:34:08Z'
+updated_date: '2026-12-23T07:03:46Z'
 labels:
   - spec
   - partly-done
@@ -53,6 +53,12 @@ Run with `mise run eval` the cases quick-pass-escalates, quick-pass-close-candid
 
 **Status when filed (partly-done):** skill text carries the specs (commits 2d835c7, 02137cf); latest-results.md shows every case 'never run'
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: all five cases run three times at the developer's request (review log 2026-12-23-prior-art-search.md, Evals 20-24). None passed. In quick-pass-escalates, quick-pass-close-candidates and quick-pass-gap no run of nine switched up.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 

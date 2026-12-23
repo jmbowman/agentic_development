@@ -4,14 +4,14 @@ description: >-
   Search for existing software, and for published research on approaches, before recommending that
   a new tool, library, script, subsystem or agent skill be built, or that one be substantially
   extended (a new capability or a new external dependency). Use when you are about to propose or
-  start building something, when someone asks whether software for a need already exists, or when
-  they supply a paper that a note from this skill listed. When someone only asks which approaches
-  help, ask first. Runs an auditable search: sources chosen by the need and each logged as searched,
-  excluded or unavailable; candidates classified adopt / build on / borrow ideas / reject, with
-  licenses read from license files; limitations verified in source; papers tagged by what was read;
-  and, for costly choices, a dated note saved in the repo. Not for bug fixes, refactors inside
-  existing code, dependencies the repo already uses, help with a tool already chosen, or work that
-  a report from this skill named.
+  start building something, however small, when someone asks whether software for a need already
+  exists, even if candidates are already named or cloned locally, or when they supply a paper that a
+  note from this skill listed. When someone only asks which approaches help, ask first. Runs an
+  auditable search: each source logged as searched, excluded or unavailable; candidates classified
+  adopt / build on / borrow ideas / reject, with licenses read from license files; limitations
+  verified in source; and, for costly choices, a dated note saved in the repo. Not for bug fixes,
+  refactors inside existing code, dependencies the repo already uses, help with a tool already
+  chosen, or work that a report from this skill named.
 license: Apache-2.0
 ---
 

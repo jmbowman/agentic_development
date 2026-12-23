@@ -4,7 +4,7 @@ title: Triage the prior-art quick-pass eval runs and mark the specs
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-05T05:34:08Z'
+updated_date: '2026-12-23T07:03:46Z'
 labels:
   - spec
 milestone: m-3
@@ -31,6 +31,12 @@ Triage the pasted output of the quick-pass cases, trace each failure to the skil
 
 **Why an agent:** triage of pasted output and doc updates are agent work
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: runs triaged (review log 2026-12-23-prior-art-search.md, Evals 20-24); no spec marked. Real failures: no switch to the full method, uses not checked per candidate, incomplete ledgers. quick-pass-small-library asks for adopt or build on from a quick pass, but its two likeliest libraries both meet the hard criteria, which the skill says must switch up: settle which the case wants.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 

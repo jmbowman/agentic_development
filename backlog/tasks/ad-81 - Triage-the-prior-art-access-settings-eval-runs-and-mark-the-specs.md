@@ -4,6 +4,7 @@ title: Triage the prior-art access-settings eval runs and mark the specs
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-23T07:03:48Z'
 labels:
   - spec
 milestone: m-3
@@ -29,3 +30,9 @@ Triage the settings cases' output, fix faults, append the review-log row, update
 
 **Why an agent:** triage and doc updates are agent work
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: settings-not-ignored triaged (review log 2026-12-23-prior-art-search.md, Evals 20-24): no run recorded the ignore-line question as unanswered. No spec marked.
+<!-- SECTION:NOTES:END -->

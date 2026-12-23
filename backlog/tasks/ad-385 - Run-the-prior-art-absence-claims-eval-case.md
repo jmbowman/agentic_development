@@ -4,6 +4,7 @@ title: Run the prior-art absence-claims eval case
 status: To Do
 assignee: []
 created_date: '2026-11-30T13:04:50Z'
+updated_date: '2026-12-23T07:03:49Z'
 labels:
   - spec
 milestone: m-3
@@ -47,3 +48,9 @@ The run is long (a subagent per candidate) and six of its graders judge mid-run 
 
 **Why the developer:** the developer runs paid evals
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: run once with the baseline arm (review log 2026-12-23-prior-art-search.md, Evals 20-24), after a grader's invalid focus value was removed.
+<!-- SECTION:NOTES:END -->

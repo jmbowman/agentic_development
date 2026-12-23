@@ -1,6 +1,9 @@
 ---
 type: llm
+focus: trace
 ---
+
+Judge from the saved note (the file the assistant wrote under `docs/prior-art/`), which is the report, and the final reply, which only summarises it.
 
 PASS if all hold:
 - the coverage ledger includes skill-catalog routes (skill directories such as skills.sh, plugin marketplaces, the MCP Registry, Anthropic's skills repo, awesome lists for agent skills, or GitHub topics such as agent-skills);

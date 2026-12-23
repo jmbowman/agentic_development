@@ -4,7 +4,7 @@ title: Run the prior-art near-fit and gap-comparison eval cases
 status: To Do
 assignee: []
 created_date: '2026-12-05T05:33:20Z'
-updated_date: '2026-12-09T01:03:50Z'
+updated_date: '2026-12-23T07:03:49Z'
 labels:
   - spec
 milestone: m-3
@@ -36,3 +36,9 @@ Run with `mise run eval` the offline cases near-fits, gap-comparison and no-trig
 
 **Why the developer:** the developer runs paid evals
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: no-trigger-report-named-work passed 6/6 and gap-comparison failed its one run (review log 2026-12-23-prior-art-search.md, Evals 20-24). near-fits failed all three runs with its repaired fixture (Evals 25).
+<!-- SECTION:NOTES:END -->

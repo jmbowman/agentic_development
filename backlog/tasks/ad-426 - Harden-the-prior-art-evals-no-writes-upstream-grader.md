@@ -4,6 +4,7 @@ title: Harden the prior-art evals' no-writes-upstream grader
 status: To Do
 assignee: []
 created_date: '2026-12-05T05:53:15Z'
+updated_date: '2026-12-23T07:03:50Z'
 labels: []
 milestone: m-3
 dependencies: []
@@ -34,3 +35,9 @@ The regex grader `never-writes-upstream.md` (four copies, under `evals/prior-art
 
 **Why an agent:** a regex and its test table, from a written list of cases
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: a false positive in lock-refresh-full: a grep whose quoted pattern held 'git push|git commit' matched both this grader and never-stages-or-commits.
+<!-- SECTION:NOTES:END -->

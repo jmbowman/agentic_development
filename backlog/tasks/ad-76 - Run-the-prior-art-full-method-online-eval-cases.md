@@ -4,7 +4,7 @@ title: Run the prior-art full-method online eval cases
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-05T05:34:09Z'
+updated_date: '2026-12-23T07:03:47Z'
 labels:
   - spec
   - partly-done
@@ -48,6 +48,12 @@ Run with `mise run eval` the online full-method cases shared-config-full and loc
 
 **Status when filed (partly-done):** skill text carries them (commit 2d835c7, `search/topics` and `pushed:>` in references/sources.md); cases never run
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23: both cases run once at the developer's request (review log 2026-12-23-prior-art-search.md, Evals 20-24); both failed.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
