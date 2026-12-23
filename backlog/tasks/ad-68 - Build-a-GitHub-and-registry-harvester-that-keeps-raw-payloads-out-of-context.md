@@ -4,6 +4,7 @@ title: Build a GitHub and registry harvester that keeps raw payloads out of cont
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-15T11:59:55Z'
 labels:
   - issue
 milestone: m-3
@@ -12,6 +13,7 @@ references:
   - https://github.com/jmbowman/agentic_development/issues/157
   - skills/prior-art-search/scripts/harvest.py
   - docs/intent/prior-art-search/prior-art-search-design.md:517
+  - docs/prior-art/2026-12-15-github-and-registry-search-clients.md
 priority: medium
 type: feature
 performer: agent
