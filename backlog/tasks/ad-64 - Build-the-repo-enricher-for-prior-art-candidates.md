@@ -4,10 +4,12 @@ title: Build the repo enricher for prior-art candidates
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-23T02:17:01Z'
 labels:
   - issue
 milestone: m-3
-dependencies: []
+dependencies:
+  - AD-88
 references:
   - https://github.com/jmbowman/agentic_development/issues/157
   - skills/prior-art-search/scripts/harvest.py
@@ -19,6 +21,11 @@ performer: agent
 agent_tier: moderate
 effort: M
 priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 5d4c3158-f113-46f4-8b12-5101015f6f21
+    role: worked
+    date: '2026-12-15'
 ---
 
 ## Description
@@ -30,3 +37,11 @@ Issue #157 item 3: a script (after a quick prior-art pass) that adds to each can
 
 **Why an agent:** scripted tooling with written requirements
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-17 (AD-88 session): the search note is docs/prior-art/2026-12-17-repo-enrichment-for-candidates.md. Its verdict is inconclusive (the developer stopped the search after round 5). Its provisional finding is a blend: GitHub GraphQL and REST APIs plus custom pieces, with deps.dev as a possible N4 source. Before designing, read its open leads under Verdict, and settle its six open design questions here: license normalisation and canonical texts, the registry-presence source, which lookalike cues to compute, whether requests go through the harvester transport, how each repo's README and license text are fetched in a batch, and whether the license comparison starts from a matcher's match offsets or byte ranges. AD-68 (the GitHub and registry harvester) is related design work: settle with it whether the enricher's GitHub and registry requests share its client. Also update the Open Questions sub-bullet on repo enrichment in docs/intent/prior-art-search/prior-art-search-design.md to link the note and give its state (search run, inconclusive, provisional blend; this task settles its open design questions).
+
+2026-12-22 (AD-88 review, deferred finding): licenseclassifier (prior-art note, question 6): a word inserted in a pattern's required text drops the license's region. One inserted in an optional tail ends the match at the last accepting point, and the inserted word and the rest of the text fall outside the offsets (`_engine/matcher.py:313-317`, `357-358`). Apache-2.0's END OF TERMS line and APPENDIX are such a tail (`data/licenses/Apache-2.0.lre:295-322`). When sampling patterns for question 6, check which parts of each are optional; the note's "answered in source" states the required-text case.
+<!-- SECTION:NOTES:END -->
