@@ -141,10 +141,15 @@ def test_eval_prompt_frontmatter_is_valid(case: Path) -> None:
     ids=lambda p: f"{p.parent.parent.name}/{p.stem}",
 )
 def test_eval_grader_frontmatter_is_valid(grader: Path) -> None:
-    """Each grader has a known type, and an arm only where the runner defines one."""
+    """Each grader has a known type, an arm the runner defines and, where set, a focus it accepts.
+
+    A focus it rejects (`final`, say) stops the whole case from loading; leaving it out gives the
+    default, the final reply.
+    """
     meta = frontmatter(grader)
     assert meta["type"] in GRADER_TYPES
     assert meta.get("arm", "with-only") in GRADER_ARMS
+    assert meta.get("focus", "trace") == "trace"
 
 
 REGEX_KEYS = ("pattern", "input_match")

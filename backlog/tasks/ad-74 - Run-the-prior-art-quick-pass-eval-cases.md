@@ -1,10 +1,10 @@
 ---
 id: AD-74
 title: Run the prior-art quick-pass eval cases
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-23T07:03:46Z'
+updated_date: '2026-12-23T18:05:33Z'
 labels:
   - spec
   - partly-done
@@ -40,6 +40,10 @@ sessions:
     id: f4b2080f-847f-4a0d-a503-34339722eeb7
     role: worked
     date: '2026-11-16'
+  - agent: claude-code
+    id: 2cc364ba-e943-4ff2-8b06-57788966c965
+    role: finished
+    date: '2026-12-23'
 ---
 
 ## Description
@@ -72,3 +76,9 @@ AD-47 and AD-46 (2026-12-05) changed cases this task covers. quick-pass-gap now 
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+All five quick-pass cases ran three times on 2026-12-23 (docs/review-log/2026-12-23-prior-art-search.md, Evals 20 to 23). None passed. AD-75 keeps the triage and the spec marks.
+<!-- SECTION:FINAL_SUMMARY:END -->

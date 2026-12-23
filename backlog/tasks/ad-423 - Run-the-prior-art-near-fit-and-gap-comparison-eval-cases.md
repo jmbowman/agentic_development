@@ -1,10 +1,10 @@
 ---
 id: AD-423
 title: Run the prior-art near-fit and gap-comparison eval cases
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-05T05:33:20Z'
-updated_date: '2026-12-23T07:03:49Z'
+updated_date: '2026-12-23T18:05:34Z'
 labels:
   - spec
 milestone: m-3
@@ -25,6 +25,10 @@ sessions:
     id: 304e2af8-69e1-4b52-8443-a9128726558d
     role: created
     date: '2026-12-05'
+  - agent: claude-code
+    id: 2cc364ba-e943-4ff2-8b06-57788966c965
+    role: finished
+    date: '2026-12-23'
 ---
 
 ## Description
@@ -42,3 +46,9 @@ Run with `mise run eval` the offline cases near-fits, gap-comparison and no-trig
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-23: no-trigger-report-named-work passed 6/6 and gap-comparison failed its one run (review log 2026-12-23-prior-art-search.md, Evals 20-24). near-fits failed all three runs with its repaired fixture (Evals 25).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+near-fits, gap-comparison and no-trigger-report-named-work ran on 2026-12-23 (docs/review-log/2026-12-23-prior-art-search.md, Evals 20 to 25). no-trigger-report-named-work passed every run; the other two failed. AD-424 keeps the triage and the spec marks.
+<!-- SECTION:FINAL_SUMMARY:END -->

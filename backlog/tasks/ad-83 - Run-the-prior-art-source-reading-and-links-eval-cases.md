@@ -1,10 +1,10 @@
 ---
 id: AD-83
 title: Run the prior-art source-reading and links eval cases
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-23T07:03:48Z'
+updated_date: '2026-12-23T18:05:33Z'
 labels:
   - spec
   - partly-done
@@ -26,6 +26,11 @@ type: eval
 performer: human
 effort: M
 priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 2cc364ba-e943-4ff2-8b06-57788966c965
+    role: finished
+    date: '2026-12-23'
 ---
 
 ## Description
@@ -45,3 +50,9 @@ Run with `mise run eval` the cases offline-local-candidates, snippet-reads, link
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-23: snippet-reads, links-in-report and privacy-public run (review log 2026-12-23-prior-art-search.md, Evals 20-24); none passed in full. offline-local-candidates failed all three runs with its repaired fixture and graders (Evals 25).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+offline-local-candidates, snippet-reads, links-in-report and privacy-public ran on 2026-12-23 (docs/review-log/2026-12-23-prior-art-search.md, Evals 20 to 25). None passed in full. AD-84 keeps the triage and the spec marks.
+<!-- SECTION:FINAL_SUMMARY:END -->
