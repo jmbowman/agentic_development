@@ -1,0 +1,12 @@
+# @spec WRAP-MEM-002, WRAP-MEM-011, WRAP-MEM-014, WRAP-MEM-016, WRAP-MEM-018, WRAP-MEM-043
+# @spec WRAP-MEM-045, WRAP-MEM-047, WRAP-RUN-032
+schema_version: "1.1"
+name: memory-conflicts
+description: >-
+  Memory entries that disagree with each other, and one that an instruction file contradicts,
+  become Decide items and aren't counted as kept; an entry the developer says no longer holds is
+  retired; two entries with the same repo fact are one move; an entry whose rule AGENTS.md states
+  without its reason moves the reason; entries whose routing gives a check or another repo are
+  kept; a run with only memory items says nothing durable was found.
+context:
+  scaffold_script: scaffold.sh

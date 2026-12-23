@@ -4,6 +4,7 @@ title: Replace session-wrap-up approval manual scripts with interactive scenario
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-21T23:25:14Z'
 labels:
   - spec
 milestone: m-5
@@ -40,3 +41,16 @@ The approval-gate specs of slice 3b (the *(manual)* specs in the specs' Approval
 
 **Why an agent:** scenario code is agent work once the plugin is pinned
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code 78b68029-f30e-4205-8371-668704c9f16f
+created: 2026-12-21T23:25:14Z
+
+---
+
+From AD-120: the scenarios also cover the steps AD-119 rewrote for memory items that cannot be applied, step 7 of "Answers in a dialog" and steps 1 to 3 of "Items that can't be applied" (WRAP-MEM-038). AD-534 replaces the memory scripts themselves and extends these scenarios.
+
+---
+<!-- COMMENTS:END -->

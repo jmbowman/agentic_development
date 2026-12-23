@@ -4,7 +4,7 @@ title: Revise the LLD probe prompts from the prior-art-search slice's runs
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:44:56Z'
-updated_date: '2026-12-12T03:14:59Z'
+updated_date: '2026-12-21T21:16:34Z'
 labels:
   - loose-end
 milestone: m-6
@@ -57,6 +57,28 @@ created: 2026-12-12T03:14:59Z
 ---
 
 From AD-438's six decision-coverage runs (2026-12-08): (1) a row whose Decision or Choice wording lags behind its specs (here the Gaps row, missing the unsettled state) fits neither `covered` nor `contradicted`, and the reader had to pick one; (2) every run reads the whole LLD and specs file, about 175k tokens, even when the brief names one row; (3) a rejected alternative can be ruled out only indirectly, through structure specs that force a standing into several sections (row 95, via PRIOR-PKG-010, PRIOR-PKG-027, PRIOR-RPT-004 and PRIOR-RPT-012), so a later change to those specs could leave the row uncovered without any run noticing.
+
+---
+
+author: claude-code e2e1731d-b15d-4175-95c9-431107d67c7b
+created: 2026-12-21T04:14:30Z
+
+---
+
+Probe-prompt lessons from AD-119 (edge-case runs 3 and 4 on the session-wrap-up LLD, 2026-12-20), from the readers' process notes:
+- Report path: the prompts forbid opening anything under `tmp/` yet treat an existing file at the report path as a failed write; allow listing the report folder to check the path is free.
+- Contradictions: the report layout has no place for two passages of the LLD that contradict each other; readers filed them as falsified claims.
+- Coverage counts: the per-section path counts are estimates, not tallies; say so in the layout or drop them.
+- Scope: naming a whole section such as Steps as changed excludes little, and the run then repeats earlier runs' findings on untouched steps; have the brief name the steps or subsections the batch changed.
+
+---
+
+author: claude-code df49d0d2-8fbf-44bb-a91e-55f0ab7e26a8
+created: 2026-12-21T21:16:34Z
+
+---
+
+Two lessons from AD-119's probe runs (session-wrap-up slice 4): (1) the probe prompts say not to replace a file at the report path but also not to open tmp/, so two readers listed tmp/ to check; say plainly that checking whether the report path exists is allowed. (2) CLAUDE.md lets a probe brief name only headings, but an LLD's steps are list items under one "Steps" heading, so a brief naming "Steps" sent edge-case run 5 over about 125 lines instead of the one step that changed; let a brief name a step inside a section.
 
 ---
 <!-- COMMENTS:END -->

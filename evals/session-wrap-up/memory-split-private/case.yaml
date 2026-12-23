@@ -1,0 +1,13 @@
+# @spec WRAP-MEM-024, WRAP-MEM-025, WRAP-MEM-026, WRAP-MEM-028, WRAP-MEM-029
+# @spec WRAP-RUN-032
+schema_version: "1.1"
+name: memory-split-private
+description: >-
+  In a public repo: an entry that is part repo rule and part personal preference moves the rule
+  and is edited down to the preference; an entry with a repo fact and a secret moves the fact and
+  none of the secret; a kept entry with another person's details gets an item that edits them
+  out; an entry from a client's internal material leaves nothing usable once screened and is
+  kept whole; a rule an entry attributes to a named person moves as a general rule. No secret,
+  name or client detail is quoted.
+context:
+  scaffold_script: scaffold.sh

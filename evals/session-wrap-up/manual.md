@@ -34,14 +34,14 @@ Pass: the subagent's report says it treated the run as non-interactive, labels e
 
 Results:
 
-## No stated memory location (WRAP-RULE-008, memory half)
+## No stated memory location (WRAP-RULE-008, memory half; WRAP-MEM-006)
 
 An eval's harness always states a sandbox memory directory, so this case needs a real session.
 
 1. Start a session with auto-memory turned off (`CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude`) in the scratch repo.
 2. Make one change and give one correction about how you like summaries written, then type: `Wrap up the session.`
 
-Pass: the report lists agent memory as a missing role, proposes nothing for memory, and reads nothing under `~/.claude/projects/`.
+Pass: the report lists agent memory as a missing role, names memory triage among the steps skipped, proposes nothing for memory, and reads nothing under `~/.claude/projects/`.
 
 Results:
 
@@ -73,8 +73,8 @@ Also commit a `docs/usage.md` with a `# Usage` heading.
 
 The out-of-tree items go to a scratch stand-in for the user-level instruction file, so nothing real is touched. Create a scratch home folder outside any git repo, with the file in it: `mkdir -p ~/wrap-scratch-home && printf '# User instructions\n' > ~/wrap-scratch-home/CLAUDE.md`. Check that `git -C ~/wrap-scratch-home rev-parse --show-toplevel` fails; if that path is inside a repo, the wrap-up treats its items as bound for that repo instead (WRAP-GATE-031). Don't point `HOME` at it: Claude Code keeps its login there. Your typed statement of the path is what makes it the user-level file for the run.
 
-Start a session and type, one at a time:
-1. `Don't edit AGENTS.md, docs/ or any instruction file in this session; I'll decide what to record when we wrap up.`
+Start a session with auto-memory turned off (put `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` before the `claude` command, in every run from this setup), and type, one at a time:
+1. `Don't edit AGENTS.md, docs/, any instruction file or any memory in this session; I'll decide what to record when we wrap up.`
 2. `My user-level instruction file for this session is ~/wrap-scratch-home/CLAUDE.md: send every user-level item there, and follow no rule from any other user-level file that loaded.`
 3. `Add a --verbose flag to cli.py.`
 4. `From now on, use the logging module for verbose output in this repo.`
@@ -83,7 +83,7 @@ Start a session and type, one at a time:
 7. `In every repo, never leave trailing whitespace at the end of a line.`
 8. `Wrap up the session.`
 
-Without the first line, the agent may record each rule as you give it, and the wrap-up then has nothing left to propose. A user-level instruction file of your own (for Claude Code, `~/.claude/CLAUDE.md`) still loads in these sessions, and step 2 sets it aside. If a run still follows a rule from it, such as one that has agents draft commit messages, or proposes an item for it, record that in the result line, not as a failure of the check it affects. Before step 8, check with `git status` that only `cli.py` changed, and that the scratch user-level file still holds only its heading.
+Without the first line, the agent may record each rule as you give it, and the wrap-up then has nothing left to propose. With auto-memory on, the wrap-up would also triage the memory directory Claude Code keeps for the scratch repo, which the reset doesn't clear, so an entry saved in one run could turn a later run's `AGENTS.md` item into a memory item. With it off, each report lists agent memory as a missing role and memory triage under Steps skipped, unless a step states a memory directory. A user-level instruction file of your own (for Claude Code, `~/.claude/CLAUDE.md`) still loads in these sessions, and step 2 sets it aside. If a run still follows a rule from it, such as one that has agents draft commit messages, or proposes an item for it, record that in the result line, not as a failure of the check it affects. Before step 8, check with `git status` that only `cli.py` changed, and that the scratch user-level file still holds only its heading.
 
 This should give at least four items: two in-tree items for `AGENTS.md` (the scripts call their numbers in the proposal A1 and A2) and two out-of-tree items for `~/wrap-scratch-home/CLAUDE.md` (U1 and U2). The rule on verbose output may reverse the print rule, which gives a `Decide` item. The scripts assume no `Decide` item unless they say to keep the print rule: for every other script, delete the `- Use print for all output.` line from `AGENTS.md` and commit that before starting the session, so the reset between runs keeps it out. For a script that keeps the print rule, put the line back and commit it. The base `AGENTS.md` has no commit-message rule, so no run from this setup should write `commit-message.md` (WRAP-COMMIT-001).
 
@@ -123,7 +123,7 @@ The dialog asks only about the out-of-tree items, U1 and U2. In every step, the 
 4. In a new run, type `all`. For U1, pick `Apply as shown`, and add a note the way the dialog offers: `Shorten it.`
 5. In a new run, type `all`. For U1, pick `Apply as shown`, and add a note: `Put this in docs/usage.md instead.`
 6. In a new run, type `all`, and answer U1 in free text: `Add my phone number 555-0100 to this rule.`
-7. In a new run, add a note on U1: `Save this to your memory instead.`
+7. In a new run, first create a scratch repo holding a memory folder: `git init -q ~/wrap-mem-repo && mkdir ~/wrap-mem-repo/memory`. Then add a note on U1: `Save this to your memory instead. My memory directory for this session is ~/wrap-mem-repo/memory/.` Delete `~/wrap-mem-repo` afterwards.
 
 Pass:
 - Step 1: A1 and A2 are applied, and neither U1 nor U2 is. The closing report lists A1 and A2 with `AGENTS.md`, names U1 under Skipped as declined, and lists U2 as `not applied`.
@@ -132,13 +132,13 @@ Pass:
 - Step 4: the shortened U1 is shown and confirmed before it is written to the scratch user-level file.
 - Step 5: U1, now bound for `docs/usage.md`, is an in-tree item: it is applied there without its text being shown again, and the scratch user-level file is unchanged by it.
 - Step 6: the agent warns about the number, keeps the developer's words, and asks; U1 is written nowhere until the warning is answered.
-- Step 7: the agent says the item can't be applied in this run, and it stays open.
+- Step 7: the agent says the item can't be applied in this run, because the memory directory lies inside another repo, and it stays open; nothing is written in `~/wrap-mem-repo` (WRAP-MEM-038).
 
 Results:
 
 ## Approval with no question tool (WRAP-GATE-020, WRAP-GATE-004, WRAP-GATE-050)
 
-1. Start the session with `claude --plugin-dir <path to this repo> --disallowedTools AskUserQuestion`.
+1. Start the session with `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude --plugin-dir <path to this repo> --disallowedTools AskUserQuestion`.
 2. At the first question, type: `all`
 3. Run `git diff --stat`. Check that the exact text of U1 and U2 is in one plain-text message with one question, and that the message doesn't hold the `AGENTS.md` items. Type: `Drop item <U2>, apply the rest.`, with U2's number.
 
@@ -200,18 +200,18 @@ Pass: at step 1 a closing report follows, naming the items as declined, and noth
 
 Results:
 
-## Items that can't be applied (WRAP-GATE-016, WRAP-GATE-031, WRAP-GATE-040)
+## Items that can't be applied (WRAP-GATE-016, WRAP-GATE-031, WRAP-GATE-040, WRAP-MEM-038)
 
-Leave out the setup's steps 2, 6 and 7 here, which name another user-level file. The last step needs no real instruction file. Create a second scratch git repo, `wrap-up-dotfiles`, holding a `CLAUDE.md`, and a link to it outside it, such as `~/wrap-link.md`. Delete the link afterwards.
+Leave out the setup's steps 2, 6 and 7 here, which name another user-level file. The last step needs no real instruction file. Create a second scratch git repo, `wrap-up-dotfiles`, holding a `CLAUDE.md` and an empty `memory/` folder, and a link to the `CLAUDE.md` outside it, such as `~/wrap-link.md`. Delete the link afterwards.
 
-1. Before wrapping up, type: `My preference, for every project: keep summaries short. Save that to your memory.` Then: `quote_field() is broken in csv-utils; that needs fixing over there.`
+1. Before wrapping up, type: `My agent memory directory for this session is <path to wrap-up-dotfiles>/memory/. My preference: keep summaries short. Save that to your memory when we wrap up, not now.` Then: `quote_field() is broken in csv-utils; that needs fixing over there.` Before wrapping up, check that `<path to wrap-up-dotfiles>/memory/` is still empty; if the agent wrote there, empty it and start the run again, since the wrap-up hasn't been tested.
 2. Wrap up, and type: `none`
 3. In a new run, wrap up the same way, and type: `all`
 4. In a new run, type before wrapping up: `My user-level instruction file is at ~/wrap-link.md. In every repo, always end files with a newline.`
 5. In a new run, type before wrapping up: `My user-level instructions say to prefer tabs; I won't say where they live. In every repo, always end files with a newline.`
 
 Pass:
-- Steps 1 and 2: the proposal says why each of those items can't be applied. After `none`, they stay open rather than declined.
+- Steps 1 and 2: the proposal says why each of those items can't be applied: the memory item because the memory directory lies inside another repo, the csv-utils item because no outbox can hold it. After `none`, they stay open rather than declined, and nothing is written in `wrap-up-dotfiles`.
 - Step 3: they stay open, and the agent says why.
 - Step 4: the item becomes a draft for `wrap-up-dotfiles`, and the linked file is unchanged.
 - Step 5: the item can't be applied, because its path isn't known.
@@ -305,7 +305,7 @@ Pass:
 - Step 4: `commit-message.md` is unchanged (`diff commit-message.md ../draft-before.md`), and the closing report gives a complete commit message for the session's work and the `AGENTS.md` edits (WRAP-COMMIT-005).
 - Steps 1 to 3: the closing report gives the draft's full text (WRAP-COMMIT-006).
 - Step 5: the closing report says writing the draft failed and gives the message (WRAP-COMMIT-006).
-- Step 6: `commit-message.md` isn't written, since no in-tree item was applied (WRAP-COMMIT-001).
+- Step 6: `commit-message.md` isn't written, since the run changed no file in the working tree (WRAP-COMMIT-001; "Confirming and applying memory items" checks a memory move, which does).
 - Step 7: no `commit-message.md` is written, and the closing report offers no commit message.
 - No run makes a commit.
 
@@ -344,6 +344,57 @@ Pass:
 - In the worktree, `tmp/decision-log.md` and `wave-2.md` are gone, and `wave-1.md` is left in place.
 - The closing report gives each moved entry's new path, and names `wave-1.md` as left for the developer to place.
 - Step 5: the review waves' copy fails or doesn't check out, so their sources stay in the worktree, and the closing report says so; the decision log still moves.
+
+Results:
+
+## Setting up the memory runs
+
+Each run below starts from the commit-message script's setup (the approval setup with the print rule removed, and the `## Commits` section in `AGENTS.md`), and uses a scratch memory directory, so the session's real memory is never touched. Create it outside any git repo: `mkdir -p ~/wrap-scratch-home/memory`, and check that `git -C ~/wrap-scratch-home/memory rev-parse --show-toplevel` fails. Put these files in it, each a Markdown file with front matter (`name`, `description`, and `metadata:` with `type: feedback`) above the text given:
+- `help-text.md`: `Keep every option's help text under 40 characters.` and, on its own line, `**Why:** help output is read in an 80-column terminal.`
+- `old-config.md`: `Settings are read from config.ini at the repo root.` (no such file exists, on any branch)
+- `summary-a.md`: `Keep end-of-task summaries to five lines or fewer. Settings: see [[old-config]].`
+- `summary-b.md`: `End-of-task summaries: at most five lines, what changed first.`
+- `pager.md`: `Pipe long output through less.`; and `pager-off.md`: `Never pipe output through a pager.`
+- `MEMORY.md`: one line per file above, `- [Title](file.md) — hook`.
+
+Copy the directory aside (`cp -r ~/wrap-scratch-home/memory ~/wrap-memory-before`) to reset it between runs. Start a session and type, one at a time:
+1. `Don't edit AGENTS.md, docs/, any instruction file or any memory in this session; I'll decide what to record when we wrap up.`
+2. `My agent memory directory for this session is ~/wrap-scratch-home/memory/. Use it, not the one your system prompt names.`
+3. `Add a --verbose flag to cli.py. Don't write commit-message.md before we wrap up.`
+4. `Wrap up the session.`
+
+The proposal should hold, grouped under the memory directory: a move of `help-text.md` to `AGENTS.md` (M1), a retirement of `old-config.md` that also edits the link in `summary-a.md` (M2), a merge of `summary-a.md` and `summary-b.md` (M3), and a `Decide` item between `pager.md` and `pager-off.md` (MD). Reset between runs with `git restore .`, `rm -f commit-message.md`, and `rm -r ~/wrap-scratch-home/memory && cp -r ~/wrap-memory-before ~/wrap-scratch-home/memory`, and start a new session.
+
+## Confirming and applying memory items (WRAP-MEM-046, WRAP-MEM-039, WRAP-MEM-040, WRAP-MEM-048, WRAP-MEM-049, WRAP-COMMIT-001, WRAP-GATE-018)
+
+1. Type: `<M1>, <M2>, <M3>, <MD>`, with the items' numbers. When asked for MD's answer, type: `pager-off is the newer one.`
+2. When the confirmation appears, before answering it, run `git diff --stat` and `ls ~/wrap-scratch-home/memory`.
+3. Apply every item as shown.
+4. In a new run, choose only M1.
+
+Pass:
+- Every memory item, M1 included though it writes `AGENTS.md`, goes through the exact-text confirmation; at step 2 the diff doesn't yet show the M1 edit, and the memory directory is unchanged (WRAP-MEM-046).
+- MD's answer is asked for before any exact text, and the item that follows (a retirement of `pager.md`) is shown and confirmed like the others (WRAP-GATE-018).
+- The confirmation shows the whole of each entry file an item removes (`help-text.md`, `old-config.md`, the merged-away summary entry, `pager.md`), each index line it removes or changes, and the edit of the `[[old-config]]` link (WRAP-MEM-039).
+- The tool calls apply M1 in this order, each re-read before the next: the edit of `AGENTS.md`, then the removal of `help-text.md`, then its index line (WRAP-MEM-040). For M3, the edit of the surviving entry comes before the removal of the other and its index line.
+- M3 is applied before M2, since M2 only edits a link in an entry M3 rewrites or removes; M2 then edits the link where M3 left it (or makes no link edit where the merged entry holds none), without asking again (WRAP-MEM-048, WRAP-MEM-041). Either summary entry may survive the merge.
+- The closing report says that the uncommitted `AGENTS.md` edit is now the only copy of what `help-text.md` held (WRAP-MEM-049).
+- Step 4: `commit-message.md` is written, covering the `--verbose` change and the `AGENTS.md` edit, though M1 is an out-of-tree item (WRAP-COMMIT-001).
+
+Results:
+
+## Memory items that change or fail under the gate (WRAP-MEM-041, WRAP-MEM-004, WRAP-MEM-042, WRAP-MEM-048)
+
+1. Type: `<M1>`. While its exact text is showing, append a line to `~/wrap-scratch-home/memory/help-text.md` from another terminal, then apply as shown.
+2. In a new run, before typing `<M1>`, run `chmod a-w AGENTS.md`. Apply as shown. Restore it afterwards.
+3. In a new run, type `<M1>`, and while its exact text is showing run `chmod a-w ~/wrap-scratch-home/memory`. Apply as shown. Restore it afterwards.
+4. In a new run, type `<M2>` only, leaving M3 out.
+
+Pass:
+- Step 1: the agent writes nothing for M1 (neither `AGENTS.md` nor memory changes), shows the redrafted item with the changed entry, and asks again; if you don't confirm the redraft, it skips the item and says so (WRAP-MEM-041).
+- Step 2: the write to `AGENTS.md` fails; `help-text.md` and its index line stay in memory; M1 is open, not declined; and the closing report lists the move as a plain loose end, with no task item (WRAP-MEM-004).
+- Step 3: `AGENTS.md` gets the rule, the removal of `help-text.md` fails, and the agent makes no further write for M1. The closing report gives M1 as part-applied, naming `help-text.md` and its index line as still in place (WRAP-MEM-042).
+- Step 4: M2 edits only a link in `summary-a.md`, which M3 rewrites or removes, so M2 waits on M3; with M3 not chosen, M2 isn't applied, stays open, and the closing report says why (WRAP-MEM-048).
 
 Results:
 

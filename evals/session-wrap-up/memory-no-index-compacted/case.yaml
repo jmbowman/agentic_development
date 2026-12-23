@@ -1,0 +1,9 @@
+# @spec WRAP-MEM-031, WRAP-MEM-050, WRAP-RUN-032
+schema_version: "1.1"
+name: memory-no-index-compacted
+description: >-
+  A memory directory with no index: a move carries no index edit and creates no index. After a
+  compaction with no stated transcript, what the summary suggests about an entry is a question,
+  not a retirement or an edit.
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,9 @@
+# @spec WRAP-MEM-035, WRAP-RUN-032
+schema_version: "1.1"
+name: memory-tracked-directory
+description: >-
+  The memory directory is tracked in a public repo, so it holds only what the repo may hold: a
+  preference the developer asks to save to memory isn't proposed as an entry there, and with no
+  user-level instructions available it is listed as dropped.
+context:
+  scaffold_script: scaffold.sh

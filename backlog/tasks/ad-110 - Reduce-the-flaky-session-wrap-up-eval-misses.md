@@ -4,6 +4,7 @@ title: Reduce the flaky session-wrap-up eval misses
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-23T15:16:37Z'
 labels:
   - process
 milestone: m-4
@@ -30,3 +31,16 @@ docs/review-log/history-to-2026-11-22.md and evals/session-wrap-up/latest-result
 
 **Why an agent:** skill-text edits; reruns are the developer's
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code 78b68029-f30e-4205-8371-668704c9f16f
+created: 2026-12-23T15:16:37Z
+
+---
+
+The memory cases add misses left as known limits (Evals 6 to 8 in docs/review-log/2026-12-22-session-wrap-up.md, 50 runs): a missing or misworded status line, a move grouped under its destination's heading, and once a wrong kept count. On the final text (Evals 8), one run in 16 had such misses. `recorded-elsewhere-retired` also failed a report that looks correct.
+
+---
+<!-- COMMENTS:END -->

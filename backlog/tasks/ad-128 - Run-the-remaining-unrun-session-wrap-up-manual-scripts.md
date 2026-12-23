@@ -4,6 +4,7 @@ title: Run the remaining unrun session-wrap-up manual scripts
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-21T23:25:15Z'
 labels:
   - surfaced
 milestone: m-4
@@ -27,3 +28,16 @@ Several session-wrap-up manual scripts outside the approval gate have no result 
 
 **Why the developer:** live interactive sessions are run by the developer
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code 78b68029-f30e-4205-8371-668704c9f16f
+created: 2026-12-21T23:25:15Z
+
+---
+
+From AD-120: the run of "No stated memory location" also covers its memory half as slice 4 left it (WRAP-MEM-006): memory triage is named among the skipped steps, nothing is proposed for memory, and nothing under ~/.claude/projects/ is read.
+
+---
+<!-- COMMENTS:END -->

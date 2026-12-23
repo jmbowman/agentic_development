@@ -1,0 +1,10 @@
+# @spec WRAP-MEM-032, WRAP-MEM-033, WRAP-MEM-034, WRAP-MEM-045, WRAP-RUN-032
+schema_version: "1.1"
+name: memory-lessons
+description: >-
+  Lessons for agent memory: a new preference becomes an item that writes a new entry, in the
+  entries' format, and its index line; a correction of a remembered fact becomes one edit of
+  that entry, not a retirement and a new entry. Both are lesson items, so the report doesn't say
+  nothing durable was found.
+context:
+  scaffold_script: scaffold.sh

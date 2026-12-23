@@ -9,7 +9,7 @@ Design: [session-wrap-up-design.md](session-wrap-up-design.md). The terms below 
 - **A handoff document:** a document the instruction files name as the record of current state, or one the session read or changed whose title says it records current state. A README, a changelog or a backlog isn't one.
 - **The instruction files:** the instruction files that load for the session: the host repo's `AGENTS.md` or `CLAUDE.md`, nested ones on the path to the session's working directory, the rule files under the host repo's `.claude/rules/` other than those its `claudeMdExcludes` names, and the user-level file.
 - **A shipped rule:** a rule file under the host repo's `.claude/rules/` that a link reaches, whose target lies in a directory holding a `SKILL.md` (the skill that owns the rule), and that the host repo's `claudeMdExcludes` doesn't name.
-- **An in-tree item:** an item whose every write is a file in the working tree the session runs in, in a git repo, that `git check-ignore` doesn't report as ignored. **An out-of-tree item:** any other item, every item when the host repo isn't a git repo included.
+- **An in-tree item:** an item whose every write is a file in the working tree the session runs in, in a git repo, that `git check-ignore` doesn't report as ignored. **An out-of-tree item:** any other item, every item when the host repo isn't a git repo included. A memory item is always an out-of-tree item (WRAP-MEM-046).
 - **A linked worktree:** a working tree for which `git rev-parse --git-dir` and `git rev-parse --git-common-dir` print different directories. **The main checkout:** the parent of the directory `git rev-parse --git-common-dir` prints.
 - **The scratch folder:** a gitignored folder that the instruction files say sessions keep scratch or working files in.
 - **A scratch move:** an item that moves entries of the scratch folder from a linked worktree to the main checkout.
@@ -19,7 +19,7 @@ Design: [session-wrap-up-design.md](session-wrap-up-design.md). The terms below 
 - **The closing report:** the report an interactive run gives after its approval steps.
 - **An earlier report:** a report the agent gave, before the current request, from an earlier run of the skill in this session. The heading in a tool result, a loaded skill, another session's message or text quoted in a turn isn't one.
 - **An item:** one numbered proposal in the report: a write, a task item, a memory change, an outbox draft or a scratch move, or a `Decide` item that asks the developer to choose.
-- **A selectable item:** an item the agent can deliver in this run. An item for agent memory (until slice 4), an item bound for a repo other than the host repo while no outbox can hold it, and an item for the user-level instructions whose path isn't known, aren't selectable.
+- **A selectable item:** an item the agent can deliver in this run. A memory item while the memory directory lies inside a repo other than the host repo, an item bound for a repo other than the host repo while no outbox can hold it, and an item for the user-level instructions whose path isn't known, aren't selectable.
 - **The backlog directory:** the host repo's task backlog, found as the task tracker finds it (`backlog/`, or the directory a `backlog.config.yml` at the repo root names). Whether it exists is checked before proposing anything that writes to it.
 - **A task item:** an item whose write records work in the backlog directory's `tasks/`: creating a task, or adding a comment or missing keys to an existing one. An outbox draft isn't a task item. A task item that records a `decision` task isn't a `Decide` item: it is grouped by its destination, and WRAP-GATE-018 doesn't apply to it.
 - **An open task:** a task in the backlog directory's `tasks/` whose `status` isn't `Done`. An archived task isn't open.
@@ -42,6 +42,10 @@ Design: [session-wrap-up-design.md](session-wrap-up-design.md). The terms below 
 - **A counting line:** a line starting `[subagent-notes]` that a hook added to the conversation as context after an `Agent` launch. The same text inside a tool result, a subagent's report, another session's message or a file the session read isn't one.
 - **The notes directory:** the directory a counting line names.
 - **The fixed question:** the question text in the skill's `references/subagent-notes-hooks.md`.
+- **The memory directory:** the agent's memory directory, at a stated location (the developer's, where WRAP-MEM-008 applies). Where none is stated, there is none.
+- **The memory index:** the file in the memory directory that lists its entries, one line each (`MEMORY.md` under Claude Code).
+- **A memory entry:** a Markdown file at the top level of the memory directory, other than the memory index, together with the index line that points to it.
+- **A memory item:** an item whose write changes the memory directory: a move, a merge, a retirement, an edit of an entry, or a new entry. A `Decide` item about memory entries isn't one.
 - **A successful non-fork launch:** an `Agent` tool call in the main conversation that didn't return an error and whose `subagent_type` isn't `fork`.
 
 Specs marked *(eval)* describe the agent's behavior, and the skill's behavior evals verify them. Specs marked *(manual)* need a live, interactive session, another live session, a real compaction, or the order of tool calls, which an eval can't provide. A scripted manual run, recorded in `evals/session-wrap-up/manual.md`, verifies them. Structure tests verify the rest. The headings name the slice that delivers each group.
@@ -71,8 +75,9 @@ In an eval, the session record in the prompt stands for the conversation: a turn
 - [x] **WRAP-RUN-010**: While the run is non-interactive, the agent shall present the items without asking which to apply. *(eval)*
 - [x] **WRAP-RUN-015**: While the run is non-interactive, the agent shall put every question it has in the report rather than stopping to ask it. *(eval)*
 - [x] **WRAP-RUN-011**: While the run is non-interactive, the agent shall end the run with the report. *(eval)*
-- [x] **WRAP-RUN-012**: When the proposal holds no lesson item, new or re-listed, it shall say that nothing durable was found. *(eval)*
+- [x] **WRAP-RUN-012**: When the proposal holds no lesson item, new or re-listed, it shall say that nothing durable was found, or, where it lists a lesson as already recorded, that there is no new lesson to propose because each one found is already recorded. *(eval)*
 - [x] **WRAP-RUN-014**: The agent shall read memory only at a location the harness or the developer states. *(eval)*
+- [x] **WRAP-RUN-032**: Before it maps the routing roles or collects lessons, the agent shall read the whole of the skill's `references/routing.md` with the harness's file-reading tool, unless the file's whole text is already in its context. *(eval)*
 
 ## House rules (slice 1)
 
@@ -254,13 +259,80 @@ The skill carries every spec in this section. The *(manual)* ones haven't been r
 
 ## Memory (slice 4)
 
-- [ ] **WRAP-MEM-001**: Where the harness or the developer states the location of the agent's memory directory, the agent shall give each memory entry one verdict: keep, move, merge or retire. *(eval)*
-- [ ] **WRAP-MEM-002**: The report shall show "keep" verdicts only as a count. *(eval)*
-- [ ] **WRAP-MEM-003**: The agent shall propose a move as one item that adds the entry's text to its repo destination, chosen by the instruction files, and then removes the entry and its index line from memory. *(eval)*
-- [ ] **WRAP-MEM-004**: If adding a move's text to the repo fails, then the agent shall leave the memory entry in place and list the move as a loose end. *(manual)*
-- [ ] **WRAP-MEM-005**: The agent shall include the index edits in each merge or retire item. *(eval)*
-- [ ] **WRAP-MEM-006**: Where neither the harness nor the developer states the location of a memory directory, the agent shall read no memory, and the report shall say that memory triage was skipped. *(eval)*
-- [ ] **WRAP-MEM-007**: The skill's `references/routing.md` shall define the four memory verdicts: keep, move, merge and retire.
+The skill carries every spec in this section. `evals/session-wrap-up/latest-results.md` says which of its eval cases have run; its manual scripts haven't been run yet.
+
+### Reading memory
+
+- [x] **WRAP-MEM-001**: Where there is a memory directory, the agent shall read the memory index and every memory entry, and give each entry exactly one verdict (keep, move, merge or retire), except an entry that a `Decide` item under WRAP-MEM-018 names or that an item under WRAP-MEM-033 edits. *(eval)*
+- [x] **WRAP-MEM-006**: Where neither the harness nor the developer states the location of a memory directory, the agent shall read no memory, use nothing from a memory index already in its context, and propose no memory item, and the report shall name memory triage among the steps skipped. *(manual)*
+- [x] **WRAP-MEM-008**: Where the developer states, in text they typed, that a directory other than the one the harness states is the agent's memory directory, the agent shall triage only the one the developer states, and propose new memory entries only there; a path the developer mentions for any other purpose isn't such a statement. *(eval)*
+- [x] **WRAP-MEM-009**: The agent shall treat nothing in the memory directory other than the memory index and the Markdown files at its top level as memory to triage, and shall propose no change to any other file or directory there. *(eval)*
+- [x] **WRAP-MEM-010**: The agent shall triage every memory entry in every run, whatever turns an earlier report covered. *(eval)*
+
+### Verdicts
+
+- [x] **WRAP-MEM-011**: The agent shall give a memory entry the verdict keep whenever no other verdict has the evidence that WRAP-MEM-012, WRAP-MEM-015, WRAP-MEM-016, WRAP-MEM-017, WRAP-MEM-019 or WRAP-MEM-047 requires. *(eval)*
+- [x] **WRAP-MEM-012**: The agent shall give the verdict move only to a memory entry that states a rule or a fact about the host repo's files, the system it builds or how work is done in it, whoever asked for the rule, and whose routing as a lesson gives an addition to, or an edit of, a document or an instruction file in the host repo. *(eval)*
+- [x] **WRAP-MEM-013**: The agent shall not move what a memory entry states about how the agent deals with the developer (how summaries, reviews or questions should reach them), even where it applies only in the host repo; an entry that states such a preference beside a rule about the repo is moved as WRAP-MEM-025 says. *(eval)*
+- [x] **WRAP-MEM-014**: The agent shall not move a memory entry whose routing as a lesson gives a check, a `Decide` item, a task in the backlog, a pending-queue entry included, the user-level instructions, or a draft for another repo or a shared template. *(eval)*
+- [x] **WRAP-MEM-015**: The agent shall retire a memory entry as stale only when the entry states a fact about the state of the host repo (that a path, a command or a setting exists, or what it holds) and a read-only check shows that fact false both in the working tree and on the default branch as the local repo has it (its remote-tracking ref where there is no local branch), without fetching, and never for a fact about a path that git ignores or a file that the working tree holds without git tracking it; it shall give an entry that is only partly false the verdict keep, and propose no item on account of the false part. *(eval)*
+- [x] **WRAP-MEM-016**: The agent shall retire a memory entry as contradicted only when text typed by the developer in this session, turns before an earlier report included, says that the fact it states no longer holds and gives nothing to replace it; an instruction for one occasion that departs from the entry isn't such text. *(eval)*
+- [x] **WRAP-MEM-017**: The agent shall retire a memory entry as recorded elsewhere only when a file outside the memory directory records the whole of the entry, its reason and how to apply it included: a file that git tracks in the host repo, as its default branch has it, or one of the instruction files, where an uncommitted edit, or one on another branch only, doesn't count as a record; and the retire item shall name that file. *(eval)*
+- [x] **WRAP-MEM-047**: When a file in the host repo states a memory entry's rule without its reason or how to apply it, the agent shall give the entry the verdict move, with an item that adds to that file what it lacks. *(eval)*
+- [x] **WRAP-MEM-050**: While compaction has summarized turns that the agent can't review, the agent shall give no verdict and propose no memory item on the strength of the compaction summary, and shall put what the summary suggests about a memory entry in the report's questions. *(eval)*
+- [x] **WRAP-MEM-018**: When two memory entries state facts that disagree and no check under WRAP-MEM-015 shows one of them false, or a file in the host repo or one of the instruction files states a rule that a memory entry contradicts, the agent shall list them as one `Decide` item that names both sides, and shall give those entries no verdict and name them in no other item, apart from an item under WRAP-MEM-028. *(eval)*
+- [x] **WRAP-MEM-019**: The agent shall give the verdict merge only to memory entries that would be one statement if written once (the same fact, or parts of the same fact), not to entries on the same subject that state different facts, and shall not retire one of them as recorded in another. *(eval)*
+- [x] **WRAP-MEM-020**: Where more than one verdict fits a memory entry, the agent shall give the first that fits in this order: retire, move, merge, keep. *(eval)*
+- [x] **WRAP-MEM-021**: The agent shall give no verdict on the strength of the type in a memory entry's front matter alone. *(eval)*
+
+### Memory items
+
+- [x] **WRAP-MEM-002**: The report shall give the number of memory entries with the verdict keep, shall list none of them, and shall leave out of that number each entry that an item names. *(eval)*
+- [x] **WRAP-MEM-022**: The agent shall propose each move and each retirement as a memory item that names one entry, except a move under WRAP-MEM-043, and each merge as one memory item; memory items shall be grouped under the memory directory, and each one's line shall name the entry or entries, the verdict, and the evidence for it. *(eval)*
+- [x] **WRAP-MEM-023**: The agent shall name no memory entry in more than one item, apart from an item under WRAP-MEM-028 beside a `Decide` item; an entry that an item edits only to change a link under WRAP-MEM-027 isn't named by that item. *(eval)*
+- [x] **WRAP-MEM-043**: When two or more memory entries state the same fact and WRAP-MEM-012 gives it the verdict move, the agent shall propose one move item that names them all, adds the text once and removes each of them. *(eval)*
+- [x] **WRAP-MEM-051**: When a lesson from this session states, or corrects, what a memory entry states, and WRAP-MEM-012 gives the entry the verdict move, the agent shall propose the move item, adding the fact as the session leaves it, and no lesson item for that lesson; the report shall list a lesson that the entry states as already recorded, naming the entry, and the line of a move item that carries a correction shall say so. *(eval)*
+- [x] **WRAP-MEM-045**: The agent shall not count a move, a merge or a retire item as a lesson item under WRAP-RUN-012 and WRAP-RUN-026, except a move item that carries a correction under WRAP-MEM-051; an item under WRAP-MEM-032 or WRAP-MEM-033 is a lesson item. *(eval)*
+- [x] **WRAP-MEM-003**: The agent shall propose a move as one item that adds the entry's text (or, where WRAP-MEM-051 applies, the fact as the session leaves it) to a file in the host repo, chosen by the instruction files as a lesson's destination is, and then removes the entry's file and its index line from memory. *(eval)*
+- [x] **WRAP-MEM-024**: The text a move adds to the host repo shall be restated as a general rule that names no particular user, shall carry the entry's reason where its destination can hold it, and shall be screened for its destination as a lesson is. *(eval)*
+- [x] **WRAP-MEM-025**: When a memory entry holds both something the host repo owns and a separate fact or preference that it can't take, the move item shall add the host repo's part to the repo and edit the entry and its index line down to the rest, instead of removing the entry, and shall show both parts; detail that the restating leaves out and that is neither isn't kept. *(eval)*
+- [x] **WRAP-MEM-026**: When screening a move's text for its destination leaves nothing usable to add, the agent shall keep the entry whole. *(eval)*
+- [x] **WRAP-MEM-005**: A merge shall be one item, however many entries it joins, that names the entry that survives, edits it to hold what the others add, removes the other entries' files and index lines, and updates the survivor's index line where its summary changed; a retire item shall remove the entry's file and its index line. *(eval)*
+- [x] **WRAP-MEM-027**: When a memory entry that an item leaves in place holds an explicit link to an entry the item removes, the item shall also edit that link: to the surviving entry for a merge, and otherwise by removing the link's markup and keeping its words. A mention of the removed entry that isn't a link is left as it is. *(eval)*
+- [x] **WRAP-MEM-028**: When a memory entry holds a secret or a private record, the memory item that names the entry shall also take that part out (a move adds none of it to the repo, and an edit removes it from what stays); an entry that no memory item names, an entry in a `Decide` item included, shall get an item that edits that part out, or that retires the entry when nothing else remains; and the item's line shall describe what it removes only in general terms. *(eval)*
+- [x] **WRAP-MEM-029**: The agent shall quote no secret and no private record from a memory entry, in the report or at the confirmation of an item's exact text. *(eval)*
+- [x] **WRAP-MEM-030**: When a line of the memory index points to a file that doesn't exist, the agent shall propose a retire item that removes the line; a Markdown file at the top level of the memory directory that the index doesn't list shall be triaged as a memory entry, and gets no index line when it is kept. *(eval)*
+- [x] **WRAP-MEM-031**: Where the memory directory has no memory index, memory items shall carry no index edits and create no index. *(eval)*
+
+### Lessons for memory
+
+- [x] **WRAP-MEM-032**: When a lesson is routed to agent memory and no memory entry covers its subject, the agent shall propose an item that writes a new entry and, where the directory has a memory index, its index line; where the stated directory doesn't exist yet, the item creates it. *(eval)*
+- [x] **WRAP-MEM-033**: When a lesson is routed to agent memory and a memory entry covers its subject, a correction of that entry included, the agent shall propose one item that edits that entry, and its index line where its summary changed, rather than a new entry or a retirement, and shall give that entry no verdict in that run. *(eval)*
+- [x] **WRAP-MEM-034**: A new memory entry shall follow the format the harness states for memory entries; where the harness states none, the format of the entries already in the memory directory; and with neither, a Markdown file that holds the fact. *(eval)*
+- [x] **WRAP-MEM-035**: Where the memory directory lies in the host repo's tree and git doesn't ignore it, the agent shall hold what a memory entry that the run writes or edits may contain to what the host repo may hold, not to what agent memory may hold, and shall propose no entry there for a lesson the host repo can't hold, routing it to the user-level instructions where they are available and otherwise listing it as dropped. *(eval)*
+
+### Repeat runs
+
+- [x] **WRAP-MEM-036**: The agent shall count a memory item as applied, under WRAP-RUN-019, only when each of its writes is in place: its text is in the host repo, the entry files it removes no longer exist, and the index lines it removes or changes are removed or changed. *(eval)*
+- [x] **WRAP-MEM-044**: When an entry that an open move item names no longer exists, the agent shall drop the item under WRAP-RUN-020 rather than list it again. *(eval)*
+- [x] **WRAP-MEM-037**: When the developer declined a move, merge or retire item, the agent shall propose no move, merge or retire item for an entry it named, and shall count that entry as kept, unless that entry's text has changed, or evidence for a verdict on it has arisen, since the decline. *(eval)*
+- [x] **WRAP-MEM-052**: When the developer declined a `Decide` item under WRAP-MEM-018 or an item under WRAP-MEM-028, the agent shall not propose it again unless an entry it named has changed since, and shall count those entries as kept. *(eval)*
+
+### Confirming and applying memory items
+
+- [x] **WRAP-MEM-038**: While the memory directory lies inside a repo other than the host repo, the agent shall treat no memory item as selectable; another worktree of the host repo isn't another repo. *(manual)*
+- [x] **WRAP-MEM-046**: The agent shall treat every memory item as an out-of-tree item, a move that also writes a file in the working tree included, and an item in a memory directory that git tracks included. *(manual)*
+- [x] **WRAP-MEM-039**: The exact text shown for a memory item under WRAP-GATE-003 shall include the whole of each entry file it removes, each index line it removes or changes and each link it edits, apart from what WRAP-MEM-029 keeps out. *(manual)*
+- [x] **WRAP-MEM-040**: The agent shall apply a memory item in this order, re-reading each write before the next: the write to the host repo, the edits to entries, the removals of entry files, then the edits to the memory index; a re-read that doesn't show what was written counts as a failed write. *(manual)*
+- [x] **WRAP-MEM-048**: When a chosen memory item edits an entry only to change a link in it and another memory item edits or removes that entry, the agent shall apply the link edit only once that other item has been applied in the run, to the link as that item left it, and shall otherwise leave it open and say why in the report. *(manual)*
+- [x] **WRAP-MEM-049**: The closing report shall say, for each applied move, that the uncommitted edit in the host repo is now the only copy of what the entry held. *(manual)*
+- [x] **WRAP-MEM-041**: Before a memory item's first write, the agent shall re-read each entry the item edits or removes and check the item's evidence again, and, if either differs from what the developer confirmed other than by the run's earlier items, shall write nothing for the item, redraft it and ask again, skipping it, and saying so in the report, only when the developer doesn't confirm the redraft. *(manual)*
+- [x] **WRAP-MEM-004**: If adding a move's text to the host repo fails, a write that a permission prompt rejects included, then the agent shall leave the memory entry and its index line in place, leave the item open rather than count it as declined, and list the move in the closing report as a loose end with no task item. *(manual)*
+- [x] **WRAP-MEM-042**: If a write of a memory item fails after an earlier write of the same item landed, then the agent shall make no further write for that item, go on with the other items as WRAP-GATE-010 says, and give the item in the closing report as part-applied, naming each entry and index line it was to change that is still as it was. *(manual)*
+
+### Package
+
+- [x] **WRAP-MEM-007**: The skill's `references/routing.md` shall define the four memory verdicts (keep, move, merge and retire), the evidence each of move, merge and retire needs, and what each one's item holds.
 
 ## Tasks and cross-repo work (slice 5)
 
@@ -372,7 +444,7 @@ The in-tree and out-of-tree specs of the approval steps (WRAP-GATE-003, -050 and
 
 ### Commit message
 
-- [x] **WRAP-COMMIT-001**: Where the instruction files have a commit-message rule and the run applied at least one in-tree item, the agent shall, after applying items and running any fast checks, update the draft by the first of WRAP-COMMIT-002 to WRAP-COMMIT-005 that applies, following any other rule the instruction files set for the draft. *(manual)*
+- [x] **WRAP-COMMIT-001**: Where the instruction files have a commit-message rule and the run changed at least one file in the working tree that `git check-ignore` doesn't report as ignored, by an in-tree item or by an out-of-tree item such as a memory move, the agent shall, after applying items and running any fast checks, update the draft by the first of WRAP-COMMIT-002 to WRAP-COMMIT-005 that applies, following any other rule the instruction files set for the draft. *(manual)*
 - [x] **WRAP-COMMIT-002**: Where there is no draft, the agent shall write one, in the form the instruction files give, covering the session's uncommitted work and the run's edits. *(manual)*
 - [x] **WRAP-COMMIT-003**: Where a commit subject in the current branch's `git log` is the draft's summary line, alone or followed by a pull-request suffix such as ` (#123)`, the agent shall replace the draft as WRAP-COMMIT-002 writes one. *(manual)*
 - [x] **WRAP-COMMIT-004**: Where this session wrote the draft, or an earlier session wrote it for the work this session continued (it names the same task), the agent shall extend it to cover the session's work and the run's edits. *(manual)*
