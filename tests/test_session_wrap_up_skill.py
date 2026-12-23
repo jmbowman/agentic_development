@@ -19,7 +19,7 @@ DESIGN = INTENT / "session-wrap-up-design.md"
 THIS_FILE = REPO_ROOT / "tests" / "test_session_wrap_up_skill.py"
 
 # The slices whose specs are delivered. Each slice adds its number when it lands.
-DELIVERED_SLICES = {"1", "2", "3a", "3b", "5", "6", "7"}
+DELIVERED_SLICES = {"1", "2", "3a", "3b", "4", "5", "6", "7"}
 
 SLICE_HEADING = r"^## .*\(slice (\d+[a-z]?)\)$"
 
@@ -170,6 +170,44 @@ def test_tasks_reference_covers_each_part(part: str, tokens: list[str]) -> None:
     assert not missing, f"{part}: {missing}"
 
 
+def routing_section(heading: str) -> str:
+    """The text of one `##` section of `references/routing.md`, without its heading line."""
+    _, found, rest = ROUTING.read_text().partition(f"\n## {heading}\n")
+    assert found, heading
+    return rest.split("\n## ", 1)[0]
+
+
+# What the memory section of `references/routing.md` must name for each verdict WRAP-MEM-007
+# lists: the verdict's own bold term, the evidence it needs (none for keep), and what its item
+# holds (keep has none).
+MEMORY_VERDICT_TOKENS = {
+    "keep": ["**keep", "no other verdict"],
+    "move": ["**move", "host repo", "index line", "removes the entry"],
+    "merge": ["**merge", "one statement", "survives", "index line"],
+    "retire": ["**retire", "stale", "contradicted", "recorded elsewhere", "default branch"],
+}
+
+
+# @spec WRAP-MEM-007
+@pytest.mark.parametrize(("verdict", "tokens"), sorted(MEMORY_VERDICT_TOKENS.items()))
+def test_routing_defines_each_memory_verdict(verdict: str, tokens: list[str]) -> None:
+    """The agent reads each verdict's evidence and item where it routes lessons."""
+    text = routing_section("Memory verdicts")
+    missing = [token for token in tokens if token not in text]
+    assert not missing, f"{verdict}: {missing}"
+
+
+def test_skill_links_the_memory_verdicts() -> None:
+    """The memory step reaches the verdicts from the procedure it reads first."""
+    assert "references/routing.md#memory-verdicts" in SKILL_MD.read_text()
+
+
+def test_step_0_says_to_read_the_routing_rules() -> None:
+    """The instruction to read the file comes before the first step that applies its rules."""
+    step_0 = SKILL_MD.read_text().split("### 0. ")[1].split("### 1. ")[0]
+    assert "read [routing.md](references/routing.md) from start to end" in step_0
+
+
 def test_skill_links_the_tasks_reference() -> None:
     """The agent reaches the tasks reference from the procedure it reads first."""
     assert "references/tasks.md" in SKILL_MD.read_text()
@@ -225,13 +263,22 @@ def test_manual_spec_is_in_the_manual_script(spec: str) -> None:
 # @spec WRAP-LOOSE-006, WRAP-LOOSE-007, WRAP-LOOSE-008, WRAP-LOOSE-009, WRAP-LOOSE-010
 # @spec WRAP-LOOSE-011, WRAP-LOOSE-012, WRAP-LOOSE-013, WRAP-LOOSE-014, WRAP-LOOSE-015
 # @spec WRAP-LOOSE-016, WRAP-LOOSE-017, WRAP-LOOSE-018, WRAP-LOOSE-019, WRAP-LOOSE-020
-# @spec WRAP-RUN-030, WRAP-RUN-031
+# @spec WRAP-RUN-030, WRAP-RUN-031, WRAP-RUN-032
 # @spec WRAP-GATE-001, WRAP-GATE-002, WRAP-GATE-003, WRAP-GATE-004, WRAP-GATE-005, WRAP-GATE-006
 # @spec WRAP-GATE-007, WRAP-GATE-008, WRAP-GATE-009, WRAP-GATE-010, WRAP-GATE-013, WRAP-GATE-014
 # @spec WRAP-GATE-015, WRAP-GATE-016, WRAP-GATE-018, WRAP-GATE-019, WRAP-GATE-020, WRAP-GATE-021
 # @spec WRAP-GATE-022, WRAP-GATE-023, WRAP-GATE-031, WRAP-GATE-035, WRAP-GATE-036, WRAP-GATE-040
 # @spec WRAP-GATE-041, WRAP-GATE-042, WRAP-GATE-043, WRAP-GATE-044, WRAP-GATE-045, WRAP-GATE-046
 # @spec WRAP-GATE-047, WRAP-GATE-048, WRAP-GATE-050, WRAP-GATE-052
+# @spec WRAP-MEM-001, WRAP-MEM-002, WRAP-MEM-003, WRAP-MEM-004, WRAP-MEM-005, WRAP-MEM-006
+# @spec WRAP-MEM-008, WRAP-MEM-009, WRAP-MEM-010, WRAP-MEM-011, WRAP-MEM-012, WRAP-MEM-013
+# @spec WRAP-MEM-014, WRAP-MEM-015, WRAP-MEM-016, WRAP-MEM-017, WRAP-MEM-018, WRAP-MEM-019
+# @spec WRAP-MEM-020, WRAP-MEM-021, WRAP-MEM-022, WRAP-MEM-023, WRAP-MEM-024, WRAP-MEM-025
+# @spec WRAP-MEM-026, WRAP-MEM-027, WRAP-MEM-028, WRAP-MEM-029, WRAP-MEM-030, WRAP-MEM-031
+# @spec WRAP-MEM-032, WRAP-MEM-033, WRAP-MEM-034, WRAP-MEM-035, WRAP-MEM-036, WRAP-MEM-037
+# @spec WRAP-MEM-038, WRAP-MEM-039, WRAP-MEM-040, WRAP-MEM-041, WRAP-MEM-042, WRAP-MEM-043
+# @spec WRAP-MEM-044, WRAP-MEM-045, WRAP-MEM-046, WRAP-MEM-047, WRAP-MEM-048, WRAP-MEM-049
+# @spec WRAP-MEM-050, WRAP-MEM-051, WRAP-MEM-052
 # @spec WRAP-SHIP-001, WRAP-SHIP-002, WRAP-SHIP-003, WRAP-SHIP-004, WRAP-SHIP-005, WRAP-SHIP-006
 # @spec WRAP-SCR-001, WRAP-SCR-002, WRAP-SCR-003, WRAP-SCR-004, WRAP-SCR-005, WRAP-SCR-006
 # @spec WRAP-SCR-007, WRAP-SCR-008

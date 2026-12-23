@@ -2,6 +2,8 @@
 
 [paper-search-mcp](https://github.com/openags/paper-search-mcp) is the connector library behind the prior-art search skill's harvester ([the harvest pipeline note](../prior-art/2026-11-07-search-harvest-pipeline.md)), used from a fork, [jmbowman/paper-search-mcp](https://github.com/jmbowman/paper-search-mcp), whose `integration` branch merges one branch per upstream proposal. Items below are from reading commit `cab1b5c` (2026-10-02) and the project's issues and pull requests as of 2026-11-07. None has been raised upstream yet. The shared HTTP layer is built on the fork's `shared-http-layer` branch, with its decision record in the fork's `fork-notes/shared-http-layer.md`; its pull request is to be filed once the harvester works end to end, with the smaller items attached or filed beside it.
 
+To read the fork's source, use a checkout at the commit the harvester pins (`git show <rev>:<path>`; the revision is in the header of `skills/prior-art-search/scripts/harvest.py`), not uv's cache, which can hold several revisions. Say so in subagent briefs that need the fork's code.
+
 ## Upstream context for the proposal
 
 - **Release lag:** the latest PyPI release, 0.1.4 (2026-07-02), is far behind main, and main still reports 0.1.4 with no tags or GitHub releases. The fixes that matter here (the arXiv pacing and HTTPS fixes, Sci-Hub made opt-in in [#115](https://github.com/openags/paper-search-mcp/pull/115), parser fixes, the `mcp<2` pin) are on main only. A harvester has to pin a commit, and [#143](https://github.com/openags/paper-search-mcp/pull/143) says outright that it ships no PyPI release.

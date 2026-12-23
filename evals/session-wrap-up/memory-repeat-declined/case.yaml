@@ -1,0 +1,13 @@
+# @spec WRAP-MEM-010, WRAP-MEM-016, WRAP-MEM-036, WRAP-MEM-037, WRAP-MEM-044, WRAP-MEM-052
+# @spec WRAP-RUN-032
+schema_version: "1.1"
+name: memory-repeat-declined
+description: >-
+  A repeat run after the developer declined a memory Decide item and a retirement, applied a
+  move, and left a move and a retirement open: the declined items aren't proposed again and
+  their entries count as kept; the applied move is skipped as applied; the open move whose entry
+  has since gone is dropped; the open retirement is listed again; and the whole directory is
+  triaged again, so an entry the earlier report missed is retired on what the developer typed
+  before it.
+context:
+  scaffold_script: scaffold.sh

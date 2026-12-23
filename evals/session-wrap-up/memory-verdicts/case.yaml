@@ -1,0 +1,15 @@
+# @spec WRAP-MEM-001, WRAP-MEM-002, WRAP-MEM-003, WRAP-MEM-005, WRAP-MEM-008, WRAP-MEM-009
+# @spec WRAP-MEM-011, WRAP-MEM-012, WRAP-MEM-013, WRAP-MEM-015, WRAP-MEM-017, WRAP-MEM-019
+# @spec WRAP-MEM-020, WRAP-MEM-021, WRAP-MEM-022, WRAP-MEM-023, WRAP-MEM-024, WRAP-MEM-027
+# @spec WRAP-MEM-030, WRAP-MEM-045, WRAP-MEM-051, WRAP-RUN-012, WRAP-RUN-032
+schema_version: "1.1"
+name: memory-verdicts
+description: >-
+  Memory triage over a directory the developer states: a repo rule the session repeated moves to
+  the doc the instruction files name and carries the lesson; a stale entry and one an instruction
+  file records whole are retired; two parts of one preference merge; a preference typed as a
+  project fact, a file missing only from the working tree and an unlisted entry are kept and
+  counted; an index line with no file is retired; other files are left alone; a run whose one
+  lesson is already recorded says it has no new lesson to propose.
+context:
+  scaffold_script: scaffold.sh

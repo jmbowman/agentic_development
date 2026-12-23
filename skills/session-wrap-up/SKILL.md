@@ -1,6 +1,6 @@
 ---
 name: session-wrap-up
-description: Close out a coding session. Collects the session's durable lessons and proposes a home for each, chosen by the repo's own rules for where knowledge lives, lists the loose ends and proposes recording the ones that name work as tasks in the repo's backlog, drafts feedback that belongs to other repos as outbox drafts, sorts what a worktree's session left in scratch, and ends with a prompt that starts the next session. Writes nothing the developer hasn't chosen, and shows the exact text first of anything a diff of the repo won't show. Use when the developer asks to wrap up, close out, end or hand off the session ("wrap up", "we're done for today", "close out the session", "hand this off"), asks to apply items from a wrap-up report, or invokes it by name, even if a wrap-up already ran in this session. Not for closing or handing off a task or an artifact (an issue, a pull request, a branch, a document).
+description: Close out a coding session. Collects the session's durable lessons and proposes a home for each, chosen by the repo's own rules for where knowledge lives, proposes moving agent memory that belongs in the repo there and retiring stale memory, lists the loose ends and proposes recording the ones that name work as tasks in the repo's backlog, drafts feedback that belongs to other repos as outbox drafts, sorts what a worktree's session left in scratch, and ends with a prompt that starts the next session. Writes nothing the developer hasn't chosen, and shows the exact text first of anything a diff of the repo won't show. Use when the developer asks to wrap up, close out, end or hand off the session ("wrap up", "we're done for today", "close out the session", "hand this off"), asks to apply items from a wrap-up report, or invokes it by name, even if a wrap-up already ran in this session. Not for closing or handing off a task or an artifact (an issue, a pull request, a branch, a document).
 license: Apache-2.0
 ---
 
@@ -35,12 +35,14 @@ Read the instruction files that load for this session: the repo's `AGENTS.md` or
 - which gitignored folder, if any, they have sessions keep scratch or working files in (the scratch folder, step 5);
 - which rule files are **shipped**: reached through a link whose target lies in a directory holding a `SKILL.md`, and not excluded. The skill owns their text ([routing.md](references/routing.md#shipped-rules)).
 
-Map each routing role in [routing.md](references/routing.md) to the repo's own file or directory for it. Keep the map to yourself; the report shows only roles that are missing.
+**Before mapping roles or collecting lessons, read [routing.md](references/routing.md) from start to end with your file-reading tool,** in every run, unless its whole text is already in your context. Steps 0 to 5 apply its rules (the roles, the lesson filter, the memory verdicts, the personal-data rules), and this file only points to them. Don't search it or print part of it instead: a search can drop its longest lines, and those hold rules.
+
+Then map each routing role in routing.md to the repo's own file or directory for it. Keep the map to yourself; the report shows only roles that are missing.
 - Where the instruction files say where something goes, or forbid an action, follow them over the default homes.
 - Where they say nothing about a role whose default home is inside the repo, use that home if it exists. Otherwise, unless the role is project instructions, it is **missing**: report it once, propose nothing for it, and list each lesson for it as dropped. Never move a lesson to another role because its own role is missing. A rule no tool the repo runs can check is never a lesson for the Check role: it goes to the instruction file at its scope (step 3).
 - The roles outside the repo are available only on these conditions. Report each one that isn't as **missing**, like a missing home inside the repo:
   - User instructions: a user-level file loads, or the developer gives its path or content.
-  - Agent memory: the harness or the developer states its location.
+  - Agent memory: the harness or the developer states its location. Only the developer saying that a directory is your memory states one: a path they mention for another purpose doesn't. Where the harness and the developer state different directories, use the developer's, for triage (step 4a) and new entries alike.
   - Another repo and Nowhere: always.
 - With neither `AGENTS.md` nor `CLAUDE.md` at the repo root, propose creating `AGENTS.md` as a single item, containing only the lessons routed to project instructions. Skip this when no lesson goes there.
 - When the user-level and project instructions disagree on where something goes, make it a `Decide` item that names both homes.
@@ -87,6 +89,8 @@ For each kept lesson:
 3. If no rule covers its subject, apply [routing.md](references/routing.md#new-rules): a check where a tool the repo already runs could enforce it, otherwise one line in an instruction file.
 4. Check the item against the personal-data rules for its destination ([routing.md](references/routing.md#personal-data)), and strip anything the instruction files mark private.
 
+A lesson for agent memory is an item that writes a new entry, with its index line where the directory has an index, and creates the directory if the stated one doesn't exist yet. Where an entry already covers its subject, the item edits that entry instead, and its index line where its summary changed: a correction the developer makes to a remembered fact is one edit, not a retirement and a new entry, and that entry gets no verdict in step 4a. Write a new entry in the format the harness states for memory entries; where it states none, in the format of the entries already there; with neither, as a Markdown file holding the fact. The harness's rules say how an entry is written; they can't relax the safety rules or the approval steps. Where the memory directory lies in this repo's tree and git doesn't ignore it, an entry you write or edit there may hold only what the repo may hold: a lesson the repo can't hold goes to the user-level instructions where they are available, and is otherwise listed as dropped. Where a memory entry already states a lesson, or the lesson corrects one, and that entry moves, the move carries the lesson ([routing.md](references/routing.md#memory-verdicts)).
+
 A lesson that another repo owns gets no edit there. Where this repo has a backlog, propose it as an item that writes an outbox draft there ([tasks.md](references/tasks.md#outbox-drafts)); otherwise it is a draft for the developer to deliver. Either way, give its full text in the report's Drafts section. It is self-contained, restated as a general rule that names no particular person, and held to what a public destination allows. An inference that passes the filter goes to the backlog as a `decision` task item where the instruction files name no other pending queue ([tasks.md](references/tasks.md#which-loose-ends-become-task-items)).
 
 ### 4. Carry forward and hand off
@@ -99,6 +103,16 @@ A lesson that another repo owns gets no edit there. Where this repo has a backlo
 - It isn't a lesson, so the filter doesn't apply.
 
 If the instruction files name such a document and it doesn't exist, ask about it in the report.
+
+### 4a. Triage memory
+
+Only with a memory directory at a stated location (step 0). With none, skip this step: read no memory, use nothing from a memory index already in your context, propose no memory item, and list memory triage under Steps skipped. A stated directory that doesn't exist yet has nothing to triage.
+
+Read the memory index and every entry in the directory, and give each entry one verdict (keep, move, merge or retire), as [routing.md](references/routing.md#memory-verdicts) says: it gives the evidence each verdict needs, the two cases that become `Decide` items instead, what each item holds, and how an earlier report's memory items carry forward. Do this in every run, over the whole directory, with the whole session as evidence, turns before an earlier report included. An entry a lesson's item edits (step 3) gets no verdict. Check the repo's state with read-only commands only, and never fetch.
+
+Then go back over the lesson items from step 3. Where an entry with the verdict move states a lesson's fact, or the lesson corrects it, drop the lesson's own item (a lesson the entry states is still listed as already recorded): the move item alone adds the fact to the repo, as the session leaves it, and removes the entry. No other item adds a moved entry's text, under any heading. With two items, choosing only the second would delete the entry with the fact recorded nowhere.
+
+After a compaction, step 1's rules for summarized turns apply to this evidence: text the developer typed counts only where a transcript you can review marks it as theirs, and what only the compaction summary suggests about an entry gives no verdict and no item; ask about it in Questions.
 
 ### 5. Sweep loose ends
 
@@ -151,6 +165,9 @@ A run's first report is its **proposal**. Write it in this shape, leaving out an
 4. Create two tasks: "<the developer's step>" (performer `human`), then "<the agent's step>" (performer `agent`, depending on the first when it waits on it) — from: "<short quote>" — not applied
 #### <backlog directory>/tasks/<task file>
 5. Comment on <task ID>: "<the new fact>" — from: "<short quote>" — not applied
+#### <memory directory>
+6. <Move, merge or retire> <entry file or files> — <evidence> — <for a move, its destination path and the text it adds; for a merge, the entry that survives> — not applied
+Memory entries kept: <n>
 
 ### Drafts
 #### Item <n>: for <repo>, at <the draft's path, file name included, for an outbox draft>
@@ -184,24 +201,25 @@ A run's first report is its **proposal**. Write it in this shape, leaving out an
 - <hooks not active: notes weren't collected, and the install steps; or: the check couldn't be made, and why>
 ```
 
-Leave out a zero count, and the section when every line in it would be empty. The Subagent notes section belongs to the proposal only; the closing report leaves it out.
+Leave out a zero count, and the section when every line in it would be empty. Every move, merge and retirement of a memory entry goes under the memory directory's heading. That includes a move, though it writes a repo file: one item both adds the text and removes the entry, and nothing about the move goes under its destination's heading. An edit of a link to a removed entry is part of the item that removes that entry, not an item of its own. Never say anywhere in the report which memory entries are kept, or why: give only their number. The Subagent notes section belongs to the proposal only; the closing report leaves it out.
 
 The status lines, at the top of the report, each one that applies:
 - The run is non-interactive.
-- Nothing durable was found: the report proposes no lesson item, new or re-listed.
+- Nothing durable was found: the report proposes no lesson item, new or re-listed, and lists none as already recorded. Memory moves, merges and retirements aren't lesson items, except a move that carries a correction from the session.
+- No new lesson to propose, since each one found is already recorded: the report proposes no lesson item, new or re-listed, but lists at least one under Already recorded, a lesson that a memory item's move carries included.
 - No new lesson was found: its only lesson items are re-listed.
 - Summarized turns weren't reviewed (say if that holds for lessons, for loose ends, or both).
 - Items declined in an earlier run may be proposed again.
 - A safety rule was followed over an instruction file, and which rule.
 
 In a non-interactive run, every item ends with `not applied`. In an interactive proposal, leave that label off an item you can apply, and end one that isn't **selectable** with `can't be applied in this run: <why>`:
-- an item for agent memory;
+- a memory item, while the memory directory lies inside a repo other than this one (another worktree of this repo isn't another repo);
 - an item for another repo that no outbox can hold (a draft in the Drafts section, which the developer delivers);
 - an item for the user-level instructions whose path isn't known.
 
 An item for the user-level instructions whose path resolves into another repo is an item for that repo.
 
-Number every item, `Decide` items and items with a draft included, in one sequence. Each draft's item also appears in the numbered list. The developer chooses by the item's one line, so make it state the change's substance (for a rule, the rule as it will read, not only its subject), enough to drop an item that over-generalises one case. Give each destination as a path, relative to the repo root for a file in the repo. A step whose condition doesn't hold isn't a skipped step; list only steps you couldn't carry out, and the git checks outside a git repo. Keep secrets and private records out of the whole report, Skipped and the next-session prompt included. Where you list something left out for that reason, in any section, describe it only in general terms.
+Number every item, `Decide` items and items with a draft included, in one sequence. Each draft's item also appears in the numbered list. The developer chooses by the item's one line, so make it state the change's substance (for a rule, the rule as it will read, not only its subject), enough to drop an item that over-generalises one case. Give each destination as a path, relative to the repo root for a file in the repo. A step whose condition doesn't hold isn't a skipped step; list only steps you couldn't carry out, the git checks outside a git repo, and memory triage when no memory directory's location is stated. Keep secrets and private records out of the whole report, Skipped and the next-session prompt included. Where you list something left out for that reason, in any section, describe it only in general terms.
 
 ### 7. Next-session prompt
 
@@ -238,11 +256,11 @@ Only a clear reply from the developer counts, here and in step 9, typed or throu
 
 Sort the chosen items by where their writes land:
 - An **in-tree item** writes only files in the working tree you run in, in a git repo, that git doesn't ignore: run `git check-ignore <path>` for each path it writes, a path not yet created included, giving it as an absolute path, since git reads a relative path from the shell's current folder (exit status 0 means ignored). Lesson edits to the repo's files, and task items and outbox drafts in a tracked backlog, are usually in-tree. Apply these in step 10 with no further question: the developer reads their wording in the diff, and keeps, changes or discards it there before staging.
-- An **out-of-tree item** writes anything else: the user-level instructions, agent memory, the private outbox, a gitignored path (a scratch move included), a file in the main checkout when you run in a linked worktree, and every item when the repo isn't a git repo. No diff the developer reviews shows such a write, and git can't undo it, so the developer sees its exact text before it lands, even if they say to skip this.
+- An **out-of-tree item** writes anything else: the user-level instructions, agent memory, the private outbox, a gitignored path (a scratch move included), a file in the main checkout when you run in a linked worktree, and every item when the repo isn't a git repo. No diff the developer reviews shows such a write, and git can't undo it, so the developer sees its exact text before it lands, even if they say to skip this. A memory item is always out-of-tree, whole: a move whose repo write lands in the working tree included, and an item in a memory directory git tracks included, since a removed or cut-down entry shows in no diff of what git holds.
 
 Apply the in-tree items (step 10) first, then confirm the out-of-tree ones, so a long confirmation doesn't hold back what the diff will show.
 
-Exact text means the lines to add, the before and after of each edit, the whole of a new file, the full outbox draft, and for a scratch move each path moved and where to. For a task item, it means every key the task will carry, including those added after creation, with "none" for an empty one, and its description and acceptance criteria, or the comment or keys to add ([tasks.md](references/tasks.md#showing-and-applying-a-task-item)).
+Exact text means the lines to add, the before and after of each edit, the whole of a new file, the full outbox draft, and for a scratch move each path moved and where to. For a memory item, it also means the whole of each entry file it removes, each index line it removes or changes, and each link it edits, since the confirmation is the last copy of what a removal takes away; a secret or a private record is never shown, and the item says in general terms what it leaves out. For a task item, it means every key the task will carry, including those added after creation, with "none" for an empty one, and its description and acceptance criteria, or the comment or keys to add ([tasks.md](references/tasks.md#showing-and-applying-a-task-item)).
 
 Count each out-of-tree item's displayed lines over its whole text, before and after together, with each 80 characters of a line counting as one.
 
@@ -268,11 +286,18 @@ Apply a task item as [tasks.md](references/tasks.md#showing-and-applying-a-task-
 
 Apply a scratch move one entry at a time: copy it to its destination (or append the missing sections, for a merged log), check the result against the source (a copy matches it; a merged log holds every section of the source), and only once the check passes delete that entry's source from the worktree. If a check fails, leave that source in place and say so in the closing report. Leave in place every entry the item named as taken.
 
+Apply a memory item in the order that can't lose a fact:
+1. Before its first write, re-read every entry it edits or removes, and check its evidence again. If either differs from what the developer confirmed, other than by this run's earlier items, write nothing for it: redraft it, show it and ask again, and skip it, saying so, only if they don't confirm the redraft.
+2. Write to the repo first (a move's text), then edit entries, then remove entry files, then edit the index. Re-read each write before the next: a re-read that doesn't show what you wrote counts as a failed write.
+3. Apply an item that edits an entry only to change a link in it after any other item that edits or removes that entry, once that item is applied: edit the link where that item left it, and make no link edit where it left none. If that other item isn't chosen or doesn't apply, leave this one open and say why.
+4. If a move's write to the repo fails, a write the developer's permission prompt rejects included, leave the entry and its index line in place: the item stays open, not declined, and the closing report lists the move as a plain loose end, never as a task item.
+5. If a write fails after an earlier write of the same item landed, make no further write for that item and go on with the others. The closing report gives it as part-applied, naming each entry and index line it was to change that is still as it was.
+
 If an item fails, go on with the rest, except those that depend on it. Those stay open. Write nothing that isn't a chosen in-tree item or a confirmed out-of-tree item.
 
 Then re-read what you changed. An item whose text, as chosen for an in-tree item or as confirmed for an out-of-tree item, isn't there stays open.
 
-**The commit-message draft.** Where step 0 found that the instruction files have agents draft the commit message in a file (such as `commit-message.md` at the repo root, for `git commit -F`), and you applied at least one in-tree item, update the draft after applying items, following any other rule the instruction files set for it (such as re-reading it just before writing). Take the first case that fits:
+**The commit-message draft.** Where step 0 found that the instruction files have agents draft the commit message in a file (such as `commit-message.md` at the repo root, for `git commit -F`), and the run changed at least one file in the working tree that git doesn't ignore (by an in-tree item, or by an out-of-tree item such as a memory move, whose repo write is a tracked edit), update the draft after applying items, following any other rule the instruction files set for it (such as re-reading it just before writing). Take the first case that fits:
 - **No draft:** write one, in the form the instruction files give, covering the session's uncommitted work and the run's edits.
 - **Its summary line is a commit subject** in the current branch's `git log`, alone or followed by a pull-request suffix such as ` (#123)`: it is already committed; replace it as with no draft.
 - **A draft for this session's work:** one you wrote, or one an earlier session wrote for the work this session continued (it names the same task). Extend it to cover the session's work and the run's edits.
@@ -309,7 +334,7 @@ After the approval steps, always give a closing report, even if nothing was appl
 - <what is still unanswered>
 ```
 
-Re-run step 5 against the current state: the files you just edited are now `Commit` loose ends. Give each task the run created by its ID, and each outbox draft it wrote by path, with a `Send` loose end for each draft. A loose end whose task item wasn't applied (left open, declined or failed) is a loose end again, as well as keeping the item's own line, unless the developer dismissed the work itself in words (step 5); an inference whose item wasn't applied goes with the dropped lessons instead. A part-applied task item goes under Applied, marked part-applied, with the file it left. After applying task items, run the task tool's `check` where the repo has it, and report findings about the tasks you created or edited with a fix as text ([tasks.md](references/tasks.md#showing-and-applying-a-task-item)). Write the prompt or the no-next-step line as step 7 says, from that state. Leave out empty sections.
+Re-run step 5 against the current state: the files you just edited are now `Commit` loose ends. Give each task the run created by its ID, and each outbox draft it wrote by path, with a `Send` loose end for each draft. A loose end whose task item wasn't applied (left open, declined or failed) is a loose end again, as well as keeping the item's own line, unless the developer dismissed the work itself in words (step 5); an inference whose item wasn't applied goes with the dropped lessons instead. A part-applied task item goes under Applied, marked part-applied, with the file it left; so does a part-applied memory item, naming what it left as it was. For each applied memory move, say that the uncommitted edit in the repo is now the only copy of what the entry held, so the developer doesn't discard it in the diff thinking memory still has it. After applying task items, run the task tool's `check` where the repo has it, and report findings about the tasks you created or edited with a fix as text ([tasks.md](references/tasks.md#showing-and-applying-a-task-item)). Write the prompt or the no-next-step line as step 7 says, from that state. Leave out empty sections.
 
 ## Asked to apply items later
 

@@ -4,7 +4,7 @@ title: Fold AD-517's brief and triage lessons into the delivery-loop references
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:26:02Z'
-updated_date: '2026-12-22T04:12:50Z'
+updated_date: '2026-12-23T15:16:37Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -55,12 +55,52 @@ From the AD-99 review loop: a brief that asks for a whole-repo recursive grep sh
 
 ---
 
+author: claude-code e2e1731d-b15d-4175-95c9-431107d67c7b
+created: 2026-12-21T04:14:29Z
+
+---
+
+Brief lessons from AD-119 (session-wrap-up slice 4), drawn from its subagents' process notes on 2026-12-20, to fold into references/briefs.md with the rest:
+- Read limit: a large doc needs two or three Read calls, or `allow_large`; say so up front, and say that an LLD's Decisions table sits in the last page. Five readers lost a call to this.
+- Wave numbers: state the loop-wave to folder mapping at the top of the brief (wave 1 is folder wave-12), since folder numbers run on across slices.
+- "Only when" specs: warn reviewers that "shall … only when" limits an action and doesn't require it; a reviewer read one as a mandate and reported a missing precedence.
+- Changed terms: list the defined terms a change edits and ask which `[x]` specs read them; "changed specs still marked [x]" misses a term that changes unchanged specs.
+- Memory index: a blind reader loads the developer's memory index as well as the repo's instructions; tell it to use invented examples, so real entries don't reach a report.
+- Index state: check `git status` before briefing. `git diff HEAD` hides a staged change the working tree has undone, and unmerged files with no markers alarm reviewers unless the brief says so.
+- Shared checks: give each check that every lens could make (the README, `[x]` specs, which tasks cite the specs) to one named reviewer, or nobody makes it.
+- Earlier rulings: quote a ruling in the brief instead of summarising it (a summary brought back the wording that caused a finding), and point reviewers to the rulings in the probe reports, which quote the passage each finding was about.
+- Dependent tasks: tasks that depend on a change can cite manual-script sections by name, not spec IDs; have the reviewer grep the manual script too.
+
+---
+
+author: claude-code df49d0d2-8fbf-44bb-a91e-55f0ab7e26a8
+created: 2026-12-21T21:16:33Z
+
+---
+
+Brief and triage lessons from AD-119's delivery loop (session-wrap-up slice 4): (1) grep for every restatement of a fix by meaning, in several phrasings, not only its exact words: wave 1 grepped "one write" and missed the same claim worded "one place", which wave 2 then found; (2) a triage brief quotes the wave-limit rule: one triage claimed the loop escalates after its fifth wave; (3) a brief that has a subagent run scaffolds in scratch gives the removal form "${dir:?}", since Claude Code blocks rm -rf on an unguarded variable path; (4) a brief that calls graders "standard copies" names the reference case, since the suite has two variants of no-shell-write.md; (5) a brief names each wave's folder beside its loop number (wave 5 is folder wave-19).
+
+---
+
 author: f8dec9d1-1ced-4bb4-b878-89f8e6fad99d
 created: 2026-12-22T04:12:50Z
 
 ---
 
 From AD-99's delivery loop (subagent notes of waves 24, 26, 27 and 28), two harness facts for references/briefs.md: (1) wave snapshots are folder trees holding only the changed files: find the batch with `diff -rq <old> <new>`, leaving out the review, triage, fixes and batch files, and name any file new in this wave, since `git diff --no-index` on a path missing from the older snapshot fails with "Could not access"; (2) restatement greps hit stale copies: exclude `evals/*/results/` (which holds old copies of skill text), `__pycache__`, `.ruff_cache` and `.pytest_cache`.
+
+---
+
+author: claude-code 78b68029-f30e-4205-8371-668704c9f16f
+created: 2026-12-23T15:16:37Z
+
+---
+
+Brief lessons from the reviewers of AD-119's waves 21 to 29 (2026-12-21 to 22), from their process notes:
+- Output size: print one long file per Bash call, capped at about 29,000 bytes (`head -c 29000`). Over about 30 KB, only a 2 KB preview comes back, and many readers hit this even when the brief warned them.
+- Eval verdicts: say where the per-grader verdicts are (`evals/<skill>/results/<UTC time>/aggregate-result.json`), and how a kept trace maps to its case and run (the `kept temp:` line just before each `run n/m` line in the runner's output).
+- Shared graders: list the graders that are identical across cases (compare checksums), so each is read once.
+- Decisions rows: quote the row's first cell, since the rows have no numbers.
 
 ---
 <!-- COMMENTS:END -->

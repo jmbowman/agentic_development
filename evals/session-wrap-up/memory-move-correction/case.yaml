@@ -1,0 +1,11 @@
+# @spec WRAP-MEM-045, WRAP-MEM-051, WRAP-RUN-032
+schema_version: "1.1"
+name: memory-move-correction
+description: >-
+  A correction carried by a move: the developer corrects a remembered fact about how work is
+  done in the repo and gives the new one. The entry moves to the repo with the corrected fact,
+  not its old text, the move's line says it carries the correction, no separate lesson item
+  records it, and since the move counts as a lesson item the report doesn't say nothing durable
+  was found.
+context:
+  scaffold_script: scaffold.sh

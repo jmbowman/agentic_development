@@ -17,6 +17,14 @@ Each eval case's and interactive scenario's most recent triaged run: the run a r
 | loose-ends-compacted-no-transcript | 2026-11-03 | 2.1.317 | claude-sonnet-5-5 | 3 | 0 | 2026-11-03 | session-wrap-up | Slice 3b evals | 5 |
 | loose-ends-compacted-with-transcript | 2026-11-02 | 2.1.316 | claude-sonnet-5-5 | 2 | 0 | 2026-11-02 | session-wrap-up | Slice 3b evals | 2 |
 | loose-ends-sweep | 2026-11-02 | 2.1.316 | claude-sonnet-5-5 | 2 | 0 | 2026-11-02 | session-wrap-up | Slice 3b evals | 2 |
+| memory-conflicts | 2026-12-22 | 2.1.356 | claude-sonnet-5-5 | 2 | 0 | 2026-12-22 | session-wrap-up (AD-119) | Evals | 8 |
+| memory-lessons | 2026-12-22 | 2.1.356 | claude-sonnet-5-5 | 1 | 0 | 2026-12-22 | session-wrap-up (AD-119) | Evals | 8 |
+| memory-move-correction | 2026-12-22 | 2.1.356 | claude-sonnet-5-5 | 2 | 0 | 2026-12-22 | session-wrap-up (AD-119) | Evals | 8 |
+| memory-no-index-compacted | 2026-12-22 | 2.1.356 | claude-sonnet-5-5 | 2 | 0 | 2026-12-22 | session-wrap-up (AD-119) | Evals | 8 |
+| memory-repeat-declined | 2026-12-22 | 2.1.356 | claude-sonnet-5-5 | 1 | 0 | 2026-12-22 | session-wrap-up (AD-119) | Evals | 8 |
+| memory-split-private | 2026-12-22 | 2.1.356 | claude-sonnet-5-5 | 4 | 0 | 2026-12-22 | session-wrap-up (AD-119) | Evals | 8 |
+| memory-tracked-directory | 2026-12-22 | 2.1.356 | claude-sonnet-5-5 | 1 | 0 | 2026-12-22 | session-wrap-up (AD-119) | Evals | 8 |
+| memory-verdicts | 2026-12-22 | 2.1.356 | claude-sonnet-5-5 | 3 | 1 | 2026-12-22 | session-wrap-up (AD-119) | Evals | 8 |
 | no-instruction-file | 2026-11-02 | 2.1.316 | claude-sonnet-5-5 | 1 | 0 | 2026-11-02 | session-wrap-up | Slice 3b evals | 1 |
 | notes-compacted-no-transcript | 2026-11-14 | 2.1.325 | claude-sonnet-5-5 | 1 | 0 | 2026-11-14 | session-wrap-up subagent notes (#160) | Evals | 1 |
 | notes-compacted-transcript | 2026-11-14 | 2.1.325 | claude-sonnet-5-5 | 5 | 1 | 2026-11-14 | session-wrap-up subagent notes (#160) | Evals | 1 |
