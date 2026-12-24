@@ -1,0 +1,48 @@
+---
+id: AD-541
+title: Fold the AD-412 search's subagent process notes into the prior-art skill
+status: To Do
+assignee: []
+created_date: '2026-12-24T01:17:40Z'
+labels:
+  - loose-end
+milestone: m-3
+dependencies: []
+references:
+  - backlog/tasks/ad-458 - Fold-the-AD-336-searchs-subagent-process-notes-into-prior-art-searchs-briefs.md
+  - docs/prior-art/2026-12-14-prose-rule-enforcement.md
+priority: medium
+type: docs
+ordinal: 139000
+performer: agent
+agent_tier: moderate
+effort: M
+priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 287f2bdb-5703-44ca-bdb4-b7676be64e10
+    role: created
+    date: '2026-12-24'
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The AD-412 prior-art run (docs/prior-art/2026-12-14-prose-rule-enforcement.md) saved its subagents' process notes; several are friction a later run will hit again. Fold them into the prior-art-search skill's briefs, sources and harvester docs, as AD-458 and AD-477 did for earlier runs.
+
+Briefs: a brief that cites a commit names the clone folder (the run had two Reconc clones at different commits); cite each source file from its own cat -n or grep -n, since cat -n of several files numbers lines across them.
+Tactics: OpenAIRE /graph/v1/researchProducts answers 405, /graph/v2 works; Zenodo files come from the version record ID, not the concept DOI's; gh search code with an inner-quoted owner/repo silently returns 0, unquoted works; pushed:> with sort-by-updated returns a different set from sort-by-stars, not a date-narrowed one; web-search summaries invent repo paths, so their 404s aren't evidence a repo is gone.
+Harvester: get runs write no ledger line; send each harvester batch in its own Bash call, so a rate-limit outcome stops the next.
+Records: match candidates by url, not candidate; keep queries an array; use fixed route names; strip arXiv vN before checking the known-papers list.
+Waits: a foreground wait over about 180 s is moved to the background; pgrep -f matches its own wait loop, so wait on output or marker files.
+
+Source: this session's subagent notes (not in the repo); the points above restate them.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The skill's subagent brief guidance covers naming clone folders and per-file line citations
+- [ ] #2 sources.md gives the OpenAIRE v2 endpoint, the Zenodo version-record route and the unquoted gh search code form
+- [ ] #3 The harvester or its docs account for get runs in the ledger, and harvester.md says to send each batch in its own call
+- [ ] #4 The subagent record definitions name url as the match key, queries as an array and a fixed set of route names
+<!-- AC:END -->
