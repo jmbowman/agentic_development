@@ -1,0 +1,38 @@
+---
+id: AD-439
+title: Correct the prior-art search's OpenAIRE and GitHub repository-search tactics
+status: To Do
+assignee: []
+created_date: '2026-12-06T15:56:41Z'
+labels: []
+milestone: m-3
+dependencies: []
+priority: medium
+type: bug
+ordinal: 93000
+references:
+  - docs/prior-art/2026-12-06-rust-in-agent-skills.md
+  - skills/prior-art-search/references/sources.md
+performer: agent
+agent_tier: moderate
+effort: S
+priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 508d2c98-c8ba-47b8-ace4-f22694e7f70f
+    role: created
+    date: '2026-12-06'
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The AD-101 search (docs/prior-art/2026-12-06-rust-in-agent-skills.md) found two route tactics in skills/prior-art-search/references/sources.md that no longer work as written. OpenAIRE's graph endpoint (api.openaire.eu/graph/v1/researchProducts) answered HTTP 405 'No static resource' to every form tried on 2026-12-06, in two rounds, while the legacy api.openaire.eu/search/publications?keywords=...&format=json endpoint answered (its JSON nests values under "$" keys). GitHub repository search through `gh search repos` returned empty or short pages while exiting 0 (e.g. 0 hits for 'claude hooks rust' where `gh api search/repositories` reported 224), so subagents following the tactic verbatim would under-search silently. Check the services' own docs and changelogs first, then correct the tactics; a gh bug belongs in docs/tool-feedback/.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 sources.md gives an OpenAIRE request form that answers on the date the task is done, with how to read its JSON
+- [ ] #2 sources.md's GitHub repository search tactic uses a form whose result count matches the REST API's total_count, or names the gh behaviour and its workaround
+- [ ] #3 SKILL.md says whether an open-access paper left at *abstract only* belongs on "Worth retrieving manually" (the AD-101 note read the list as covering only papers with no legal copy)
+<!-- AC:END -->
