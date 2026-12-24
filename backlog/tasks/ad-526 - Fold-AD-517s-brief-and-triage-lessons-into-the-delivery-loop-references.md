@@ -4,7 +4,7 @@ title: Fold AD-517's brief and triage lessons into the delivery-loop references
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:26:02Z'
-updated_date: '2026-12-23T18:05:35Z'
+updated_date: '2026-12-24T01:52:17Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -110,6 +110,28 @@ created: 2026-12-23T18:05:35Z
 ---
 
 From a review wave on 2026-12-23: `briefs.md` suggests `command grep`, but `xargs command grep` fails because `command` is a shell builtin. After `xargs`, use plain `grep`, which is GNU grep there.
+
+---
+
+author: 1d8d2a34-b725-484d-8130-ff5f883ed650
+created: 2026-12-24T01:38:49Z
+
+---
+
+From the human-review prior-art loop (2026-12-19 to 21, 13 waves; docs/review-log/2026-12-19-prior-art-human-review.md and 2026-12-21-prior-art-human-review.md), more lessons for briefs.md, review-loop.md and review-log.md:
+- Triage files mark a verified finding 'wrong: yes' (the artifact was wrong), while the review log's Wrong column counts findings that failed verification; two reviewers nearly reported a false miscount. Give triage a word of its own, such as 'verified'.
+- review-log.md doesn't say how to count a fix that adds a note to a task the change doesn't otherwise edit: one triage ruled such a note Accepted (wave 12, AD-166), another Deferred (wave 13, AD-529.2).
+- Wave snapshots are nested folders (backlog/tasks, docs/...), so a brief's 'file by file' with a top-level glob compared nothing; say to compare per subfolder, and to word-diff a long one-paragraph-per-line doc on its own, since longer outputs were cut off mid-diff.
+- When a batch adds subtasks, the brief should ask reviewers to check the parent task against any new ruling: the parent still offered a measure the developer had ruled out.
+
+---
+
+author: 1d8d2a34-b725-484d-8130-ff5f883ed650
+created: 2026-12-24T01:52:17Z
+
+---
+
+Scratch naming, from the same session's wrap-up: its prior-art run directory was tmp/prior-art-search/run-1/, with derived extracts (per-searcher text dumps, extracted papers) loose beside it in tmp/prior-art-search/, while the main checkout's convention is tmp/prior-art-search/<task-id>/. With review records under tmp/review-waves/<component>/ as well, the session's scratch was scattered across unrelated-looking paths, which made sorting it at wrap-up hard. The briefs and run-directory guidance should name a prior-art run directory tmp/prior-art-search/<task-id>/ and keep derived extracts inside it (the prior-art-search skill's harvester.md names the run directory, so the change may also touch that skill).
 
 ---
 <!-- COMMENTS:END -->

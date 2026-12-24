@@ -4,6 +4,7 @@ title: Build the reviewer eval corpus from this repo's escapes and seeded defect
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-21T17:22:35Z'
 labels:
   - prior-art
 milestone: m-6
@@ -35,3 +36,9 @@ Seed escapes from AD-5's walk of the task-tracker LLD (2026-11-17 to 2026-11-19)
 
 **Why an agent:** corpus building and scorer code; the developer only confirms cases
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-21: AD-529.4 tiers the developer's reading by the agent layer's misses by defect type, so each case records its defect type (for example intent mismatch, design, cross-section contradiction, logic or reliability bug, prose overreach or inaccuracy) and the scorer reports recall per defect type as well as per lens.
+<!-- SECTION:NOTES:END -->

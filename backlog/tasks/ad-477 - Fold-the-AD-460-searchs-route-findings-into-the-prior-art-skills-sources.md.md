@@ -4,7 +4,7 @@ title: Fold the AD-460 search's route findings into the prior-art skill's source
 status: To Do
 assignee: []
 created_date: '2026-12-09T13:55:39Z'
-updated_date: '2026-12-20T13:22:24Z'
+updated_date: '2026-12-24T01:38:50Z'
 labels:
   - loose-end
 milestone: m-3
@@ -97,6 +97,21 @@ created: 2026-12-20T13:22:24Z
 ---
 
 Until libraries.io's row and its `required` key go, every Python need selects libraries.io, and with its key undecided or declined it ends unavailable, so no such run can conclude **build**. Because of this, the AD-99 eval case "PyPI routes without BigQuery" asserts only that the BigQuery exclusion isn't a reason the verdict can't be **build**. Once the row is gone, that case can assert **build** outright.
+
+---
+
+author: 1d8d2a34-b725-484d-8130-ff5f883ed650
+created: 2026-12-24T01:38:50Z
+
+---
+
+More route facts from the human-review search (docs/prior-art/2026-12-19-human-review-across-the-process.md, 2026-12-19 to 21):
+- OpenAIRE's /graph/v1/researchProducts answered 405 again; /graph/v2 worked.
+- export.arxiv.org over plain http returned an empty body with no error; https with -L worked.
+- Full-text curl calls need --max-time: one to an institutional repository hung for over 2 minutes.
+- The global git-state hook blocks git clone --no-checkout plus checkout of a candidate even in tmp/; gh api repos/<owner>/<repo>/tarball/<sha> unpacked with tar --strip-components=1 works and pins the commit, so verification.md's shallow-clone advice could offer it.
+- arXiv queries ANDing three or more terms with 'code review' mostly came back empty, while Semantic Scholar recommendations from seed papers found the key papers.
+- Searchers' paper-record claims sometimes add glosses the abstract doesn't make (wave 1 found two such overstatements in the note); OpenAlex raw records keep the abstract only as abstract_inverted_index, so checking a claim means rebuilding it.
 
 ---
 <!-- COMMENTS:END -->
