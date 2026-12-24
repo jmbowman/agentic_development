@@ -4,6 +4,7 @@ title: Obtain unread research papers behind the review-burden note
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-21T16:25:43Z'
 labels:
   - prior-art
 milestone: m-7
@@ -28,3 +29,9 @@ The note read most papers as abstracts only. Lawfully obtain (open access, autho
 
 **Why the developer:** Obtaining papers by lawful means is a human action
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-21: Kemerer and Paulk 2009 is now in the main checkout's inbox/code_review/PSP_Data.pdf (the author's copy, sites.pitt.edu/~ckemerer), supplied for AD-530; the review-burden note can be updated from it.
+<!-- SECTION:NOTES:END -->
