@@ -1,10 +1,10 @@
 ---
 id: AD-412
 title: Search for ways to enforce prose agent rules mechanically
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-04T12:36:38Z'
-updated_date: '2026-12-10T03:50:06Z'
+updated_date: '2026-12-23T08:17:18Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -27,6 +27,14 @@ sessions:
     id: 2fa720f4-077d-48bd-951c-cea33604fab4
     role: created
     date: '2026-12-04'
+  - agent: claude-code
+    id: 287f2bdb-5703-44ca-bdb4-b7676be64e10
+    role: worked
+    date: '2026-12-14'
+  - agent: claude-code
+    id: 287f2bdb-5703-44ca-bdb4-b7676be64e10
+    role: finished
+    date: '2026-12-23'
 ---
 
 ## Description
@@ -37,8 +45,8 @@ Many rules agents must follow live only as prose: in AGENTS.md working rules, do
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A note lists each prose rule with the kind of check that could enforce it, or why none can
-- [ ] #2 A prior-art note classifies the candidate mechanisms, Probity among them, with licenses read from their license files
+- [x] #1 A note lists each prose rule with the kind of check that could enforce it, or why none can
+- [x] #2 A prior-art note classifies the candidate mechanisms, Probity among them, with licenses read from their license files
 <!-- AC:END -->
 
 ## Comments
@@ -53,3 +61,9 @@ The enforcement decision (docs/decisions/enforcement-model.md, AD-142) rules out
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Two notes and an appendix in docs/prior-art/. The inventory (2026-12-14-prose-rule-inventory.md) lists 88 prose rules from AGENTS.md, the process lessons, the decisions' obligations and the repo's own skills, each with the kind of check that could enforce it (Confine, Hook, Result, Judge, Tool, or None with the reason). The prior-art note (2026-12-14-prose-rule-enforcement.md), a full-method search over 10 snowball rounds with about 40 candidates verified in source and licenses read from their license files (Probity among them, borrow ideas), concludes a blend: Claude Code native hooks, permissions and sandbox as the runtime; build on Reconc for deterministic rules from one lockfile, with an advisory wrap and three upstream additions; the repo's own result checks, the missing ones listed; custom native hooks for the rows Reconc cannot express; and the lesson-to-check step (AD-114). It routes open design questions Q1-Q3 to AD-215 and Q4 to AD-114; AD-160 carries the fixture questions and AD-539 the cloud-session wording. Verified by a five-wave review loop (last wave accepted nothing; docs/review-log/2026-12-23-prior-art-prose-rule-enforcement.md) and mise run check. Risks: Reconc is young with one maintainer; the snowball reached the round cap while still adding candidates.
+<!-- SECTION:FINAL_SUMMARY:END -->
