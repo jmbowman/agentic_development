@@ -4,7 +4,7 @@ title: Revise the LLD probe prompts from the prior-art-search slice's runs
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:44:56Z'
-updated_date: '2026-12-21T21:16:34Z'
+updated_date: '2026-12-25T05:07:29Z'
 labels:
   - loose-end
 milestone: m-6
@@ -79,6 +79,15 @@ created: 2026-12-21T21:16:34Z
 ---
 
 Two lessons from AD-119's probe runs (session-wrap-up slice 4): (1) the probe prompts say not to replace a file at the report path but also not to open tmp/, so two readers listed tmp/ to check; say plainly that checking whether the report path exists is allowed. (2) CLAUDE.md lets a probe brief name only headings, but an LLD's steps are list items under one "Steps" heading, so a brief naming "Steps" sent edge-case run 5 over about 125 lines instead of the one step that changed; let a brief name a step inside a section.
+
+---
+
+author: claude-code 5d9e0a83-28f1-4b14-8c64-73f40c02fd09
+created: 2026-12-25T05:07:29Z
+
+---
+
+Two coverage runs (AD-533, runs 27 and 28) could not tell whether a spec that gives a fixed ordered list rules out an alternative it never names, such as an extra lookup in CORE. Both chose `covered`. The prompt should say how to rule.
 
 ---
 <!-- COMMENTS:END -->

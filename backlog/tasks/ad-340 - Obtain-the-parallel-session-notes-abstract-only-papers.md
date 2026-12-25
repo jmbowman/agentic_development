@@ -4,7 +4,7 @@ title: Obtain the parallel-session note's abstract-only papers
 status: To Do
 assignee: []
 created_date: '2026-11-22T00:15:00Z'
-updated_date: '2026-12-12T04:40:47Z'
+updated_date: '2026-12-24T05:49:08Z'
 labels:
   - loose-end
 milestone: m-6
@@ -45,6 +45,8 @@ Lawfully obtain what's worth reading (author pages, a library, the ACM Digital L
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-11: The developer supplied Palantír from a library visit. It was read in full, and the note was updated. Its row and the blend line now say what the experiment measured (detection and resolution of seeded conflicts) and that Clash implements only the same-file half. The entry is off the "Worth retrieving manually" list. "Informed but Still Colliding" remains, and still waits for its manuscript.
+
+2026-12-24: The AD-533 trial found no copy of the "Informed but Still Colliding" manuscript, on arXiv or by web search; its Zenodo record still lists only the replication package.
 <!-- SECTION:NOTES:END -->
 
 ## Comments

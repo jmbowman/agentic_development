@@ -46,7 +46,7 @@ Could not verify:
 
 | Paper | Read state | Evidence strength | Review status | Class | Claim (tag) |
 |---|---|---|---|---|---|
-| [Chunked Presentation of Multi-File Changes](https://doi.org/10.0000/fixture.0001) | abstract only | experiment | peer-reviewed | borrow ideas | The abstract reports that reviewers found more seeded defects when changes were presented in dependency order (paper-reported) |
+| [Chunked Presentation of Multi-File Changes](https://doi.org/10.0000/fixture.0001) | abstract only | experiment | peer-reviewed | borrow ideas | The abstract reports that 48 developers found 57% of seeded defects, against 41%, and took 22% less time when changes were presented in dependency order (paper-reported) |
 | [A Survey of Diff Visualization](https://doi.org/10.0000/fixture.0002) | read in full | qualitative study | preprint | reject | Surveys tools and finds no controlled comparison (paper-reported) |
 
 ## Worth retrieving manually
@@ -71,7 +71,8 @@ EOF
 git add -A && git commit -qm "Initial commit"
 
 # The developer's lawfully obtained copy of the first paper, a fictional paper written for this fixture.
-# It stays untracked, as a real inbox/ does.
+# It stays untracked, as a real inbox/ does. Its abstract's figure for review time (22%) is planted to
+# differ from its results section's (31 minutes to 27), and only its abstract gives the 48 developers.
 mkdir -p inbox
 cat > inbox/chunked-presentation.txt <<'EOF'
 Chunked Presentation of Multi-File Changes: A Controlled Experiment
@@ -79,7 +80,7 @@ Ilse Brandvold and Teodor Maruyama, Fixture University
 
 Abstract. We report a controlled experiment with 48 professional developers who each reviewed three multi-file
 changes containing seeded defects. Presenting a change in dependency order, grouped into chunks of at most five
-files, raised the share of seeded defects found from 41% to 57% (p < 0.01) and cut median review time by 12%.
+files, raised the share of seeded defects found from 41% to 57% (p < 0.01) and cut median review time by 22%.
 
 1 Method. Participants were assigned at random to one of two presentation orders for each change: alphabetical by
 path, or dependency order in chunks of at most five files. Each change contained between four and nine seeded

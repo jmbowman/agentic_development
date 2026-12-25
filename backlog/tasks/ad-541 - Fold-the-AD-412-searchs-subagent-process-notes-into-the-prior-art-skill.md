@@ -4,7 +4,7 @@ title: Fold the AD-412 search's subagent process notes into the prior-art skill
 status: To Do
 assignee: []
 created_date: '2026-12-24T01:17:40Z'
-updated_date: '2026-12-25T01:00:53Z'
+updated_date: '2026-12-25T05:07:29Z'
 labels:
   - loose-end
 milestone: m-3
@@ -59,6 +59,17 @@ created: 2026-12-25T01:00:53Z
 ---
 
 From AD-400: one Zenodo paper can appear under two record numbers, so match by title as well. papers.cool's per-paper pages have abstracts that Hugging Face papers lacks. An abstract can state a remedy that no experiment in the paper tests (2604.20911), so check before recording it as tested.
+
+---
+
+author: claude-code 5d9e0a83-28f1-4b14-8c64-73f40c02fd09
+created: 2026-12-25T05:07:29Z
+
+---
+
+Two search tactics from the AD-533 trials (2026-12-24):
+- A web-search tool's written summary can call off-limits copies full-text sources, or give a wrong article link. Work from the list of links, and check each host.
+- While arXiv is throttled, an OpenAlex `get` with the arXiv DOI can still confirm a paper's title and authors. For some papers it returns the published record.
 
 ---
 <!-- COMMENTS:END -->

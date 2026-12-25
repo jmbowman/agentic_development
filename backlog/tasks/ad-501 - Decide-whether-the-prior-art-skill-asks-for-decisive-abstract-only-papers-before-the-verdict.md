@@ -3,10 +3,10 @@ id: AD-501
 title: >-
   Decide whether the prior-art skill asks for decisive abstract-only papers
   before the verdict
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-14T04:32:09Z'
-updated_date: '2026-12-24T01:38:51Z'
+updated_date: '2026-12-24T05:49:29Z'
 labels:
   - inference
 milestone: m-3
@@ -24,6 +24,10 @@ sessions:
     id: 786845d7-ef32-4b71-b4e6-122a29991978
     role: created
     date: '2026-12-13'
+  - agent: claude-code
+    id: 5d9e0a83-28f1-4b14-8c64-73f40c02fd09
+    role: finished
+    date: '2026-12-24'
 ---
 
 ## Description
@@ -34,7 +38,7 @@ Inference from the AD-460 search, not checked. The prior-art skill lists abstrac
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The ruling is recorded in the prior-art-search skill's design or in this task's final summary
+- [x] #1 The ruling is recorded in the prior-art-search skill's design or in this task's final summary
 <!-- AC:END -->
 
 ## Comments
@@ -49,3 +53,9 @@ New evidence from the human-review search (docs/prior-art/2026-12-19-human-revie
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Ruled by the developer on 2026-12-23: the skill asks once, in one message, for the papers it still has only as abstracts and that bear on the verdict, after looking for legal copies and before the verdict is final. It asks only in an interactive full-method run; a quick pass and a non-interactive run only list the papers. Recorded in docs/intent/prior-art-search/prior-art-search-design.md (Searching the literature, "Asking for papers before the verdict", and the Decisions row "When the developer is asked for papers") and built in AD-533. AD-546 runs its manual script.
+<!-- SECTION:FINAL_SUMMARY:END -->

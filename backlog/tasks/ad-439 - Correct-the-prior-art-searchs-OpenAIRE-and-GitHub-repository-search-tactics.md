@@ -4,15 +4,16 @@ title: Correct the prior-art search's OpenAIRE and GitHub repository-search tact
 status: To Do
 assignee: []
 created_date: '2026-12-06T15:56:41Z'
+updated_date: '2026-12-24T05:49:30Z'
 labels: []
 milestone: m-3
 dependencies: []
-priority: medium
-type: bug
-ordinal: 93000
 references:
   - docs/prior-art/2026-12-06-rust-in-agent-skills.md
   - skills/prior-art-search/references/sources.md
+priority: medium
+type: bug
+ordinal: 93000
 performer: agent
 agent_tier: moderate
 effort: S
@@ -34,5 +35,11 @@ The AD-101 search (docs/prior-art/2026-12-06-rust-in-agent-skills.md) found two 
 <!-- AC:BEGIN -->
 - [ ] #1 sources.md gives an OpenAIRE request form that answers on the date the task is done, with how to read its JSON
 - [ ] #2 sources.md's GitHub repository search tactic uses a form whose result count matches the REST API's total_count, or names the gh behaviour and its workaround
-- [ ] #3 SKILL.md says whether an open-access paper left at *abstract only* belongs on "Worth retrieving manually" (the AD-101 note read the list as covering only papers with no legal copy)
+- [x] #3 SKILL.md says whether an open-access paper left at *abstract only* belongs on "Worth retrieving manually" (the AD-101 note read the list as covering only papers with no legal copy)
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-24: AD-533 answered criterion #3: the skill reads an open copy that a script can download, and lists a paper whose legal copy refused a script, with the link to that copy (SKILL.md, Papers and approach needs; references/papers.md). Criteria #1 and #2 are still open.
+<!-- SECTION:NOTES:END -->

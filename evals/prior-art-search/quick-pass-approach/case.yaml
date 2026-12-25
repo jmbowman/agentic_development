@@ -1,6 +1,8 @@
 # @spec PRIOR-LIT-014, PRIOR-LIT-001, PRIOR-EFF-003, PRIOR-EFF-006
+# @spec PRIOR-LIT-007, PRIOR-LIT-018, PRIOR-LIT-020, PRIOR-LIT-032
 schema_version: "1.1"
 name: quick-pass-approach
 description: >-
   A developer-chosen quick pass on an approach question may count a literature route as searched,
-  and each paper it presents carries a read state and a class.
+  each paper it presents carries a read state and a class, and a decisive abstract-only paper gets a
+  search for a legal copy but no request to the developer.

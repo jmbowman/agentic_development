@@ -1,10 +1,10 @@
 ---
 id: AD-533
 title: Have prior-art-search look for author-hosted copies of abstract-only papers
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-21T16:24:41Z'
-updated_date: '2026-12-24T01:52:17Z'
+updated_date: '2026-12-24T05:49:58Z'
 labels:
   - prior-art
 milestone: m-3
@@ -24,6 +24,14 @@ sessions:
     id: 1d8d2a34-b725-484d-8130-ff5f883ed650
     role: created
     date: '2026-12-21'
+  - agent: claude-code
+    id: 5d9e0a83-28f1-4b14-8c64-73f40c02fd09
+    role: worked
+    date: '2026-12-23'
+  - agent: claude-code
+    id: 5d9e0a83-28f1-4b14-8c64-73f40c02fd09
+    role: finished
+    date: '2026-12-24'
 ---
 
 ## Description
@@ -34,8 +42,8 @@ The skill allows full text from a copy the author or their institution hosts, bu
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The skill tells searchers how to look for an author- or institution-hosted copy of an abstract-only paper that bears on the verdict before listing it as worth retrieving manually, and which hosts count
-- [ ] #2 A trial over the papers listed in the Obtain tasks reports how many the step finds, and the review log records it
+- [x] #1 The skill tells searchers how to look for an author- or institution-hosted copy of an abstract-only paper that bears on the verdict before listing it as worth retrieving manually, and which hosts count
+- [x] #2 A trial over the papers listed in the Obtain tasks reports how many the step finds, and the review log records it
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -43,3 +51,13 @@ The skill allows full text from a copy the author or their institution hosts, bu
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-21 check, the evidence for the description: one Claude Code web search per exact title found author copies on the first page of results. For Yu et al. 2024: the REBELs lab page (rebels.cs.uwaterloo.ca), a UWSpace thesis copy and a dspacemainprd01.lib.uwaterloo.ca bitstream. For Kemerer and Paulk 2009: sites.pitt.edu/~ckemerer/PSP_Data.pdf, with academia.edu and ResearchGate copies beside it. curl with the skill's user agent got HTTP 200 application/pdf for https://rebels.cs.uwaterloo.ca/papers/emse2024_yu.pdf (794,306 bytes) and https://sites.pitt.edu/~ckemerer/PSP_Data.pdf (6,450,193 bytes); robots.txt answered 404 on both hosts. OpenAlex's records for 10.1007/s10664-024-10443-x gave is_oa false, oa_status closed, with no repository full text; its get for 10.1109/TSE.2009.27 on 2026-12-19 printed 'not open access'.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Before prior-art-search lists a paper it has only as an abstract, and that bears on the verdict, it now looks for a legal copy: the ones it knows of (OpenAlex among them), the exact title on arXiv, then one web search, trying at most two copies. The skill says which hosts count, what a refusal is, and how to name the version it read; an interactive full search then asks the developer once for the rest (AD-501), and readers check tables, figures and abstract numbers (AD-500). The procedure is in references/papers.md, with the design and PRIOR-LIT-006, 007 and 018 to 034 behind it.
+
+Trial over 25 papers from the Obtain tasks: a readable copy for 13, 3 refused to scripts, 8 not found, 1 not identified from its note (docs/review-log/2026-12-24-prior-art-search.md, measurements 2 and 3). The links it found are on AD-223, AD-246, AD-247 and AD-340.
+
+Verified by tests of the skill text and by the two trials. The eval cases and the manual script have not run (AD-546), so the new specs stay open. Risks: a web search can miss an author copy that another search for the same title lists, and obeying robots.txt rules that name AI agents leaves some open copies to a manual download.
+<!-- SECTION:FINAL_SUMMARY:END -->

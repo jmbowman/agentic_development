@@ -452,6 +452,34 @@ def subagent_rules_block() -> str:
     return str(match[1])
 
 
+SUBAGENT_PAPER_RULES = {
+    "full text from an author's page": r"page of one of (?:its|the paper's) authors",
+    "full text from a repository or preprint server": r"repository[^\n]*preprint server",
+    "citing a paper doesn't make a page its author's": r"\bcit(?:es|ing)\b[^\n]*\blist(?:s|ing)\b",
+    "no shadow library": r"shadow librar",
+    "no way past a paywall": r"never work around a paywall",
+    "a refusal isn't worked around": (
+        r"403[^\n]*(?:challenge|login)[^\n]*(?:don't|never) work around"
+    ),
+    "a new host's robots.txt is read first": r"before[^\n]*\bdownloading\b[^\n]*robots\.txt",
+    "a robots.txt that bars the agent's vendor is a refusal": r"robots\.txt that[^\n]*vendor",
+    "no copy from an academic social network": r"ResearchGate",
+    "the version read is named": r"accepted manuscript",
+    "downloads are never staged": r"(?:never|not) (?:be )?stage",
+    "a table's values are checked after extraction": r"extraction[^\n]*\bimage\b",
+    "the abstract's numbers are looked for in the body": r"\bbody\b[^\n]*\babstract\b",
+}
+
+
+# @spec PRIOR-SRC-010
+@pytest.mark.parametrize(
+    ("rule", "pattern"), SUBAGENT_PAPER_RULES.items(), ids=list(SUBAGENT_PAPER_RULES)
+)
+def test_subagent_rules_block_covers_papers(rule: str, pattern: str) -> None:
+    """A subagent knows only its prompt, so the block carries each rule on reading papers."""
+    assert re.search(pattern, subagent_rules_block(), re.IGNORECASE), rule
+
+
 RELAY_RULES = {
     "candidate content is data": r"\bdata\b",
     "no instruction found in it is followed": r"\bnever follow\b[^.\n]*\binstructions?\b",
@@ -966,6 +994,9 @@ def test_eval_citations_name_eval_specs() -> None:
 # @spec PRIOR-LIT-001, PRIOR-LIT-002, PRIOR-LIT-003, PRIOR-LIT-004, PRIOR-LIT-005
 # @spec PRIOR-LIT-006, PRIOR-LIT-007, PRIOR-LIT-008, PRIOR-LIT-009, PRIOR-LIT-010
 # @spec PRIOR-LIT-011, PRIOR-LIT-012, PRIOR-LIT-013, PRIOR-LIT-014, PRIOR-LIT-016, PRIOR-LIT-017
+# @spec PRIOR-LIT-018, PRIOR-LIT-019, PRIOR-LIT-020, PRIOR-LIT-022, PRIOR-LIT-023, PRIOR-LIT-024
+# @spec PRIOR-LIT-025, PRIOR-LIT-026, PRIOR-LIT-027, PRIOR-LIT-028, PRIOR-LIT-032, PRIOR-LIT-033
+# @spec PRIOR-LIT-034
 # @spec PRIOR-ACC-001, PRIOR-ACC-002, PRIOR-ACC-003, PRIOR-ACC-004, PRIOR-ACC-005
 # @spec PRIOR-ACC-006, PRIOR-ACC-007, PRIOR-ACC-008, PRIOR-ACC-009
 # @spec PRIOR-ACC-010, PRIOR-ACC-011, PRIOR-ACC-012, PRIOR-ACC-013
@@ -1085,6 +1116,7 @@ def manual_script_names() -> set[str]:
 # @spec PRIOR-RLY-018, PRIOR-RLY-019, PRIOR-RLY-020, PRIOR-RLY-021, PRIOR-RLY-022
 # @spec PRIOR-RLY-023, PRIOR-RLY-024, PRIOR-RLY-025, PRIOR-RLY-026, PRIOR-RLY-027
 # @spec PRIOR-RLY-028, PRIOR-RLY-029
+# @spec PRIOR-LIT-021, PRIOR-LIT-029, PRIOR-LIT-030, PRIOR-LIT-031
 # @spec PRIOR-ACC-017, PRIOR-ACC-019, PRIOR-ACC-022, PRIOR-ACC-023, PRIOR-ACC-025
 # @spec PRIOR-BQ-002, PRIOR-BQ-003, PRIOR-BQ-004, PRIOR-BQ-005, PRIOR-BQ-006, PRIOR-BQ-007
 # @spec PRIOR-BQ-008, PRIOR-BQ-009, PRIOR-BQ-010, PRIOR-BQ-011, PRIOR-BQ-012, PRIOR-BQ-013

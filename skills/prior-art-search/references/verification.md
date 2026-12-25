@@ -271,7 +271,7 @@ A subagent that searches routes or reads a candidate returns only these records 
 - `read_state`: `read in full`, `read in part` (naming the sections), `abstract only` or `not retrievable`. It is the paper's read state, which is not the evidence record's `read_depth`.
 - `evidence_strength`: `experiment`, `weak experiment`, `observational study`, `qualitative study` or `untested proposal`.
 - `review_status`: `peer-reviewed`, `preprint`, `thesis` or `unreviewed report` (a vendor report is an unreviewed report).
-- `url`: the paper's best link: its open-access page, otherwise its DOI link, otherwise its publisher's or preprint server's page.
+- `url`: the paper's best link: its open-access page (a legal copy on the web that you read, or one that refused the download, counts as one), otherwise its DOI link, otherwise its publisher's or preprint server's page.
 
 **Undone record:** `{work, reason, as_of}`, one for each piece of its assigned work a subagent stopped before finishing, for any reason (a context or turn limit, an error). Treat each as work not yet done: do it yourself, give it to another subagent, or show the gap in the ledger and the report. One that asks for a repo again after a 404 or a failed request is always done, never shown as a gap: make that second request under [Repo requests](#repo-requests) later in the run, yourself or through a subagent, and only after it does "Could not verify" apply.
 
