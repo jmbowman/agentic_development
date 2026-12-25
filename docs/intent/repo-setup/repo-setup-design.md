@@ -20,7 +20,7 @@ The setup has one rule: a fresh clone plus `mise run setup` locally, the Session
 | `skills/<name>/` | The source of each skill developed here: the skills package's skills |
 | `.claude/skills/` | A real directory. For each skill in `skills/`, a committed relative link `<name>` to `../../skills/<name>`. LID's installed skills, as real directories, gitignored |
 | `.agents/skills/` | A real directory. For each skill in `skills/`, a committed relative link `<name>` to `../../skills/<name>`. For each skill LID's package deploys, a committed relative link `<name>` to `../../.claude/skills/<name>` |
-| `.claude/rules/` | A real directory. A committed relative link `delivery-loop` to `../../skills/delivery-loop/rules`, the `delivery-loop` skill's always-loaded core ([design](../delivery-process/delivery-loop/delivery-loop-design.md)) |
+| `.claude/rules/` | A real directory. For each skill in `skills/` that has a `rules/` folder, a committed relative link `<name>` to `../../skills/<name>/rules`: the `delivery-loop` skill's always-loaded core ([design](../delivery-process/delivery-loop/delivery-loop-design.md)) and the prior-art search skill's trigger rule ([design](../prior-art-search/prior-art-search-design.md)) |
 | `apm.yml` | `targets: [claude]` and one dependency, `jszmajda/lid/plugins/linked-intent-dev#vX.Y.Z`, under `dependencies` (not `devDependencies`, which APM doesn't install for a package's users) |
 | `apm.lock.yaml` | The lock file `apm install` writes: each package's commit, and each deployed file and its hash |
 | `.gitignore` | `apm_modules/` (APM adds it on install), `/.claude/skills/*`, and a `!/.claude/skills/<name>` line for each skill in `skills/` |
@@ -29,7 +29,7 @@ Every skill developed here is a package skill, which consumers load under Claude
 
 "LID's skills" means the skill directories the lock file's LID entry lists in its `deployed_files` (the entries of the form `.claude/skills/<name>`). A real directory in `.claude/skills/` that isn't one of them, such as a skill a newer LID release dropped, is left behind by APM, which removes only what its lock file records. The layout test reports it so a person deletes it. A skill developed here can't share a name with one of LID's: both would claim the same `.agents/skills/<name>`, and the layout test fails on the clash.
 
-The `.claude/rules/delivery-loop` link loads the `delivery-loop` skill's core at launch, through the same source the skill links reach, so this repo runs on the rule files it ships. Unlike the skill links, it resolves in a fresh clone, since its target is tracked.
+The links in `.claude/rules/` load the rule files these skills ship at launch, through the same source the skill links reach, so this repo runs on the rules it ships. They resolve in a fresh clone, since their targets are tracked. A skill that gains a `rules/` folder gains its link here in the same change, and the layout test fails until it does. Any other link directly in `.claude/rules/` must only resolve, so one left behind when a skill loses its folder fails too. This repo may keep rule files of its own there, which the test doesn't check.
 
 The ignore rule ignores everything in `.claude/skills/` and re-includes the links to this repo's own skills, so a skill a later LID release adds is ignored with no edit. Each skill added to `skills/` adds its `!` line along with its two links, and removing a skill removes all three.
 
@@ -101,7 +101,7 @@ The slowest tests each run a tool whose own run takes seconds. A Renovate run ta
 
 pytest tests in `tests/test_repo_setup.py` cover:
 - the layout: both directories are real; each skill in `skills/` has both links; each of LID's skills has its `.agents/skills/` link; every link is relative and resolves; neither directory holds anything else apart from LID's installed skills in `.claude/skills/`. A link that doesn't resolve fails with a message to run `mise run skills`;
-- the rule link: `.claude/rules/` is real and holds the `delivery-loop` link, which has its relative target, resolves to a directory, and isn't ignored;
+- the rule links: `.claude/rules/` is real and holds a link for each skill in `skills/` that has a `rules/` folder, which has its relative target, resolves to a directory, and isn't ignored; and no link there dangles;
 - the ignore rule, through `git check-ignore`: an installed LID skill is ignored and each own-skill link isn't, and every `!` line names a skill in `skills/`;
 - `apm.yml`'s target and its single dependency, and the task wiring in `mise.toml`;
 - the LID version gate, on the repo itself and on fixture text for each failure case;

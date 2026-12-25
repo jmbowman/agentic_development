@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import json
 import re
+import shlex
 import subprocess
 import tomllib
 from typing import Any
 
 import pytest
 
-from tests.support import EVALS, REPO_ROOT, SKILLS, cited_by_evals, frontmatter
+from tests.support import EVALS, REPO_ROOT, SKILLS, cited_by_evals, eval_cases, frontmatter
 
 SKILL = SKILLS / "prior-art-search"
 SKILL_MD = SKILL / "SKILL.md"
@@ -24,6 +25,26 @@ MARKETPLACE_JSON = REPO_ROOT / ".claude-plugin" / "marketplace.json"
 SUITE = EVALS / "prior-art-search"
 SPECS = REPO_ROOT / "docs" / "intent" / "prior-art-search" / "prior-art-search-specs.md"
 MANUAL = SUITE / "manual.md"
+EVALS_README = EVALS / "README.md"
+
+RULES = SKILL / "rules"
+TRIGGER_RULE = RULES / "trigger.md"
+# How a session shows a rule file it loaded through a link in `.claude/rules/`.
+TRIGGER_RULE_HEADER = (
+    "Contents of .claude/skills/prior-art-search/rules/trigger.md "
+    "(project instructions, checked into the codebase):"
+)
+# The cases whose question is whether the skill runs (PRIOR-TRIG-008).
+TRIGGER_CASES = {
+    "trigger-new-tool",
+    "trigger-exists-question",
+    "forced-quick-pass",
+    "approach-question-asks-first",
+    "no-trigger-bug-fix",
+    "no-trigger-chosen-tool",
+    "no-trigger-existing-dependency",
+    "no-trigger-report-named-work",
+}
 
 EVIDENCE_RECORD = (
     "{candidate, url, criterion, claim, support, evidence, "
@@ -244,6 +265,61 @@ def test_skill_text_has_no_spec_annotations() -> None:
     text = [SKILL_MD, *(p for p in REFERENCES.rglob("*") if p.is_file())]
     annotated = [p for p in text if "@spec" in p.read_text()]
     assert not annotated, annotated
+
+
+# @spec PRIOR-PKG-037
+def test_rules_folder_holds_the_trigger_rule_alone() -> None:
+    """Every session loads the folder, so it holds one plain file that applies everywhere."""
+    assert [p.relative_to(RULES).as_posix() for p in RULES.rglob("*")] == ["trigger.md"]
+    text = TRIGGER_RULE.read_text()
+    assert not text.startswith("---"), "frontmatter could keep the rule from loading at launch"
+    assert not re.search(r"\]\(|\]\[|^\[[^\]]+\]:", text, flags=re.MULTILINE), "a Markdown link"
+    assert "@spec" not in text
+
+
+def trigger_rule_sentences() -> list[str]:
+    """The trigger rule's sentences: the work it covers, questions, the quick pass, exemptions."""
+    text = TRIGGER_RULE.read_text().strip()
+    sentences = [str(sentence) for sentence in re.split(r"(?<=\.)\s+", text)]
+    assert len(sentences) == 4, sentences
+    return sentences
+
+
+# @spec PRIOR-TRIG-006
+@pytest.mark.parametrize(
+    ("sentence", "pattern"),
+    [
+        pytest.param(0, r"^Before recommending or starting to build a new ", id="build"),
+        pytest.param(0, r"\btool, library, script, subsystem or agent skill\b", id="kinds"),
+        pytest.param(0, r"\bhowever small\b", id="however-small"),
+        pytest.param(0, r"\badding a new capability or external dependency to one\b", id="extend"),
+        pytest.param(0, r"\brun the `prior-art-search` skill\.$", id="names-the-skill"),
+        pytest.param(1, r"^Run it too before answering whether software .* exists\.$", id="exists"),
+        pytest.param(2, r"^In either case, run it even when .* quick pass only\.$", id="quick"),
+    ],
+)
+def test_trigger_rule_names_when_to_run(sentence: int, pattern: str) -> None:
+    """The rule names each point the skill must run at, a quick pass included for all of them."""
+    assert re.search(pattern, trigger_rule_sentences()[sentence])
+
+
+# @spec PRIOR-TRIG-007
+@pytest.mark.parametrize(
+    "exemption",
+    [
+        "bug fixes",
+        "refactors",
+        "dependencies the repo already uses",
+        "help with a tool already chosen",
+        "work that a report from the skill named",
+        "if you are a subagent, for a piece you were briefed to build",
+    ],
+)
+def test_trigger_rule_names_what_it_does_not_cover(exemption: str) -> None:
+    """The rule's last sentence lists the exemptions, the briefed subagent's among them."""
+    last = trigger_rule_sentences()[-1]
+    assert last.startswith("Not for ")
+    assert exemption in last
 
 
 # @spec PRIOR-PKG-008
@@ -874,7 +950,7 @@ def test_eval_citations_name_eval_specs() -> None:
 
 # The behavior evals run by hand, and lidc reads `@spec` only in test code, so this test
 # carries the citations for every eval-verified spec and checks an eval case exercises each.
-# @spec PRIOR-TRIG-001, PRIOR-TRIG-002, PRIOR-TRIG-003, PRIOR-TRIG-004
+# @spec PRIOR-TRIG-001, PRIOR-TRIG-002, PRIOR-TRIG-003, PRIOR-TRIG-004, PRIOR-TRIG-005
 # @spec PRIOR-EFF-001, PRIOR-EFF-002, PRIOR-EFF-003, PRIOR-EFF-004
 # @spec PRIOR-EFF-005, PRIOR-EFF-006, PRIOR-EFF-007
 # @spec PRIOR-SRCH-001, PRIOR-SRCH-002, PRIOR-SRCH-003, PRIOR-SRCH-004, PRIOR-SRCH-005
@@ -933,6 +1009,67 @@ def test_eval_citations_name_eval_specs() -> None:
 def test_eval_spec_is_exercised_by_an_eval_case(spec: str) -> None:
     """Every eval-verified spec has at least one eval case that exercises it."""
     assert spec in cited_by_evals(SUITE)
+
+
+# @spec PRIOR-TRIG-008
+@pytest.mark.parametrize("name", sorted(TRIGGER_CASES))
+def test_trigger_case_appends_the_trigger_rule(name: str) -> None:
+    """The appended system prompt is the rule under a session's header, and nothing else.
+
+    The runner loads no `.claude/` folder, so a copy that drifts tests a rule nobody loads.
+    """
+    appended = frontmatter(SUITE / name / "prompt.md").get("append_system_prompt", "")
+    assert appended.strip() == f"{TRIGGER_RULE_HEADER}\n\n{TRIGGER_RULE.read_text().strip()}"
+
+
+# @spec PRIOR-TRIG-008
+def test_no_other_case_carries_the_trigger_rule() -> None:
+    """The other cases test the description, so none of the rule's sentences reaches them."""
+    pieces = [TRIGGER_RULE_HEADER, *trigger_rule_sentences()]
+    carrying = [
+        case.name
+        for case in eval_cases(SUITE)
+        if case.name not in TRIGGER_CASES
+        and any(piece in (case / "prompt.md").read_text() for piece in pieces)
+    ]
+    assert not carrying, carrying
+
+
+# @spec PRIOR-TRIG-009
+def test_trigger_tag_marks_the_trigger_cases() -> None:
+    """The tag selects the eight cases, so one command runs them all and nothing else."""
+    tagged = {
+        case.name
+        for case in eval_cases(SUITE)
+        if "trigger" in frontmatter(case / "prompt.md").get("tags", [])
+    }
+    assert tagged == TRIGGER_CASES
+
+
+def suite_run_command(tag: str) -> list[str]:
+    """The arguments of the one command in the evals README that runs the suite's cases by a tag."""
+    commands = [
+        shlex.split(command)
+        for block in re.findall(r"```bash\n(.*?)```", EVALS_README.read_text(), re.DOTALL)
+        for command in block.replace("\\\n", " ").splitlines()
+        if "--eval-dir evals/prior-art-search " in command and f"--tag {tag} " in command
+    ]
+    assert len(commands) == 1, commands
+    return commands[0]
+
+
+# @spec PRIOR-TRIG-009
+def test_trigger_run_command_has_no_baseline_arm() -> None:
+    """Without the plugin the rule names a skill that isn't there, so that arm shows nothing."""
+    command = suite_run_command("trigger")
+    assert command[command.index("--ablation") + 1] == "none"
+
+
+def test_trigger_run_command_grants_what_the_online_one_does() -> None:
+    """Half the trigger cases are online, so a host missing from the copy breaks their routes."""
+    trigger, online = suite_run_command("trigger"), suite_run_command("online")
+    granted = trigger[trigger.index("--allow-tools") :]
+    assert granted == online[online.index("--allow-tools") :]
 
 
 def manual_script_names() -> set[str]:

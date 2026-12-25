@@ -17,12 +17,12 @@ references:
   - docs/prior-art/2026-11-07-search-harvest-pipeline.md#Need and criteria
   - docs/intent/prior-art-search/prior-art-search-design.md:521
   - docs/prior-art/2026-12-23-following-loaded-instructions.md
-priority: medium
+priority: high
 type: feature
 performer: agent
 agent_tier: moderate
 effort: M
-priority_set_by: agent
+priority_set_by: human
 ---
 
 ## Description
