@@ -51,11 +51,11 @@ The bottleneck is how fast a developer can understand a change well enough to ap
    - PortaBase: clang-tidy's `readability-function-cognitive-complexity` already runs through `readability-*` (`.clang-tidy:6`), but at its default threshold of 25 and with `WarningsAsErrors: ''` (`.clang-tidy:16`). Lower the threshold and make the check an error.
    - Evidence: cognitive complexity tracks comprehension time and perceived difficulty, not correctness (Muñoz Barón et al. 2020). Treat it as a cheap guardrail.
 2. **Deletion and duplication checks** (A): [vulture](https://github.com/jendrikseipp/vulture) at confidence 80 or higher, with a whitelist; jscpd for duplicated blocks. Code size and vocabulary are the most robust predictors of comprehension load (Peitek et al. 2021). Agent-written code skews toward copy-paste (GitClear 2025, [vendor]).
-3. **Inline snapshots for output-shaped tests** (B): [inline-snapshot](https://github.com/15r10nk/inline-snapshot) in copier-python's scanner and render tests. Reviewers judge partial or incorrect assertions badly (Kaufman et al. 2026), so one complete expected value beside its input is easier to check than scattered `in` asserts.
-4. **Mermaid in LLDs, rendered by [mdbook-mermaid](https://github.com/badboy/mdbook-mermaid)** (D). Add a picture to the prose, don't replace it: in the experiments, diagrams added to text improved requirements comprehension with no time cost (Scanniello et al. 2014; Abrahão et al. 2013). Use a state diagram for lifecycles, a sequence diagram with `alt` branches for call chains with failure paths, and a flowchart for component edges.
+3. **Inline snapshots for output-shaped tests** (B): [inline-snapshot](https://github.com/15r10nk/inline-snapshot) in copier-python's scanner and render tests. Programmers judged incorrect assertions correctly only 49% of the time, and did better on assertions they could compare with the code clause by clause (Kaufman et al. 2026). So one complete expected value beside its input should be easier to check than scattered `in` asserts, though nobody has tested that directly.
+4. **Mermaid in LLDs, rendered by [mdbook-mermaid](https://github.com/badboy/mdbook-mermaid)** (D). Add a picture to the prose, don't replace it: in the experiments, diagrams added to text improved requirements comprehension (Scanniello et al. 2014; Abrahão et al. 2013), and Scanniello et al. found no significant difference in time. They tested SysML requirement diagrams and Abrahão et al. sequence diagrams, so the benefit of the other types below is inferred. Use a state diagram for lifecycles, a sequence diagram with `alt` branches for call chains with failure paths, and a flowchart for component edges.
 5. **Decision tables beside EARS lists, and worked-state tables in place of narrative histories** (D, C). Tables win for lookup tasks (Vessey's cognitive fit). A decision table also shows where tests are missing or duplicated.
 6. **Hide generated noise at the source** (F): mark lock files, dependency sidecars and vendored skill copies `linguist-generated` in `.gitattributes`, which none of the three repos has. Use [difftastic](https://github.com/Wilfred/difftastic) as the local diff driver for code and config. Markdown gets `--word-diff` instead, because difftastic doesn't parse Markdown.
-7. **Form your own view before reading any AI review or explanation** (E, F). This is a reviewing habit, not a tool. AI review comments anchor reviewers on what they flag, saved no time and gave no confidence gain (Tufano et al. 2025, [exp]). Low-quality natural-language explanations of tests lowered reviewers' accuracy and raised their confidence (Kaufman et al. 2026, [exp]).
+7. **Form your own view before reading any AI review or explanation** (E, F). This is a reviewing habit, not a tool. AI review comments anchor reviewers on what they flag, saved no time and gave no confidence gain (Tufano et al. 2025, [exp]). Explanations of assertions didn't improve accuracy overall, and ones that left out a constraint lowered it (against exact explanations) while raising confidence (against none) (Kaufman et al. 2026, [exp]).
 
 **Build on (existing libraries, some glue):**
 - **Properties instead of hand-picked example tables, where a spec is universally quantified** (B, C): [Hypothesis](https://github.com/HypothesisWorks/hypothesis) in Python, [RapidCheck](https://github.com/emil-e/rapidcheck) in C++. RapidCheck goes inside QTest through `QVERIFY(rc::check(...))`; it has no QTest integration of its own. PortaBase ROW-DB-002, -011 and -012 are the first candidates: one property, or one stateful model of add, delete and compress against a list of IDs, would replace three hand-built `_data` rows.
@@ -70,14 +70,14 @@ The bottleneck is how fast a developer can understand a change well enough to ap
    - Borrow the "changed entities, static callers left unmodified, tests that reach the change" shape of [sem](https://github.com/Ataraxy-Labs/sem)'s `certify`.
    - Borrow the per-requirement mutation proof from [musthold](https://github.com/RachidChabane/musthold).
    - Neither covers EARS IDs at line granularity. sem splits Markdown into whole heading sections (verified in source). musthold expects requirement IDs in test names or pytest markers, and has no C++ support.
-2. **Per-spec test reduction by marginal contribution** (C). For each EARS ID, find the mutants each citing test kills. Show reviewers the smallest subset that kills the same mutants, and collapse tests that add nothing unique as review candidates; never delete them automatically. Reduction on killed mutants cut about 51% of tests with no loss of kills, while reduction on statement coverage lost up to 20.5% (Shi et al. 2014). Add a lint for specs tested at two levels with the same scenario, the main redundancy found in the example repos.
+2. **Per-spec test reduction by marginal contribution** (C). For each EARS ID, find the mutants each citing test kills. Show reviewers the smallest subset that kills the same mutants, and collapse tests that add nothing unique as review candidates; never delete them automatically. Reduction on killed mutants cut a median 51% of tests, losing no kills by construction, while reduction on statement coverage lost a median 3.5% of kills and up to 20.5% (Shi et al. 2014). The tests it drops can still cover statements the rest don't (a median 2.1% of statement coverage was lost, up to 14.9%), one more reason to collapse them and not delete them. Add a lint for specs tested at two levels with the same scenario, the main redundancy found in the example repos.
 3. **A seeded-defect "review gym"** (E). An agent plants one to three realistic defects in a copy of a real slice. The reviewer reviews it blind, and hits, misses and time are logged by defect category. This is the only route found to feedback on review accuracy, and confidence doesn't track accuracy (Kaufman et al. 2026; Perry et al. 2023). Borrow the scoring loop from CodeReview-Coach and the attacker role from Code Defenders. No tool that builds drills from one's own codebase was found on any route that could be reached.
 
 **Don't adopt, on the evidence:**
 - **AI review bots or summaries as a way to save reviewer time.** In a controlled experiment they saved no time (Tufano et al. 2025, [exp]). In industry, mean PR closure time rose 42% with one (Cihan et al. 2025, [obs]). Showing AI patches to reviewers raised review time by 6.7% at Meta (secondary source).
 - **Changing language to cut review burden.** Language effects on defects are tiny or null at scale (Berger et al. 2019). Strict, enforced type checking matters instead, and both stacks already have it or can turn it on.
 - **BDD/Gherkin for readability.** No controlled evidence was found, and it adds a step-binding layer to read.
-- **Reviewing only specs plus tests and skipping the code.** Programmers judged incorrect LLM-written assertions correctly only 49% of the time, at the same confidence as for correct ones (Kaufman et al. 2026). A mining study of 88k PRs found spec artifacts didn't reduce defects (Hill 2026, [obs]; its "specs" were mostly ticket links).
+- **Reviewing only specs plus tests and skipping the code.** Programmers judged incorrect LLM-written assertions correctly only 49% of the time, at the same confidence as for correct ones (Kaufman et al. 2026). A mining study of 88k PRs found no link between spec artifacts and fewer defects (Hill 2026, [obs]), but 97.5% of its "specs" were issue or ticket references and none came from a spec-driven tool, so it is weak evidence about specs like these.
 
 ## Candidates and matrix
 
@@ -85,7 +85,7 @@ Ranked shortlist, by how much each cuts review burden per unit of cost for these
 
 1. **Hidden generated noise and difftastic.** No risk, immediate. Wouldn't rank first if a slice rarely touched lock files or vendored files.
 2. **Complexity ratchets (complexipy, clang-tidy).** Both are already in or next to the stack. Their evidence links them to comprehension time, not to defects.
-3. **Mermaid with mdbook-mermaid, and decision tables in LID docs.** These target spec review, where the developer spends the most time. The evidence for diagrams is uneven: the benefit goes mostly to experienced readers, and one 2026 study found a detection cost for them.
+3. **Mermaid with mdbook-mermaid, and decision tables in LID docs.** These target spec review, where the developer spends the most time. The evidence for diagrams is uneven: Abrahão et al. saw the benefit mostly in high-ability readers, Scanniello et al. saw it in two student groups that differed in modelling experience, and one 2026 study found a detection cost for high-ability readers.
 4. **inline-snapshot.** Adoptable now for output-shaped tests; it doesn't fit behavioural tests.
 5. **Hypothesis and RapidCheck properties.** High leverage where a spec says "for any …". Generators cost effort to write, and every copier-python test uses function-scoped fixtures, which trip Hypothesis's health check.
 6. **Diff-scoped mutation (cosmic-ray, Mull).** The strongest signal about whether tests are adequate, but the slowest to run. PortaBase would need a Clang build.
@@ -299,8 +299,9 @@ Could not verify:
 - musthold's language list (*docs only*, README).
 - gh-stack, Graphite, SemanticDiff, CodeScene, CodeRabbit and the other commercial products: every limitation is *docs only*.
 - The licenses of jscpd, cosmic-ray, Mermaid, gh-stack, jj and git-absorb, which were read from metadata only.
-- Most research papers were read as abstracts only. Read in full or in their statistics sections: Inozemtseva & Holmes 2014, Shi et al. 2014, and Scanniello et al. 2014. Several 2026 preprints (Kaufman et al., arXiv 2607.08885; Banik et al., arXiv 2606.18168; Hill, ESEM 2026; Belhouchette et al., arXiv 2607.20189) were read from abstracts, or from search summaries where noted below. Two researchers found Kaufman et al. independently.
-- Not found: Rong et al.'s study of training with checklists; Kemerer & Paulk's study of review rate; any study of how many tests a reviewer can meaningfully review.
+- Most research papers were read as abstracts only. These were read at least in their results and threats sections, from the copies linked under [Research evidence by angle](#research-evidence-by-angle): Kaufman et al. 2026, Banik et al. 2026, Hill 2026, Belhouchette et al. 2026, Inozemtseva & Holmes 2014, Shi et al. 2014, Scanniello et al. 2014 (as the authors' 2013 technical report) and Kemerer & Paulk 2009.
+- Rong et al.'s study of checklists for student reviewers was read as an abstract only: no legal free copy was found. The verdict doesn't rest on it.
+- Not found: any study of how many tests a reviewer can meaningfully review.
 
 ## Research evidence by angle
 
@@ -317,8 +318,11 @@ Strength tags: [exp] a controlled experiment with a significant result; [exp-wea
 - Tornhill & Borg, "Code Red" ([arXiv 2203.04374](https://arxiv.org/abs/2203.04374)): files with low code health had 15 times more defects and took 124% longer per issue. [vendor/obs]
 
 **B. Tests that are easy to review**
-- Kaufman et al., arXiv 2607.08885 (n=86): programmers judged correct LLM-written assertions correctly 74% of the time and incorrect ones 49%, with the same confidence (p<0.001). Low-quality explanations lowered accuracy and raised confidence. [exp]
-- Banik et al., arXiv 2606.18168 (86k test patches written by agents): 80.2% have a weak oracle or none, so counting test files overstates verification. [obs]
+- Kaufman et al. ([arXiv 2607.08885](https://arxiv.org/abs/2607.08885), preprint; n=86, two-thirds professional developers):
+  - They judged correct LLM-written assertions correctly 74% of the time and incorrect ones 49% (p<0.001), with similar confidence. Experience didn't predict accuracy.
+  - Explanations gave no overall benefit. Those that left out a constraint lowered accuracy against exact ones (OR 0.58, p=0.037) and raised confidence against none (p=0.005). The paper reports no such effect for wrong or over-specified ones.
+  - Each item was one assertion about one small HumanEval function, written by GPT-3.5, so it may not carry over to whole test suites. [exp]
+- Banik et al. ([arXiv 2606.18168](https://arxiv.org/abs/2606.18168), preprint; 86k test-file patches written by agents): 80.2% have a weak oracle or none, so counting test files overstates verification. That includes edits to files that may already hold assertions. Among newly added files 73% were weak, with strong rates from 18% (Codex) to 67% (Claude Code). A regex over the added lines did the sorting, and matched human labels on 86.7% of a sample. [obs]
 - Spadini et al., ICSE 2019 (n=93): reviewing the tests first finds more test defects and the same production defects. [exp]
 - Petrović et al., TSE 2021 and ICSE 2021 (Google): diff-scoped mutants are actionable in review, and developers shown them write better tests over time. [obs]
 - Goldstein et al., ICSE 2024 (30 interviews): property-based testing pays off in a few idioms (round trip, model, differential), and judging a property's effectiveness is the pain point. Tyche, UIST 2024: visualizing the generated inputs helps with that. [qual], [exp-weak]
@@ -326,8 +330,8 @@ Strength tags: [exp] a controlled experiment with a significant result; [exp-wea
 - BDD and Gherkin comprehension: no controlled study found. [untested]
 
 **C. The right number of tests**
-- Inozemtseva & Holmes, ICSE 2014 (read in full): suite effectiveness tracks suite size; with size controlled, coverage correlates only weakly. [obs]
-- Shi et al., FSE 2014 (read in full): reduction on statement coverage cut 62.9% of tests but lost up to 20.5% of killed mutants; reduction on killed mutants lost no kills at about a 51% cut. [obs]
+- Inozemtseva & Holmes, ICSE 2014 ([author's copy](https://www.cs.ubc.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf); [DOI](https://doi.org/10.1145/2568225.2568271)): suite effectiveness tracks suite size. With size controlled, coverage correlates with effectiveness only low to moderately, and it varies by project: close to zero for Joda Time, 0.46 to 0.85 for Apache POI on the share of all mutants killed. Stronger coverage types added little. Five Java systems, effectiveness measured on mutants. [obs]
+- Shi et al., FSE 2014 ([author's copy](https://users.ece.utexas.edu/~gligoric/papers/ShiETAL14EvolRed.pdf); [DOI](https://doi.org/10.1145/2635868.2635921)): over 18 Java projects, reduction on statement coverage cut a median 62.9% of tests and lost a median 3.5% of killed mutants, at most 20.5%. Reduction on killed mutants cut a median 51.0% and lost none, by construction. As the code changed in later versions, the killed mutants stayed fairly stable: a median drop of at most 0.77 percentage points, and a loss at most 15.76 points from where it started. [obs]
 - Kuhn, Wallace & Gallo, TSE 2004 (NIST): the share of field failures triggered by interactions of up to 1, 2, 3, 4 or 6 factors was 66%, 97%, 99%, 100% and 100% for medical devices; no known fault needs more than 6. [obs]
 - Spadini et al., ICSE 2018, and a 2026 replication ([arXiv 2603.15935](https://arxiv.org/abs/2603.15935)): test files get less review attention, and in recent PRs the median review probability for test files is zero. [obs]
 - Counts in the example repos:
@@ -336,7 +340,7 @@ Strength tags: [exp] a controlled experiment with a significant result; [exp-wea
   - PortaBase's `addColumn_data` covers one factor exhaustively, so pairwise testing can't shrink it.
 
 **D. Specs and docs**
-- Scanniello et al., EASE 2014 (n=87, with a replication): requirement diagrams added to text gave significantly better comprehension at no time cost. [exp]
+- Scanniello et al., EASE 2014 ([DOI](https://doi.org/10.1145/2601248.2601259)), read as the authors' [2013 technical report](https://www.cse.chalmers.se/~burden/pdfs/ReqDiagramExperiment.pdf) on the same two experiments (24 and 63 students): the report gives mean comprehension scores of 0.66 with SysML requirement diagrams added to the text against 0.45 without, and 0.51 against 0.39 in the replication (both p<0.001). Time didn't differ significantly, but those tests had a power of about 0.07, so a time cost isn't ruled out. [exp]
 - Abrahão et al., TSE 2013 (5 experiments, n=112): sequence diagrams help, mostly for high-ability readers. Broccia et al., [arXiv 2601.16009](https://arxiv.org/abs/2601.16009): an interaction with working memory, and high-ability readers found fewer violations with UML. [exp]
 - Vessey 1991 (cognitive fit): tables win for symbolic lookup tasks, graphs for relations among many items. [exp]
 - Großer et al., Requirements Engineering 2024 (1,764 requirements, plus a usability experiment with n=43): templates such as EARS improve quality over free text, with no clear favourite among them. Nobody has measured how fast EARS is to read. [exp]
@@ -350,14 +354,21 @@ Strength tags: [exp] a controlled experiment with a significant result; [exp-wea
 - Uwano et al. 2006 and Sharif et al., ETRA 2012: scanning the whole change first goes with faster defect detection. [exp-weak]/[exp]
 - Chen et al., FSE 2024: reviews that give their rationale and a sample solution teach more. [qual]
 - Han et al., SCAM 2020: review comments remove only a minority of convention violations, so those belong in tools. [obs]
+- Kemerer & Paulk, TSE 2009 ([author's copy](https://sites.pitt.edu/~ckemerer/PSP_Data.pdf); [DOI](https://doi.org/10.1109/TSE.2009.27)): 243 developers reviewed their own small programs with a checklist. Code reviews at 200 lines an hour or less found 56-57% of defects, against 45-47% for faster ones; going slower than 200 gained nothing more. [obs]
+- Rong et al., CSEE&T 2012 ([DOI](https://doi.org/10.1109/CSEET.2012.22)): the abstract reports that a checklist helped first-year students carry out a review more than it raised the share of defects they removed. [obs]
 - Dunsmore 2000, via *Making Software*: defect finding drops after 60-90 minutes. [obs, secondary]
 
 **F. How changes are structured**
 - Cihan et al., ICSE-SEIP 2025 ([arXiv 2412.18531](https://arxiv.org/abs/2412.18531)): with AI review, mean PR closure time rose 42%. [obs]
 - Xiao et al., FSE 2024: PRs with Copilot-generated descriptions needed less review time. [obs]
 - Brito & Valente (RAID, field study with n=8): refactoring-aware diffs cut the lines to review for move refactorings from a median of 14.5 to 2. [exp-weak]
-- Belhouchette et al., ESEM 2026, read from a search summary of the abstract: changes in a Gerrit relation chain take a median 2.6 times longer to merge than size-matched solo changes. No controlled study of stacking was found. [obs]
-- Hill, ESEM 2026 (88k PRs): spec artifacts didn't reduce defects. [obs]
+- Belhouchette et al., ESEM 2026 ([arXiv 2607.20189](https://arxiv.org/abs/2607.20189), the version read; [DOI](https://doi.org/10.4230/LIPIcs.ESEM.2026.26)): the preprint reports that changes in a Gerrit relation chain take a median 2.6 times longer to merge than size-matched solo changes. Its Table 5 shows that this depends on the ecosystem:
+  - in OpenStack, median review time was about 1.8 times longer below 1,000 changed lines, and 8 times above;
+  - in Wikimedia, chained changes under 30 lines were faster than solo ones, and larger ones slower;
+  - in ONAP, there was no slowdown below 1,000 lines.
+
+  The authors treat it as an association, since harder work may be what gets chained. No controlled study of stacking was found. [obs]
+- Hill, ESEM 2026 ([open access](https://doi.org/10.4230/LIPIcs.ESEM.2026.84); 88,052 merged PRs in 119 repositories): matched for complexity, PRs with a spec artifact introduced defects as often as those without (0.6 points fewer, p=0.133) and were reworked as often (0.5 points more, p=0.146). Spec quality predicted neither. 97.5% of the artifacts were issue or ticket references, no repository committed a spec-driven tool's output, and the author says agent workflows are barely represented, so the study doesn't test spec-driven development itself. [obs]
 
 ## Coverage ledger
 

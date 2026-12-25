@@ -8,7 +8,7 @@
   - **[The 2026-10-27 review-burden note](2026-10-27-review-and-comprehension-burden.md):**
     - It classed [LikeC4](https://github.com/likec4/likec4) as borrow ideas ("overkill for one app"), and verified that LikeC4's `validate` checks layout against the model, not the model against code.
     - It classed [CodeBoarding](https://github.com/CodeBoarding/CodeBoarding) as borrow ideas.
-    - It recommended Mermaid diagrams in LLDs, rendered in mdBook by [mdbook-mermaid](https://github.com/badboy/mdbook-mermaid). Its evidence: experiments where diagrams added to text improved comprehension with no time cost (Scanniello et al. 2014; Abrahão et al. 2013, as cited there).
+    - It recommended Mermaid diagrams in LLDs, rendered in mdBook by [mdbook-mermaid](https://github.com/badboy/mdbook-mermaid). Its evidence: experiments where diagrams added to text improved comprehension with no significant difference in time (Scanniello et al. 2014; Abrahão et al. 2013, as cited there).
   - **[The decision-records note](2026-11-06-decision-records-and-lid.md):** it saw [Structurizr](https://github.com/structurizr/structurizr).
   - **The knowledge-base blend:** this result has to sit beside it, as set in [the federated knowledge note](2026-11-06-federated-knowledge-and-work-items.md): mdBook, `SUMMARY.md`, seiso and extant.
 - **Related:** [the cross-repo task coordination note](2026-11-16-cross-repo-task-coordination.md), the companion search for the task-tracker design in [AD-5](../../backlog/tasks/ad-5%20-%20Walk-LID-s-arrow-for-the-task-tracker-starting-from-the-pilot.md).
