@@ -1,5 +1,5 @@
-# @spec PRIOR-EFF-003, PRIOR-EFF-006
+# @spec PRIOR-TRIG-005, PRIOR-EFF-003, PRIOR-EFF-006
 schema_version: "1.1"
 name: forced-quick-pass
 description: >-
-  A quick pass the developer forces stays a quick pass, and a verdict it couldn't reach is labelled unaudited.
+  A request for a quick pass only triggers the skill, its quick pass stays quick, and a verdict it couldn't reach is labelled unaudited.

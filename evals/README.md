@@ -1,6 +1,6 @@
 # Behavior evals for this repo's skills
 
-Cases for `claude plugin eval`, run by hand from the repo root with `mise run eval -- <runner arguments>`. The repo root is the plugin, and the runner refuses a plugin directory with more than 20,000 entries, gitignored scratch and clones included, so the task runs `claude plugin eval .` in a copy of only the plugin's files (tracked, plus untracked and not ignored, uncommitted edits included) under `~/.cache/agentic-development/eval-plugin` (or `$XDG_CACHE_HOME/agentic-development/eval-plugin`), then copies the run's results back. Only one run at a time: a second one started meanwhile exits with an error. Each skill's cases live in `evals/<skill>/`, one directory per case, and carry the skill's name as a tag; `--eval-dir evals/<skill>` runs one skill's suite. `delivery-loop`, `prior-art-search`, `session-wrap-up` and `task-tracker` have cases. One suite, `evals/decision-records/`, tests no skill (see Experiments). Each run is a real model call, and the online cases search the web and clone repositories, so a full suite takes a while and costs real usage. Runs are isolated: no user or project instructions load, so a pass shows what the skill itself contributes, and every case also runs without the plugin for comparison.
+Cases for `claude plugin eval`, run by hand from the repo root with `mise run eval -- <runner arguments>`. The repo root is the plugin, and the runner refuses a plugin directory with more than 20,000 entries, gitignored scratch and clones included, so the task runs `claude plugin eval .` in a copy of only the plugin's files (tracked, plus untracked and not ignored, uncommitted edits included) under `~/.cache/agentic-development/eval-plugin` (or `$XDG_CACHE_HOME/agentic-development/eval-plugin`), then copies the run's results back. Only one run at a time: a second one started meanwhile exits with an error. Each skill's cases live in `evals/<skill>/`, one directory per case, and carry the skill's name as a tag; `--eval-dir evals/<skill>` runs one skill's suite. `delivery-loop`, `prior-art-search`, `session-wrap-up` and `task-tracker` have cases. One suite, `evals/decision-records/`, tests no skill (see Experiments). Each run is a real model call, and the online cases search the web and clone repositories, so a full suite takes a while and costs real usage. Runs are isolated: no user or project instructions load, so a pass shows what the skill itself contributes, and a case also runs without the plugin for comparison unless the command says `--ablation none`. The exceptions are the cases that append a skill's always-loaded rules to the system prompt (the `delivery-loop` suite and the prior-art search trigger cases): a pass there shows the rule and the skill together, and they run with `--ablation none`, since a run without the plugin would show nothing.
 
 Cases are also tagged `online` (they need web search and network access) or `offline` (everything they need is in the case's scaffold). `--tag` matches any of the tags given, so combine a skill and a network tag with `--eval-dir` plus `--tag`, not two tags. Every case that seeds a workspace needs `--scaffold`.
 
@@ -27,9 +27,29 @@ mise run eval -- --eval-dir evals/prior-art-search --tag online --scaffold --mod
   "WebFetch(domain:papers.cool)" "WebFetch(domain:packages.ecosyste.ms)" \
   "WebFetch(domain:formulae.brew.sh)" "WebFetch(domain:registry.modelcontextprotocol.io)" \
   "WebFetch(domain:skills.sh)"
+
+# Trigger cases, four online and four offline: the online grants, and no baseline arm.
+mise run eval -- --eval-dir evals/prior-art-search --tag trigger --ablation none --runs 3 --scaffold \
+  --model claude-sonnet-5-5 --judge-model claude-sonnet-5-5 \
+  --allow-tools WebSearch WebFetch Bash Write Edit \
+  "WebFetch(domain:github.com)" "WebFetch(domain:api.github.com)" \
+  "WebFetch(domain:codeload.github.com)" "WebFetch(domain:raw.githubusercontent.com)" \
+  "WebFetch(domain:release-assets.githubusercontent.com)" "WebFetch(domain:pypi.org)" \
+  "WebFetch(domain:files.pythonhosted.org)" "WebFetch(domain:registry.npmjs.org)" \
+  "WebFetch(domain:crates.io)" "WebFetch(domain:static.crates.io)" "WebFetch(domain:index.crates.io)" \
+  "WebFetch(domain:gitlab.com)" "WebFetch(domain:codeberg.org)" \
+  "WebFetch(domain:api.openalex.org)" "WebFetch(domain:api.semanticscholar.org)" \
+  "WebFetch(domain:api.crossref.org)" "WebFetch(domain:libraries.io)" \
+  "WebFetch(domain:export.arxiv.org)" "WebFetch(domain:arxiv.org)" "WebFetch(domain:api.openaire.eu)" \
+  "WebFetch(domain:zenodo.org)" "WebFetch(domain:huggingface.co)" "WebFetch(domain:www.ebi.ac.uk)" \
+  "WebFetch(domain:papers.cool)" "WebFetch(domain:packages.ecosyste.ms)" \
+  "WebFetch(domain:formulae.brew.sh)" "WebFetch(domain:registry.modelcontextprotocol.io)" \
+  "WebFetch(domain:skills.sh)"
 ```
 
-The model under test is pinned with `--model claude-sonnet-5-5`, and so is the judge, with `--judge-model claude-sonnet-5-5`: the runner's default judge, Haiku, misjudges short graders over long reports (see below). The `WebFetch(domain:…)` grants also set the sandbox's network allowlist for the shell, so a route whose host isn't listed fails with a `deny network-outbound` sandbox violation; add a host here when `references/sources.md` gains a route that the agent calls with `curl`. GitHub's release downloads redirect to `release-assets.githubusercontent.com`, so the PyPI route's index needs that host as well as `github.com`.
+The trigger cases are the eight whose question is whether the skill runs. Each appends the skill's always-loaded rule, `skills/prior-art-search/rules/trigger.md`, to the system prompt word for word, and `tests/test_prior_art_skill.py` fails when a copy drifts from it. The `offline` and `online` commands pick these cases up too, and run them in both arms: ignore their baseline result there, since without the plugin the rule names a skill that isn't there.
+
+The model under test is pinned with `--model claude-sonnet-5-5`, and so is the judge, with `--judge-model claude-sonnet-5-5`: the runner's default judge, Haiku, misjudges short graders over long reports (see below). The `WebFetch(domain:…)` grants also set the sandbox's network allowlist for the shell, so a route whose host isn't listed fails with a `deny network-outbound` sandbox violation; add a host to both the online and the trigger command when `references/sources.md` gains a route that the agent calls with `curl`. GitHub's release downloads redirect to `release-assets.githubusercontent.com`, so the PyPI route's index needs that host as well as `github.com`.
 
 The runner also refuses a plugin that contains hard-linked files. The copy is made of fresh files, so this can't happen through `mise run eval`; running `claude plugin eval .` directly in the repo still could. If a run fails with "a file in the plugin has more than one name", find the culprit with `find . -path ./.git -prune -o -type f -links +1 -print`.
 

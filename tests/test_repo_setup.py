@@ -304,60 +304,85 @@ def test_name_clash_is_named(tmp_path: Path) -> None:
     assert any("lid is the name of both" in p for p in problems), problems
 
 
-# --- Rule link -------------------------------------------------------------------------------
-
-RULE_LINK_TARGET = "../../skills/delivery-loop/rules"
+# --- Rule links ------------------------------------------------------------------------------
 
 
-def rule_link_problems(root: Path) -> list[str]:
-    """Return each way a repo's `.claude/rules/delivery-loop` link differs from the specs.
+def skills_with_rules(root: Path = REPO_ROOT) -> list[str]:
+    """Return the names of the skills developed in a repo that ship a `rules/` folder.
 
     Args:
         root: The repo root.
 
     Returns:
-        One message per problem; empty when the link is right.
+        The skill names, sorted.
+    """
+    return [name for name in own_skills(root) if (root / "skills" / name / "rules").is_dir()]
+
+
+def rule_link_problems(root: Path) -> list[str]:
+    """Return each way a repo's links in `.claude/rules/` differ from the specs.
+
+    Args:
+        root: The repo root.
+
+    Returns:
+        One message per problem; empty when every link is right.
     """
     rules = root / ".claude" / "rules"
     if rules.is_symlink() or not rules.is_dir():
         return [".claude/rules must be a real directory, not a link or missing"]
-    link = rules / "delivery-loop"
-    if not link.is_symlink():
-        return [f".claude/rules/delivery-loop is missing: link it to {RULE_LINK_TARGET}"]
-    if str(link.readlink()) != RULE_LINK_TARGET:
-        return [f".claude/rules/delivery-loop points to {link.readlink()}, not {RULE_LINK_TARGET}"]
-    if not link.is_dir():
-        return [".claude/rules/delivery-loop doesn't resolve to a directory"]
-    return []
+    problems = []
+    for name in skills_with_rules(root):
+        link, target = rules / name, f"../../skills/{name}/rules"
+        if not link.is_symlink():
+            problems.append(f".claude/rules/{name} is missing or not a link: link it to {target}")
+        elif str(link.readlink()) != target:
+            problems.append(f".claude/rules/{name} points to {link.readlink()}, not {target}")
+    problems += [
+        f".claude/rules/{entry.name} doesn't resolve: {entry.readlink()} doesn't exist"
+        for entry in sorted(rules.iterdir())
+        if entry.is_symlink() and not entry.exists()
+    ]
+    return problems
 
 
-def _rule_link_fixture(root: Path, target: str | None) -> Path:
-    """Build a repo with the delivery-loop core and, when `target` is given, a link to it.
+def _rule_link_fixture(root: Path, links: dict[str, str]) -> Path:
+    """Build a repo with two skills that ship rules, `core` and `search`, and one that doesn't.
 
     Args:
         root: The directory to build in.
-        target: The link's target, or None for no link.
+        links: The links to make in `.claude/rules/`, each name mapped to its target.
 
     Returns:
         `root`.
     """
-    (root / "skills" / "delivery-loop" / "rules").mkdir(parents=True)
+    for name in ("core", "plain", "search"):
+        (root / "skills" / name).mkdir(parents=True)
+        (root / "skills" / name / "SKILL.md").write_text("x\n")
+    for name in ("core", "search"):
+        (root / "skills" / name / "rules").mkdir()
     (root / ".claude" / "rules").mkdir(parents=True)
-    if target is not None:
-        (root / ".claude" / "rules" / "delivery-loop").symlink_to(target)
+    for name, target in links.items():
+        (root / ".claude" / "rules" / name).symlink_to(target)
     return root
 
 
+GOOD_RULE_LINKS = {
+    "core": "../../skills/core/rules",
+    "search": "../../skills/search/rules",
+}
+
+
 # @spec SETUP-LAYOUT-011
-def test_rule_link_loads_the_core() -> None:
-    """This repo runs on the rule files the delivery-loop skill ships."""
+def test_rule_links_load_the_skills_rules() -> None:
+    """This repo's sessions load the rule files its own skills ship."""
     problems = rule_link_problems(REPO_ROOT)
     assert not problems, "\n".join(problems)
 
 
 def test_good_rule_link_fixture_passes(tmp_path: Path) -> None:
-    """The fixture the rule-link tests break is itself a correct link."""
-    assert rule_link_problems(_rule_link_fixture(tmp_path, RULE_LINK_TARGET)) == []
+    """The fixture the rule-link tests break has only correct links."""
+    assert rule_link_problems(_rule_link_fixture(tmp_path, GOOD_RULE_LINKS)) == []
 
 
 # @spec SETUP-LAYOUT-012
@@ -365,27 +390,39 @@ def test_good_rule_link_fixture_passes(tmp_path: Path) -> None:
     ("target", "wrong"),
     [
         (None, "is missing"),
-        ("../../skills/delivery-loop", "points to ../../skills/delivery-loop"),
-        ("../../skills/delivery-loop/gone", "points to"),
-        ("../../skills/other/rules", "points to"),
+        ("../../skills/search", "points to ../../skills/search,"),
+        ("../../skills/search/gone", "points to"),
+        ("../../skills/core/rules", "points to"),
     ],
     ids=["missing", "wrong-target", "dangling", "other-skill"],
 )
 def test_rule_link_problem_is_named(tmp_path: Path, target: str | None, wrong: str) -> None:
-    """A missing or mistargeted link is reported by its path and what is wrong."""
-    problems = rule_link_problems(_rule_link_fixture(tmp_path, target))
-    assert any(".claude/rules/delivery-loop" in p and wrong in p for p in problems), problems
+    """A missing or mistargeted link is reported by its path, and the right one isn't."""
+    links = {name: link for name, link in GOOD_RULE_LINKS.items() if name != "search"}
+    if target is not None:
+        links["search"] = target
+    problems = rule_link_problems(_rule_link_fixture(tmp_path, links))
+    assert any(".claude/rules/search " in p and wrong in p for p in problems), problems
+    assert not any(".claude/rules/core " in p for p in problems), problems
 
 
 # @spec SETUP-LAYOUT-012
 def test_dangling_rule_link_is_named(tmp_path: Path) -> None:
-    """A link with the right target that resolves to nothing is reported as not resolving."""
-    root = _rule_link_fixture(tmp_path, RULE_LINK_TARGET)
-    (root / "skills" / "delivery-loop" / "rules").rmdir()
+    """A link left behind by a skill that no longer ships rules is reported as not resolving."""
+    root = _rule_link_fixture(tmp_path, GOOD_RULE_LINKS)
+    (root / "skills" / "search" / "rules").rmdir()
     problems = rule_link_problems(root)
-    assert any(".claude/rules/delivery-loop" in p and "doesn't resolve" in p for p in problems), (
-        problems
-    )
+    assert any(".claude/rules/search " in p and "doesn't resolve" in p for p in problems), problems
+
+
+# @spec SETUP-LAYOUT-012
+def test_other_rule_entries_are_allowed(tmp_path: Path) -> None:
+    """A repo's own rule files, and links of its own that resolve, aren't problems."""
+    root = _rule_link_fixture(tmp_path, GOOD_RULE_LINKS)
+    (root / "shared.md").write_text("x\n")
+    (root / ".claude" / "rules" / "own.md").write_text("x\n")
+    (root / ".claude" / "rules" / "shared.md").symlink_to("../../shared.md")
+    assert rule_link_problems(root) == []
 
 
 # @spec SETUP-LAYOUT-011
@@ -444,8 +481,10 @@ def test_own_skill_links_are_not_ignored() -> None:
 
 # @spec SETUP-LAYOUT-013
 def test_rule_link_is_not_ignored() -> None:
-    """The rule link is committed, so a fresh clone loads the core."""
-    assert not _ignored(".claude/rules/delivery-loop")
+    """The rule links are committed, so a fresh clone loads the skills' rules."""
+    names = skills_with_rules()
+    assert names
+    assert [name for name in names if _ignored(f".claude/rules/{name}")] == []
 
 
 # @spec SETUP-IGNORE-004

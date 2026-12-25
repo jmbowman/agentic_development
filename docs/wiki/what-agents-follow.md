@@ -22,6 +22,7 @@ Run a case at least three times first. In one report, the same ten instructions 
 The skill never fired, or a reference it points to was never opened.
 
 - **Say when the skill applies in its description.** Adding "however small" and "even if candidates are already named or cloned locally" took prior-art-search from firing in 0 of 9 runs to 7 of 9 (Evals 21 and 22, [2026-12-23](../review-log/2026-12-23-prior-art-search.md)).
+- **Name the point in an always-loaded rule** when the skill must run at a certain point; the description is the fallback. For a request that asked for a quick pass only, prior-art-search fired in 0 of 3 runs on its description and in 3 of 3 with such a rule, and stayed quiet in all 12 runs of the cases that shouldn't start it (Evals 23 and 26, [2026-12-23](../review-log/2026-12-23-prior-art-search.md)). The eval put the rule in the system prompt, since its runner loads no `.claude/` folder.
 - **Turn a link into a step.** No session-wrap-up run opened a reference that was only linked; every run did once a step said to read it whole (Evals 2 and 3, [2026-12-22](../review-log/2026-12-22-session-wrap-up.md)). Grade the read.
 - **Load what every session needs by default.** See [the delivery note](../prior-art/2026-12-06-shared-guidance-delivery.md).
 

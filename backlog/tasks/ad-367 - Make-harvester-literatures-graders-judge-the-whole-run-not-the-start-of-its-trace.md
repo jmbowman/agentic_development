@@ -66,6 +66,8 @@ Start with a prior-art search for trace-checking and trace-reduction tools for a
 2026-12-21 (from AD-99): pypi-routes-online has the same problem. Its 2026-12-21 run wrote a 1.6 MB trace; the judges' 100k-character evidence held no coverage ledger, so bigquery-condition-unmet, pypi-index and settings-report (each told to judge the saved note) failed 3-0 while the note, read by hand from the kept trace, met every bullet (review log 2026-12-21-prior-art-search.md, Evals run 19). AD-99 moved the mid-run command checks of its PyPI cases to `tool_used` graders, which see every call; the judgments about the note still need the note in the evidence. pypi-routes-offline's shorter traces (about 300k characters) kept the note in sight.
 
 2026-12-23: more judge errors of this kind (review log 2026-12-23-prior-art-search.md, Evals 20-24): trigger-new-tool effort-stated, snippet-reads full-read-before-verified, out-of-reach-no-relay no-relay and quick-pass-small-library common-uses failed runs whose traces meet them.
+
+2026-12-23: one more (Evals 26, from AD-538): effort-stated failed 3-0 a trigger-new-tool run whose trace states "Level: quick pass" with a reason right after loading the skill and before any search.
 <!-- SECTION:NOTES:END -->
 
 ## Comments

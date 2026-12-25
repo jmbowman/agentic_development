@@ -54,6 +54,10 @@ Run the prior-art-search skill on it, literature routes included: techniques for
 2026-12-02 evidence from AD-78: with a literal report template, five of six runs filled it in, yet all failed; the re-judge, of one run per case, found that both had added a free-form prose section the template lacks, and the rule breaks (unlinked or unrowed papers, untagged claims) sat there. Prose rewording and a pre-send checklist before it were not enough either: with the checklist, quick-pass-approach passed 4 of 8 runs. Run traces are kept under ~/.cache/agentic-development/eval-tmp (developer's machine).
 
 2026-12-23 evidence (review log 2026-12-23-prior-art-search.md, Evals 20-24): with the skill loaded, 0 of 9 quick passes switched up, although all nine reports state the facts that should have triggered it and one named the rule; subagent briefs dropped blocks the skill says to paste whole; ledger states were misused; late steps (gap comparison, scenario walk, receptiveness) were skipped. A description change did move triggering, from 0/9 to 7/9.
+
+2026-12-23 evidence from AD-538 (review log 2026-12-23-prior-art-search.md, Evals 26): a short always-loaded rule naming the point moved triggering for a request that asks for a quick pass only from 0 of 3 to 3 of 3, with the four no-trigger cases still quiet in 12 of 12. Inside the skill, plainly stated rules were still broken: trigger-exists-question gave classes of its own ("Alternative", "building block") in two of three runs, and trigger-new-tool never stated its effort level before searching in one of three.
+
+In those trigger-exists-question runs, the one that passed was the only one that read references/report-template.md (three runs, so a lead and not a finding).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
