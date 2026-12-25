@@ -4,7 +4,7 @@ title: Fold AD-517's brief and triage lessons into the delivery-loop references
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:26:02Z'
-updated_date: '2026-12-25T05:07:28Z'
+updated_date: '2026-12-25T08:00:45Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -153,6 +153,19 @@ Brief lessons from the AD-533 review waves (2026-12-24), from the reviewers' pro
 - Changed specs: when a change splits or adds a spec, tell reviewers to search for every spec that cites the changed ID, and for the list of rules a subagent's prompt must carry. PRIOR-SRC-010 was missed by the brief and by its suggested searches.
 - Graders: point grader reviewers at `evals/README.md`, the only place that gives the `focus` default and the sandbox's hosts. Case tags are in `prompt.md`, not `case.yaml`.
 - Triage: point triage at `references/review-log.md` for what "found" and "wrong" count.
+
+---
+
+author: claude-code 7c0f265b-ac7e-4ca9-8361-438d90cc7643
+created: 2026-12-25T08:00:45Z
+
+---
+
+Four lessons from the review loop of AD-223 (2026-12-25), partly from its subagents' process notes:
+- Name the tool's docs: when a note says how a tool behaves, its review brief lists that tool's live docs as sources, even if the change is only about papers. The loop's worst error, that an `Edit` deny rule doesn't stop `sed`, couldn't be checked against any source the brief named.
+- Read untouched sections whole: one stale sentence called the papers only "one serious paper", so searches for their names and IDs missed it.
+- Add no files during a review: the brief said there were no untracked files, and then the wave's review-log row appeared. Write it once the wave has reported.
+- State the no-findings case: `review-loop.md` tells every wave to dispatch triage, but the review log shows that waves with no findings end the loop without it.
 
 ---
 <!-- COMMENTS:END -->
