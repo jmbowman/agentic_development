@@ -4,7 +4,7 @@ title: Run the prior-art literature eval cases
 status: In Progress
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-02T11:22:56Z'
+updated_date: '2026-12-24T03:53:19Z'
 labels:
   - spec
   - partly-done
@@ -25,6 +25,7 @@ references:
   - PRIOR-LIT-001
   - PRIOR-LIT-017
   - PRIOR-SAVE-009
+  - AD-66
 priority: medium
 type: eval
 performer: human
@@ -54,4 +55,6 @@ Run with `mise run eval` the cases approach-need-literature, approach-only-findi
 2026-12-01, later: SKILL.md now says papers are never listed as seen and a report gives one verdict (PRIOR-RPT-005 and the LLD follow, by the developer's ruling). quick-pass-approach still passed 1 of 3. Re-judged: both failures gave read state and class for a group of papers, which the skill forbids in three places; compliance, not a text gap. Further prose rules have not moved the pass rate.
 
 2026-12-02: a quick-pass report template (references/report-template.md) was tried as the last attempt before pivoting: five of six runs filled it in, all six failed (review log 2026-12-01, Evals wave 11). The pivot is AD-400, a search for proven compliance techniques; quick-pass-approach and approach-only-findings wait on it.
+
+2026-12-23 (AD-400): the search is done (docs/prior-art/2026-12-23-following-loaded-instructions.md). quick-pass-approach and approach-only-findings now wait on AD-66, which builds the report checker it recommends: rerun them, three runs each, once the checker is wired into the report step.
 <!-- SECTION:NOTES:END -->

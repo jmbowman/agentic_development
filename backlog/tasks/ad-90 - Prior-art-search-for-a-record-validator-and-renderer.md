@@ -4,7 +4,7 @@ title: Prior-art search for a record validator and renderer
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-05T05:34:18Z'
+updated_date: '2026-12-24T03:30:56Z'
 labels:
   - open-question
 milestone: m-3
@@ -13,6 +13,7 @@ references:
   - docs/intent/prior-art-search/prior-art-search-design.md:516
   - docs/intent/prior-art-search/prior-art-search-design.md:521
   - https://github.com/jmbowman/agentic_development/issues/157
+  - docs/prior-art/2026-12-23-following-loaded-instructions.md
 priority: medium
 type: search
 performer: agent
@@ -30,6 +31,12 @@ priority_set_by: agent
 
 **Why an agent:** an agent runs the prior-art-search skill
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23 (AD-400): the need now includes checking a drafted quick-pass or findings report and naming each rule it breaks, not only validating records and rendering tables. The rules are listed in the notes of AD-66.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 

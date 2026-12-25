@@ -4,12 +4,15 @@ title: Fold the AD-412 search's subagent process notes into the prior-art skill
 status: To Do
 assignee: []
 created_date: '2026-12-24T01:17:40Z'
+updated_date: '2026-12-25T01:00:53Z'
 labels:
   - loose-end
 milestone: m-3
 dependencies: []
 references:
-  - backlog/tasks/ad-458 - Fold-the-AD-336-searchs-subagent-process-notes-into-prior-art-searchs-briefs.md
+  - >-
+    backlog/tasks/ad-458 -
+    Fold-the-AD-336-searchs-subagent-process-notes-into-prior-art-searchs-briefs.md
   - docs/prior-art/2026-12-14-prose-rule-enforcement.md
 priority: medium
 type: docs
@@ -46,3 +49,16 @@ Source: this session's subagent notes (not in the repo); the points above restat
 - [ ] #3 The harvester or its docs account for get runs in the ledger, and harvester.md says to send each batch in its own call
 - [ ] #4 The subagent record definitions name url as the match key, queries as an array and a fixed set of route names
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: ba139fd8-fb05-4344-8583-4bee78c1f268
+created: 2026-12-25T01:00:53Z
+
+---
+
+From AD-400: one Zenodo paper can appear under two record numbers, so match by title as well. papers.cool's per-paper pages have abstracts that Hugging Face papers lacks. An abstract can state a remedy that no experiment in the paper tests (2604.20911), so check before recording it as tested.
+
+---
+<!-- COMMENTS:END -->
