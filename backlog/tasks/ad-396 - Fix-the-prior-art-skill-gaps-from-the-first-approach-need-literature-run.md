@@ -4,7 +4,7 @@ title: Fix the prior-art skill gaps from the first approach-need-literature run
 status: To Do
 assignee: []
 created_date: '2026-11-30T19:30:51Z'
-updated_date: '2026-11-30T19:31:49Z'
+updated_date: '2026-12-24T03:22:51Z'
 labels: []
 milestone: m-3
 dependencies: []
@@ -48,3 +48,9 @@ The developer ruled in the AD-78 session that a full-method run's saved note is 
 - [ ] #4 references/sources.md says which GitHub hosts share pacing and that other requests to a service wait after its rate-limit response
 - [ ] #5 When the verdict is findings, the note template's Papers table has an Approach column first with rows sorted by approach, and its Verdict placeholder puts the papers in that table rather than a list of approaches
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-23 (from AD-533, edge-case probe run 14): no evidence_strength value fits a survey, systematic review or meta-analysis, though the design puts surveys in scope and each paper must record one listed value. Decide whether to add a value (such as "review of studies") to PRIOR-LIT-004, the design, SKILL.md, references/verification.md, the report and note templates and the relay reference, or to say which existing value a survey takes.
+<!-- SECTION:NOTES:END -->

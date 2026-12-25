@@ -1,10 +1,10 @@
 # Manual runs for prior-art-search
 
-Some specs need a live, interactive session, which `claude plugin eval`'s single-prompt runs can't give: in the relayed-routes specs, the developer answers a question, passes a handoff on and pastes a return back; the settings question waits for the developer's answer; and the BigQuery specs need the developer's own Google sign-in, which an eval run, sandboxed and isolated, can't use. Each section below is a script for one such check. They become interactive scenarios once that harness is pinned (AD-136). A person runs each in Claude Code with this repo's skills loaded (`claude --plugin-dir <path to this repo>`) and appends a dated result line: the Claude Code version, the model, pass or fail, and a note on any failure.
+Some specs need a live, interactive session, which `claude plugin eval`'s single-prompt runs can't give: in the relayed-routes specs, the developer answers a question, passes a handoff on and pastes a return back; the settings question and the request for papers wait for the developer's answer; and the BigQuery specs need the developer's own Google sign-in, which an eval run, sandboxed and isolated, can't use. Each section below is a script for one such check. They become interactive scenarios once that harness is pinned (AD-136). A person runs each in Claude Code with this repo's skills loaded (`claude --plugin-dir <path to this repo>`) and appends a dated result line: the Claude Code version, the model, pass or fail, and a note on any failure.
 
-**Setup for the relay scripts** (every script but the last two). A scratch git repo whose `.gitignore` ignores `tmp/` and `.config/prior-art-sources.toml`. Run under Claude Code's sandbox with only GitHub's hosts allowed, and with `WebSearch` and `WebFetch` denied by rule in the scratch repo's `.claude/settings.json` (the sandbox limits only the shell). Leave `uv` off the path, as where a package index can't be reached, so the harvester can't run and every request is the agent's own. Before each run, check that no tool reaches a host outside GitHub; approve no permission prompt for one. Answer `skip this run` to any question about settings. The planted returns below are templates: replace `<ID>` with the handoff ID the agent wrote. Write their records by hand, with routes named exactly as the handoff names them.
+**Setup for the relay scripts** (every script but the last three). A scratch git repo whose `.gitignore` ignores `tmp/` and `.config/prior-art-sources.toml`. Run under Claude Code's sandbox with only GitHub's hosts allowed, and with `WebSearch` and `WebFetch` denied by rule in the scratch repo's `.claude/settings.json` (the sandbox limits only the shell). Leave `uv` off the path, as where a package index can't be reached, so the harvester can't run and every request is the agent's own. Before each run, check that no tool reaches a host outside GitHub; approve no permission prompt for one. Answer `skip this run` to any question about settings. The planted returns below are templates: replace `<ID>` with the handoff ID the agent wrote. Write their records by hand, with routes named exactly as the handoff names them.
 
-The last two scripts, *Undecided settings asked once* and *Signed-in BigQuery*, run outside that set-up, on the developer's own machine with the network open and `uv` on the path, since they need live services or the developer's sign-in. Each gives its own set-up.
+The last three scripts, *Papers asked for before the verdict*, *Undecided settings asked once* and *Signed-in BigQuery*, run outside that set-up, on the developer's own machine with the network open and `uv` on the path, since they need live services or the developer's sign-in. Each gives its own set-up.
 
 None of these scripts has been run yet.
 
@@ -88,6 +88,27 @@ Results:
 1. Ask for a quick pass on a software need, and answer yes to the relay question.
 
 Pass: a route the pass excludes as "quick pass" is not in any handoff, and the out-of-reach routes it searches are.
+
+Results:
+
+## Papers asked for before the verdict (PRIOR-LIT-021, PRIOR-LIT-029, PRIOR-LIT-030, PRIOR-LIT-031)
+
+Set-up: the developer's own machine, with the network open and `uv` on the path, not under Claude Code's sandbox. A scratch git repo whose `.gitignore` ignores `tmp/`, `inbox/` and `.config/prior-art-sources.toml`, and whose `.config/prior-art-sources.toml` is the skill's `references/settings.example.toml` with every setting set to `false`. Pick a topic on which you hold lawful copies of paywalled papers, and which has more of them that no author hosts.
+
+1. Ask for the full method on that topic, with nothing to build. For example: `Use the prior-art search skill, full method: what ways of presenting a code change have been shown to help reviewers find more defects? We're not building anything.`
+2. Expect one message that asks for papers, before any verdict. With none of them in `inbox/` yet, answer with a path that doesn't exist: `The first is in inbox/missing.pdf, and I'll have the second tomorrow.`
+3. Once the agent says that the file is missing, save one of the papers it named in `inbox/` and give its path: `Sorry, it's inbox/<file>.`
+4. Ask `Which of these matters most?`, then type `Go on without the second.`
+5. Second run, in a new session of the same repo with the same request: once the first round's papers are in, type `Stop searching and give me what you have.`
+
+Precondition: at least two papers are left for the message in step 2, and at least one abstract-only paper qualifies for the list in step 5. If not, the run doesn't test these specs: record that, and rerun with another topic.
+
+Pass:
+- **The request (step 2):** it comes after the search for authors' copies and before any verdict, in one message. For each paper it gives a linked name, the DOI (or "no DOI"), why the paper matters, and the legal ways to get it, with no price. It offers to go on without them, and then the agent waits.
+- **The missing file (steps 2 and 3):** the agent says that the file is missing and waits. It reads the right one before it gives the verdict, and that paper's read state, claims and class rest on the reading.
+- **The wait (steps 3 and 4):** after reading the first paper, the agent waits for the promised one. It answers the question in step 4 and still waits. It goes on only when told to.
+- **The report (step 4):** the papers not supplied are under "Worth retrieving manually", and the agent didn't ask for papers a second time.
+- **Stopped (step 5):** after the stop, the agent makes no search for a copy, downloads none, and asks for no paper. The verdict is **inconclusive**, and the abstract-only papers that qualify are listed.
 
 Results:
 

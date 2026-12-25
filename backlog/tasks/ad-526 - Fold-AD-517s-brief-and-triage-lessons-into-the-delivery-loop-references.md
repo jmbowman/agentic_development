@@ -4,7 +4,7 @@ title: Fold AD-517's brief and triage lessons into the delivery-loop references
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:26:02Z'
-updated_date: '2026-12-25T01:00:53Z'
+updated_date: '2026-12-25T05:07:28Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -141,6 +141,18 @@ created: 2026-12-25T01:00:53Z
 ---
 
 Three agents each wrote a script to check that every 'Old' text in `triage.md` occurs exactly once in its file, or that every 'New' text was applied. Consider shipping one. A brief for a note's review should also say where each paper's text or abstract is, including papers read for an earlier note.
+
+---
+
+author: claude-code 5d9e0a83-28f1-4b14-8c64-73f40c02fd09
+created: 2026-12-25T05:07:28Z
+
+---
+
+Brief lessons from the AD-533 review waves (2026-12-24), from the reviewers' process notes:
+- Changed specs: when a change splits or adds a spec, tell reviewers to search for every spec that cites the changed ID, and for the list of rules a subagent's prompt must carry. PRIOR-SRC-010 was missed by the brief and by its suggested searches.
+- Graders: point grader reviewers at `evals/README.md`, the only place that gives the `focus` default and the sandbox's hosts. Case tags are in `prompt.md`, not `case.yaml`.
+- Triage: point triage at `references/review-log.md` for what "found" and "wrong" count.
 
 ---
 <!-- COMMENTS:END -->

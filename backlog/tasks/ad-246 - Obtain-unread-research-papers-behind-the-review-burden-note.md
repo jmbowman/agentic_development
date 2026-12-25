@@ -4,7 +4,7 @@ title: Obtain unread research papers behind the review-burden note
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-21T16:25:43Z'
+updated_date: '2026-12-24T05:49:07Z'
 labels:
   - prior-art
 milestone: m-7
@@ -34,4 +34,6 @@ The note read most papers as abstracts only. Lawfully obtain (open access, autho
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-21: Kemerer and Paulk 2009 is now in the main checkout's inbox/code_review/PSP_Data.pdf (the author's copy, sites.pitt.edu/~ckemerer), supplied for AD-530; the review-burden note can be updated from it.
+
+2026-12-24: The AD-533 trial found one more author copy a script can download: Shi et al. 2014, https://users.ece.utexas.edu/~gligoric/papers/ShiETAL14EvolRed.pdf. It found no copy of Inozemtseva and Holmes 2014 (10.1145/2568225.2568271), of Scanniello et al. 2014 (10.1145/2601248.2601259; the Chalmers record links a file that is gone), or of Rong et al. 2012, "The Effect of Checklist in Code Review for Inexperienced Students" (10.1109/CSEET.2012.22), and it could not identify the Hill paper. The three 2026 preprints with arXiv numbers need no developer step: an agent can read them on arXiv.
 <!-- SECTION:NOTES:END -->

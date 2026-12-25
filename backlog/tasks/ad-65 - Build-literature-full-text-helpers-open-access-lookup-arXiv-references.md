@@ -32,6 +32,14 @@ Issue #157 item 4 and comments: helpers for open-access lookup (ask OpenAlex for
 **Why an agent:** scripted tooling with written requirements
 <!-- SECTION:DESCRIPTION:END -->
 
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-24: AD-533 made the arXiv exact-title search a step of the skill (references/papers.md), so the comment from AD-350 is covered by hand. Its trials (docs/review-log/2026-12-24-prior-art-search.md) add evidence for listing every OpenAlex location: for 4 papers the single location shown refused scripts while another legal copy could be read, and for 2 of them that copy was on arXiv.
+
+The distinct read state in the description (open, not machine-retrievable; AD-89 repeats it) is no longer needed to keep such a paper from being dropped: it stays abstract only, and its "Worth retrieving manually" entry links the copy that refused (PRIOR-LIT-023). Don't build the read state unless the developer asks for it.
+<!-- SECTION:NOTES:END -->
+
 ## Comments
 
 <!-- COMMENTS:BEGIN -->

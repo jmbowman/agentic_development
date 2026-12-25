@@ -72,16 +72,16 @@ Could not verify:
 
 ## Papers
 
-<Omit this section, and the next, when no paper was a candidate. Otherwise a table with one row per paper, each paper named as a Markdown link (its open-access page, else its DOI link, else its publisher's or preprint server's page; "no link found" if none).>
+<Omit this section, and the next, when no paper was a candidate. Otherwise a table with one row per paper, each paper named as a Markdown link (its open-access page, a legal copy you read included, else its DOI link, else its publisher's or preprint server's page; "no link found" if none), with its DOI link beside the title when the title links to a copy off the publisher's site that you read.>
 
 | Paper | Read state | Evidence strength | Review status | Class | Claim (tag) |
 |---|---|---|---|---|---|
 
-<Read state: read in full, read in part (name the sections), abstract only, or not retrievable. Evidence strength: experiment, weak experiment, observational study, qualitative study or untested proposal. Review status: peer-reviewed, preprint, thesis, or unreviewed report. Class: borrow ideas or reject. License: n/a. Tag each claim "paper-reported", and attribute an abstract-only or preprint-only claim to its source. Paraphrase; quote only briefly, with a citation.>
+<Read state: read in full, read in part (name the sections), abstract only, or not retrievable. Evidence strength: experiment, weak experiment, observational study, qualitative study or untested proposal. Review status: peer-reviewed, preprint, thesis, or unreviewed report. Class: borrow ideas or reject. License: n/a. Tag each claim "paper-reported", attribute an abstract-only or preprint-only claim to its source, and name the version you read when it isn't the published one. Paraphrase; quote only briefly, with a citation.>
 
 ## Worth retrieving manually
 
-<Each paper that is abstract only and whose abstract reports a result bearing on a hard criterion or on the verdict: its link, its DOI, why it matters, and the legal ways to get it (the publisher's pay-per-article page, a library or interlibrary loan, an author request, a membership the developer holds), with no price. "None" if no paper qualifies.>
+<Each paper that is still abstract only after the search for a copy (papers.md) and qualifies as SKILL.md, "Worth retrieving manually", says (the verdict or a hard criterion could change if the full text didn't support the abstract): its link, its DOI (or "no DOI"), why it matters, and the legal ways to get it (a legal copy you couldn't download or read, linked; the publisher's pay-per-article page, a library or interlibrary loan, an author request, a membership the developer holds), with no price. "None" if no paper qualifies.>
 
 ## Coverage ledger
 

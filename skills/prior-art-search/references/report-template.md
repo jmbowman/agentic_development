@@ -29,13 +29,13 @@ Seen, not classified: <other software found, each as a link; never a paper. Or "
 
 | Approach | Paper | Read state | Evidence strength | Review status | Class | Claim (tag) |
 |---|---|---|---|---|---|---|
-| <findings only> | [<paper title>](<open-access page, else DOI link, else publisher or preprint page>) or <paper title> (no link found) | <exactly one: read in full / read in part (name the sections) / abstract only / not retrievable> | <exactly one: experiment / weak experiment / observational study / qualitative study / untested proposal> | <exactly one: peer-reviewed / preprint / thesis / unreviewed report> | <borrow ideas or reject> | <what it reports, as "the abstract reports …" when abstract only> (paper-reported) |
+| <findings only> | [<paper title>](<open-access page, a legal copy you read included, else DOI link, else publisher or preprint page>), with ([DOI](<DOI link>)) after it when the title links to a copy off the publisher's site that you read; or <paper title> (no link found) | <exactly one: read in full / read in part (name the sections) / abstract only / not retrievable> | <exactly one: experiment / weak experiment / observational study / qualitative study / untested proposal> | <exactly one: peer-reviewed / preprint / thesis / unreviewed report> | <borrow ideas or reject> | <what it reports, as "the abstract reports …" when abstract only, or naming the version read when it isn't the published one> (paper-reported) |
 
 <Outside this table, name a paper only by its linked title, and only if it has a row here. A claim from a paper stated anywhere else in the report carries its own "(paper-reported)" tag and its source.>
 
 ## Worth retrieving manually
 
-<Omit with the Papers section. Each abstract-only paper whose abstract bears on a hard criterion or on the verdict: its linked title, its DOI (or "no DOI"), why it matters, and the legal ways to get it (the publisher's pay-per-article page, a library or interlibrary loan, an author request, a membership the developer holds), with no price. "None" if no paper qualifies.>
+<Omit with the Papers section. Each paper that is still abstract only after the search for a copy (papers.md) and qualifies as SKILL.md, "Worth retrieving manually", says (the verdict or a hard criterion could change if the full text didn't support the abstract): its linked title, its DOI (or "no DOI"), why it matters, and the legal ways to get it (a legal copy you couldn't download or read, linked; the publisher's pay-per-article page, a library or interlibrary loan, an author request, a membership the developer holds), with no price. "None" if no paper qualifies.>
 
 ## Coverage ledger
 

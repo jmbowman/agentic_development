@@ -4,7 +4,7 @@ title: Give subagents a way to hand back requests for a service another agent ho
 status: To Do
 assignee: []
 created_date: '2026-11-28T13:42:16Z'
-updated_date: '2026-12-07T05:30:15Z'
+updated_date: '2026-12-24T05:58:26Z'
 labels: []
 milestone: m-3
 dependencies: []
@@ -45,4 +45,6 @@ The prior-art-search skill gives each service to one agent at a time and says ot
 
 <!-- SECTION:NOTES:BEGIN -->
 Related: the relayed routes (LLD Relayed routes; PRIOR-RLY-001 to PRIOR-RLY-029) give a different kind of outside worker, a relay reached through the developer, its own handoff and return. They don't settle how an ordinary subagent reports a request it owes to a service another agent holds, which stays this task's work.
+
+2026-12-24: AD-533 narrows two parts of this task. For a paper that would go on "Worth retrieving manually", the main agent now looks for another legal copy at step 12 (skills/prior-art-search/references/papers.md), so the description's example, a publisher's PDF that refused a subagent while arXiv has a copy, still leaves a paper abstract only just for the papers that don't bear on the verdict. And papers.md, "Download it", defines a refusal for a paper's copy (an HTTP 403 or a challenge page that a script meets, among others), which answers criterion #4 for papers: point to that definition and don't write a second one.
 <!-- SECTION:NOTES:END -->
