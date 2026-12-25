@@ -1,10 +1,10 @@
 ---
 id: AD-223
 title: Obtain the reference-clones note's abstract-only papers
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-24T05:49:07Z'
+updated_date: '2026-12-25T06:33:08Z'
 labels:
   - prior-art
 milestone: m-6
@@ -19,6 +19,15 @@ performer: agent
 agent_tier: moderate
 effort: M
 priority_set_by: agent
+sessions:
+  - agent: claude-code
+    id: 7c0f265b-ac7e-4ca9-8361-438d90cc7643
+    role: worked
+    date: '2026-12-25'
+  - agent: claude-code
+    id: 7c0f265b-ac7e-4ca9-8361-438d90cc7643
+    role: finished
+    date: '2026-12-25'
 ---
 
 ## Description
@@ -38,3 +47,15 @@ Retrieve full text, from lawful open routes (arXiv pages): From Approval to Abus
 
 2026-12-24: The AD-533 trial found RepoGuardBench: its author, Daoyuan Li, keeps the paper in the GitHub repo DaoyuanLi2816/RepoGuardBench (https://github.com/DaoyuanLi2816/RepoGuardBench/blob/main/paper/main.pdf, marked as accepted at the DL4C workshop at ICML 2026). A script can download it from raw.githubusercontent.com, and the five other papers left are on arXiv, so an agent can read all six and no developer step remains.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Read the six papers left on the reference-clones note's list (five in full, Measuring the Permission Gate in part: its body, with the per-prompt appendices sampled) and updated their rows, the passages that cite them, the coverage ledger and the "Worth retrieving manually" list, now None. RepoGuardBench has a row for the first time.
+
+The verdict is unchanged. What the full texts changed: From Approval to Abuse sought shell-command rules and tested no deny rule, so it now backs rejecting proposed allow-rules, not the Edit deny rule. Deep Agentic Search has no arm in which one agent greps for itself, so it shows that hand-offs lose answers, not that direct reading does better. Code comments, which the excludes cannot remove, and auto mode's classifier are now under residual risk.
+
+Review also corrected the note's account of the Edit deny rule from Claude Code's docs: it covers some Bash writes, and where sandboxing is on it would block the refresh task. AD-211 now tests both.
+
+Verified by checking each abstract's numbers against the body and tables. Other notes that record these papers as abstract only were left as they are.
+<!-- SECTION:FINAL_SUMMARY:END -->
