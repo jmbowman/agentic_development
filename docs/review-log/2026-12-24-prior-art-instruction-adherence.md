@@ -1,0 +1,3 @@
+| Date | Component | Phase | Wave | Lenses | Found | Accepted | Deferred | Rejected | Forks | Wrong | Tokens | Time |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | prior-art instruction-adherence (AD-400) | Prior art | 6 (restart 1, wave 1) | whole change, with most care on what the developer asked for at delivery (AD-548, AD-549, AD-545's dependency) and the session's lessons; README. Deferred, to a comment on AD-548: three eval commands name no judge, so a default judge changes the task-tracker suite's judge too; the Renovate preset would merge a model switch by itself. Rejected: a count of earlier flow-related queries that is one short for two topics | 3 | 0 | 2 | 1 | 0 | 0 | 309k | 4.2 min |

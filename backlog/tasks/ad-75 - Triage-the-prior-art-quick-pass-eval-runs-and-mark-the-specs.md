@@ -4,7 +4,7 @@ title: Triage the prior-art quick-pass eval runs and mark the specs
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-23T07:03:46Z'
+updated_date: '2026-12-24T03:53:19Z'
 labels:
   - spec
 milestone: m-3
@@ -36,6 +36,8 @@ Triage the pasted output of the quick-pass cases, trace each failure to the skil
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-23: runs triaged (review log 2026-12-23-prior-art-search.md, Evals 20-24); no spec marked. Real failures: no switch to the full method, uses not checked per candidate, incomplete ledgers. quick-pass-small-library asks for adopt or build on from a quick pass, but its two likeliest libraries both meet the hard criteria, which the skill says must switch up: settle which the case wants.
+
+2026-12-23 (AD-400): the repair for "no switch to the full method" is AD-545's, so don't change the switch rule here. Settle the quick-pass-small-library question above before AD-545 measures its change: a switch step that works would change what that case does.
 <!-- SECTION:NOTES:END -->
 
 ## Comments

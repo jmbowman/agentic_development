@@ -4,6 +4,7 @@ title: Run the prior-art search for state machines and BPMN to orchestrate LLM w
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-24T14:05:48Z'
 labels:
   - prior-art
 milestone: m-3
@@ -14,6 +15,7 @@ references:
     docs/prior-art/2026-11-05-leads-from-source-calibration.md#State machines
     and BPMN for orchestrating LLM work
   - docs/decisions/enforcement-model.md
+  - AD-549
 priority: low
 type: search
 performer: agent
@@ -31,3 +33,9 @@ Seeds: statelyai/agent, justinstimatze/stull, conductor-oss/conductor, a blog co
 
 **Why an agent:** Runs the search skill
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-24: AD-549 searches for ways to define a decision flow once and run it, draw it and brief agents from it, and starts from the seeds above. It does not wait for AD-221. Check what it leaves for this task before running this search.
+<!-- SECTION:NOTES:END -->

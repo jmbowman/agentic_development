@@ -4,7 +4,7 @@ title: Fold AD-517's brief and triage lessons into the delivery-loop references
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:26:02Z'
-updated_date: '2026-12-24T01:52:17Z'
+updated_date: '2026-12-25T01:00:53Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -132,6 +132,15 @@ created: 2026-12-24T01:52:17Z
 ---
 
 Scratch naming, from the same session's wrap-up: its prior-art run directory was tmp/prior-art-search/run-1/, with derived extracts (per-searcher text dumps, extracted papers) loose beside it in tmp/prior-art-search/, while the main checkout's convention is tmp/prior-art-search/<task-id>/. With review records under tmp/review-waves/<component>/ as well, the session's scratch was scattered across unrelated-looking paths, which made sorting it at wrap-up hard. The briefs and run-directory guidance should name a prior-art run directory tmp/prior-art-search/<task-id>/ and keep derived extracts inside it (the prior-art-search skill's harvester.md names the run directory, so the change may also touch that skill).
+
+---
+
+author: ba139fd8-fb05-4344-8583-4bee78c1f268
+created: 2026-12-25T01:00:53Z
+
+---
+
+Three agents each wrote a script to check that every 'Old' text in `triage.md` occurs exactly once in its file, or that every 'New' text was applied. Consider shipping one. A brief for a note's review should also say where each paper's text or abstract is, including papers read for an earlier note.
 
 ---
 <!-- COMMENTS:END -->

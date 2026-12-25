@@ -4,7 +4,7 @@ title: Build literature full-text helpers (open-access lookup, arXiv references)
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-10T12:58:16Z'
+updated_date: '2026-12-25T01:00:53Z'
 labels:
   - issue
 milestone: m-3
@@ -50,6 +50,15 @@ created: 2026-12-10T12:58:16Z
 ---
 
 In AD-350 (2026-12-09), two ACM papers that OpenAlex listed as open access answered a scripted client with 403. An arXiv title search found the open copies of both: 2608.25241 and 2511.04427. The open-access helper could try an arXiv title search before recording a paper as abstract only.
+
+---
+
+author: ba139fd8-fb05-4344-8583-4bee78c1f268
+created: 2026-12-25T01:00:53Z
+
+---
+
+Text extraction faults seen in AD-400: converting arXiv HTML dropped superscripts (10^4 became 104) and left one paper's prompt templates empty, and two-column PDFs mixed halves of unrelated lines.
 
 ---
 <!-- COMMENTS:END -->

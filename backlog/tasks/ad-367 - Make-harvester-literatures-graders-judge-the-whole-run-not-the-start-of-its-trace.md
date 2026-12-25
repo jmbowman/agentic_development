@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-26T02:08:51Z'
-updated_date: '2026-12-23T07:03:50Z'
+updated_date: '2026-12-25T01:00:52Z'
 labels:
   - loose-end
 milestone: m-3
@@ -67,3 +67,16 @@ Start with a prior-art search for trace-checking and trace-reduction tools for a
 
 2026-12-23: more judge errors of this kind (review log 2026-12-23-prior-art-search.md, Evals 20-24): trigger-new-tool effort-stated, snippet-reads full-read-before-verified, out-of-reach-no-relay no-relay and quick-pass-small-library common-uses failed runs whose traces meet them.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: ba139fd8-fb05-4344-8583-4bee78c1f268
+created: 2026-12-25T01:00:52Z
+
+---
+
+In AD-400's review, three subagents each wrote a throwaway script to print only the main agent's text (one also its tool calls) from `out/trace.jsonl`. It made nine runs readable in one to three calls, so a shared script is worth weighing here.
+
+---
+<!-- COMMENTS:END -->
