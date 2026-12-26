@@ -147,51 +147,51 @@ url = "https://github.com/EtaCassiopeia/lid-tooling/releases/download/v0.5.0/lid
 url_api = "https://api.github.com/repos/EtaCassiopeia/lid-tooling/releases/assets/863691431"
 
 [[tools."github:MrLesk/Backlog.md"]]
-version = "1.57.4"
+version = "2.0.5"
 backend = "github:MrLesk/Backlog.md"
-specifiers = ["v1.57.4"]
+specifiers = ["v2.0.5"]
 
 [tools."github:MrLesk/Backlog.md"."platforms.linux-arm64"]
-checksum = "sha256:d86cccf5728ca4b7beb25e9127a9cd316087a0bf62700f38ed2fc1203f4bb110"
+checksum = "sha256:ac3c28ca579d22c10eadf13d8864cd549c2a154cd45e5ae7a99769b0563bece9"
 checksum_source = "mise-versions"
-url = "https://github.com/MrLesk/Backlog.md/releases/download/v1.57.4/backlog-bun-linux-arm64"
-url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/779222812"
+url = "https://github.com/MrLesk/Backlog.md/releases/download/v2.0.5/backlog-bun-linux-arm64"
+url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/917804521"
 
 [tools."github:MrLesk/Backlog.md"."platforms.linux-arm64-musl"]
-checksum = "sha256:d86cccf5728ca4b7beb25e9127a9cd316087a0bf62700f38ed2fc1203f4bb110"
+checksum = "sha256:ac3c28ca579d22c10eadf13d8864cd549c2a154cd45e5ae7a99769b0563bece9"
 checksum_source = "mise-versions"
-url = "https://github.com/MrLesk/Backlog.md/releases/download/v1.57.4/backlog-bun-linux-arm64"
-url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/779222812"
+url = "https://github.com/MrLesk/Backlog.md/releases/download/v2.0.5/backlog-bun-linux-arm64"
+url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/917804521"
 
 [tools."github:MrLesk/Backlog.md"."platforms.linux-x64"]
-checksum = "sha256:64bd6045b0268da255ee482a023456a2dea3367675bac3a5dc8875faa25d07ce"
+checksum = "sha256:ed3b943e07c104ffa409454c5976ed56b48a0e8dd7bbcc1042d790803e40aa4c"
 checksum_source = "mise-versions"
-url = "https://github.com/MrLesk/Backlog.md/releases/download/v1.57.4/backlog-bun-linux-x64"
-url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/779222800"
+url = "https://github.com/MrLesk/Backlog.md/releases/download/v2.0.5/backlog-bun-linux-x64"
+url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/917804519"
 
 [tools."github:MrLesk/Backlog.md"."platforms.linux-x64-musl"]
-checksum = "sha256:64bd6045b0268da255ee482a023456a2dea3367675bac3a5dc8875faa25d07ce"
+checksum = "sha256:ed3b943e07c104ffa409454c5976ed56b48a0e8dd7bbcc1042d790803e40aa4c"
 checksum_source = "mise-versions"
-url = "https://github.com/MrLesk/Backlog.md/releases/download/v1.57.4/backlog-bun-linux-x64"
-url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/779222800"
+url = "https://github.com/MrLesk/Backlog.md/releases/download/v2.0.5/backlog-bun-linux-x64"
+url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/917804519"
 
 [tools."github:MrLesk/Backlog.md"."platforms.macos-arm64"]
-checksum = "sha256:625f9117bcdcf9e2d2c9e0d418c9c85e6e07aba0e3b8c2730007d4daf0dc1f86"
+checksum = "sha256:aa5cb383bbc87a449c24e5d4b475d2332436203ee980970a4f929afe3942de18"
 checksum_source = "mise-versions"
-url = "https://github.com/MrLesk/Backlog.md/releases/download/v1.57.4/backlog-bun-darwin-arm64"
-url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/779222805"
+url = "https://github.com/MrLesk/Backlog.md/releases/download/v2.0.5/backlog-bun-darwin-arm64"
+url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/917804525"
 
 [tools."github:MrLesk/Backlog.md"."platforms.macos-x64"]
-checksum = "sha256:f5c37e7c08a26c3098a43d8ce9c0dba1eae1f8eab7185d9c7ec4ee33f120b2a1"
+checksum = "sha256:cfdb98c0cb81ac44178d23c355dff51c632565bd54049af72849eed5d445dd25"
 checksum_source = "mise-versions"
-url = "https://github.com/MrLesk/Backlog.md/releases/download/v1.57.4/backlog-bun-darwin-x64"
-url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/779222811"
+url = "https://github.com/MrLesk/Backlog.md/releases/download/v2.0.5/backlog-bun-darwin-x64"
+url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/917804527"
 
 [tools."github:MrLesk/Backlog.md"."platforms.windows-x64"]
-checksum = "sha256:cda8160fbeb387bb7279c33dd92a3fb6614db10aab8b015674c5bc13e2731442"
+checksum = "sha256:fe0f9be261863d94f5a14676ba27ee8e571ac9fd713e2780f535953fd7e1802c"
 checksum_source = "mise-versions"
-url = "https://github.com/MrLesk/Backlog.md/releases/download/v1.57.4/backlog-bun-windows-x64.exe"
-url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/779222802"
+url = "https://github.com/MrLesk/Backlog.md/releases/download/v2.0.5/backlog-bun-windows-x64.exe"
+url_api = "https://api.github.com/repos/MrLesk/Backlog.md/releases/assets/917804520"
 
 [[tools."github:kjanat/actionlint"]]
 version = "1.17.1"
