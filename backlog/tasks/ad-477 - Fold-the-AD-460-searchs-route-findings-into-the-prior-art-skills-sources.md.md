@@ -4,7 +4,7 @@ title: Fold the AD-460 search's route findings into the prior-art skill's source
 status: To Do
 assignee: []
 created_date: '2026-12-09T13:55:39Z'
-updated_date: '2026-12-24T01:38:50Z'
+updated_date: '2026-12-25T13:07:12Z'
 labels:
   - loose-end
 milestone: m-3
@@ -112,6 +112,15 @@ More route facts from the human-review search (docs/prior-art/2026-12-19-human-r
 - The global git-state hook blocks git clone --no-checkout plus checkout of a candidate even in tmp/; gh api repos/<owner>/<repo>/tarball/<sha> unpacked with tar --strip-components=1 works and pins the commit, so verification.md's shallow-clone advice could offer it.
 - arXiv queries ANDing three or more terms with 'code review' mostly came back empty, while Semantic Scholar recommendations from seed papers found the key papers.
 - Searchers' paper-record claims sometimes add glosses the abstract doesn't make (wave 1 found two such overstatements in the note); OpenAlex raw records keep the abstract only as abstract_inverted_index, so checking a claim means rebuilding it.
+
+---
+
+author: claude-code
+created: 2026-12-25T13:07:12Z
+
+---
+
+From the AD-90 search (docs/prior-art/2026-12-25-report-and-record-validation.md, 2026-12-25): pkg.go.dev, which the Language registries row names first, disallows /search?* in its robots.txt, so the row should say that its search page is not for scripts and that a known module path can be looked up on proxy.golang.org. libraries.io answered 403 twice, and the run took that for a rejected key at first, since its row still reads as a working route with a required key.
 
 ---
 <!-- COMMENTS:END -->

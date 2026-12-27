@@ -4,7 +4,7 @@ title: Choose the prior-art-search stop rule and developer-stop verdict wording
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-07T05:31:56Z'
+updated_date: '2026-12-27T22:08:47Z'
 labels:
   - issue
 milestone: m-3
@@ -40,6 +40,15 @@ created: 2026-12-07T05:31:56Z
 ---
 
 The AD-336 external-tracker-blockers search (2026-12-06) hit the same problem again. Rounds 3 to 5 each added serious candidates (more Jira and Linear CLIs, then agent orchestrators with built-in wait conditions), but none changed the leading result. The developer stopped the search after round 5, so the verdict became inconclusive. Each round cost about 170–190k subagent tokens. See docs/prior-art/2026-12-06-external-tracker-blockers.md, Snowball rounds.
+
+---
+
+author: claude-code 581f3e60-1a92-497f-a76b-e9b092bab173
+created: 2026-12-27T22:08:47Z
+
+---
+
+The AD-90 search (2026-12-25, docs/prior-art/2026-12-25-report-and-record-validation.md, Snowball rounds) is more evidence. It took eight software rounds and found 50 serious candidates. The base of the verdict was known from round 1, and the last candidate to reach the top three came in round 5. Rounds 6 to 8 added 12 more serious candidates, and none changed the verdict. The definition of a serious candidate was narrowed twice during the run, from round 2 and again from round 7, to one that could change the verdict. The literature search stopped at round 7 on a rule close to proposal (a): the first round with no paper that would change the design.
 
 ---
 <!-- COMMENTS:END -->

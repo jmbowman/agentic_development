@@ -4,7 +4,7 @@ title: Fold AD-517's brief and triage lessons into the delivery-loop references
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:26:02Z'
-updated_date: '2026-12-25T08:00:45Z'
+updated_date: '2026-12-27T22:08:46Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -166,6 +166,19 @@ Four lessons from the review loop of AD-223 (2026-12-25), partly from its subage
 - Read untouched sections whole: one stale sentence called the papers only "one serious paper", so searches for their names and IDs missed it.
 - Add no files during a review: the brief said there were no untracked files, and then the wave's review-log row appeared. Write it once the wave has reported.
 - State the no-findings case: `review-loop.md` tells every wave to dispatch triage, but the review log shows that waves with no findings end the loop without it.
+
+---
+
+author: claude-code 581f3e60-1a92-497f-a76b-e9b092bab173
+created: 2026-12-27T22:08:46Z
+
+---
+
+From the review loops of AD-90 (2026-12-25 to 27), lessons for references/briefs.md:
+- Notes that cite papers: tell reviewers where the full texts are, and have them compare each cited claim with the paper, not with the records of the run. Comparing with the records passes a claim that leaves out an arm of the experiment.
+- Affected tasks: search for the files a change removes and for what it does, not only for task IDs. AD-62 and AD-398 were affected and cite none of the changed tasks.
+- Task order: when a change sets the order of tasks, have a reviewer copy backlog/ to scratch, set the first task to Done there and run `next`. `why` does not show that the queue would rank a later task above an earlier one.
+- Scope: say outright to look only inside the repo and the folders named. A reviewer ran `find /` for a file the brief had already covered.
 
 ---
 <!-- COMMENTS:END -->
