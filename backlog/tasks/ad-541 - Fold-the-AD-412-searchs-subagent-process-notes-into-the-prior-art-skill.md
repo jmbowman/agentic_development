@@ -4,7 +4,7 @@ title: Fold the AD-412 search's subagent process notes into the prior-art skill
 status: To Do
 assignee: []
 created_date: '2026-12-24T01:17:40Z'
-updated_date: '2026-12-25T05:07:29Z'
+updated_date: '2026-12-27T22:08:46Z'
 labels:
   - loose-end
 milestone: m-3
@@ -70,6 +70,17 @@ created: 2026-12-25T05:07:29Z
 Two search tactics from the AD-533 trials (2026-12-24):
 - A web-search tool's written summary can call off-limits copies full-text sources, or give a wrong article link. Work from the list of links, and check each host.
 - While arXiv is throttled, an OpenAlex `get` with the arXiv DOI can still confirm a paper's title and authors. For some papers it returns the published record.
+
+---
+
+author: claude-code 581f3e60-1a92-497f-a76b-e9b092bab173
+created: 2026-12-27T22:08:46Z
+
+---
+
+From the AD-90 search (2026-12-25), two points:
+- Recording a claim from a full text: also record every arm, baseline and sensitivity check behind it, those in appendix tables included. A record can match its figures and still mislead. In the AD-90 loop most figures matched the papers, yet three review waves and a check of twelve papers against their full texts kept finding arms left out, and two records had errors of fact. references/papers.md asks only for the numbers of the abstract to be checked.
+- Web search ignored `site:codeberg.org` and returned no Codeberg pages. The plain word "codeberg" in the query did slightly better (one hit). Neither of two queries aimed at alternativeto.net returned any of its pages.
 
 ---
 <!-- COMMENTS:END -->

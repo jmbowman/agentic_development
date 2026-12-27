@@ -2,7 +2,7 @@
 
 What to try when an agent didn't do what a skill or an instruction file says. Start from the kind of failure, not from the wording. Eval triage cites this page by section name.
 
-The evidence sits in three notes: [guidance delivery](../prior-art/2026-12-06-shared-guidance-delivery.md), [prose rule enforcement](../prior-art/2026-12-14-prose-rule-enforcement.md) and [following loaded instructions](../prior-art/2026-12-23-following-loaded-instructions.md). Most of it is preprints and reports, on models and agents other than ours, so treat a technique as the next thing to test and not as a fix. Results in this repo come from Claude Code with Sonnet 5.5.
+The evidence sits in four notes: [guidance delivery](../prior-art/2026-12-06-shared-guidance-delivery.md), [prose rule enforcement](../prior-art/2026-12-14-prose-rule-enforcement.md), [following loaded instructions](../prior-art/2026-12-23-following-loaded-instructions.md) and [checking and rendering reports](../prior-art/2026-12-25-report-and-record-validation.md). Most of it is preprints and reports, on models and agents other than ours, so treat a technique as the next thing to test and not as a fix. Results in this repo come from Claude Code with Sonnet 5.5.
 
 ## Find the kind of failure
 
@@ -42,7 +42,7 @@ A step that only reports a finding isn't enough: agents have stated that a check
 The agent did the work, and the report or file breaks a stated rule. Example: papers tables with a value given once for a group (Evals 10, [2026-12-01](../review-log/2026-12-01-prior-art-search-literature.md)).
 
 1. **Put the rule in the template's placeholder,** and have a step open the template. This helped session-wrap-up, but not prior-art-search, where agents added sections of their own ([process lessons](../process-lessons.md)).
-2. **Check the draft with a script** that names each violation, then have the agent fix it and run the check again. Make it reject sections the template doesn't have.
+2. **Check the draft with a script** that names each violation, then have the agent fix it and run the check again. Make it reject sections the template doesn't have. Make running it part of producing the report, since a check the agent has to remember may do little, and block only on what it can't get wrong. When you try it, count the claims reports still make as well as their errors, since a check can also lower errors by emptying reports ([what the evidence asks](../prior-art/2026-12-25-report-and-record-validation.md#what-the-evidence-asks-of-the-design)).
 3. **Give rules a script can't decide to a fresh reviewer.** Asking the same agent to look again gains little.
 4. **Cut rules.** The chance that a reply meets every rule falls quickly as rules are added.
 
@@ -52,7 +52,7 @@ The agent ran a command, edited a file or sent something it shouldn't have. Use 
 
 ## Techniques
 
-"Weak", "mixed" and "good" sum up how well the evidence supports the technique for the rules named. The figures and each paper's limits are in [the note's papers table](../prior-art/2026-12-23-following-loaded-instructions.md#papers).
+"Weak", "mixed" and "good" sum up how well the evidence supports the technique for the rules named. The figures and each paper's limits are in the papers tables of [the note on loaded instructions](../prior-art/2026-12-23-following-loaded-instructions.md#papers) and, for PaperAnchor and Grounded but Wrong, [the appendix of the note on checking reports](../prior-art/2026-12-25-report-and-record-validation-appendix.md#papers).
 
 | Technique | Helps with | Support | Cost | Main evidence |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ The agent ran a command, edited a file or sent something it shouldn't have. Use 
 | Have the agent keep a written record of open conditions | Deferred duties, long tasks | Mixed: good for discrete steps, a small gain where the condition is a judgement | Output at each step | [How Strongly Should Task State Influence an LLM Agent?](https://arxiv.org/abs/2609.25686), [PM-Bench](https://arxiv.org/abs/2607.12385) |
 | Put the rule where the decision is made | Conditional rules, exact limits | Weak: one small study. In a preregistered experiment on Sonnet 5.5, a standing rule held equally well from an always-loaded file, a skill or a hook that delivered it before the action; a path-scoped rule, or a hook that adds the rule to the write call itself, mostly failed | Rewriting | [Structure Is Instruction](https://doi.org/10.5281/zenodo.19026341), [Where should a rule live?](https://doi.org/10.5281/zenodo.24248574) |
 | Derive a checklist from the skill before acting | Limits on an action, conflicts, overrides, and duties after the main action; gates and exceptions less | Weak: 11 cases, one model. Violations stopped in 2 of 5 cases on gates and exceptions, and in 5 of the other 6 | Not reported | [SLBench](https://arxiv.org/abs/2607.09016) |
-| Check the output with code and feed violations back | Output rules a script can decide | Good in one experiment, on single replies from a small model | Writing the check, one or more revisions | [DeCRIM](https://doi.org/10.18653/v1/2024.findings-emnlp.458) |
+| Check the output with code and feed violations back | Output rules a script can decide | Good when the check runs by itself or blocks: no planted wrong number left in Claude Code agents' papers. Only offered as a command, it left nearly as many errors as no check with Sonnet. Haiku left some and Opus none, but neither was run without a check to compare with | Writing the check, one or more revisions, and, with small open models under twelve checks, many more reports with no claim | [PaperAnchor](https://arxiv.org/abs/2611.39561), [Grounded but Wrong](https://doi.org/10.3390/info17121229), [DeCRIM](https://doi.org/10.18653/v1/2024.findings-emnlp.458) |
 | Check actions with code before they run | Prohibitions and prerequisites decidable from state | Good | A check per rule | [Reason Less, Verify More](https://arxiv.org/abs/2607.07405) |
 | A second agent that tracks the workflow | Multi-step procedures | Good in two of three domains | Over 5 times the wall clock | [PolicyGuide](https://arxiv.org/abs/2608.19861) |
 | Compile the skill into a program | Order, branches, limits | Good, and the largest effects | A compiler or hand-built harness for each skill | [SIGIL](https://arxiv.org/abs/2607.27309), [HEXIS](https://arxiv.org/abs/2609.30123) |

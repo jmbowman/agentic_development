@@ -1,10 +1,10 @@
 ---
 id: AD-90
 title: Prior-art search for a record validator and renderer
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-24T04:50:21Z'
+updated_date: '2026-12-25T13:42:45Z'
 labels:
   - open-question
 milestone: m-3
@@ -20,6 +20,15 @@ performer: agent
 agent_tier: moderate
 effort: M
 priority_set_by: human
+sessions:
+  - agent: claude-code
+    id: 581f3e60-1a92-497f-a76b-e9b092bab173
+    role: worked
+    date: '2026-12-25'
+  - agent: claude-code
+    id: 581f3e60-1a92-497f-a76b-e9b092bab173
+    role: finished
+    date: '2026-12-25'
 ---
 
 ## Description
@@ -58,3 +67,11 @@ From AD-47 and AD-46 (2026-12-05): the skill gained four shapes that a validator
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The note docs/prior-art/2026-12-25-report-and-record-validation.md gives the verdict: a blend of Pydantic, for the records and their rules, and one custom piece of medium size that prints every violation and renders the Markdown or reads a drafted report. Its appendix holds the 50 serious candidates with their evidence, the 181 papers and the ledger. CUE is the closest alternative and loses on a judgment about cost to skill authors and users, not on size or on a measurement. After reading the note, the developer accepted a starting design on 2026-12-27: the checker reads records, and the tool that checks and renders them is general, for any skill. AD-566 builds it, with that design, the evidence and the traps in its notes. Its first three uses are the reports prior-art-search gives in the conversation (AD-66, then saved notes in AD-567), the review log's rows (AD-163.1) and the LLD probe reports, as a trial of the specification-format idea (AD-563). AD-568 writes the guide for skill authors.
+
+Verified by reading: nothing was installed or run, so behavior is as the source and docs show it. Every cited paper was compared with its full text but for one that is closed access, which the note lists. The developer supplied two that had refused scripts, and reading them changed three of the note's design rules and not the verdict. Nine review waves in three loops, each ending with a wave that found nothing; the second reviewed the two papers' changes, and the third the plan for a general tool. Risks: the definition of a serious candidate and the stop rule for the literature were narrowed during the search (the note says when and why), and the evidence on rendering comes from prompted models, not agents.
+<!-- SECTION:FINAL_SUMMARY:END -->

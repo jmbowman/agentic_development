@@ -44,6 +44,8 @@ Slice 2: one JSON Lines record per review finding with fingerprint (category plu
 
 <!-- SECTION:NOTES:BEGIN -->
 AD-486 moved AGENTS.md's Review waves, Checkpoints and Review log rules into the delivery-loop skill: the wave procedure is skills/delivery-loop/references/review-loop.md, the cadences and logged defaults rules/cadence.md, the decision log references/stops.md, and the wave and Checkpoint rows references/review-log.md (probe, eval and scenario rows stay in docs/review-log/README.md). Under the every-phase cadence a slice has one review loop, over its tests and code, so the ledger's writers record one loop there where three checkpoints records two.
+
+2026-12-27 (AD-90): AD-163.1 builds the ledger's first slice, the records behind the wave and Checkpoint rows and those rows' rendering, on the general record tool of AD-566. It starts the leaf's LLD and supplies the interim means to write records that this description asks for. The fingerprint, the content hashes, the yield and overhead reports, the migration and the place CI reads the records from stay here.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
