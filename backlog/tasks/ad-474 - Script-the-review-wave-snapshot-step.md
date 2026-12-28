@@ -4,7 +4,7 @@ title: Script the review-wave snapshot step
 status: To Do
 assignee: []
 created_date: '2026-12-09T13:04:36Z'
-updated_date: '2026-12-17T01:14:16Z'
+updated_date: '2026-12-27T23:45:40Z'
 labels:
   - loose-end
 milestone: m-6
@@ -53,6 +53,15 @@ created: 2026-12-17T01:14:16Z
 ---
 
 From AD-486's delivery loop (2026-12-15): copy only regular files into a wave snapshot. Waves 19–21 copied the `.claude/rules/delivery-loop` link with `cp -P --parents`; inside the snapshot its relative target resolved to the snapshot's own copy of the core, and Claude Code loaded that copy as rules whenever an agent read or wrote a file in the folder. The links also made `cmp -s` comparisons fail on directories. Waves 22–24 left the three links out of files.txt.
+
+---
+
+author: claude-code 619befc2-5358-407d-90e6-101eef663a4d
+created: 2026-12-27T23:45:40Z
+
+---
+
+It happened again in waves 44 and 45 of AD-544 (2026-12-23): opening a file in the snapshot folder made Claude Code load its copy of skills/prior-art-search/rules/trigger.md as project instructions, so a reader can get a stale rule. Put the warning to copy only regular files, and leave out the .claude/rules/ links, in the Snapshot step of review-loop.md now, without waiting for the script.
 
 ---
 <!-- COMMENTS:END -->

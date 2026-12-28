@@ -4,6 +4,7 @@ title: Fill in the arrow overlay docs/arrows/index.yaml with the repo's segments
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-25T06:17:38Z'
 labels:
   - prior-art
 milestone: m-6
@@ -31,3 +32,9 @@ docs/arrows/index.yaml still has `arrows: {}`, so lidc's overlay-dependent check
 
 **Why an agent:** structured file derived from existing docs
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-25, lidc 0.5.0: with no segments here, lidc next-id and lidc specs --segment fail with segment not found, and lidc impact names the specs a file cites but no segments or dependents. LID 1.5.0 derives blocks and blockedBy from the Relies on sections, so do this after AD-555.
+<!-- SECTION:NOTES:END -->

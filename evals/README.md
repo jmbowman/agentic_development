@@ -60,7 +60,7 @@ The runner puts each run's directory under `$TMPDIR` (`/tmp` by default), and it
 Add `--case <name> --runs 1 --ablation none` to iterate on one case. Results go to `results/` inside the eval directory, which is gitignored; the task copies each new run's directory there from the copy. A relative path given to `--json` resolves inside the copy and isn't copied back, so give it an absolute path.
 
 Runner details worth knowing:
-- `--case` takes one name; given more than once, only the last applies. Loop over names to run several.
+- `--case` takes one name or glob; given more than once, only the last applies. Use a glob, or loop over names, to run several.
 - Each run gets its own sandboxed home and config directories, and its system prompt states a memory directory inside that sandbox (the run's `config/projects/<slug>/memory/`, not a path under `.claude/projects/`, so the suite's `no-home-*` graders don't catch a read of it). A case can't make a run with no memory location. The sandbox home is itself a git repo, so a case can't run outside git either.
 - `--keep-temp` keeps each run's directory; its `out/trace.jsonl` lists every tool call. The rest is sealed (mode 000); don't run git inside it. The trace doesn't hold the prompt, and cases can share a fixture, so match a run to its case by the wording of the case's `prompt.md`. To see whether the skill fired, look for a `Skill` tool call, not the skill's name.
 - Agents working on this repo may read the kept runs in `~/.cache/agentic-development/eval-tmp`, subagents included. An agent under test in an eval run may not.

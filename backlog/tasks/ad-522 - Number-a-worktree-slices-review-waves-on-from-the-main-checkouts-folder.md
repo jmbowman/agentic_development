@@ -4,6 +4,7 @@ title: Keep each slice's review records in a folder of its own named for its tas
 status: To Do
 assignee: []
 created_date: '2026-12-17T18:08:09Z'
+updated_date: '2026-12-27T23:45:39Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -39,3 +40,16 @@ Change the delivery-loop leaf (docs/intent/delivery-process/delivery-loop/) and 
 - [ ] #2 Wave folders are numbered from 1 in each loop, as intent-wave-<n> and delivery-wave-<n> when the slice runs both loops, so a folder's number matches the review log's Wave column
 - [ ] #3 The delivery-loop LLD, specs and references, AGENTS.md's LLD probes rule and the LLD probes design state the layout
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code 619befc2-5358-407d-90e6-101eef663a4d
+created: 2026-12-27T23:45:39Z
+
+---
+
+Parallel worktrees collide too, not only successive ones. AD-544 and AD-533 ran at the same time and both used wave folders 42 to 45, and docs/review-log/2026-12-23-prior-art-search.md has two Probe rows each numbered 14, 23 and 24. A folder per slice fixes the folders but not the run numbers in the log, so the change should also say how Probe and Evals rows are numbered across parallel slices.
+
+---
+<!-- COMMENTS:END -->

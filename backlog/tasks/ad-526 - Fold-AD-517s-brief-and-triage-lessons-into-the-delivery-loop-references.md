@@ -4,7 +4,7 @@ title: Fold AD-517's brief and triage lessons into the delivery-loop references
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:26:02Z'
-updated_date: '2026-12-27T22:08:46Z'
+updated_date: '2026-12-27T23:45:39Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -179,6 +179,15 @@ From the review loops of AD-90 (2026-12-25 to 27), lessons for references/briefs
 - Affected tasks: search for the files a change removes and for what it does, not only for task IDs. AD-62 and AD-398 were affected and cite none of the changed tasks.
 - Task order: when a change sets the order of tasks, have a reviewer copy backlog/ to scratch, set the first task to Done there and run `next`. `why` does not show that the queue would rank a later task above an earlier one.
 - Scope: say outright to look only inside the repo and the folders named. A reviewer ran `find /` for a file the brief had already covered.
+
+---
+
+author: claude-code 619befc2-5358-407d-90e6-101eef663a4d
+created: 2026-12-27T23:45:39Z
+
+---
+
+From AD-544 (wave 44 triage): the triage bar in review-loop.md pulls two ways on a true contradiction that changes nothing a reader does. It accepts a finding only when it is worth another wave on its own, but accepts a gap when two passages contradict. That triage took the first as the overriding test and deferred the finding. Say which wins.
 
 ---
 <!-- COMMENTS:END -->

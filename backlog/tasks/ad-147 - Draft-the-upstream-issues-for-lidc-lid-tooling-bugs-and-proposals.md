@@ -4,6 +4,7 @@ title: Draft the lid-tooling comments and issues for the feedback not yet raised
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-25T06:17:38Z'
 labels:
   - tool-feedback
   - upstream
@@ -28,3 +29,9 @@ The maintainer filed this repo's lidc bugs among EtaCassiopeia/lid-tooling issue
 
 **Why an agent:** text from recorded source reads
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-25: lidc 0.5.0 (upstream #184) ships enhancements (d), the impact query, and (i), spec queries from the command line, and next-id, which bears on bug 7. Check bugs 7 to 13 and the enhancements against 0.5.0 and update docs/tool-feedback/lid-tooling.md before drafting anything.
+<!-- SECTION:NOTES:END -->

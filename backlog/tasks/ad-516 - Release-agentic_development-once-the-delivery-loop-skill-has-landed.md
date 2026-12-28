@@ -4,6 +4,7 @@ title: Release agentic_development once the delivery-loop skill has landed
 status: To Do
 assignee: []
 created_date: '2026-12-17T04:05:27Z'
+updated_date: '2026-12-27T23:45:41Z'
 labels:
   - loose-end
 milestone: m-2
@@ -32,3 +33,16 @@ The delivery-loop skill (AD-486) is the first skill in the package to change how
 <!-- AC:BEGIN -->
 - [ ] #1 A tag of this repo includes the delivery-loop skill, at the version the HLD's Versioning rules give
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code 619befc2-5358-407d-90e6-101eef663a4d
+created: 2026-12-27T23:45:41Z
+
+---
+
+On the version: the session behind AD-544 recommended v0.4.0. The call to make is that the Renovate preset now automerges LID patch updates, and the Versioning rules list a preset behavior change as major. The Status section of the README, which says work since v0.3.1 is unreleased, must change in the tagged commit (AD-22).
+
+---
+<!-- COMMENTS:END -->
