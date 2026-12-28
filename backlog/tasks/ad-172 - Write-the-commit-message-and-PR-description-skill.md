@@ -4,11 +4,13 @@ title: Write the commit-message and PR-description skill
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-25T05:33:44Z'
 labels:
   - spec
 milestone: m-6
 dependencies:
   - AD-171
+  - AD-552
 references:
   - docs/high-level-design.md:60
   - >-
@@ -19,7 +21,8 @@ references:
   - >-
     docs/prior-art/2026-11-10-agentic-development-process-synthesis.md#12.
     Commit, pull request and merge autonomy
-priority: medium
+  - AD-552
+priority: high
 type: feature
 performer: agent
 agent_tier: strong
@@ -36,3 +39,9 @@ HLD planned component: a skill giving a clear style and detail calibrated for re
 
 **Why an agent:** skill authoring through LID
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-25: this is the first trial of the skill-authoring method (AD-552), chosen because the skill is new and small, so it tests authoring and not repair. Record what the method asks for, at least: how agents do without the skill, the mechanism chosen for each requirement, the words shipped, and the eval and review rounds it took to reach basic intent. Say in the final summary what the method got wrong. Raised to high for that reason.
+<!-- SECTION:NOTES:END -->

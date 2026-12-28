@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-26T02:08:51Z'
-updated_date: '2026-12-25T01:00:52Z'
+updated_date: '2026-12-27T23:45:40Z'
 labels:
   - loose-end
 milestone: m-3
@@ -79,6 +79,15 @@ created: 2026-12-25T01:00:52Z
 ---
 
 In AD-400's review, three subagents each wrote a throwaway script to print only the main agent's text (one also its tool calls) from `out/trace.jsonl`. It made nine runs readable in one to three calls, so a shared script is worth weighing here.
+
+---
+
+author: claude-code 619befc2-5358-407d-90e6-101eef663a4d
+created: 2026-12-27T23:45:40Z
+
+---
+
+What a shared trace script needs, from triaging Evals 26 (2026-12-23): print the thinking blocks and the whole final report. In one trigger-new-tool run the effort level appeared only in thinking, and a report cut at 700 characters hid the candidate table that the classified grader is about. Searching the saved evidence of each grader for the phrase in question shows whether a judge error came from cut evidence.
 
 ---
 <!-- COMMENTS:END -->

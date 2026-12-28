@@ -4,7 +4,7 @@ title: Revise the LLD probe prompts from the prior-art-search slice's runs
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:44:56Z'
-updated_date: '2026-12-25T05:07:29Z'
+updated_date: '2026-12-27T23:45:40Z'
 labels:
   - loose-end
 milestone: m-6
@@ -88,6 +88,15 @@ created: 2026-12-25T05:07:29Z
 ---
 
 Two coverage runs (AD-533, runs 27 and 28) could not tell whether a spec that gives a fixed ordered list rules out an alternative it never names, such as an extra lookup in CORE. Both chose `covered`. The prompt should say how to rule.
+
+---
+
+author: claude-code 619befc2-5358-407d-90e6-101eef663a4d
+created: 2026-12-27T23:45:40Z
+
+---
+
+Two cases from AD-544 (2026-12-23). Coverage (run 24): the prompt does not settle a row where part of the choice has no spec but no rejected alternative turns on that part; the test against the alternatives gives covered, while the wording of uncovered also fits. Edge-case (run 14, for AD-467): naming the whole Decisions table for a two-row change put about 110 rows in scope, so let a brief name the changed rows.
 
 ---
 <!-- COMMENTS:END -->
