@@ -3,9 +3,10 @@ id: AD-556
 title: >-
   Use the lidc spec queries in review briefs, and drop the copied citations they
   make unneeded
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-25T06:17:38Z'
+updated_date: '2026-12-29T18:51:30Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -27,6 +28,10 @@ sessions:
     id: 619befc2-5358-407d-90e6-101eef663a4d
     role: created
     date: '2026-12-25'
+  - agent: claude-code
+    id: 5d1f59d7-5eeb-45e6-86e1-b98e5b50a95e
+    role: finished
+    date: '2026-12-29'
 ---
 
 ## Description
@@ -37,7 +42,13 @@ Renovate keeps lidc current, but the way work is done here still dates from 0.3.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The briefs reference tells a reader to use the lidc queries where the repo has lidc, and grep otherwise
-- [ ] #2 The working rules here name the queries, so that agents look up specs instead of reading a whole specs file
-- [ ] #3 No eval citation is copied into a pytest file only for lidc, coverage still passes, and the docs no longer describe the workaround
+- [x] #1 The briefs reference tells a reader to use the lidc queries where the repo has lidc, and grep otherwise
+- [x] #2 The working rules here name the queries, so that agents look up specs instead of reading a whole specs file
+- [x] #3 No eval citation is copied into a pytest file only for lidc, coverage still passes, and the docs no longer describe the workaround
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Agents now look specs up with lidc: the delivery-loop briefs reference has a brief tell its reader to use lidc specs with --json, lidc refs and lidc impact where the repo has lidc 0.5.0 or later, with --root for the tree under review, and to grep otherwise; a new Spec lookups working rule in AGENTS.md names the same queries for every session here, and the delivery-loop design records why the rule is in both places. Two specs hold it, DLV-LOOP-REF-019 and DLV-LOOP-REPO-006, each with a key-term test. The eval citations copied into pytest files only for lidc are removed from four test files (the two the task named, and one line each in the task-tracker and delivery-loop test files); the citations for specs a manual script checks stay, since lidc does not count a citation in manual.md as a test, and without them 66 session-wrap-up specs would be uncovered. The prior-art-search and interactive-evals designs, evals/README.md and docs/tool-feedback/lid-tooling.md no longer describe the workaround. Verified by mise run check and mise run lid on the rebased tree (no findings, 4362 tests), by mutating each clause the two specs name and seeing its test fail, and by a review loop of two waves with an edge-case probe and a decision-coverage check between them. Left to tasks: AD-170 (remove the rule sentence on --segment when the arrow overlay is filled), AD-470 (the lidc workarounds not taken here), AD-147 and AD-148 (the upstream issues still to draft and file), and AD-560 (name the review log Measurement rows in the design, and give the REF-019 test a term for each form of lidc specs).
+<!-- SECTION:FINAL_SUMMARY:END -->

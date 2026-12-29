@@ -4,6 +4,7 @@ title: File the lid-tooling feedback upstream
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-25T07:46:33Z'
 labels:
   - tool-feedback
   - upstream
@@ -36,3 +37,16 @@ Bugs 1 to 6 are already filed upstream (among #68 to #79, by the maintainer), an
 
 **Why the developer:** outward-facing action
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code 5d1f59d7-5eeb-45e6-86e1-b98e5b50a95e
+created: 2026-12-25T07:46:33Z
+
+---
+
+lid-tooling v0.5.0 shipped enhancements (d) and (i), as the comment on AD-147 says, so the issues to file are those for bugs 8 to 13 and enhancements (g), (e) and (c), in that order (AD-556).
+
+---
+<!-- COMMENTS:END -->

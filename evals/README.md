@@ -74,7 +74,7 @@ Runner details worth knowing:
 - When a failure traces to the skill, find its kind in [What agents follow](../docs/wiki/what-agents-follow.md) before changing the text: it says what to try for a reference never opened, a step skipped, a rule broken in the output and a rule broken by an action. Name the kind in the review-log row.
 - The plugin copy under `~/.cache/agentic-development/eval-plugin` is replaced by the next run, so read the skill text an earlier run used from its trace's Skill tool result, not from the cache.
 
-Each case's `case.yaml` lists the specs it exercises in `@spec` comments. Each skill's structure tests (`tests/test_prior_art_skill.py`, `tests/test_session_wrap_up_skill.py`, `tests/test_delivery_loop_skill.py`) check that every spec its specs file marks *(eval)* has a case in its own suite. `tests/test_evals.py` checks that every case loads in the runner and sits under its suite's directory with its tag.
+Each case's `case.yaml` lists the specs it exercises in `@spec` comments, which `lidc` counts as a test's citations. Each skill's structure tests (`tests/test_prior_art_skill.py`, `tests/test_session_wrap_up_skill.py`, `tests/test_delivery_loop_skill.py`) check that every spec its specs file marks *(eval)* has a case in its own suite. `tests/test_evals.py` checks that every case loads in the runner and sits under its suite's directory with its tag.
 
 The session-wrap-up cases are offline, and each gives the skill a record of a session to wrap up inside its prompt, since an eval is a single prompt. A record can hold an earlier report or a simulated compaction summary, and the scaffold seeds any transcript the case needs. Run them with:
 
