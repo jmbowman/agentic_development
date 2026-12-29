@@ -4,7 +4,7 @@ title: Correct the prior-art search's OpenAIRE and GitHub repository-search tact
 status: To Do
 assignee: []
 created_date: '2026-12-06T15:56:41Z'
-updated_date: '2026-12-24T05:49:30Z'
+updated_date: '2026-12-29T19:11:17Z'
 labels: []
 milestone: m-3
 dependencies: []
@@ -43,3 +43,16 @@ The AD-101 search (docs/prior-art/2026-12-06-rust-in-agent-skills.md) found two 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-24: AD-533 answered criterion #3: the skill reads an open copy that a script can download, and lists a paper whose legal copy refused a script, with the link to that copy (SKILL.md, Papers and approach needs; references/papers.md). Criteria #1 and #2 are still open.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 5d1f59d7-5eeb-45e6-86e1-b98e5b50a95e
+created: 2026-12-29T19:11:17Z
+
+---
+
+On 2026-12-25 the graph endpoint's v2 path (/graph/v2/researchProducts) answered with the same fields where v1 still returned HTTP 405; its descriptions field carries abstracts (AD-554).
+
+---
+<!-- COMMENTS:END -->

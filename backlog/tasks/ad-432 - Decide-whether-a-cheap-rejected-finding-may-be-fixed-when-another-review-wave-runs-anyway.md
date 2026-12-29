@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:44:52Z'
-updated_date: '2026-12-16T03:35:55Z'
+updated_date: '2026-12-29T19:11:17Z'
 labels:
   - loose-end
 milestone: m-7
@@ -61,6 +61,15 @@ created: 2026-12-10T12:58:15Z
 ---
 
 AD-350 wave 1 (2026-12-09) again rejected cheap fixes on public wiki pages (a line anchor three lines off, an overstatement repeated in three places) in a wave whose accepted findings made another wave certain; the triage agent noted the rule gives no path for them.
+
+---
+
+author: 5d1f59d7-5eeb-45e6-86e1-b98e5b50a95e
+created: 2026-12-29T19:11:17Z
+
+---
+
+Two more cases from AD-554: with the developer present at delivery, a wave's single small finding went to them in place of a triage agent and a further wave, twice. A triage agent also noted that the rulings give no outcome for a true one-sentence fix that isn't worth a wave.
 
 ---
 <!-- COMMENTS:END -->
