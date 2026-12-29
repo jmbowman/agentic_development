@@ -4,6 +4,7 @@ title: Decide whether to filter which subagents get the notes question
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-29T19:11:17Z'
 labels:
   - open-question
 milestone: m-4
@@ -29,3 +30,16 @@ Every tracked subagent is asked the notes question, and one already asked isn't 
 
 **Also waits on (not tracked as a task):** evidence on the cost of `none` replies
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 5d1f59d7-5eeb-45e6-86e1-b98e5b50a95e
+created: 2026-12-29T19:11:17Z
+
+---
+
+In the AD-554 session, 44 subagents were asked and none replied none. Each question cost the coordinating session about three further turns (the hook's request, the reply's hand-back and a second completion notice), over a hundred turns in all.
+
+---
+<!-- COMMENTS:END -->
