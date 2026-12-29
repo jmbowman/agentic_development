@@ -354,7 +354,6 @@ def test_specs_mark_the_four_eval_rules() -> None:
     ]
 
 
-# @spec TASK-SKILL-006, TASK-SKILL-009, TASK-SKILL-021, TASK-SKILL-025
 @pytest.mark.parametrize("spec", eval_spec_ids())
 def test_eval_spec_is_exercised_by_an_eval_case(spec: str) -> None:
     """Every eval-verified rule has a case in this skill's suite."""

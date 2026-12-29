@@ -441,6 +441,19 @@ STATED: dict[str, tuple[Path, list[str]]] = {
             r"report",
         ],
     ),
+    "DLV-LOOP-REF-019": (
+        REFERENCES / "briefs.md",
+        [
+            r"where the repo has `lidc`",
+            r"`lidc specs [^`]*--json`",
+            r"`lidc refs ",
+            r"`lidc impact ",
+            r"`--root`",
+            r"instead of reading a whole specs file",
+            r"without the queries",
+            r"in either repo",
+        ],
+    ),
     "DLV-LOOP-REF-008": (
         REFERENCES / "briefs.md",
         [r"limits", r"evidence rules", r"neither tightened nor loosened"],
@@ -496,7 +509,7 @@ STATED: dict[str, tuple[Path, list[str]]] = {
 # @spec DLV-LOOP-REF-001, DLV-LOOP-REF-002, DLV-LOOP-REF-003, DLV-LOOP-REF-012, DLV-LOOP-REF-018
 # @spec DLV-LOOP-REF-004, DLV-LOOP-REF-016, DLV-LOOP-REF-005, DLV-LOOP-REF-006, DLV-LOOP-REF-015
 # @spec DLV-LOOP-REF-014, DLV-LOOP-REF-007, DLV-LOOP-REF-008, DLV-LOOP-REF-010, DLV-LOOP-REF-011
-# @spec DLV-LOOP-REF-017
+# @spec DLV-LOOP-REF-017, DLV-LOOP-REF-019
 @pytest.mark.parametrize(("spec", "path", "terms"), [(s, *v) for s, v in STATED.items()])
 def test_file_states_the_spec(spec: str, path: Path, terms: list[str]) -> None:
     """Each "shall state" spec is met by text that names its key terms."""
@@ -552,6 +565,24 @@ def test_agents_md_has_the_pointer_line() -> None:
 def test_moved_rule_is_gone_from_agents_md(label: str) -> None:
     """One copy: a rule the skill ships isn't restated in AGENTS.md."""
     assert f"- **{label}:**" not in AGENTS_MD.read_text()
+
+
+# @spec DLV-LOOP-REPO-006
+def test_agents_md_names_the_spec_queries() -> None:
+    """An agent that knows the queries doesn't read a whole specs file to find a few specs."""
+    label = "- **Spec lookups:**"
+    rules = [line for line in AGENTS_MD.read_text().splitlines() if line.startswith(label)]
+    assert len(rules) == 1, rules
+    terms = [
+        "`lidc specs ",
+        "`lidc refs ",
+        "`lidc impact ",
+        "without `--json` the text is cut short",
+        "`--prefix` takes the whole of an ID's prefix",
+        "whole specs file",
+    ]
+    missing = [term for term in terms if term not in rules[0]]
+    assert not missing, missing
 
 
 # @spec DLV-LOOP-REPO-004
@@ -903,9 +934,6 @@ def test_prompt_states_what_the_run_lacks(reference: str) -> None:
         assert re.search(term, body, re.IGNORECASE), term
 
 
-# Evals are run by hand, and lidc reads `@spec` only in test code, so this test cites the
-# eval-verified specs, and checks that each has a case citing it.
-# @spec DLV-LOOP-EVAL-001
 @pytest.mark.parametrize("spec", eval_spec_ids())
 def test_eval_spec_is_exercised_by_every_case(spec: str) -> None:
     """Every eval-verified spec is cited by each case in the suite."""
