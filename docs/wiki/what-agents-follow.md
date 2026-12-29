@@ -2,7 +2,7 @@
 
 What to try when an agent didn't do what a skill or an instruction file says. Start from the kind of failure, not from the wording. Eval triage cites this page by section name.
 
-The evidence sits in four notes: [guidance delivery](../prior-art/2026-12-06-shared-guidance-delivery.md), [prose rule enforcement](../prior-art/2026-12-14-prose-rule-enforcement.md), [following loaded instructions](../prior-art/2026-12-23-following-loaded-instructions.md) and [checking and rendering reports](../prior-art/2026-12-25-report-and-record-validation.md). Most of it is preprints and reports, on models and agents other than ours, so treat a technique as the next thing to test and not as a fix. Results in this repo come from Claude Code with Sonnet 5.5.
+The evidence sits in four notes: [guidance delivery](../prior-art/2026-12-06-shared-guidance-delivery.md), [prose rule enforcement](../prior-art/2026-12-14-prose-rule-enforcement.md), [following loaded instructions](../prior-art/2026-12-23-following-loaded-instructions.md) and [checking and rendering reports](../prior-art/2026-12-25-report-and-record-validation.md). Most of it is preprints and reports, on models and agents other than ours, so treat a technique as the next thing to test and not as a fix. Results in this repo come from Claude Code with Sonnet 5.5. A fifth note, [coordination practices from human work](../prior-art/2026-12-25-coordination-practices-for-agents.md), sets out what people do against seven failures agents share (a condition noticed and not acted on, a lossy handoff, weak checking, not stopping, work divided badly, a lost shared picture, lessons that don't carry over), what each practice depends on, and which have been tested on agents.
 
 ## Find the kind of failure
 
