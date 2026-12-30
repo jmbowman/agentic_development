@@ -273,7 +273,7 @@ Keys were set for OpenAlex and Semantic Scholar, so those routes ran with them.
 |---|---|---|---|
 | The stack itself | searched | "skill authoring", "skill eval" in Claude Code's skills and plugin eval docs, and in this repo's skills and `evals/README.md` | — |
 | Earlier notes and decisions | searched | "writing-skills", "skill-creator", "doctrine", and the names of the leading candidates across `docs/` and `backlog/` | — |
-| GitHub repository search | searched | 23 queries, each by stars and by date, such as "skill authoring", "skill creator", "agent skill eval", "SKILL.md optimizer", "prune agent instructions" | — |
+| GitHub repository search | searched | 18 queries, each by stars and by date, such as "skill authoring", "skill creator", "agent skill eval", "SKILL.md optimizer". Five more in round 5 went out as exact phrases by mistake (see [Snowball rounds](#snowball-rounds)) | — |
 | GitHub topics, GitHub topics for agent skills | searched | agent-skill, claude-skill, skill-creator, skill-eval; searches of `topic:agent-skills`, `topic:claude-skills`, `topic:skill-authoring`, `topic:skill-evaluation` | — |
 | GitHub code search | searched | Four queries, such as "prose is the last" skill, "enforcement ladder" skill prose hook script | — |
 | GitLab search | searched | "agent skill", "skill-creator", "skill eval", "writing-skills" | — |
@@ -309,9 +309,9 @@ Keys were set for OpenAlex and Semantic Scholar, so those routes ran with them.
 | 2 | [melodic](https://github.com/melodic-software/claude-code-plugins), [deadweight](https://github.com/0xDarkMatter/claude-mods), [ablation](https://github.com/TheRealBillSiegler/ablation), [mothergod](https://github.com/bugabinga/mothergod), [yamt](https://github.com/web-dev-sam/yamt), [eliminate-no-op](https://github.com/pat-lewczuk/skills) |
 | 3 | [skill-rails](https://github.com/nanomia-ai/skill-rails), [authoring-skills](https://github.com/JanVilimek/authoring-skills), [mattpocock](https://github.com/mattpocock/skills) |
 | 4 (web and papers) | [adlc-team-skills](https://github.com/tikalk/adlc-team-skills), [Copilot Studio's guide](https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/skills-flexibility-control), [skill-harness](https://github.com/MrBinnacle/skill-harness), [cultivar](https://github.com/pinecone-io/cultivar), [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator), [skill-optimizer](https://github.com/mcollina/skills) |
-| 5 (GitHub only) | None. Its one new match, [agent-deja-vu](https://github.com/bm1549/agent-deja-vu), has no license |
+| 5 (GitHub only) | Not a valid round: its five queries were sent as exact phrases, and four returned nothing. The one match, [agent-deja-vu](https://github.com/bm1549/agent-deja-vu), has no license |
 
-The search stopped on time, not because it ran dry: round 4 still found candidates, and round 5 covered only GitHub. Later finds were mostly runners and versions of methods already seen. Listed but not read: `SkillCompass`, `agent-evaluation` (alebgl77), `lintlang` and `upskill` (Hugging Face), all tools for finished skills.
+The search stopped on time, not because it ran dry: round 4 still found candidates. Sent again on 2026-12-29 as separate words, one of round 5's queries lists six tools for pruning or maintaining instructions that weren't read: [SprigAgent](https://github.com/Jacks-stack976/SprigAgent), [prompt-prune](https://github.com/shouvikkkk/prompt-prune), [skill-chunk-audit](https://github.com/manuelpaulo/skill-chunk-audit), [prunely](https://github.com/georgianastasov/prunely), [RusticStack/skills](https://github.com/RusticStack/skills) and [agent-rules-maintenance](https://github.com/RainYutian-5/agent-rules-maintenance). They bear on part 7, the deletion rule. Later finds were mostly runners and versions of methods already seen. Listed but not read: `SkillCompass`, `agent-evaluation` (alebgl77), `lintlang` and `upskill` (Hugging Face), all tools for finished skills.
 
 ## Open design questions
 
