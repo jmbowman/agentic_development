@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-25T05:33:35Z'
-updated_date: '2026-12-25T05:59:56Z'
+updated_date: '2026-12-29T23:46:29Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -14,6 +14,7 @@ references:
   - docs/high-level-design.md
   - docs/wiki/what-agents-follow.md
   - docs/prior-art/2026-12-23-following-loaded-instructions.md
+  - docs/prior-art/2026-12-25-skill-authoring-methods.md
 priority: high
 type: docs
 ordinal: 145000
@@ -64,4 +65,6 @@ Open for the developer: the bar for verified here, and the number of rounds in t
 Also asked for: the aim should cover speed as well as reliability, that is, faster to learn from prior art, to write a skill that works fairly reliably, to review it (through a diagram or a data model instead of long specs that say the same), and to run evals and feed their findings back. Word this in the problem and goal.
 
 Baselines measured that day. Review: the design and specs of prior-art-search are 75,753 words with 445 specs, for 37,152 words of shipped skill text. Agent work in the dated review-log files since 2026-11-22, as each row reports it: probes and the waves over HLD, LLD and specs took 66.6M tokens and 1,059 minutes; code waves 31.9M and 529 minutes; 47 eval runs $179 and 759 minutes. The log does not record the time the developer spends.
+
+2026-12-29: AD-551 is done (docs/prior-art/2026-12-25-skill-authoring-methods.md), and the drafted problem sentence can stand. Many methods gather advice on writing skills, but none found chooses among a script, a checked record, a named action, an always-loaded rule and prose for each requirement. Nor was a test found that shows either method in the verdict makes better skills than another way of writing them.
 <!-- SECTION:NOTES:END -->

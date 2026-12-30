@@ -4,6 +4,7 @@ title: Run the pre-registered trial of the prior-art-search trigger rule
 status: To Do
 assignee: []
 created_date: '2026-12-25T07:18:23Z'
+updated_date: '2026-12-29T23:46:31Z'
 labels: []
 milestone: m-5
 dependencies:
@@ -40,3 +41,16 @@ Run both batches on one day, from a clean tree at one commit, without updating C
 <!-- AC:BEGIN -->
 - [ ] #1 The 60 runs the pre-registration names are made with its commands, in its order, with the Claude Code version and the commit recorded before each batch
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code 45004644-dea7-446b-aef6-ab7f3231680d
+created: 2026-12-29T23:46:31Z
+
+---
+
+When AD-548 lands, evals/README.md no longer names a model: `evals/models.toml` pins the model and the judge, `claude-sonnet-5-6` at first. The trial file says to set `MODEL` to what is pinned on the day of the runs, so take it from there. Its `TMPDIR` line then does no harm and is no longer needed.
+
+---
+<!-- COMMENTS:END -->
