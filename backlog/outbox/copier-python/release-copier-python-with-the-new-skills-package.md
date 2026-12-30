@@ -23,7 +23,7 @@ target: github.com/jmbowman/copier-python
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-After the skills bump and its link edits merge in copier-python, tag a copier-python release (v0.4.0 or as its versioning rules say) so Renovate's copier manager carries the new skills and LID 1.4.6 to consumers. Confirm `mise run check` passes on main and that `agentic_development_ref` in `copier.yml` names the new agentic_development tag. Done when the tag is pushed.
+After the skills bump and its link edits merge in copier-python, tag a copier-python release (v0.4.0 or as its versioning rules say) so Renovate's copier manager carries the new skills and LID 1.4.7 to consumers. Confirm `mise run check` passes on main and that `agentic_development_ref` in `copier.yml` names the new agentic_development tag. Done when the tag is pushed.
 
 **Why it matters:** Completes the two-step skill delivery path the HLD describes.
 

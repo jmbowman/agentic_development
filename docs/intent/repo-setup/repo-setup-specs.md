@@ -1,6 +1,6 @@
 # This repo's own setup specs
 
-Design: [repo-setup-design.md](repo-setup-design.md). "This repo" is agentic_development. "An own skill" is a directory in this repo's `skills/` that contains a `SKILL.md`, and `<name>` is its directory name. "LID's lock entry" is the entry in this repo's `apm.lock.yaml` whose `repo_url` is `jszmajda/lid` and whose `virtual_path` is `plugins/linked-intent-dev`. "LID's skills" are the names `<name>` for which LID's lock entry lists `.claude/skills/<name>` in its `deployed_files`. "A task" is a task defined in this repo's `mise.toml`, and "a pinned tool" is an entry in its `[tools]` table. "The layout tests" and "the LID version test" are the pytest tests that verify the specs in their sections. "The hook" is `.claude/hooks/session-start.sh`, and "the project directory" is the directory in `CLAUDE_PROJECT_DIR`. "The eval script" is `scripts/run_evals.py`; in the Evals specs, "this repo's root" is the git top-level directory of the directory the eval script is started in, which is this repo's root when the `eval` task runs it. "The eval copy" is the directory `agentic-development/eval-plugin` under `$XDG_CACHE_HOME`, or under `~/.cache` when that variable is unset, empty or not an absolute path. "The plugin's files" are the paths that `git ls-files --cached --others --exclude-standard` prints in this repo's root. "The runner" is the `claude plugin eval .` process that the eval script starts. "The models file" is `evals/models.toml` in the working tree, under this repo's root. "A cloud session" is a run where the environment variable `CLAUDE_CODE_REMOTE` is `true`. "A mise-action step" is a step in a workflow in `.github/workflows/` that uses `jdx/mise-action`. The hook's steps, in order, are: installing mise (SETUP-HOOK-003), entering the project directory (an unset `CLAUDE_PROJECT_DIR`, or one that isn't a directory, fails this step), `mise trust`, `mise install apm`, `mise run skills`, `mise install` (SETUP-HOOK-005), and writing `PATH` (SETUP-HOOK-006 and SETUP-HOOK-007). "A hook failure" is one of those steps failing: a command it runs exiting non-zero, or a condition SETUP-HOOK-004 or SETUP-HOOK-007 names. A check the hook makes to decide whether a step is needed is not a step.
+Design: [repo-setup-design.md](repo-setup-design.md). "This repo" is agentic_development. "An own skill" is a directory in this repo's `skills/` that contains a `SKILL.md`, and `<name>` is its directory name. "LID's lock entry" is the entry in this repo's `apm.lock.yaml` whose `repo_url` is `jszmajda/lid` and whose `virtual_path` is `plugins/linked-intent-dev`. "LID's skills" are the names `<name>` for which LID's lock entry lists `.claude/skills/<name>` in its `deployed_files`. "A task" is a task defined in this repo's `mise.toml`, and "a pinned tool" is an entry in its `[tools]` table. "The layout tests" and "the LID version test" are the pytest tests that verify the specs in their sections. "The hook" is `.claude/hooks/session-start.sh`, and "the project directory" is the directory in `CLAUDE_PROJECT_DIR`. "The eval script" is `scripts/run_evals.py`; in the Evals specs, "this repo's root" is the git top-level directory of the directory the eval script is started in, which is this repo's root when the `eval` task runs it. "The eval copy" is the directory `agentic-development/eval-plugin` under `$XDG_CACHE_HOME`, or under `~/.cache` when that variable is unset, empty or not an absolute path. "The plugin's files" are the paths that `git ls-files --cached --others --exclude-standard` prints in this repo's root. "The runner" is the `claude plugin eval .` process that the eval script starts. "The models file" is `evals/models.toml` in the working tree, under this repo's root. "A cloud session" is a run where the environment variable `CLAUDE_CODE_REMOTE` is `true`. "A mise-action step" is a step in a workflow in `.github/workflows/` that uses `jdx/mise-action`. "The package's files" are the plugin's files, listed in this repo's root, that exist in the working tree (a symbolic link counts as existing even when its target doesn't). The hook's steps, in order, are: installing mise (SETUP-HOOK-003), entering the project directory (an unset `CLAUDE_PROJECT_DIR`, or one that isn't a directory, fails this step), `mise trust`, `mise install apm`, `mise run skills`, `mise install` (SETUP-HOOK-005), and writing `PATH` (SETUP-HOOK-006 and SETUP-HOOK-007). "A hook failure" is one of those steps failing: a command it runs exiting non-zero, or a condition SETUP-HOOK-004 or SETUP-HOOK-007 names. A check the hook makes to decide whether a step is needed is not a step.
 
 ## Layout
 
@@ -8,10 +8,11 @@ Design: [repo-setup-design.md](repo-setup-design.md). "This repo" is agentic_dev
 - [x] **SETUP-LAYOUT-002**: This repo's `.agents/skills` shall be a real directory, not a link.
 - [x] **SETUP-LAYOUT-003**: For each own skill, this repo shall have a `.claude/skills/<name>` link whose target is the relative path `../../skills/<name>`.
 - [x] **SETUP-LAYOUT-004**: For each own skill, this repo shall have a `.agents/skills/<name>` link whose target is the relative path `../../skills/<name>`.
-- [x] **SETUP-LAYOUT-005**: For each of LID's skills, this repo shall have an `.agents/skills/<name>` link whose target is the relative path `../../.claude/skills/<name>`.
+- [x] **SETUP-LAYOUT-005**: Once the `skills` task has run, this repo's working tree shall have, for each of LID's skills, an `.agents/skills/<name>` link whose target is the relative path `../../.claude/skills/<name>`.
 - [x] **SETUP-LAYOUT-006**: This repo's `.claude/skills/` shall contain nothing other than the links SETUP-LAYOUT-003 requires and, for any of LID's skills, a real directory (not a link) named after it.
 - [x] **SETUP-LAYOUT-007**: This repo's `.agents/skills/` shall contain only the links SETUP-LAYOUT-004 and SETUP-LAYOUT-005 require.
-- [x] **SETUP-LAYOUT-008**: If a link in `.claude/skills/` or `.agents/skills/` doesn't resolve to a directory, then the layout tests shall fail with a message that names the link and says to run `mise run skills`.
+- [x] **SETUP-LAYOUT-008**: If a link in `.claude/skills/` or `.agents/skills/` doesn't resolve to a directory, then the layout tests shall fail with a message that names the link.
+- [x] **SETUP-LAYOUT-014**: If, when the layout tests run, `.agents/skills/` has no entry named after one of LID's skills, or the link SETUP-LAYOUT-005 describes doesn't resolve to a directory, then the layout tests shall fail with a message that names the entry and says to run `mise run skills`, whether or not the `skills` task has run before.
 - [x] **SETUP-LAYOUT-009**: If a link SETUP-LAYOUT-003, SETUP-LAYOUT-004 or SETUP-LAYOUT-005 requires is missing or has another target, or an entry SETUP-LAYOUT-006 or SETUP-LAYOUT-007 doesn't allow is present, then the layout tests shall fail with a message naming each such entry.
 - [x] **SETUP-LAYOUT-010**: No name shall be both an own skill's and one of LID's skills, and if one is, the layout tests shall fail with a message naming it.
 - [x] **SETUP-LAYOUT-011**: This repo's `.claude/rules` shall be a real directory that contains, for each own skill with a `rules/` folder, a link named `<name>` whose target is the relative path `../../skills/<name>/rules`.
@@ -20,12 +21,18 @@ Design: [repo-setup-design.md](repo-setup-design.md). "This repo" is agentic_dev
 
 ## Ignore rule
 
-SETUP-IGNORE-001 to SETUP-IGNORE-003 are verified with `git check-ignore` on the paths, not by reading `.gitignore`'s text.
+SETUP-IGNORE-001 to SETUP-IGNORE-003 and SETUP-IGNORE-005 are about what `.gitignore`'s patterns match, whether or not git tracks the path. They are verified with `git check-ignore --no-index` on the paths, not by reading `.gitignore`'s text.
 
 - [x] **SETUP-IGNORE-001**: This repo's `.gitignore` shall ignore `apm_modules/`.
-- [x] **SETUP-IGNORE-002**: This repo's `.gitignore` shall ignore every directory of LID's skills in `.claude/skills/`.
-- [x] **SETUP-IGNORE-003**: This repo's `.gitignore` shall not ignore any link SETUP-LAYOUT-003 requires.
-- [x] **SETUP-IGNORE-004**: Every line of this repo's `.gitignore` that starts with `!/.claude/skills/` shall be exactly `!/.claude/skills/<name>` for an own skill, with no trailing slash.
+- [x] **SETUP-IGNORE-002**: This repo's `.gitignore` shall ignore every directory of LID's skills in `.claude/skills/` and every link SETUP-LAYOUT-005 requires.
+- [x] **SETUP-IGNORE-003**: This repo's `.gitignore` shall not ignore any link SETUP-LAYOUT-003 or SETUP-LAYOUT-004 requires.
+- [x] **SETUP-IGNORE-004**: Every line of this repo's `.gitignore` that starts with `!/.claude/skills/` or `!/.agents/skills/` shall be exactly that prefix followed by the `<name>` of an own skill, with no trailing slash.
+- [x] **SETUP-IGNORE-005**: This repo's `.gitignore` shall ignore an entry of any name in `.claude/skills/` or `.agents/skills/` that isn't an own skill's.
+
+## Package
+
+- [x] **SETUP-PKG-001**: Each symbolic link among the package's files shall have a relative target that, with every link on the way followed, leads to another of the package's files or to a directory that holds one.
+- [x] **SETUP-PKG-002**: When the pinned `apm` tool runs `apm install` in a project whose manifest has `targets: [claude]` and, as its only dependency, a commit of a git repository holding exactly the package's files, the install shall succeed and deploy a `SKILL.md` in `.claude/skills/<name>/` for every own skill and every one of LID's skills.
 
 ## APM pin
 
@@ -38,6 +45,11 @@ SETUP-IGNORE-001 to SETUP-IGNORE-003 are verified with `git check-ignore` on the
 ## Tasks
 
 - [x] **SETUP-TASK-001**: The `skills` task shall run `apm install --frozen` in this repo's root.
+- [x] **SETUP-TASK-005**: When its install has succeeded, the `skills` task shall delete each link in `.agents/skills/` whose target starts with `../../.claude/skills/` and doesn't exist.
+- [x] **SETUP-TASK-006**: When its install has succeeded, the `skills` task shall make, for each real directory (not a link) in `.claude/skills/` with no entry of the same name in `.agents/skills/`, a link of that name in `.agents/skills/` whose target is the relative path `../../.claude/skills/<directory name>`.
+- [x] **SETUP-TASK-007**: The `skills` task shall leave unchanged every entry of `.agents/skills/` that SETUP-TASK-005 doesn't delete.
+- [x] **SETUP-TASK-008**: If its install fails, or it can't delete or make a link SETUP-TASK-005 or SETUP-TASK-006 requires, then the `skills` task shall exit with a non-zero status, except that a link another run of the task has deleted or made in the meantime counts as deleted or made.
+- [x] **SETUP-TASK-009**: The `skills` task shall run no command other than `apm` and utilities that POSIX.1-2024 specifies (which include `readlink`).
 - [x] **SETUP-TASK-002**: The `run` list of the `setup` task shall be, in order, `mise install`, `mise run skills` and `prek install -c .config/prek.toml`.
 - [x] **SETUP-TASK-003**: The `depends` list of the `test` task shall include `skills`.
 - [x] **SETUP-TASK-004**: The `run` of the `test` task shall be `uv run --locked pytest -n auto`.

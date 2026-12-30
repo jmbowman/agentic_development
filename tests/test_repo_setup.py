@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import tarfile
 import tomllib
@@ -18,10 +19,13 @@ import yaml
 from tests.support import (
     OWN_RENOVATE,
     REPO_ROOT,
+    files_git_would_track,
+    git,
     git_repo,
     load_workflow,
     own_renovate_config,
     renovate_log,
+    require_tool,
 )
 
 if TYPE_CHECKING:
@@ -30,6 +34,7 @@ if TYPE_CHECKING:
 SKILLS = REPO_ROOT / "skills"
 CLAUDE_SKILLS = REPO_ROOT / ".claude" / "skills"
 AGENTS_SKILLS = REPO_ROOT / ".agents" / "skills"
+SKILL_DIRS = (".claude/skills", ".agents/skills")
 APM_YML = REPO_ROOT / "apm.yml"
 APM_LOCK = REPO_ROOT / "apm.lock.yaml"
 MISE_TOML = REPO_ROOT / "mise.toml"
@@ -126,6 +131,20 @@ def _mise_action_steps() -> list[tuple[str, dict[str, Any]]]:
 # --- Layout ----------------------------------------------------------------------------------
 
 
+def _install_hint(link: Path, lid: list[str]) -> str:
+    """Return the advice to install the skills, for a dangling link that would mend.
+
+    Args:
+        link: The dangling link.
+        lid: The names of the skills LID's package deploys.
+
+    Returns:
+        The advice, or nothing for a link the `skills` task doesn't make.
+    """
+    made_by_task = link.name in lid and str(link.readlink()) == f"../../.claude/skills/{link.name}"
+    return "; run `mise run skills`" if made_by_task else ""
+
+
 def layout_problems(root: Path, own: list[str], lid: list[str]) -> list[str]:
     """Return each way a repo's skill directories differ from the layout the specs require.
 
@@ -155,8 +174,12 @@ def layout_problems(root: Path, own: list[str], lid: list[str]) -> list[str]:
     for directory, wanted in ((claude, wanted_claude), (agents, wanted_agents)):
         for name, target in wanted.items():
             link = directory / name
-            if not link.is_symlink():
-                problems.append(f"{link.relative_to(root)} is missing: link it to {target}")
+            made_by_task = directory == agents and name not in own
+            if not os.path.lexists(link):
+                fix = "run `mise run skills`" if made_by_task else f"link it to {target}"
+                problems.append(f"{link.relative_to(root)} is missing: {fix}")
+            elif not link.is_symlink():
+                problems.append(f"{link.relative_to(root)} isn't a link to {target}")
             elif str(link.readlink()) != target:
                 problems.append(
                     f"{link.relative_to(root)} points to {link.readlink()}, not {target}"
@@ -171,7 +194,7 @@ def layout_problems(root: Path, own: list[str], lid: list[str]) -> list[str]:
         if entry.name not in wanted_agents
     )
     problems.extend(
-        f"{entry.relative_to(root)} doesn't resolve to a directory; run `mise run skills`"
+        f"{entry.relative_to(root)} doesn't resolve to a directory{_install_hint(entry, lid)}"
         for directory in (claude, agents)
         for entry in sorted(directory.iterdir())
         if entry.is_symlink() and not entry.is_dir()
@@ -239,22 +262,51 @@ def test_good_layout_fixture_passes(tmp_path: Path) -> None:
 
 
 # @spec SETUP-LAYOUT-008
-@pytest.mark.parametrize(
-    ("claude", "named"),
-    [(GOOD_CLAUDE, ".agents/skills/lid"), ({**GOOD_CLAUDE, "own": "../../skills/gone"}, None)],
-    ids=["agents", "claude"],
-)
-def test_dangling_link_says_to_install(
-    tmp_path: Path, claude: dict[str, str], named: str | None
-) -> None:
-    """A dangling link in either directory points the reader at the install task."""
-    root = _layout_fixture(tmp_path, claude=claude, agents=GOOD_AGENTS)
-    if named is None:
-        named = ".claude/skills/own"
-    else:
+@pytest.mark.parametrize("directory", [".claude/skills", ".agents/skills"])
+def test_dangling_own_link_is_named(tmp_path: Path, directory: str) -> None:
+    """A link to a skill developed here isn't the install task's to fix, so no message says so."""
+    root = _layout_fixture(tmp_path, claude=GOOD_CLAUDE, agents=GOOD_AGENTS)
+    (root / "skills" / "own" / "SKILL.md").unlink()
+    (root / "skills" / "own").rmdir()
+    problems = layout_problems(root, ["own"], ["lid"])
+    assert any(f"{directory}/own doesn't resolve" in p for p in problems), problems
+    assert not any("mise run skills" in p for p in problems), problems
+
+
+# @spec SETUP-LAYOUT-008, SETUP-LAYOUT-014
+def test_uninstalled_lid_skill_says_to_install(tmp_path: Path) -> None:
+    """A LID link whose skill isn't installed points the reader at the install task."""
+    root = _layout_fixture(tmp_path, claude=GOOD_CLAUDE, agents=GOOD_AGENTS)
+    (root / ".claude" / "skills" / "lid").rmdir()
+    problems = layout_problems(root, ["own"], ["lid"])
+    named = [p for p in problems if ".agents/skills/lid" in p]
+    assert any("doesn't resolve" in p and "mise run skills" in p for p in named), problems
+
+
+# @spec SETUP-LAYOUT-014
+@pytest.mark.parametrize("installed", [True, False], ids=["installed", "fresh-checkout"])
+def test_missing_lid_link_says_to_install(tmp_path: Path, *, installed: bool) -> None:
+    """A checkout where the install task never ran is told to run it."""
+    root = _layout_fixture(tmp_path, claude=GOOD_CLAUDE, agents={"own": GOOD_AGENTS["own"]})
+    if not installed:
         (root / ".claude" / "skills" / "lid").rmdir()
     problems = layout_problems(root, ["own"], ["lid"])
-    assert any(named in p and "mise run skills" in p for p in problems), problems
+    assert any(".agents/skills/lid" in p and "mise run skills" in p for p in problems), problems
+
+
+# @spec SETUP-LAYOUT-009
+@pytest.mark.parametrize("kind", ["link", "directory"])
+def test_wrong_entry_for_a_lid_skill_is_only_named(tmp_path: Path, kind: str) -> None:
+    """The install task leaves an entry it didn't make, so running it again wouldn't help."""
+    agents = {"own": GOOD_AGENTS["own"]}
+    if kind == "link":
+        agents["lid"] = "../../skills/own"
+    root = _layout_fixture(tmp_path, claude=GOOD_CLAUDE, agents=agents)
+    if kind == "directory":
+        (root / ".agents" / "skills" / "lid").mkdir()
+    problems = layout_problems(root, ["own"], ["lid"])
+    assert any(".agents/skills/lid" in p for p in problems), problems
+    assert not any("mise run skills" in p for p in problems), problems
 
 
 # @spec SETUP-LAYOUT-009
@@ -470,19 +522,29 @@ def test_apm_cache_is_ignored() -> None:
 
 
 # @spec SETUP-IGNORE-002
-def test_installed_lid_skills_are_ignored() -> None:
-    """Installed skills are rebuilt from the lock file, so they're never committed."""
+@pytest.mark.parametrize("directory", SKILL_DIRS)
+def test_installed_lid_skills_are_ignored(directory: str) -> None:
+    """Installed skills and their links are rebuilt from the lock file, so they're not committed."""
     names = lid_skills(_lock())
     assert names
-    assert [name for name in names if not _ignored(f".claude/skills/{name}")] == []
+    assert [name for name in names if not _ignored(f"{directory}/{name}")] == []
 
 
 # @spec SETUP-IGNORE-003
-def test_own_skill_links_are_not_ignored() -> None:
+@pytest.mark.parametrize("directory", SKILL_DIRS)
+def test_own_skill_links_are_not_ignored(directory: str) -> None:
     """The links to skills developed here are committed."""
     names = own_skills()
     assert names
-    assert [name for name in names if _ignored(f".claude/skills/{name}")] == []
+    assert [name for name in names if _ignored(f"{directory}/{name}")] == []
+
+
+# @spec SETUP-IGNORE-005
+@pytest.mark.parametrize("directory", SKILL_DIRS)
+@pytest.mark.parametrize("name", ["a-later-lid-skill", ".hidden", "delivery-loop-2"])
+def test_any_other_skill_entry_is_ignored(directory: str, name: str) -> None:
+    """A skill a later LID release adds needs no edit to `.gitignore`."""
+    assert _ignored(f"{directory}/{name}")
 
 
 # @spec SETUP-LAYOUT-013
@@ -496,11 +558,167 @@ def test_rule_link_is_not_ignored() -> None:
 # @spec SETUP-IGNORE-004
 def test_every_negation_names_an_own_skill() -> None:
     """A stale `!` line can't let an installed skill of the same name into a commit."""
-    allowed = {f"!/.claude/skills/{name}" for name in own_skills()}
-    negations = [
-        line for line in GITIGNORE.read_text().splitlines() if line.startswith("!/.claude/skills/")
-    ]
+    prefixes = tuple(f"!/{directory}/" for directory in SKILL_DIRS)
+    allowed = {f"{prefix}{name}" for prefix in prefixes for name in own_skills()}
+    negations = [line for line in GITIGNORE.read_text().splitlines() if line.startswith(prefixes)]
     assert [line for line in negations if line not in allowed] == []
+
+
+# --- Package ---------------------------------------------------------------------------------
+
+
+def package_files() -> list[str]:
+    """The files this repo's package holds: what a commit of the whole working tree would."""
+    return [name for name in files_git_would_track() if os.path.lexists(REPO_ROOT / name)]
+
+
+def package_link_problems(root: Path, files: list[str]) -> list[str]:
+    """Return each link among a package's files that a commit of those files would leave broken.
+
+    Args:
+        root: The directory the files are in.
+        files: The files' paths relative to `root`.
+
+    Returns:
+        One message per link; empty when every link leads to one of the files, or to a directory
+        that holds one.
+    """
+    top = root.resolve()
+    reachable = {top}
+    for name in files:
+        path = top / name
+        reachable.update([path, *(parent for parent in path.parents if parent != top)])
+    problems = []
+    for name in files:
+        link = top / name
+        if not link.is_symlink():
+            continue
+        target = link.readlink()
+        if target.is_absolute():
+            problems.append(f"{name} points to {target}, which isn't relative")
+        elif link.resolve() not in reachable or not link.resolve().is_relative_to(top):
+            problems.append(f"{name} points to {target}, which isn't in the package")
+    return problems
+
+
+# @spec SETUP-PKG-001
+def test_package_files_are_what_a_commit_would_hold(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The checks see an unstaged file and a dangling link, but no deleted or ignored file."""
+    files = {"kept": "x\n", "deleted": "x\n", ".gitignore": "ignored\n"}
+    root = git_repo(tmp_path / "repo", files, {"dangling": "nowhere"})
+    (root / "deleted").unlink()
+    (root / "new").write_text("x\n")
+    (root / "ignored").write_text("x\n")
+    monkeypatch.setattr("tests.support.REPO_ROOT", root)
+    monkeypatch.setitem(globals(), "REPO_ROOT", root)
+    assert package_files() == [".gitignore", "dangling", "kept", "new"]
+
+
+# @spec SETUP-PKG-001
+def test_package_links_stay_inside_the_package() -> None:
+    """APM refuses a package that commits a link to something its commit doesn't hold."""
+    files = package_files()
+    assert any((REPO_ROOT / name).is_symlink() for name in files)
+    problems = package_link_problems(REPO_ROOT, files)
+    assert not problems, "\n".join(problems)
+
+
+# @spec SETUP-PKG-001
+@pytest.mark.parametrize(
+    ("target", "problem"),
+    [
+        ("kept/file.txt", None),
+        ("kept", None),
+        ("through/file.txt", None),
+        ("ignored", "isn't in the package"),
+        ("ignored/file.txt", "isn't in the package"),
+        ("gone", "isn't in the package"),
+        ("..", "isn't in the package"),
+        ("/etc", "isn't relative"),
+    ],
+)
+def test_package_link_problem_is_named(tmp_path: Path, target: str, problem: str | None) -> None:
+    """Only a relative link that ends at a file of the package, or a directory of one, passes."""
+    root = tmp_path / "package"
+    for directory in ("kept", "ignored"):
+        (root / directory).mkdir(parents=True)
+        (root / directory / "file.txt").write_text("x\n")
+    (root / "through").symlink_to("kept")
+    (root / "link").symlink_to(target)
+    problems = package_link_problems(root, ["kept/file.txt", "link", "through"])
+    if problem is None:
+        assert problems == []
+    else:
+        (message,) = problems
+        assert message.startswith("link points to")
+        assert problem in message
+
+
+@pytest.mark.network
+# @spec SETUP-PKG-002
+def test_package_installs_as_a_consumer_would(tmp_path: Path) -> None:
+    """The pinned APM installs a commit of this package, and every skill it promises, elsewhere."""
+    apm = require_tool("apm")
+    package, consumer, home = (tmp_path / name for name in ("package", "consumer", "home"))
+    for name in package_files():
+        (package / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(REPO_ROOT / name, package / name, follow_symlinks=False)
+    identity = ("-c", "user.name=t", "-c", "user.email=t@example.com")
+    for args in (("init", "-q"), ("add", "-A", "-f"), (*identity, "commit", "-qm", "package")):
+        done = git(package, *args)
+        assert done.returncode == 0, done.stderr
+    commit = git(package, "rev-parse", "HEAD").stdout.strip()
+
+    # APM takes no file:// dependency, so git is told to find the GitHub repo in the local one.
+    repo = "jmbowman/agentic_development"
+    home.mkdir()
+    (home / "gitconfig").write_text(
+        f'[url "file://{package}/.git"]\n'
+        f"\tinsteadOf = https://github.com/{repo}.git\n"
+        f"\tinsteadOf = https://github.com/{repo}\n"
+        '[protocol "file"]\n\tallow = always\n'
+    )
+    consumer.mkdir()
+    manifest = {
+        "name": "consumer",
+        "version": "0.0.0",
+        "targets": ["claude"],
+        "dependencies": {"apm": [f"{repo}#{commit}"]},
+    }
+    (consumer / "apm.yml").write_text(yaml.safe_dump(manifest))
+    env = {
+        "PATH": os.environ["PATH"],
+        "HOME": str(home),
+        "GIT_CONFIG_GLOBAL": str(home / "gitconfig"),
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+    }
+
+    def run_apm(option: str) -> str:
+        """Run APM in the consumer, and return what it prints."""
+        done = subprocess.run(  # noqa: S603
+            [apm, option],
+            cwd=consumer,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=120,
+        )
+        output = done.stdout + done.stderr
+        assert done.returncode == 0, output
+        return output
+
+    pin = _mise()["tools"]["apm"]
+    assert f"version {pin} " in run_apm("--version"), "run the tests through `mise run test`"
+    run_apm("install")
+    lock = yaml.safe_load((consumer / "apm.lock.yaml").read_text())
+    assert commit in {entry.get("resolved_commit") for entry in lock["dependencies"]}
+    skills = consumer / ".claude" / "skills"
+    wanted = sorted([*own_skills(), *lid_skills(_lock())])
+    assert sorted(path.parent.name for path in skills.glob("*/SKILL.md")) == wanted
 
 
 # --- APM pin ---------------------------------------------------------------------------------
@@ -560,9 +778,190 @@ def test_renovate_holds_apm_below_native_plugins() -> None:
 def test_skills_task_installs_from_the_lock() -> None:
     """The install task deploys exactly what the lock file records, from the repo root."""
     task = _mise()["tasks"]["skills"]
-    run = task["run"] if isinstance(task["run"], list) else [task["run"]]
-    assert run == ["apm install --frozen"]
+    assert task["run"][0] == "apm install --frozen"
     assert task.get("dir", "{{config_root}}") == "{{config_root}}"
+
+
+# POSIX.1-2024 utilities a small script about links could want. The task runs with these and a stub
+# `apm` alone on PATH, so one that called Python, or another pinned tool, would fail.
+POSIX_UTILITIES = ("basename", "dirname", "find", "ln", "ls", "mkdir", "readlink", "rm", "test")
+
+
+def _system_utility(name: str) -> str:
+    """Return the system's own copy of a utility, past any wrapper earlier on PATH.
+
+    A wrapper that looks its command up on PATH would find itself on the task's.
+    """
+    path = shutil.which(name, path=os.defpath)
+    assert path is not None, f"{name} isn't in {os.defpath}"
+    return path
+
+
+@dataclass
+class SkillsTask:
+    """A directory laid out as this repo is after an install, to run the `skills` task's script in.
+
+    Attributes:
+        root: The directory, with skill `own` developed in it and skill `lid` installed.
+        bin: The only directory on the script's PATH.
+    """
+
+    root: Path
+    bin: Path
+
+    @property
+    def agents(self) -> Path:
+        """The directory the task makes links in."""
+        return self.root / ".agents" / "skills"
+
+    def install(self, name: str) -> None:
+        """Put an installed skill where APM would.
+
+        Args:
+            name: The skill's name.
+        """
+        skill = self.root / ".claude" / "skills" / name
+        skill.mkdir()
+        (skill / "SKILL.md").write_text(f"---\nname: {name}\n---\n")
+
+    def stub(self, name: str, script: str) -> None:
+        """Put a shell script on the task's PATH in place of a command.
+
+        Args:
+            name: The command's name.
+            script: The script's body.
+        """
+        path = self.bin / name
+        path.unlink(missing_ok=True)
+        path.write_text(f"#!/bin/sh\n{script}\n")
+        path.chmod(0o755)
+
+    def run(self) -> subprocess.CompletedProcess[str]:
+        """Run the task's commands in order, as mise does, stopping at the first that fails."""
+        done = None
+        for command in _mise()["tasks"]["skills"]["run"]:
+            done = subprocess.run(  # noqa: S603
+                ["/bin/sh", "-o", "errexit", "-c", command],
+                cwd=self.root,
+                env={"PATH": str(self.bin)},
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=30,
+            )
+            if done.returncode != 0:
+                break
+        assert done is not None, "the skills task runs nothing"
+        return done
+
+    def links(self) -> dict[str, str]:
+        """Return the target of each link in `.agents/skills/`, by name."""
+        return {p.name: str(p.readlink()) for p in self.agents.iterdir() if p.is_symlink()}
+
+
+@pytest.fixture
+def skills_task(tmp_path: Path) -> SkillsTask:
+    """A repo whose own skill is linked, with one installed skill that isn't linked yet."""
+    root = _layout_fixture(
+        tmp_path / "repo", claude=GOOD_CLAUDE, agents={"own": GOOD_AGENTS["own"]}
+    )
+    (root / ".claude" / "skills" / "lid" / "SKILL.md").write_text("---\nname: lid\n---\n")
+    task = SkillsTask(root, tmp_path / "bin")
+    task.bin.mkdir()
+    for name in POSIX_UTILITIES:
+        (task.bin / name).symlink_to(_system_utility(name))
+    task.stub("apm", 'test "$*" = "install --frozen"')
+    return task
+
+
+# @spec SETUP-TASK-006, SETUP-TASK-009
+def test_skills_task_links_each_installed_skill(skills_task: SkillsTask) -> None:
+    """Other agents see every skill the install deployed, under the layout the tests require."""
+    skills_task.install("second skill")
+    done = skills_task.run()
+    assert done.returncode == 0, done.stderr
+    assert skills_task.links() == {
+        **GOOD_AGENTS,
+        "second skill": "../../.claude/skills/second skill",
+    }
+    assert layout_problems(skills_task.root, ["own"], ["lid", "second skill"]) == []
+
+
+# @spec SETUP-TASK-005
+def test_skills_task_removes_the_link_of_a_dropped_skill(skills_task: SkillsTask) -> None:
+    """Once a dropped skill's directory is gone, its link goes too."""
+    (skills_task.agents / "dropped").symlink_to("../../.claude/skills/dropped")
+    (skills_task.agents / "renamed").symlink_to("../../.claude/skills/dropped")
+    done = skills_task.run()
+    assert done.returncode == 0, done.stderr
+    assert skills_task.links() == GOOD_AGENTS
+
+
+# @spec SETUP-TASK-006, SETUP-TASK-007
+def test_skills_task_leaves_other_entries_alone(skills_task: SkillsTask) -> None:
+    """The task never replaces what a person put in `.agents/skills/`, nor a link that is right."""
+    for name in ("copied", "relinked", "filed"):
+        skills_task.install(name)
+    agents = skills_task.agents
+    (agents / "lid").symlink_to(GOOD_AGENTS["lid"])
+    (agents / "relinked").symlink_to("../../skills/gone")
+    (agents / "copied").mkdir()
+    (agents / "filed").write_text("x\n")
+    (agents / "loose").symlink_to("../../skills/gone")
+    (agents / "alias").symlink_to("../../.claude/skills/lid")
+    (agents / "elsewhere").symlink_to("../../.claude/gone")
+    claude = skills_task.root / ".claude" / "skills"
+    (claude / "unlinked").symlink_to("../../skills/own")
+    (claude / "notes.txt").write_text("x\n")
+
+    def state() -> dict[str, tuple[int, int, int]]:
+        """Each entry's inode, mode and change time."""
+        stats = {path.name: path.lstat() for path in agents.iterdir()}
+        return {name: (s.st_ino, s.st_mode, s.st_ctime_ns) for name, s in stats.items()}
+
+    before = state()
+    done = skills_task.run()
+    assert done.returncode == 0, done.stderr
+    assert state() == before
+    assert list((agents / "copied").iterdir()) == []
+
+
+# @spec SETUP-TASK-008
+def test_skills_task_stops_when_the_install_fails(skills_task: SkillsTask) -> None:
+    """A failed install fails the task and leaves the links as they were."""
+    (skills_task.agents / "dropped").symlink_to("../../.claude/skills/dropped")
+    before = skills_task.links()
+    skills_task.stub("apm", "exit 3")
+    assert skills_task.run().returncode != 0
+    assert skills_task.links() == before
+
+
+# @spec SETUP-TASK-008
+@pytest.mark.parametrize("command", ["ln", "rm"])
+def test_skills_task_fails_when_a_link_cannot_change(skills_task: SkillsTask, command: str) -> None:
+    """A link that can't be made or removed fails the task, so a cloud session's hook reports it."""
+    (skills_task.agents / "dropped").symlink_to("../../.claude/skills/dropped")
+    skills_task.install("zz-last")
+    skills_task.stub(command, "echo denied >&2; exit 1")
+    done = skills_task.run()
+    assert done.returncode != 0
+    assert "denied" in done.stderr
+
+
+# @spec SETUP-TASK-008
+@pytest.mark.parametrize("command", ["ln", "rm"])
+def test_skills_task_accepts_a_link_another_run_changed(
+    skills_task: SkillsTask, command: str
+) -> None:
+    """Two sessions can run the task at once: whichever changes a link first, both succeed."""
+    (skills_task.agents / "dropped").symlink_to("../../.claude/skills/dropped")
+    real = _system_utility(command)
+    skills_task.stub(command, f'"{real}" "$@"\n"{real}" "$@"\nexit 1')
+    done = skills_task.run()
+    assert done.returncode == 0, done.stderr
+    assert skills_task.links() == GOOD_AGENTS
+    installed = skills_task.root / ".claude" / "skills" / "lid"
+    assert [path.name for path in installed.iterdir()] == ["SKILL.md"]
 
 
 # @spec SETUP-TASK-002

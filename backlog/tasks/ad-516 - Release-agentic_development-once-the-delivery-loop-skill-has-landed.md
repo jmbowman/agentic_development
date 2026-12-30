@@ -1,10 +1,10 @@
 ---
 id: AD-516
 title: Release agentic_development once the delivery-loop skill has landed
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-17T04:05:27Z'
-updated_date: '2026-12-27T23:45:41Z'
+updated_date: '2026-12-30T12:27:33Z'
 labels:
   - loose-end
 milestone: m-2
@@ -21,6 +21,10 @@ sessions:
     id: e0dd7666-ec60-4d8b-8f57-a1be7081cb09
     role: created
     date: '2026-12-16'
+  - agent: claude-code
+    id: 74fedf90-fc50-4ed3-b207-4e56020ec31c
+    role: finished
+    date: '2026-12-30'
 ---
 
 ## Description
@@ -31,7 +35,7 @@ The delivery-loop skill (AD-486) is the first skill in the package to change how
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A tag of this repo includes the delivery-loop skill, at the version the HLD's Versioning rules give
+- [x] #1 A tag of this repo includes the delivery-loop skill, at the version the HLD's Versioning rules give
 <!-- AC:END -->
 
 ## Comments
@@ -46,3 +50,9 @@ On the version: the session behind AD-544 recommended v0.4.0. The call to make i
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Released as v0.4.0 together with AD-22, whose summary gives the reasoning for the version and the checks. The tagged package includes the delivery-loop skill and its rules folder.
+<!-- SECTION:FINAL_SUMMARY:END -->

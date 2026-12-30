@@ -37,9 +37,31 @@ tasks = "mise run --quiet tasks --"
 [tasks.setup]
 run = ["mise install", "mise run skills", "prek install -c .config/prek.toml"]
 
-# Installs the skills apm.lock.yaml records (LID's) into .claude/skills/, where they're gitignored.
+# Installs the skills apm.lock.yaml records (LID's) into .claude/skills/, then links each from
+# .agents/skills/ for other agents. Both are gitignored: this repo is also a package, and APM
+# refuses a package that commits a link to something its commit doesn't hold. The cloud hook runs
+# this before the other tools are installed, so it uses only `apm` and POSIX utilities. `ln` gets
+# the directory, not the link's name: given a name that already links to a directory, it would put
+# the link inside that directory. The test after `rm` and after `ln` accepts a link that another run
+# of this task removed or made first: some systems' `rm -f` fails on a file that vanishes while it
+# runs.
 [tasks.skills]
-run = "apm install --frozen"
+run = [
+  "apm install --frozen",
+  '''
+for link in .agents/skills/*; do
+  case "$(readlink "$link")" in
+    ../../.claude/skills/*) [ -e "$link" ] || rm -f "$link" || [ ! -L "$link" ] ;;
+  esac
+done
+for dir in .claude/skills/*/; do
+  name=$(basename "$dir")
+  link=.agents/skills/$name
+  [ -L ".claude/skills/$name" ] || [ -L "$link" ] || [ -e "$link" ] ||
+    ln -s "../../.claude/skills/$name" .agents/skills/ || [ -L "$link" ]
+done
+''',
+]
 
 [tasks.sync]
 run = "uv sync --locked --all-extras --all-groups"

@@ -7,7 +7,6 @@ not by their wording; a rule that names none is left to review (see the specs fi
 from __future__ import annotations
 
 import json
-import os
 import re
 import shlex
 import shutil
@@ -27,7 +26,9 @@ from tests.support import (
     StepRunner,
     cited_by_evals,
     eval_cases,
+    files_git_would_track,
     frontmatter,
+    git,
     git_repo,
     load_workflow,
     only_job,
@@ -211,20 +212,6 @@ def test_tool_declares_no_dependencies_and_has_no_lock() -> None:
     assert metadata.get("requires-python") == ">=3.11"
     assert metadata.get("dependencies") == []
     assert not TASK_TOOL.with_name("tasks.py.lock").exists()
-
-
-def files_git_would_track(*paths: str) -> list[str]:
-    """The files git tracks under `paths`, or would once added: tracked plus unignored untracked.
-
-    Skips when the tests aren't run from a git checkout of this repo, as in a staged-tree copy
-    under the gitignored `tmp/`.
-    """
-    top = git(REPO_ROOT, "rev-parse", "--show-toplevel")
-    if top.returncode != 0 or Path(top.stdout.strip()).resolve() != REPO_ROOT.resolve():
-        pytest.skip("not run from a git checkout of this repo, so there is no index to read")
-    result = git(REPO_ROOT, "ls-files", "--cached", "--others", "--exclude-standard", "--", *paths)
-    assert result.returncode == 0, result.stderr
-    return sorted(set(result.stdout.splitlines()))
 
 
 VENDORED = "skills/task-tracker/scripts/_vendor/oneyaml-python"
@@ -424,19 +411,6 @@ def test_mise_pins_the_trackers_tools(names: tuple[str, ...]) -> None:
     assert len(pins) == 1, f"expected one pin among {names}"
     pin = pins[0]["version"] if isinstance(pins[0], dict) else pins[0]
     assert re.fullmatch(r"v?\d+\.\d+\.\d+", str(pin)), pin
-
-
-def git(cwd: Path, *args: str) -> subprocess.CompletedProcess[str]:
-    """Run git in a directory, with no global or system configuration or excludes."""
-    env = {"PATH": os.environ["PATH"], "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"}
-    return subprocess.run(  # noqa: S603
-        [require_tool("git"), "-c", "core.excludesFile=/dev/null", *args],
-        cwd=cwd,
-        env=env,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
 
 
 # @spec TASK-REPO-007
