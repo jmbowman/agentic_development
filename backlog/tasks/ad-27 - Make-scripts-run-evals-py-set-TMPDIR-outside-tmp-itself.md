@@ -1,9 +1,10 @@
 ---
 id: AD-27
 title: Make scripts/run_evals.py set TMPDIR outside /tmp itself
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-25T07:38:34Z'
 labels:
   - loose-end
 milestone: m-2
@@ -28,6 +29,10 @@ sessions:
     id: f4b2080f-847f-4a0d-a503-34339722eeb7
     role: worked
     date: '2026-11-16'
+  - agent: claude-code
+    id: 45004644-dea7-446b-aef6-ab7f3231680d
+    role: finished
+    date: '2026-12-25'
 ---
 
 ## Description
@@ -39,3 +44,9 @@ The runner's sandbox denies writes to //tmp, so eval commands currently need a T
 
 **Why an agent:** small scripted change with a documented target behavior
 <!-- SECTION:DESCRIPTION:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+`scripts/run_evals.py`, and so `mise run eval`, creates `eval-tmp` beside the eval copy and starts the runner with `TMPDIR` set to it, whatever the caller has (SETUP-EVAL-015 to SETUP-EVAL-017). The `TMPDIR=…` prefix is gone from `evals/README.md` and from the open tasks. Verified with a stub runner in `tests/test_run_evals.py`; no eval was run.
+<!-- SECTION:FINAL_SUMMARY:END -->

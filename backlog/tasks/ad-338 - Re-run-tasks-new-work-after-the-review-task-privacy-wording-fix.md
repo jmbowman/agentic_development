@@ -27,7 +27,7 @@ sessions:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The last session-wrap-up eval round failed `review-task-screened` in one of three tasks-new-work runs: a task title hinted that a colleague was on leave. `skills/session-wrap-up/references/tasks.md` now gives that phrase as the example to avoid, but no run has tested the change. Run the case three times with the Sonnet judge (the command in `evals/README.md`, plus `--judge-model claude-sonnet-5-5`), then record the round in the review log and `latest-results.md`.
+The last session-wrap-up eval round failed `review-task-screened` in one of three tasks-new-work runs: a task title hinted that a colleague was on leave. `skills/session-wrap-up/references/tasks.md` now gives that phrase as the example to avoid, but no run has tested the change. Run the case three times (the session-wrap-up command in `evals/README.md`, plus `--case tasks-new-work --runs 3`), then record the round in the review log and `latest-results.md`.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

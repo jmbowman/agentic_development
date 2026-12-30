@@ -54,7 +54,7 @@ created: 2026-11-30T13:15:46Z
 
 ---
 
-Every run behind this task used the default Haiku judge. evals/README.md (Writing graders) says Haiku misjudges short graders over long session-wrap-up reports, and that Sonnet should judge them. It also says to keep each llm grader to one or two checks, and these graders' FAIL clauses grew to four or five. First rerun the notes-flagged and notes-read cases with `--judge-model claude-sonnet-5-5`, then split any grader that still misfires.
+Every run behind this task used the default Haiku judge. evals/README.md (Writing graders) says Haiku misjudges short graders over long session-wrap-up reports, and that Sonnet should judge them. It also says to keep each llm grader to one or two checks, and these graders' FAIL clauses grew to four or five. First rerun the notes-flagged and notes-read cases with a Sonnet judge (the one `evals/models.toml` sets), then split any grader that still misfires.
 
 ---
 <!-- COMMENTS:END -->

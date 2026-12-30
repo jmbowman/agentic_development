@@ -3,7 +3,8 @@
 The repo root is the plugin, and `claude plugin eval` counts every entry under it, gitignored
 scratch included, against a 20,000-entry cap. This script copies only what git lists as the
 plugin's files into a fixed cache directory, runs the runner there with the given arguments,
-and copies the new results back.
+and copies the new results back. It also gives the runner a TMPDIR its sandbox can write to, and
+the models that `evals/models.toml` names.
 
 Design: docs/intent/repo-setup/repo-setup-design.md (Running the evals)
 """
@@ -18,6 +19,7 @@ import signal
 import stat
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -26,10 +28,17 @@ if TYPE_CHECKING:
     from types import FrameType
 
 RUNNER_NOT_STARTED = 127
+MODELS_FILE = "evals/models.toml"
+# Each of the runner's model options, with the models file's setting that fills it.
+MODEL_OPTIONS = {"--model": "model", "--judge-model": "judge_model"}
 
 
 class ListingError(Exception):
-    """git couldn't list the plugin's files; the message is git's error output."""
+    """git couldn't list the plugin's files."""
+
+    def __init__(self, git_output: str) -> None:
+        """Report git's error output."""
+        super().__init__(f"couldn't list the plugin's files: {git_output}")
 
 
 class CopyError(Exception):
@@ -38,6 +47,14 @@ class CopyError(Exception):
     def __init__(self, name: str, copy: Path, error: OSError) -> None:
         """Name the file, the eval copy and the underlying error."""
         super().__init__(f"couldn't copy {name} into {copy}: {error}")
+
+
+class ModelsError(Exception):
+    """The models file can't be read, or lacks one of the models."""
+
+    def __init__(self, problem: str) -> None:
+        """Name the file before the problem."""
+        super().__init__(f"{MODELS_FILE} {problem}")
 
 
 def cache_directory() -> Path:
@@ -68,6 +85,27 @@ def plugin_files(start: Path) -> tuple[Path, list[str]]:
     listed = _git("ls-files", "-z", "--cached", "--others", "--exclude-standard", cwd=root)
     names = [os.fsdecode(name) for name in listed.split(b"\0") if name]
     return root, list(dict.fromkeys(names))
+
+
+def model_options(root: Path, arguments: Sequence[str]) -> list[str]:
+    """The runner's model options from the repo's models file, less those `arguments` name.
+
+    The whole file is checked even when `arguments` name both, so a broken one is found at once.
+    """
+    try:
+        settings = tomllib.loads((root / MODELS_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:  # both a decoding and a TOML error are ValueErrors
+        problem = f"can't be read: {error}"
+        raise ModelsError(problem) from error
+    options: list[str] = []
+    for option, setting in MODEL_OPTIONS.items():
+        model = settings.get(setting)
+        if not isinstance(model, str) or not model:
+            problem = f"has no model ID for `{setting}`"
+            raise ModelsError(problem)
+        if not any(arg == option or arg.startswith(f"{option}=") for arg in arguments):
+            options += [option, model]
+    return options
 
 
 def _make_writable_and_retry(
@@ -165,14 +203,21 @@ def _interrupts_deferred() -> Generator[None]:
         signal.signal(signal.SIGINT, previous)
 
 
-def run_runner(copy: Path, arguments: Sequence[str]) -> int:
-    """Run `claude plugin eval .` in the copy; return its status, 128 + n for signal n."""
+def run_runner(copy: Path, arguments: Sequence[str], tmpdir: Path) -> int:
+    """Run `claude plugin eval .` in the copy, with `tmpdir` as its TMPDIR.
+
+    Returns its status, 128 + n for signal n.
+    """
     claude = shutil.which("claude")
     if claude is None:
         sys.stderr.write("eval: couldn't start the runner: `claude` isn't on PATH\n")
         return RUNNER_NOT_STARTED
     try:
-        process = subprocess.Popen([claude, "plugin", "eval", ".", *arguments], cwd=copy)  # noqa: S603
+        process = subprocess.Popen(  # noqa: S603
+            [claude, "plugin", "eval", ".", *arguments],
+            cwd=copy,
+            env={**os.environ, "TMPDIR": str(tmpdir)},
+        )
     except OSError as error:
         sys.stderr.write(f"eval: couldn't start the runner: {error}\n")
         return RUNNER_NOT_STARTED
@@ -196,23 +241,28 @@ def main(arguments: Sequence[str]) -> int:
     """Copy the plugin, run the evals in the copy, bring the results back, return the status."""
     # @spec SETUP-EVAL-002, SETUP-EVAL-003, SETUP-EVAL-004, SETUP-EVAL-005, SETUP-EVAL-006
     # @spec SETUP-EVAL-007, SETUP-EVAL-008, SETUP-EVAL-009, SETUP-EVAL-010, SETUP-EVAL-011
-    # @spec SETUP-EVAL-012, SETUP-EVAL-013, SETUP-EVAL-014
+    # @spec SETUP-EVAL-012, SETUP-EVAL-013, SETUP-EVAL-014, SETUP-EVAL-015, SETUP-EVAL-016
+    # @spec SETUP-EVAL-017, SETUP-EVAL-018, SETUP-EVAL-019, SETUP-EVAL-020
     cache = cache_directory()
     copy = cache / "eval-plugin"
     lock_path = cache / "eval-plugin.lock"
-    try:
-        cache.mkdir(parents=True, exist_ok=True)
-    except OSError as error:
-        sys.stderr.write(f"eval: couldn't create {cache}: {error}\n")
-        return 1
+    # The runner's sandbox denies writes under /tmp, where a caller's TMPDIR may point.
+    tmpdir = cache / "eval-tmp"
+    for directory in (cache, tmpdir):
+        try:
+            directory.mkdir(parents=True, exist_ok=True)
+        except OSError as error:
+            sys.stderr.write(f"eval: couldn't create {directory}: {error}\n")
+            return 1
     with _locked(lock_path) as acquired:
         if not acquired:
             sys.stderr.write(f"eval: another eval run holds {lock_path}; try again when it ends\n")
             return 1
         try:
             root, names = plugin_files(Path.cwd())
-        except ListingError as error:
-            sys.stderr.write(f"eval: couldn't list the plugin's files: {error}\n")
+            runner_arguments = [*model_options(root, arguments), *arguments]
+        except (ListingError, ModelsError) as error:
+            sys.stderr.write(f"eval: {error}\n")
             return 1
         try:
             clear_copy(copy)
@@ -226,7 +276,7 @@ def main(arguments: Sequence[str]) -> int:
             return 1
         before = results_entries(copy)
         with _interrupts_deferred():
-            status = run_runner(copy, arguments)
+            status = run_runner(copy, runner_arguments, tmpdir)
             for failure in copy_results_back(copy, root, before):
                 sys.stderr.write(f"eval: {failure}\n")
         return status
