@@ -26,6 +26,7 @@ CHECK_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "check.yml"
 SELF_CI = REPO_ROOT / ".github" / "workflows" / "ci.yml"
 LOCK_REFRESH = REPO_ROOT / ".github" / "workflows" / "lock-refresh.yml"
 PRESET = REPO_ROOT / "renovate" / "default.json"
+OWN_RENOVATE = REPO_ROOT / ".github" / "renovate.json"
 VERIFY_SCRIPT = REPO_ROOT / "scripts" / "verify_check.py"
 SKILLS = REPO_ROOT / "skills"
 EVALS = REPO_ROOT / "evals"
@@ -338,6 +339,23 @@ def renovate_log(
     ]
     assert not invalid, invalid
     yield from records
+
+
+def own_renovate_config() -> dict[str, Any]:
+    """This repo's own Renovate config, with the committed preset in place of its `extends`.
+
+    Renovate's local platform can't resolve this repo's `local>` reference to the preset, so the
+    preset stands in for it: this repo's own keys are layered on top, lists appended.
+
+    Returns:
+        A config for `renovate_log`.
+    """
+    config = json.loads(PRESET.read_text())
+    for key, value in json.loads(OWN_RENOVATE.read_text()).items():
+        if key in {"$schema", "extends"}:
+            continue
+        config[key] = [*config.get(key, []), *value] if isinstance(value, list) else value
+    return config
 
 
 def load_task_tool() -> ModuleType:

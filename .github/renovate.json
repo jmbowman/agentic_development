@@ -13,8 +13,24 @@
       "matchManagers": ["mise"],
       "matchDepNames": ["apm"],
       "allowedVersions": "<0.37.0"
+    },
+    {
+      "description": "A new version of an eval model ends comparability with earlier results, so its PR waits for the developer (repo-setup LLD, The eval models). The title names the full version, so closing a PR skips that version and not its whole major.",
+      "matchDatasources": ["custom.claude-models"],
+      "automerge": false,
+      "commitMessageExtra": "to {{{newValue}}}",
+      "prBodyNotes": ["Merging this switches the evals to the new version. Before merging, read *Switching models* in `evals/README.md`."]
     }
   ],
+  "customDatasources": {
+    "claude-models": {
+      "description": "The Claude models models.dev lists for Anthropic's API, one family (such as claude-sonnet-) per package.",
+      "defaultRegistryUrlTemplate": "https://models.dev/api.json",
+      "transformTemplates": [
+        "{\"releases\": $each($.anthropic.models, function($v, $k) { $substring($k, 0, $length(\"{{{packageName}}}\")) = \"{{{packageName}}}\" ? {\"version\": $k, \"releaseTimestamp\": $v.release_date} })[]}"
+      ]
+    }
+  },
   "customManagers": [
     {
       "description": "The cloud-session hook's mise, kept on the same dependency as mise-action's version input so one PR bumps both.",
@@ -38,6 +54,16 @@
       "packageNameTemplate": "https://github.com/jmbowman/paper-search-mcp",
       "datasourceTemplate": "git-refs",
       "currentValueTemplate": "integration"
+    },
+    {
+      "description": "The model under test and the judge the evals pin. Undated IDs only: a dated ID (claude-haiku-4-5-20251001) names the same model as its undated one.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^evals/models\\.toml$/"],
+      "matchStrings": [
+        "(?:^|\\n)(?:model|judge_model) = \"(?<currentValue>(?<packageName>claude-[a-z]+-)\\d+(?:-\\d{1,2})?)\""
+      ],
+      "datasourceTemplate": "custom.claude-models",
+      "versioningTemplate": "regex:^claude-[a-z]+-(?<major>\\d+)(?:-(?<minor>\\d{1,2}))?$"
     }
   ]
 }

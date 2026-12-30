@@ -1,10 +1,10 @@
 ---
 id: AD-548
 title: Set the eval model in one place and flag newer model versions
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-24T14:05:28Z'
-updated_date: '2026-12-25T01:08:18Z'
+updated_date: '2026-12-25T07:38:34Z'
 labels: []
 milestone: m-5
 dependencies: []
@@ -26,6 +26,10 @@ sessions:
     id: ba139fd8-fb05-4344-8583-4bee78c1f268
     role: created
     date: '2026-12-24'
+  - agent: claude-code
+    id: 45004644-dea7-446b-aef6-ab7f3231680d
+    role: finished
+    date: '2026-12-25'
 ---
 
 ## Description
@@ -40,10 +44,10 @@ Ways to notice a new version, to be checked and chosen between in the design: a 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The model under test and the judge are each set in one tracked place, which mise run eval uses when the command names neither, and an explicit --model or --judge-model still wins
-- [ ] #2 Both are claude-sonnet-5-6, and no command in evals/README.md or in an open task names a model version unless it needs that one
-- [ ] #3 When a newer version of the pinned model is released, the developer is told without having to look, and nothing switches until they approve it
-- [ ] #4 evals/README.md says what a switch involves: which cases to re-run for a new baseline, and that results on the old model are kept
+- [x] #1 The model under test and the judge are each set in one tracked place, which mise run eval uses when the command names neither, and an explicit --model or --judge-model still wins
+- [x] #2 Both are claude-sonnet-5-6, and no command in evals/README.md or in an open task names a model version unless it needs that one
+- [x] #3 When a newer version of the pinned model is released, the developer is told without having to look, and nothing switches until they approve it
+- [x] #4 evals/README.md says what a switch involves: which cases to re-run for a new baseline, and that results on the old model are kept
 <!-- AC:END -->
 
 ## Comments
@@ -61,3 +65,9 @@ From AD-400's review, two facts for the design:
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+`evals/models.toml` pins the model under test and the judge, both `claude-sonnet-5-6`, and `mise run eval` passes each unless the command names its own (SETUP-EVAL-018 to SETUP-EVAL-020). Renovate looks both up in the public list at models.dev and opens a pull request that never merges by itself (SETUP-MODEL-001 to SETUP-MODEL-009). The section Switching models in `evals/README.md` says what a switch involves. Verified with a stub runner, and with the pinned Renovate CLI: against a list the tests serve, and once by hand against models.dev, where it proposed 5.6 for both settings from 5.5. No eval was run on 5.6. Risk: a model that models.dev lists late or leaves out goes unnoticed.
+<!-- SECTION:FINAL_SUMMARY:END -->

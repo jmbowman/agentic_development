@@ -15,7 +15,14 @@ from typing import TYPE_CHECKING, Any
 import pytest
 import yaml
 
-from tests.support import PRESET, REPO_ROOT, git_repo, load_workflow, renovate_log
+from tests.support import (
+    OWN_RENOVATE,
+    REPO_ROOT,
+    git_repo,
+    load_workflow,
+    own_renovate_config,
+    renovate_log,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -31,7 +38,6 @@ AGENTS_MD = REPO_ROOT / "AGENTS.md"
 HOOK = REPO_ROOT / ".claude" / "hooks" / "session-start.sh"
 SETTINGS = REPO_ROOT / ".claude" / "settings.json"
 WORKFLOWS = REPO_ROOT / ".github" / "workflows"
-OWN_RENOVATE = REPO_ROOT / ".github" / "renovate.json"
 
 LID_DEPENDENCY = re.compile(r"jszmajda/lid/plugins/linked-intent-dev#v\d+\.\d+\.\d+")
 DEPLOYED_SKILL = re.compile(r"\.claude/skills/([^/]+)")
@@ -1149,15 +1155,8 @@ def test_renovate_bumps_the_hook_with_the_workflows(tmp_path: Path) -> None:
     files = {f".github/workflows/{p.name}": p.read_text() for p in WORKFLOWS.glob("*.yml")}
     files[".claude/hooks/session-start.sh"] = HOOK.read_text()
     repo = git_repo(tmp_path / "repo", files)
-    # Renovate's local platform can't resolve this repo's `local>` reference to the preset, so
-    # the preset stands in for it: this repo's own keys are layered on top, lists appended.
-    config = json.loads(PRESET.read_text())
-    for key, value in json.loads(OWN_RENOVATE.read_text()).items():
-        if key in {"$schema", "extends"}:
-            continue
-        config[key] = [*config.get(key, []), *value] if isinstance(value, list) else value
     hook_deps, version_deps = [], []
-    for record in renovate_log(repo, "extract", config):
+    for record in renovate_log(repo, "extract", own_renovate_config()):
         if record.get("msg") != "Extracted dependencies":
             continue
         for manager, package_files in record["packageFiles"].items():

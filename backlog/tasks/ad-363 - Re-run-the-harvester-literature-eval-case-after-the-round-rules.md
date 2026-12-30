@@ -46,7 +46,7 @@ ordinal: 53000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The 2026-11-25 run of `harvester-literature` showed a subagent rerunning throttled arXiv queries under a higher `--round` number. The skill text, specs and grader now say what makes a round later (PRIOR-SCR-136 to PRIOR-SCR-146, and the narrowed PRIOR-SCR-107). No run has exercised them, and PRIOR-SCR-102, PRIOR-SCR-103, PRIOR-SCR-104, PRIOR-SCR-106, PRIOR-SCR-107 and PRIOR-SCR-109 are still open from earlier: the 2026-11-25 run never reached the conditions they describe. Re-run the case with `mise run eval` (with `TMPDIR` outside `/tmp` and `--keep-temp`), and paste the output for triage against the full trace, since the judges see only its first 100,000 characters.
+The 2026-11-25 run of `harvester-literature` showed a subagent rerunning throttled arXiv queries under a higher `--round` number. The skill text, specs and grader now say what makes a round later (PRIOR-SCR-136 to PRIOR-SCR-146, and the narrowed PRIOR-SCR-107). No run has exercised them, and PRIOR-SCR-102, PRIOR-SCR-103, PRIOR-SCR-104, PRIOR-SCR-106, PRIOR-SCR-107 and PRIOR-SCR-109 are still open from earlier: the 2026-11-25 run never reached the conditions they describe. Re-run the case with `mise run eval` (with `--keep-temp`), and paste the output for triage against the full trace, since the judges see only its first 100,000 characters.
 
 **Why it matters:** the new round rules are verified only by this eval.
 

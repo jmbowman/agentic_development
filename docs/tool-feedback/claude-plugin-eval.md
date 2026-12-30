@@ -44,5 +44,5 @@ Claude Code's plugin eval runner (`claude plugin eval`), which this repo uses fo
   - The second run's `config/settings.json` has `allowWrite: ["//tmp/claude-eval-qxyojJ/home", "//tmp/claude-eval-qxyojJ/tmp"]` and `denyWrite` starting `["//tmp", "//var/tmp", "//dev/shm", …]`.
   - The Write tool saved the note in the workspace both times.
 - **Suggested fix:** leave the run's own directories out of the `/tmp` deny (deny `/tmp` except the run directory), or create the run directory outside `/tmp`, and say in `--help` which paths a case's shell can write.
-- **Workaround:** run the runner with `TMPDIR` pointing outside `/tmp`. It builds the run directory from `os.tmpdir()`, so the run then lands outside the `//tmp` deny, and the shell can write in it. This worked on 2026-11-15 (`TMPDIR=~/.cache/agentic-development/eval-tmp`, run `claude-eval-JGSmlT`).
+- **Workaround:** run the runner with `TMPDIR` pointing outside `/tmp`. It builds the run directory from `os.tmpdir()`, so the run then lands outside the `//tmp` deny, and the shell can write in it. This worked on 2026-11-15 (`TMPDIR=~/.cache/agentic-development/eval-tmp`, run `claude-eval-JGSmlT`), and `mise run eval` sets it.
 - **Raised upstream:** no.

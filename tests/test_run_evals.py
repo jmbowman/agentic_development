@@ -2,28 +2,51 @@
 
 from __future__ import annotations
 
+import datetime as dt
+import functools
+import http.server
+import json
 import os
+import re
 import shutil
 import signal
 import stat
 import subprocess
 import sys
+import threading
 import time
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path  # noqa: TC003 (the dataclass's annotations are evaluated)
+from typing import TYPE_CHECKING, Any
 
 import pytest
+import yaml
 
-from tests.support import REPO_ROOT, git_repo
+from tests.support import (
+    EVALS,
+    OWN_RENOVATE,
+    REPO_ROOT,
+    eval_cases,
+    frontmatter,
+    git_repo,
+    own_renovate_config,
+    renovate_log,
+)
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 SCRIPT = REPO_ROOT / "scripts" / "run_evals.py"
 MISE_TOML = REPO_ROOT / "mise.toml"
+MODELS = EVALS / "models.toml"
+MODELS_DATASOURCE = "custom.claude-models"
 
 # A stand-in for `claude`. Each call writes one record, its working directory then each argument,
 # NUL-separated, to a new file in $STUB_CALLS. With $STUB_LOCK set it also records, in
-# $STUB_LOCK_STATE, whether that lock was held while it ran. The other STUB_* variables make it
-# create results, delete a path, wait for a release file, end by a signal or exit with a status.
+# $STUB_LOCK_STATE, whether that lock was held while it ran, and with $STUB_TMPDIR set, its TMPDIR
+# in that file. The other STUB_* variables make it create results, delete a path, wait for a
+# release file, end by a signal or exit with a status.
 # The wait counts in bash rather than looping over $(seq …): a SIGINT sent just after
 # $STUB_STARTED appears was sometimes lost during the substitution, and the stub then ran out its
 # wait and exited 0.
@@ -32,6 +55,7 @@ set -u
 trap 'exit 130' INT
 record="$STUB_CALLS/call-$(date +%s%N)-$$"
 printf '%s\\0' "$PWD" "$@" > "$record"
+if [ -n "${STUB_TMPDIR:-}" ]; then printf '%s' "${TMPDIR:-}" > "$STUB_TMPDIR"; fi
 if [ -n "${STUB_LOCK:-}" ]; then
   if flock -n "$STUB_LOCK" true; then echo free; else echo held; fi > "$STUB_LOCK_STATE"
 fi
@@ -56,12 +80,15 @@ FIXTURE_FILES = {
     "skills/demo/SKILL.md": "---\nname: demo\n---\n",
     "evals/demo/case-a/scaffold.sh": "#!/usr/bin/env bash\n",
     "evals/demo/case-a/notes.txt": "private-ish\n",
+    "evals/models.toml": 'model = "claude-demo-1-2"\njudge_model = "claude-judge-3"\n',
     ".gitignore": "tmp/\nevals/**/results/\nresults/\n",
 }
 FIXTURE_LINKS = {
     ".claude/skills/demo": "../../skills/demo",
     "dangling": "does-not-exist",
 }
+# The options the script adds before its own arguments, from the fixture repo's models file.
+FIXTURE_MODELS = ["--model", "claude-demo-1-2", "--judge-model", "claude-judge-3"]
 
 
 @dataclass
@@ -84,6 +111,16 @@ class Sandbox:
         """The eval copy's lock file."""
         return self.cache / "agentic-development" / "eval-plugin.lock"
 
+    @property
+    def eval_tmp(self) -> Path:
+        """The directory the runner gets as TMPDIR."""
+        return self.cache / "agentic-development" / "eval-tmp"
+
+    @property
+    def models(self) -> Path:
+        """The fixture repo's models file."""
+        return self.repo / "evals" / "models.toml"
+
     def env(self, **extra: str) -> dict[str, str]:
         """The run's environment: stubs first on PATH, this cache, no user git or mise config."""
         env = {
@@ -103,6 +140,7 @@ class Sandbox:
             "STUB_REAL_GIT": real_git,
             "STUB_LOCK": str(self.lock),
             "STUB_LOCK_STATE": str(self.calls.parent / "lock-state"),
+            "STUB_TMPDIR": str(self.calls.parent / "tmpdir"),
         }
         env.update(extra)
         return env
@@ -134,6 +172,10 @@ class Sandbox:
     def lock_state_during_run(self) -> str:
         """Whether the lock was `held` or `free` while the stub `claude` ran."""
         return (self.calls.parent / "lock-state").read_text().strip()
+
+    def runner_tmpdir(self) -> str:
+        """The TMPDIR the stub `claude` ran with."""
+        return (self.calls.parent / "tmpdir").read_text()
 
 
 def _write_executable(path: Path, text: str) -> None:
@@ -173,7 +215,7 @@ def test_task_runs_the_script_with_uv_and_no_dependencies() -> None:
 
 # @spec SETUP-EVAL-001
 def test_task_passes_arguments_but_not_the_separator(tmp_path: Path) -> None:
-    """`mise run eval -- <args>` hands the runner exactly `<args>`, without mise's `--`."""
+    """`mise run eval -- <args>` hands the runner `<args>` after the models, without mise's `--`."""
     stub_bin = tmp_path / "bin"
     stub_bin.mkdir()
     _write_executable(stub_bin / "claude", STUB_CLAUDE)
@@ -205,8 +247,10 @@ def test_task_passes_arguments_but_not_the_separator(tmp_path: Path) -> None:
     assert completed.returncode == 0, completed.stderr
     [record] = [path.read_bytes().decode().split("\0")[:-1] for path in calls.iterdir()]
     copy = tmp_path / "cache" / "agentic-development" / "eval-plugin"
+    models = tomllib.loads(MODELS.read_text())
+    options = ["--model", models["model"], "--judge-model", models["judge_model"]]
     args = ["--eval-dir", "evals/x", "--case", "a b"]
-    assert record == [str(copy.resolve()), "plugin", "eval", ".", *args]
+    assert record == [str(copy.resolve()), "plugin", "eval", ".", *options, *args]
 
 
 # --- The lock --------------------------------------------------------------------------------
@@ -374,10 +418,116 @@ def test_links_are_copied_as_links_with_the_same_target(sandbox: Sandbox) -> Non
 
 # @spec SETUP-EVAL-005
 def test_runner_starts_in_the_copy_with_the_arguments_in_order(sandbox: Sandbox) -> None:
-    """The runner sees the copy as the plugin, and the script's arguments unchanged after `.`."""
+    """The runner sees the copy as the plugin, and the script's arguments unchanged at the end."""
     args = ["--case", "x y", "--prompt", "line one\nline two", "--runs", "1"]
     assert sandbox.run(*args).returncode == 0
-    assert sandbox.runner_calls() == [[str(sandbox.copy.resolve()), "plugin", "eval", ".", *args]]
+    assert sandbox.runner_calls() == [
+        [str(sandbox.copy.resolve()), "plugin", "eval", ".", *FIXTURE_MODELS, *args]
+    ]
+
+
+# @spec SETUP-EVAL-015
+@pytest.mark.parametrize("callers", [None, "/tmp", "relative-tmp"])  # noqa: S108
+def test_runner_gets_the_scripts_own_tmpdir(sandbox: Sandbox, callers: str | None) -> None:
+    """The runner's TMPDIR is `eval-tmp` beside the copy, whatever the caller's own TMPDIR is."""
+    env = sandbox.env()
+    env.pop("TMPDIR", None)
+    if callers is not None:
+        env["TMPDIR"] = callers
+    completed = sandbox.run(env=env)
+    assert completed.returncode == 0, completed.stderr
+    assert sandbox.runner_tmpdir() == str(sandbox.eval_tmp)
+    assert sandbox.eval_tmp.is_absolute()
+    assert sandbox.eval_tmp.is_dir()
+
+
+# @spec SETUP-EVAL-016
+def test_tmpdir_that_cant_be_created_stops_the_run(sandbox: Sandbox) -> None:
+    """A file where `eval-tmp` should be is reported, and the runner never starts."""
+    sandbox.eval_tmp.parent.mkdir(parents=True)
+    sandbox.eval_tmp.write_text("a file where the directory should be\n")
+    completed = sandbox.run()
+    assert completed.returncode != 0
+    assert str(sandbox.eval_tmp) in completed.stderr
+    assert "Traceback" not in completed.stderr
+    assert sandbox.runner_calls() == []
+
+
+# @spec SETUP-EVAL-017
+def test_kept_runs_in_the_tmpdir_are_left_alone(sandbox: Sandbox) -> None:
+    """What an earlier `--keep-temp` run left in `eval-tmp` is still there after the next run."""
+    kept = sandbox.eval_tmp / "kept-run" / "trace.jsonl"
+    kept.parent.mkdir(parents=True)
+    kept.write_text("kept\n")
+    completed = sandbox.run()
+    assert completed.returncode == 0, completed.stderr
+    assert kept.read_text() == "kept\n"
+    assert [path.name for path in sandbox.eval_tmp.iterdir()] == ["kept-run"]
+
+
+# @spec SETUP-EVAL-018, SETUP-EVAL-019
+@pytest.mark.parametrize(
+    ("args", "added"),
+    [
+        ([], FIXTURE_MODELS),
+        (["--model", "other"], ["--judge-model", "claude-judge-3"]),
+        (["--model=other"], ["--judge-model", "claude-judge-3"]),
+        (["--judge-model", "other"], ["--model", "claude-demo-1-2"]),
+        (["--judge-model=other"], ["--model", "claude-demo-1-2"]),
+        (["--runs", "1", "--judge-model=x", "--model", "y"], []),
+        (["--model-notes", "x", "--judge-models=y"], FIXTURE_MODELS),
+    ],
+)
+def test_models_come_from_the_models_file_unless_named(
+    sandbox: Sandbox, args: list[str], added: list[str]
+) -> None:
+    """Each model option is added from the file, unless the script's arguments name that option."""
+    completed = sandbox.run(*args)
+    assert completed.returncode == 0, completed.stderr
+    [call] = sandbox.runner_calls()
+    assert call[4:] == [*added, *args]
+
+
+# @spec SETUP-EVAL-018
+def test_models_are_read_from_the_working_tree(sandbox: Sandbox) -> None:
+    """An uncommitted edit of the models file counts."""
+    sandbox.models.write_text('model = "edited"\njudge_model = "judge"\n')
+    completed = sandbox.run()
+    assert completed.returncode == 0, completed.stderr
+    [call] = sandbox.runner_calls()
+    assert call[4:] == ["--model", "edited", "--judge-model", "judge"]
+
+
+# @spec SETUP-EVAL-020
+@pytest.mark.parametrize("args", [[], ["--model", "a", "--judge-model", "b"]])
+@pytest.mark.parametrize(
+    "content",
+    [
+        pytest.param(None, id="missing"),
+        pytest.param(b"model = \n", id="not-toml"),
+        pytest.param(b'model = "\xff"\njudge_model = "b"\n', id="not-utf-8"),
+        pytest.param(b'model = "a"\n', id="no-judge"),
+        pytest.param(b'judge_model = "b"\n', id="no-model"),
+        pytest.param(b'model = ""\njudge_model = "b"\n', id="empty"),
+        pytest.param(b'model = "a"\njudge_model = 5\n', id="not-a-string"),
+    ],
+)
+def test_bad_models_file_stops_the_run_before_the_copy_changes(
+    sandbox: Sandbox, content: bytes | None, args: list[str]
+) -> None:
+    """A models file without both models is named, whatever the arguments; nothing else happens."""
+    sandbox.copy.mkdir(parents=True)
+    (sandbox.copy / "earlier.txt").write_text("earlier run\n")
+    if content is None:
+        sandbox.models.unlink()
+    else:
+        sandbox.models.write_bytes(content)
+    completed = sandbox.run(*args)
+    assert completed.returncode != 0
+    assert "evals/models.toml" in completed.stderr
+    assert "Traceback" not in completed.stderr
+    assert [path.name for path in sandbox.copy.iterdir()] == ["earlier.txt"]
+    assert sandbox.runner_calls() == []
 
 
 # --- Copying results back ----------------------------------------------------------------------
@@ -545,3 +695,183 @@ def test_unreadable_file_stops_the_run(sandbox: Sandbox) -> None:
     assert completed.returncode != 0
     assert "README.md" in completed.stderr
     assert sandbox.runner_calls() == []
+
+
+# --- The eval models ---------------------------------------------------------------------------
+
+
+# @spec SETUP-MODEL-001
+@pytest.mark.parametrize("setting", ["model", "judge_model"])
+def test_models_file_pins_undated_versions(setting: str) -> None:
+    """Each setting is a version ID, not an alias (`sonnet`) or a dated ID."""
+    value = tomllib.loads(MODELS.read_text())[setting]
+    assert re.fullmatch(r"claude-[a-z]+-\d+(-\d{1,2})?", value)
+
+
+def _models_rule() -> dict[str, Any]:
+    """The one package rule for the models file's datasource, matched on nothing else."""
+    rules = [
+        rule
+        for rule in json.loads(OWN_RENOVATE.read_text())["packageRules"]
+        if MODELS_DATASOURCE in rule.get("matchDatasources", [])
+    ]
+    assert len(rules) == 1
+    assert [key for key in rules[0] if key.startswith("match")] == ["matchDatasources"]
+    return rules[0]
+
+
+# @spec SETUP-MODEL-005
+def test_model_updates_never_automerge() -> None:
+    """A new model waits for the developer, though the shared preset automerges."""
+    assert _models_rule()["automerge"] is False
+
+
+# @spec SETUP-MODEL-009
+def test_model_pr_titles_end_with_the_full_version() -> None:
+    """A major update's title names its version too, so closing its PR skips only that version."""
+    assert _models_rule()["commitMessageExtra"] == "to {{{newValue}}}"
+
+
+def _eval_commands(text: str) -> list[str]:
+    """Each `mise run eval` command in Markdown, from its fenced blocks and its code spans."""
+    fences = re.findall(r"^```[^\n]*\n(.*?)^```", text, flags=re.DOTALL | re.MULTILINE)
+    lines = [line for fence in fences for line in fence.replace("\\\n", " ").splitlines()]
+    prose = re.sub(r"^```.*?^```", "", text, flags=re.DOTALL | re.MULTILINE)
+    spans = re.findall(r"`([^`\n]+)`", prose)
+    return [command for command in [*lines, *spans] if "mise run eval" in command]
+
+
+# @spec SETUP-MODEL-006
+def test_readme_eval_commands_name_no_model() -> None:
+    """The documented commands leave the models to the models file."""
+    commands = _eval_commands((EVALS / "README.md").read_text())
+    assert any("--eval-dir" in command for command in commands)
+    assert [command for command in commands if re.search(r"--(judge-)?model\b", command)] == []
+
+
+# @spec SETUP-MODEL-008
+def test_no_eval_case_sets_its_own_model() -> None:
+    """A case's own `model` would mislead, since the `--model` that `mise run eval` passes wins."""
+    cases = eval_cases()
+    assert cases
+    offenders = []
+    for case in cases:
+        settings = {}
+        if (case / "case.yaml").exists():
+            fields = yaml.safe_load((case / "case.yaml").read_text())
+            settings |= fields | (fields.get("execution") or {})
+        if (case / "prompt.md").exists() and (case / "prompt.md").read_text().startswith("---\n"):
+            settings |= frontmatter(case / "prompt.md")
+        if "model" in settings:
+            offenders.append(case.name)
+    assert offenders == []
+
+
+# @spec SETUP-MODEL-007
+@pytest.mark.renovate
+def test_renovate_reads_both_settings_of_the_models_file(tmp_path: Path) -> None:
+    """Renovate finds each setting of this repo's own models file, whatever its comments say."""
+    repo = git_repo(tmp_path / "repo", {"evals/models.toml": MODELS.read_text()})
+    found = [
+        dep
+        for record in renovate_log(repo, "extract", own_renovate_config())
+        if record.get("msg") == "Extracted dependencies"
+        for package_file in record["packageFiles"].get("regex", [])
+        for dep in package_file["deps"]
+    ]
+    assert {dep["datasource"] for dep in found} == {MODELS_DATASOURCE}
+    settings = {dep["replaceString"].split("=")[0].strip(): dep["currentValue"] for dep in found}
+    assert len(found) == len(settings)
+    assert settings == tomllib.loads(MODELS.read_text())
+
+
+# Models in models.dev's list for the lookup tests, with the days since each was released. The
+# preset holds a release back for three days, so claude-sonnet-5-7 is still waiting.
+LISTED_MODELS = {
+    "claude-sonnet-5-4": 200,
+    "claude-sonnet-5-5": 90,
+    "claude-sonnet-5-6": 20,
+    "claude-sonnet-5-7": 1,
+    "claude-sonnet-6": 30,
+    "claude-sonnet-6-1": 10,
+    "claude-sonnet-5-6-20261205": 20,
+    "claude-sonnet-7-20261205": 20,
+    "claude-haiku-5": 200,
+    "claude-haiku-5-5": 40,
+    "claude-opus-8": 40,
+}
+
+
+@pytest.fixture
+def model_list(tmp_path: Path) -> Iterator[str]:
+    """The URL of a list in models.dev's shape, served on this machine."""
+    today = dt.datetime.now(tz=dt.UTC).date()
+    models = {
+        name: {"id": name, "release_date": str(today - dt.timedelta(days=age))}
+        for name, age in LISTED_MODELS.items()
+    }
+    directory = tmp_path / "served"
+    directory.mkdir()
+    (directory / "api.json").write_text(
+        json.dumps({"anthropic": {"models": models}, "other": {"models": {"claude-sonnet-9": {}}}})
+    )
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(directory))
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        thread = threading.Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/api.json"
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+# @spec SETUP-MODEL-002, SETUP-MODEL-003, SETUP-MODEL-004
+@pytest.mark.renovate
+@pytest.mark.parametrize(
+    ("model", "judge", "model_updates", "judge_updates"),
+    [
+        pytest.param(
+            "claude-sonnet-5-4",
+            "claude-sonnet-5-5",
+            {"claude-sonnet-5-6", "claude-sonnet-6-1"},
+            {"claude-sonnet-5-6", "claude-sonnet-6-1"},
+            id="one-family",
+        ),
+        pytest.param(
+            "claude-sonnet-6-1", "claude-haiku-5", set(), {"claude-haiku-5-5"}, id="two-families"
+        ),
+    ],
+)
+def test_renovate_proposes_the_newest_released_versions(  # noqa: PLR0913, PLR0917
+    tmp_path: Path,
+    model_list: str,
+    model: str,
+    judge: str,
+    model_updates: set[str],
+    judge_updates: set[str],
+) -> None:
+    """Each setting gets its family's newest version past the delay, in its major and a later one.
+
+    No update goes to another family or a dated ID, and two updates to one version share a branch.
+    """
+    text = f'model = "{model}"\njudge_model = "{judge}"\n'
+    repo = git_repo(tmp_path / "repo", {"evals/models.toml": text})
+    config = own_renovate_config()
+    config["customDatasources"]["claude-models"]["defaultRegistryUrlTemplate"] = model_list
+    [record] = [
+        record
+        for record in renovate_log(repo, "lookup", config)
+        if record.get("msg") == "packageFiles with updates"
+    ]
+    [package_file] = record["config"]["regex"]
+    proposed: dict[str, set[str]] = {}
+    branches: dict[str, set[str]] = {}
+    for dep in package_file["deps"]:
+        setting = dep["replaceString"].split("=")[0].strip()
+        assert dep["warnings"] == []
+        proposed[setting] = {update["newValue"] for update in dep["updates"]}
+        for update in dep["updates"]:
+            branches.setdefault(update["newValue"], set()).add(update["branchName"])
+    assert proposed == {"model": model_updates, "judge_model": judge_updates}
+    assert all(len(names) == 1 for names in branches.values()), branches
