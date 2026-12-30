@@ -1,9 +1,10 @@
 ---
 id: AD-22
 title: Tag a release so consumers get the skills and hooks
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-30T18:15:00Z'
 labels:
   - surfaced
 milestone: m-2
@@ -30,6 +31,10 @@ sessions:
     id: adcd9127-7ed6-4e96-997f-ec40e55f351c
     role: created
     date: '2026-10-30'
+  - agent: claude-code
+    id: 74fedf90-fc50-4ed3-b207-4e56020ec31c
+    role: finished
+    date: '2026-12-30'
 ---
 
 ## Description
@@ -41,3 +46,9 @@ The template has delivered skills from a lock file since copier-python v0.3.0, b
 
 **Why the developer:** publishing a release is an outward-facing action
 <!-- SECTION:DESCRIPTION:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Released as v0.4.0, tagged on the commit that sets this status. The README Status section no longer calls the work since v0.3.1 unreleased. The version is a minor one under the HLD Versioning rules: the check workflow asks nothing new of a repo, new skills and first rule files are not major, the LID bump (1.4.0 to 1.4.7) is a patch, and the preset change (LID patch updates automerge) needs no reaction from a consumer. Verified before tagging: the package installs with all four skills and both rules folders under APM 0.35.1, which copier-python pins, and under 0.36.1, which refused v0.3.1 (AD-580, fixed in the same commit).
+<!-- SECTION:FINAL_SUMMARY:END -->

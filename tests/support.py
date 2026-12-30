@@ -255,6 +255,40 @@ def require_tool(name: str) -> str:
     return path
 
 
+def git(cwd: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    """Run git in a directory, with no global or system configuration or excludes."""
+    env = {"PATH": os.environ["PATH"], "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"}
+    return subprocess.run(  # noqa: S603
+        [require_tool("git"), "-c", "core.excludesFile=/dev/null", *args],
+        cwd=cwd,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def files_git_would_track(*paths: str) -> list[str]:
+    """The files git tracks under `paths`, or would once added: tracked plus unignored untracked.
+
+    Skips when the tests aren't run from a git checkout of this repo, as in a staged-tree copy
+    under the gitignored `tmp/`.
+
+    Args:
+        paths: Paths relative to the repo root; the whole repo if omitted.
+
+    Returns:
+        The files' paths relative to the repo root, sorted.
+    """
+    top = git(REPO_ROOT, "rev-parse", "--show-toplevel")
+    if top.returncode != 0 or Path(top.stdout.strip()).resolve() != REPO_ROOT.resolve():
+        pytest.skip("not run from a git checkout of this repo, so there is no index to read")
+    listing = ("ls-files", "-z", "--cached", "--others", "--exclude-standard")
+    result = git(REPO_ROOT, *listing, "--", *paths)
+    assert result.returncode == 0, result.stderr
+    return sorted(set(result.stdout.split("\0")) - {""})
+
+
 def git_repo(root: Path, files: dict[str, str], links: dict[str, str] | None = None) -> Path:
     """Create a committed git repo with the given files and symlinks.
 

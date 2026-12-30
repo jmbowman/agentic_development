@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-11T14:19:16Z'
-updated_date: '2026-12-24T03:10:42Z'
+updated_date: '2026-12-30T18:33:54Z'
 labels: []
 milestone: m-6
 dependencies:
@@ -40,4 +40,6 @@ The delivery-loop leaf (docs/intent/delivery-process/delivery-loop/delivery-loop
 From AD-486's delivery loop (wave 19, C19-5): .claude-plugin/plugin.json's description lists three skills and not delivery-loop. Add it, with whatever this task decides a plugin user must do to load the core (a plugin install gives the skill but not the .claude/rules/ link).
 
 The same question now holds for prior-art-search, which ships a rule too (rules/trigger.md, AD-544): a repo that installs it other than through a template needs a link from .claude/rules/prior-art-search to the installed skill's rules/, and a plugin install doesn't load it. Without the rule the skill runs from its description alone, so the gap is smaller than for delivery-loop. Settle both in one ruling.
+
+2026-12-30 (AD-580 delivery review): a plugin install does not bring the LID skill either. LID is a dependency only in `apm.yml`, so it comes with an APM install, and `.claude-plugin/plugin.json` declares no dependencies. The `delivery-loop` row of the README says the skill needs the LID skill, but not that the plugin leaves it out. Any set-up steps this task settles on should include installing LID, and so should the description of the plugin if it comes to name `delivery-loop`.
 <!-- SECTION:NOTES:END -->

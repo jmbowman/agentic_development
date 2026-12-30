@@ -16,6 +16,8 @@ performer: agent
 agent_tier: moderate
 effort: M
 priority_set_by: agent
+external_blockers:
+  - copier-python/say-how-a-consumer-links-its-own-installed-skills
 ---
 
 ## Description
@@ -28,4 +30,6 @@ mise.toml's first line says it is 'hand-written until a template applies itself 
 **Why an agent:** mechanical once the template can self-apply
 
 **Also waits on (not tracked as a task):** copier-python template that can apply itself to this repo
+
+**Before the template is applied here:** its skill links (and the rule links planned for it) are committed, and their targets under `.config/copier-python/.claude/skills/` are gitignored. This repo is also a package, and APM 0.36.1 refuses to install a package that commits such a link (AD-580), so SETUP-PKG-001 would fail. The template must first make those links at install, or leave them out here.
 <!-- SECTION:DESCRIPTION:END -->

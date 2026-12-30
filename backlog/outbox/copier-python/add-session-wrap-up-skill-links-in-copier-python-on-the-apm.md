@@ -1,5 +1,5 @@
 ---
-title: Add session-wrap-up skill links in copier-python on the apm bump PR
+title: Add links for the three new skills in copier-python on the apm bump PR
 status: To Do
 assignee: []
 created_date: '2026-11-16'
@@ -24,9 +24,9 @@ target: github.com/jmbowman/copier-python
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-A skills package release that adds a skill needs a hand edit to the template's links on Renovate's apm bump PR (HLD: 'APM doesn't create the links'). Add `template/.claude/skills/session-wrap-up` and `template/.agents/skills/session-wrap-up`, each a link to `../../.config/copier-python/.claude/skills/session-wrap-up`, beside the existing prior-art-search and LID links, and update whatever the template tests expect. Check whether the release's subagent-notes hooks or the harvester need baseline support (baseline-files deferred item 6). Done when the bump PR's CI passes and it merges.
+A skills package release that adds a skill needs a hand edit to the template's links on Renovate's apm bump PR (HLD: 'APM doesn't create the links'). agentic_development v0.4.0 adds three: `delivery-loop`, `session-wrap-up` and `task-tracker`. For each, add `template/.claude/skills/<name>` and `template/.agents/skills/<name>`, both links to `../../.config/copier-python/.claude/skills/<name>`, beside the existing prior-art-search and LID links: `test_template_links_each_skill` fails until every locked skill has both. The links to the rules that `delivery-loop` and `prior-art-search` ship are separate work (the draft that loads the delivery-loop core), and no current test requires them. Check whether the release's subagent-notes hooks or the harvester need baseline support (baseline-files deferred item 6). Done when the bump PR's CI passes and it merges.
 
-**Why it matters:** Consumers get the session wrap-up skill without installing the plugin by hand.
+**Why it matters:** Consumers get the three skills without installing the plugin by hand.
 
 **Why an agent:** a mechanical link and test update on an existing PR branch
 

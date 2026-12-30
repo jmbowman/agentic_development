@@ -22,9 +22,15 @@ backlog/private/
 # APM dependencies
 apm_modules/
 
-# Skills APM installs from apm.lock.yaml; links to this repo's own skills stay tracked.
+# Skills APM installs from apm.lock.yaml, and the links `mise run skills` makes to them; links to
+# this repo's own skills stay tracked.
 /.claude/skills/*
 !/.claude/skills/delivery-loop
 !/.claude/skills/prior-art-search
 !/.claude/skills/session-wrap-up
 !/.claude/skills/task-tracker
+/.agents/skills/*
+!/.agents/skills/delivery-loop
+!/.agents/skills/prior-art-search
+!/.agents/skills/session-wrap-up
+!/.agents/skills/task-tracker
