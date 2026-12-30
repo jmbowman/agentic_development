@@ -4,7 +4,7 @@ title: Fold the AD-412 search's subagent process notes into the prior-art skill
 status: To Do
 assignee: []
 created_date: '2026-12-24T01:17:40Z'
-updated_date: '2026-12-27T22:08:46Z'
+updated_date: '2026-12-30T00:22:31Z'
 labels:
   - loose-end
 milestone: m-3
@@ -81,6 +81,15 @@ created: 2026-12-27T22:08:46Z
 From the AD-90 search (2026-12-25), two points:
 - Recording a claim from a full text: also record every arm, baseline and sensitivity check behind it, those in appendix tables included. A record can match its figures and still mislead. In the AD-90 loop most figures matched the papers, yet three review waves and a check of twelve papers against their full texts kept finding arms left out, and two records had errors of fact. references/papers.md asks only for the numbers of the abstract to be checked.
 - Web search ignored `site:codeberg.org` and returned no Codeberg pages. The plain word "codeberg" in the query did slightly better (one hit). Neither of two queries aimed at alternativeto.net returned any of its pages.
+
+---
+
+author: claude-code 45004644-dea7-446b-aef6-ab7f3231680d
+created: 2026-12-30T00:22:31Z
+
+---
+
+From AD-551 (2026-12-25), where each of the first five review waves found evidence that the note had misread. (1) For a claim the verdict rests on, read the body of the paper, not the search record or the abstract. (2) Check what the claim says in words, its scope and its stated causes, as well as its figures: a sentence whose figures matched said the opposite of the paper. (3) Before saving, compare the candidate names in the records with the rows of the note: one serious candidate had no row. (4) Wrap the lines of saved paper texts: with a paragraph on each line, a search or a line range overflowed the output limit for many readers. (5) Have searchers save whole listings to a file instead of cutting them short, and reply with counts instead of repeating the records.
 
 ---
 <!-- COMMENTS:END -->

@@ -4,7 +4,7 @@ title: Correct the prior-art search's OpenAIRE and GitHub repository-search tact
 status: To Do
 assignee: []
 created_date: '2026-12-06T15:56:41Z'
-updated_date: '2026-12-29T19:11:17Z'
+updated_date: '2026-12-30T00:22:29Z'
 labels: []
 milestone: m-3
 dependencies: []
@@ -53,6 +53,15 @@ created: 2026-12-29T19:11:17Z
 ---
 
 On 2026-12-25 the graph endpoint's v2 path (/graph/v2/researchProducts) answered with the same fields where v1 still returned HTTP 405; its descriptions field carries abstracts (AD-554).
+
+---
+
+author: claude-code 45004644-dea7-446b-aef6-ab7f3231680d
+created: 2026-12-30T00:22:29Z
+
+---
+
+A likely cause of the empty pages: `gh search repos "<several words>"` sends the words as one exact phrase, and that is the form references/sources.md gives. On 2026-12-29, "prune agent instructions" in quotes returned nothing, while the same words as separate arguments returned results (the API counts 7). Round 5 of the AD-551 search lost four of its five queries this way.
 
 ---
 <!-- COMMENTS:END -->

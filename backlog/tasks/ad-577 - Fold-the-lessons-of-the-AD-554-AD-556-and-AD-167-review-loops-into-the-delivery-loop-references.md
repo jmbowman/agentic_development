@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-29T19:11:05Z'
+updated_date: '2026-12-30T00:22:31Z'
 labels:
   - loose-end
 milestone: m-6
@@ -50,3 +51,16 @@ Records: a review-log row written before deferred tasks exist cannot name their 
 - [ ] #1 Each lesson above is stated in the reference that owns it, or dropped with the reason
 - [ ] #2 The delivery-loop design and specs are changed before the references, where a lesson changes a rule
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code 45004644-dea7-446b-aef6-ab7f3231680d
+created: 2026-12-30T00:22:31Z
+
+---
+
+From the review loops of AD-551 and AD-548 (2026-12-25), three lessons for briefs and triage. (1) Check the replacement text a reviewer suggests against the whole source, passages that point the other way included: it was partly false or one-sided in all five AD-551 waves that had findings before delivery. (2) Give parallel reviewers separate output folders: one printed the finished report of the other while checking that the shared folder was empty. (3) Take the shape of a test mutation from the docs of the tool, not from the test: a mutation that put `model` where the test looked was caught, while the documented place, under `execution:`, went unchecked.
+
+---
+<!-- COMMENTS:END -->

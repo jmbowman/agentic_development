@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:44:52Z'
-updated_date: '2026-12-29T19:11:17Z'
+updated_date: '2026-12-30T00:22:32Z'
 labels:
   - loose-end
 milestone: m-7
@@ -70,6 +70,15 @@ created: 2026-12-29T19:11:17Z
 ---
 
 Two more cases from AD-554: with the developer present at delivery, a wave's single small finding went to them in place of a triage agent and a further wave, twice. A triage agent also noted that the rulings give no outcome for a true one-sentence fix that isn't worth a wave.
+
+---
+
+author: claude-code 45004644-dea7-446b-aef6-ab7f3231680d
+created: 2026-12-30T00:22:32Z
+
+---
+
+Two more cases (2026-12-25 and 29): the only finding of a wave was one false sentence, in a draft commit message (AD-548) and in a task comment (AD-551). The author fixed each without triage or another wave, and the review log says so.
 
 ---
 <!-- COMMENTS:END -->

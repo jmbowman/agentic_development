@@ -4,7 +4,7 @@ title: Fold the AD-460 search's route findings into the prior-art skill's source
 status: To Do
 assignee: []
 created_date: '2026-12-09T13:55:39Z'
-updated_date: '2026-12-25T13:07:12Z'
+updated_date: '2026-12-30T00:22:30Z'
 labels:
   - loose-end
 milestone: m-3
@@ -121,6 +121,15 @@ created: 2026-12-25T13:07:12Z
 ---
 
 From the AD-90 search (docs/prior-art/2026-12-25-report-and-record-validation.md, 2026-12-25): pkg.go.dev, which the Language registries row names first, disallows /search?* in its robots.txt, so the row should say that its search page is not for scripts and that a known module path can be looked up on proxy.golang.org. libraries.io answered 403 twice, and the run took that for a rejected key at first, since its row still reads as a working route with a required key.
+
+---
+
+author: claude-code 45004644-dea7-446b-aef6-ab7f3231680d
+created: 2026-12-30T00:22:30Z
+
+---
+
+From the AD-551 search (2026-12-25), two tactics for GitHub. Run exact `topic:` searches in round 1: `topic:skill-authoring` found a leading candidate that broad queries sorted by stars had not. When the need is about how something works, repository descriptions rarely mention it, so search code for a phrase the text itself would use ("prose is the last", "enforcement ladder").
 
 ---
 <!-- COMMENTS:END -->
