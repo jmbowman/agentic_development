@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-25T05:33:38Z'
-updated_date: '2026-12-27T23:45:39Z'
+updated_date: '2026-12-29T23:46:28Z'
 labels: []
 milestone: m-5
 dependencies:
@@ -17,6 +17,7 @@ references:
   - AD-90
   - AD-545
   - AD-549
+  - docs/prior-art/2026-12-25-skill-authoring-methods.md
 priority: high
 type: feature
 ordinal: 147000
@@ -62,6 +63,15 @@ created: 2026-12-27T23:45:39Z
 ---
 
 AD-90 is done (docs/prior-art/2026-12-25-report-and-record-validation.md). AD-566 builds the general record tool, and AD-568 writes a guide after its first two uses, sorting the sentences of a skill by the technique that can hold them. That overlaps this method, so say here what each one owns before drafting it.
+
+---
+
+author: claude-code 45004644-dea7-446b-aef6-ab7f3231680d
+created: 2026-12-29T23:46:28Z
+
+---
+
+AD-551 is done: start from the table "Parts for the first version" in docs/prior-art/2026-12-25-skill-authoring-methods.md, which gives a source and an evidence level for each part of the outline. What it changes or adds: (1) trying the task without the skill first is the best supported part, but keep the score as well as the difference, since no difference can also mean that both runs fail; (2) SkillForge's template, which the note adapts, records only the source of each requirement, and the kind of failure and the form once for the skill or its main instructions, so the mechanism column is ours to design; (3) a handful of runs shows only near-total differences, so "try the riskiest early" finds large failures and nothing finer, and it should check the result as well as whether the rule was followed; (4) a budget makes review easier and may help agents follow the rules, but shorter skills did not cost less to run; (5) the deletion rule taken as a default lets a rule go without a run when nobody can name what it prevents and it never answered a recorded failure, and otherwise asks for passing runs on several tasks and a second check; (6) keep beside each requirement the failure it answers and what has happened to it since. The note leaves three choices to this design: where the method lives, where the form of a requirement is written, and whether early checks are eval cases or single subagents.
 
 ---
 <!-- COMMENTS:END -->
