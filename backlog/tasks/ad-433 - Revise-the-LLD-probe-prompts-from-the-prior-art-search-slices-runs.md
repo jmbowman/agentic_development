@@ -4,7 +4,7 @@ title: Revise the LLD probe prompts from the prior-art-search slice's runs
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:44:56Z'
-updated_date: '2026-12-27T23:45:40Z'
+updated_date: '2026-12-31T00:16:41Z'
 labels:
   - loose-end
 milestone: m-6
@@ -97,6 +97,15 @@ created: 2026-12-27T23:45:40Z
 ---
 
 Two cases from AD-544 (2026-12-23). Coverage (run 24): the prompt does not settle a row where part of the choice has no spec but no rejected alternative turns on that part; the test against the alternatives gives covered, while the wording of uncovered also fits. Edge-case (run 14, for AD-467): naming the whole Decisions table for a two-row change put about 110 rows in scope, so let a brief name the changed rows.
+
+---
+
+author: 74fedf90-fc50-4ed3-b207-4e56020ec31c
+created: 2026-12-31T00:16:41Z
+
+---
+
+Decision-coverage run 6 on the repo-setup LLD (AD-580, 2026-12-30) met two verdicts the prompt leaves unclear: a row whose choice is which tests exist, when specs state what those tests check; and whether the `no behaviour` example "which tool it is built on" covers a choice of shell over Python, when the LLD limits what the task may run.
 
 ---
 <!-- COMMENTS:END -->

@@ -4,7 +4,7 @@ title: Say what an offline mise run test does with tests marked network
 status: To Do
 assignee: []
 created_date: '2026-12-07T02:26:12Z'
-updated_date: '2026-12-07T04:19:25Z'
+updated_date: '2026-12-31T00:16:40Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -42,6 +42,15 @@ created: 2026-12-07T04:19:25Z
 ---
 
 `unshare -rn` is refused on the developer laptop (writing `/proc/self/uid_map` isn't permitted), so an offline run needs another way to cut the network.
+
+---
+
+author: 74fedf90-fc50-4ed3-b207-4e56020ec31c
+created: 2026-12-31T00:16:40Z
+
+---
+
+AD-580 corrected the claim in the LLD: `mise run skills` works offline once the locked versions are cached, and the tests marked `network` need the network every time. The new package-install test is one of them. What remains is checking that an offline run behaves that way.
 
 ---
 <!-- COMMENTS:END -->

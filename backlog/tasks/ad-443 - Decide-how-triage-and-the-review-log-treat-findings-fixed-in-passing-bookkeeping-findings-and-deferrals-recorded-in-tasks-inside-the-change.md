@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-06T21:27:35Z'
-updated_date: '2026-12-16T03:46:19Z'
+updated_date: '2026-12-31T00:16:41Z'
 labels:
   - loose-end
 milestone: m-6
@@ -44,3 +44,16 @@ Triage in the AD-327 LLD slice met three cases the review-wave rules don't settl
 <!-- SECTION:NOTES:BEGIN -->
 AD-486 moved the rules this task's criteria name: triage's rulings are in skills/delivery-loop/references/review-loop.md (The rulings) and the rules for a wave's review-log row in skills/delivery-loop/references/review-log.md. A ruling here changes those files (or the review-wave decision), not AGENTS.md or docs/review-log/README.md, which keeps only this repo's probe, eval and scenario rows.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 74fedf90-fc50-4ed3-b207-4e56020ec31c
+created: 2026-12-31T00:16:41Z
+
+---
+
+Two more cases, from AD-580 (2026-12-30). The definition of deferred allows a note only on a task the change already edits, but three of four deferrals fitted best as notes on tasks it did not edit. And nothing says how to count a fork whose recommended reading changes nothing: it was counted as both a fork and rejected.
+
+---
+<!-- COMMENTS:END -->

@@ -4,6 +4,7 @@ title: Decide how releases get tagged automatically
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2026-12-31T00:16:39Z'
 labels:
   - open-question
 milestone: m-9
@@ -27,3 +28,16 @@ The Renovate preset design defers automated tagging after a merge; until then th
 
 **Why the developer:** a release-policy decision
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 74fedf90-fc50-4ed3-b207-4e56020ec31c
+created: 2026-12-31T00:16:39Z
+
+---
+
+What the manual v0.4.0 release (2026-12-30) took, for any automation to cover: a version chosen against the Versioning rules of the HLD; the Status section of the README changed in the tagged commit; hand-written notes, since most commits since the last tag were from Renovate; a version in those notes that went stale when Renovate merged before the tag; and a LID minor bump (PR #517) held until after it.
+
+---
+<!-- COMMENTS:END -->
