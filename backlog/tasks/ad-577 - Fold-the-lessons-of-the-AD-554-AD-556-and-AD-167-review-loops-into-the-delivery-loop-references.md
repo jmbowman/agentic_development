@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-29T19:11:05Z'
-updated_date: '2026-12-30T00:22:31Z'
+updated_date: '2026-12-31T00:16:40Z'
 labels:
   - loose-end
 milestone: m-6
@@ -61,6 +61,15 @@ created: 2026-12-30T00:22:31Z
 ---
 
 From the review loops of AD-551 and AD-548 (2026-12-25), three lessons for briefs and triage. (1) Check the replacement text a reviewer suggests against the whole source, passages that point the other way included: it was partly false or one-sided in all five AD-551 waves that had findings before delivery. (2) Give parallel reviewers separate output folders: one printed the finished report of the other while checking that the shared folder was empty. (3) Take the shape of a test mutation from the docs of the tool, not from the test: a mutation that put `model` where the test looked was caught, while the documented place, under `execution:`, went unchecked.
+
+---
+
+author: 74fedf90-fc50-4ed3-b207-4e56020ec31c
+created: 2026-12-31T00:16:40Z
+
+---
+
+From the review loops of AD-580 (2026-12-30), four lessons for briefs and triage. (1) Check a claim about what an install does by installing, in an empty project and again in a fresh clone: the README and the release notes agreed with each other on a false claim about hooks, and a clone without one of the written files got its hook entries twice. (2) Have a reviewer read release notes as each kind of upgrader. (3) Run a shipped shell script under other implementations of its utilities too: a race in `rm -f` showed with busybox and uutils, not with GNU. (4) Check that a test a reviewer suggests covers what it claims, not only that it kills the named mutations.
 
 ---
 <!-- COMMENTS:END -->
