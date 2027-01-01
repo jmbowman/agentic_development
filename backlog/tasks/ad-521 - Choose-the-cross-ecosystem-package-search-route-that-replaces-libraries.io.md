@@ -4,7 +4,7 @@ title: Choose the cross-ecosystem package search route that replaces libraries.i
 status: To Do
 assignee: []
 created_date: '2026-12-17T17:40:33Z'
-updated_date: '2026-12-20T13:22:24Z'
+updated_date: '2027-01-01T18:23:12Z'
 labels:
   - loose-end
 milestone: m-3
@@ -47,6 +47,10 @@ libraries.io is withdrawn (its site redirects to Sonar, and its API answered 403
 2026-12-17: if deps.dev is chosen, its route reuses the BigQuery access tactics that AD-99 writes into sources.md (sandbox only, dry runs, `maximumBytesBilled`, interactive sign-in) and adds no access block or setting of its own. A session that starts this task before AD-99's sources.md change lands coordinates with it.
 
 2026-12-18 (from AD-99's design): under the BigQuery access guards (PRIOR-BQ-006, 007, 009), deps.dev's description search on one snapshot (18.95 GB dry run on 2026-12-14) is 5% under the 20 GB limit on a dry run and carries a cap of about 20.85 GB, so a run admits two such searches, and none once a snapshot passes 20 GB. Adopting deps.dev means narrowing its queries (per ecosystem: `System = 'NPM'` was 8.75 GB) or revisiting the guards through the LLD's BigQuery access row.
+
+2027-01-01 (from AD-477): libraries.io is out of the skill. Until this task picks a route, the only search over several registries at once is ecosyste.ms's Search service, over a selected corpus (see the next note), and ecosyste.ms is for non-work use only (AD-520, AD-587). Whether the chosen route has a required setting decides AD-586.
+
+2027-01-01 (from AD-477, the developer's lead): ecosyste.ms now has a Search service (search.ecosyste.ms, experimental; code at github.com/ecosyste-ms/search), a ranked search over the names and descriptions of about 250,000 selected projects in many ecosystems. AD-477 adds it to the ecosyste.ms route as a complement to the registries' own searches. Compare it here with patent and deps.dev: its corpus is selected and dated (snapshot of 2026-11-02), and "markdown backlog" found one project. Its index can be downloaded (about 65 MB) and searched locally.
 <!-- SECTION:NOTES:END -->
 
 ## Comments

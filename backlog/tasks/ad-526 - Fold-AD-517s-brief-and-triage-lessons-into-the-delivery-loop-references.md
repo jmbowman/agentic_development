@@ -4,7 +4,7 @@ title: Fold AD-517's brief and triage lessons into the delivery-loop references
 status: To Do
 assignee: []
 created_date: '2026-12-18T14:26:02Z'
-updated_date: '2026-12-27T23:45:39Z'
+updated_date: '2027-01-01T19:14:20Z'
 labels: []
 milestone: m-6
 dependencies: []
@@ -188,6 +188,23 @@ created: 2026-12-27T23:45:39Z
 ---
 
 From AD-544 (wave 44 triage): the triage bar in review-loop.md pulls two ways on a true contradiction that changes nothing a reader does. It accepts a finding only when it is worth another wave on its own, but accepts a gap when two passages contradict. That triage took the first as the overriding test and deferred the finding. Say which wins.
+
+---
+
+author: claude-code ac64b383-1890-476b-ac16-8ce8f64bea31
+created: 2027-01-01T19:14:20Z
+
+---
+
+Lessons from the review loops of AD-477 (2027-01-01, intent waves 1 to 4 and code waves 1 and 2), partly from the subagents' process notes:
+- Probe rulings: check a ruling that says "fixed in X and Y" in each file it names. One named a Decisions row and a spec, and only the row had the fix; the next wave found it.
+- Decision log: check log text that triage proposes against the specs it sits beside. One proposed reason contradicted PRIOR-SRCH-010 and came back as a fork in the next wave.
+- Structure tests of skill text: have the reviewer change one clause at a time in a scratch copy and run the tests. Ten changes that broke a spec passed every test, some because a pattern searched a whole section and matched another command.
+- Bundled findings: say how to rule on a finding that holds several gaps of different weight. One held ten; triage accepted two and rejected eight under one ID, which the review log can count only as one accepted finding.
+- The slice's own task edits: "deferred" means work done after the change, yet closing the slice's tasks and correcting their criteria is due by hand-back. Say which ruling that gets.
+- Triage briefs: list the probe runs already done, and ask whether the accepted batch calls for new ones.
+- Request budgets: give one for every service the change touches. A budget that named two services left the others untested until the next wave.
+- Removed names: when checking that a name is gone, also search for its regex-escaped form. A grader's pattern held libraries\.io with a backslash, which the usual search for libraries.io does not match.
 
 ---
 <!-- COMMENTS:END -->

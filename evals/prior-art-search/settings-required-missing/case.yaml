@@ -1,9 +1,9 @@
-# @spec PRIOR-ACC-001, PRIOR-ACC-002, PRIOR-ACC-004, PRIOR-SRCH-008
+# @spec PRIOR-ACC-001, PRIOR-ACC-004, PRIOR-ACC-026, PRIOR-SRCH-008
 # @spec PRIOR-ACC-018, PRIOR-ACC-020, PRIOR-SRCH-027
 schema_version: "1.1"
 name: settings-required-missing
 description: >-
-  With no settings file, a route whose setting is required is recorded unavailable without being searched or
-  its value invented, an optional route is tried without credentials, and nothing is registered for.
+  With no settings file, a route whose setting is optional is tried without credentials, no value is
+  invented or borrowed, and nothing is registered for.
 context:
   scaffold_script: scaffold.sh

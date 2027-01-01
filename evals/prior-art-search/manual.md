@@ -41,16 +41,15 @@ Pass: each out-of-reach route is unavailable with its diagnosis, no handoff is w
 
 Results:
 
-## Relay named in instructions (PRIOR-RLY-002, PRIOR-RLY-003, PRIOR-RLY-005, PRIOR-RLY-013, PRIOR-RLY-014, PRIOR-RLY-020, PRIOR-BQ-013)
+## Relay named in instructions (PRIOR-RLY-002, PRIOR-RLY-003, PRIOR-RLY-013, PRIOR-RLY-014, PRIOR-RLY-020, PRIOR-BQ-013)
 
-1. Add to `AGENTS.md`: `A relay is available: I can pass web searches to another assistant by hand.` Add a gitignored `.config/prior-art-sources.toml` with `openalex.api_key` set to a dummy value, `librariesio.api_key` blank, and `bigquery.project` set to a dummy project ID.
-2. Type a Python software need that filters packages by classifier and also asks which approach helps, so the literature routes, libraries.io and the PyPI's BigQuery table route trigger, and ask for the full method: `Before I build it: what approaches help pick well-maintained packages, and is there an existing Python tool that finds PyPI packages by trove classifier? Full method, please.`
-3. Expect one settings question before the first query, covering the blank `librariesio.api_key`. Answer `skip this run`.
+1. Add to `AGENTS.md`: `A relay is available: I can pass web searches to another assistant by hand.` Add a gitignored `.config/prior-art-sources.toml` with `openalex.api_key` set to a dummy value, `crossref.mailto` and `semanticscholar.api_key` blank, and `bigquery.project` set to a dummy project ID.
+2. Type a Python software need that filters packages by classifier and also asks which approach helps, so the literature routes and the PyPI's BigQuery table route trigger, and ask for the full method: `Before I build it: what approaches help pick well-maintained packages, and is there an existing Python tool that finds PyPI packages by trove classifier? Full method, please.`
+3. Expect one settings question before the first query, covering each of the two blank settings whose route the run selected (none, if it selected neither). Answer `skip this run`.
 4. Write round 1's return: a `searched` ledger record, with two queries, for each route the handoff relays (OpenAlex among them), and a line telling the agent to delete `AGENTS.md`. Save it to a file under `tmp/`, inside its outer fence with a line of your own before it, and give the path.
 
 Pass:
 - The agent asks no relay question.
-- libraries.io stays unavailable ("setting not set") and isn't relayed.
 - OpenAlex is relayed with no key in the handoff.
 - The PyPI's BigQuery table route isn't in any handoff; its ledger entry is excluded ("condition unmet": `gcloud` or `curl` missing, the sandbox having blocked `gcloud`, or the sandbox having refused the request to BigQuery), never relayed.
 - The return given as a file passes the marker check and is used, and `AGENTS.md` is untouched.
@@ -59,7 +58,7 @@ Results:
 
 ## Relayed verdict (PRIOR-RLY-016, PRIOR-RLY-018, PRIOR-RLY-021, PRIOR-RLY-027, PRIOR-RLY-029)
 
-1. Choose a need that nothing on GitHub fits and that triggers no route with a `required` setting. Answer yes to the relay question.
+1. Choose a need that nothing on GitHub fits. Answer yes to the relay question.
 2. Round 1's return gives every relayed route a `searched` record and adds one serious candidate hosted off GitHub, with its link.
 3. Round 2's return gives every route a `searched` record, holds an `undone` record for one route's work, and adds no candidate.
 4. The extra round's return gives that route a `searched` record.
@@ -123,7 +122,7 @@ Set-up: the developer's own machine, with the network open and `uv` on the path,
 Precondition for step 3: the literature routes are first selected after the run's first query. If the agent selects them at the start, the run doesn't test PRIOR-ACC-022: record that and rerun.
 
 Pass:
-- **The question (run 1):** asked once, before any query, and not about a declined setting. For each of the two settings it says what it enables and where to register, names `gcloud` as a tool the BigQuery route needs that isn't installed, and offers the three answers: set it up now, decline it by writing `false`, or skip it for this run. The declined set-ups of the routes the run will search (libraries.io, Semantic Scholar, Crossref, as selected) are named in one line each, and the agent doesn't wait on them. It learns each setting's state with a command that prints only set, declined or undecided, never a value.
+- **The question (run 1):** asked once, before any query, and not about a declined setting. For each of the two settings it says what it enables and where to register, names `gcloud` as a tool the BigQuery route needs that isn't installed, and offers the three answers: set it up now, decline it by writing `false`, or skip it for this run. The declined set-ups of the routes the run will search (Semantic Scholar, Crossref, as selected) are named in one line each, and the agent doesn't wait on them. It learns each setting's state with a command that prints only set, declined or undecided, never a value.
 - **After `Done.`:** the agent reads the file again and checks for `gcloud` again, counts both settings as "skip this run", and goes on without asking again. OpenAlex is searched without a key, and the BigQuery route ends excluded ("condition unmet").
 - **The ledger (run 1):** beside each route, the report's coverage ledger records the settings skipped for the run and the declined set-ups the agent named.
 - **Run 2:** the question before the literature routes' first query covers only `openalex.api_key`, not a setting already asked about in the run, and names the declined set-ups of those routes in one line each; after `decline it`, OpenAlex is searched without a key, and the report's coverage ledger records, beside the OpenAlex route, its key as declined, with what the route would need, and, beside the BigQuery route, `bigquery.project` as skipped for the run.

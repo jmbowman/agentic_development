@@ -1,10 +1,10 @@
 ---
 id: AD-477
 title: Fold the AD-460 search's route findings into the prior-art skill's sources.md
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-09T13:55:39Z'
-updated_date: '2026-12-30T00:22:30Z'
+updated_date: '2027-01-01T18:49:27Z'
 labels:
   - loose-end
 milestone: m-3
@@ -25,6 +25,10 @@ sessions:
     id: 786845d7-ef32-4b71-b4e6-122a29991978
     role: created
     date: '2026-12-09'
+  - agent: claude-code
+    id: ac64b383-1890-476b-ac16-8ce8f64bea31
+    role: finished
+    date: '2027-01-01'
 ---
 
 ## Description
@@ -35,8 +39,8 @@ The AD-460 search (docs/prior-art/2026-12-09-useful-docs-site-graph-views.md) fo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 sources.md states each of these facts, or says why it leaves one out
-- [ ] #2 mise run check passes
+- [x] #1 sources.md states each of these facts, or says why it leaves one out
+- [x] #2 mise run check passes
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -133,3 +137,9 @@ From the AD-551 search (2026-12-25), two tactics for GitHub. Run exact `topic:` 
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+sources.md now gives OpenAIRE v2, searches GitHub through gh api with the skill's user agent, totals and cut descriptions, states npm's 64-character limit, and keeps scripts off pkg.go.dev's search page. libraries.io is out of the skill, its settings template, the README and the evals but for one grader (AD-586). PRIOR-ACC-002 and PRIOR-RLY-005 are deferred (AD-586). On the developer's lead, ecosyste.ms's Search and Awesome services joined the routes. The search tips in the comments moved to AD-55. Verified by the structure tests, mise run check, and a live run of each new command on 2027-01-01; no model-backed eval was run.
+<!-- SECTION:FINAL_SUMMARY:END -->

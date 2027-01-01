@@ -4,7 +4,7 @@ title: Build the repo enricher for prior-art candidates
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-24T01:18:00Z'
+updated_date: '2027-01-01T18:23:13Z'
 labels:
   - issue
 milestone: m-3
@@ -47,6 +47,8 @@ Issue #157 item 3: a script (after a quick prior-art pass) that adds to each can
 2026-12-22 (AD-88 review, deferred finding): licenseclassifier (prior-art note, question 6): a word inserted in a pattern's required text drops the license's region. One inserted in an optional tail ends the match at the last accepting point, and the inserted word and the rest of the text fall outside the offsets (`_engine/matcher.py:313-317`, `357-358`). Apache-2.0's END OF TERMS line and APPENDIX are such a tail (`data/licenses/Apache-2.0.lre:295-322`). When sampling patterns for question 6, check which parts of each are optional; the note's "answered in source" states the required-text case.
 
 2026-12-23 (AD-412): measured token costs of a full prior-art run (10 snowball rounds; the 40 subagents' totals, the main session excluded: about 607M cache reads, 21M cache writes, 4.5M output tokens, about 4,150 turns) are in the "Run cost" section of docs/prior-art/2026-12-14-prose-rule-enforcement-appendix.md. That section also says what cut a round from about 11M to about 8M subagent tokens (cache reads counted at a tenth): a license helper, README digests in place of whole reads, and smaller briefs, the kind of reading this task's enricher would take over.
+
+2027-01-01 (from AD-477): ecosyste.ms publishes plans at https://ecosyste.ms/pricing. The free one, for small-scale projects, allows 300 requests an hour with no key; larger ones need a paid plan. The skill holds itself to 60 requests a run, so an enricher that needs more has to change that limit in the design, stay within 300 an hour across runs, and leave out searches for work (AD-587).
 <!-- SECTION:NOTES:END -->
 
 ## Comments

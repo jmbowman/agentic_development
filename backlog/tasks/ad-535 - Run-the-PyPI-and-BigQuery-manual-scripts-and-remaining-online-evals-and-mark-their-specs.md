@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-22T04:02:27Z'
-updated_date: '2026-12-23T07:03:51Z'
+updated_date: '2027-01-01T15:47:46Z'
 labels: []
 milestone: m-3
 dependencies:
@@ -50,4 +50,6 @@ AD-99 added the PyPI index route, the PyPI BigQuery table route and settings sta
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-23: the fork AD-99's notes give was taken as a default for the eval prompts: they say nobody will be around to answer. pypi-routes-online has the line too and still needs its runs.
+
+2027-01-01 (from AD-477): libraries.io has left the route table, so a Python need no longer selects a route that ends unavailable for want of its key. The eval case for the PyPI routes without BigQuery can now assert build outright where its grader only says that the BigQuery exclusion is not a reason against build.
 <!-- SECTION:NOTES:END -->
