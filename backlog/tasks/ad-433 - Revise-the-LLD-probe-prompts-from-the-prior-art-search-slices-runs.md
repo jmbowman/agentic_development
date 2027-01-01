@@ -4,7 +4,7 @@ title: Revise the LLD probe prompts from the prior-art-search slice's runs
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:44:56Z'
-updated_date: '2026-12-31T00:16:41Z'
+updated_date: '2027-01-01T19:14:20Z'
 labels:
   - loose-end
 milestone: m-6
@@ -106,6 +106,20 @@ created: 2026-12-31T00:16:41Z
 ---
 
 Decision-coverage run 6 on the repo-setup LLD (AD-580, 2026-12-30) met two verdicts the prompt leaves unclear: a row whose choice is which tests exist, when specs state what those tests check; and whether the `no behaviour` example "which tool it is built on" covers a choice of shell over Python, when the LLD limits what the task may run.
+
+---
+
+author: claude-code ac64b383-1890-476b-ac16-8ce8f64bea31
+created: 2027-01-01T19:14:20Z
+
+---
+
+From the five decision-coverage runs of AD-477 (prior-art-search LLD, runs 29 to 33, 2027-01-01):
+- Cost: 208k to 212k tokens a run, about 1.05M in all, for one to four named rows each, since every run reads the whole LLD and specs file. They reported five findings, a repeat left out, and two led to a fix.
+- A gap deferred on purpose: the prompt has no rule for a row whose spec is marked [D] with a task, so it is reported as uncovered like any other.
+- An alternative that adds: the prompt does not say how to judge a rejected alternative that would be used beside the choice and not in place of it (an extra service, here). Two runs read it as an addition and reported the row uncovered.
+- Repeats: the second of those runs reported the finding again after the session had rejected it, since the reader is not given earlier rulings.
+- Text defects: the report has no place for a broken sentence. Two readers, one of them running the edge-case probe (for AD-467), saw the same one and could mention it only in their process notes.
 
 ---
 <!-- COMMENTS:END -->

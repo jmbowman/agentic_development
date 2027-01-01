@@ -1,10 +1,10 @@
 ---
 id: AD-375
 title: Make the libraries.io jq filter in sources.md show error responses
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-28T13:42:14Z'
-updated_date: '2026-12-09T14:08:22Z'
+updated_date: '2027-01-01T18:49:29Z'
 labels: []
 milestone: m-3
 dependencies: []
@@ -23,6 +23,10 @@ sessions:
     id: 7157dd5d-780c-45f6-b77a-c279a28515c2
     role: created
     date: '2026-11-28'
+  - agent: claude-code
+    id: ac64b383-1890-476b-ac16-8ce8f64bea31
+    role: finished
+    date: '2027-01-01'
 ---
 
 ## Description
@@ -55,3 +59,9 @@ Unverified premise: the review reasoned from jq semantics that libraries.io answ
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Moot: libraries.io shut down and AD-477 removed its row from sources.md, so there is no filter to correct.
+<!-- SECTION:FINAL_SUMMARY:END -->

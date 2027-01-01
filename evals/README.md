@@ -19,10 +19,11 @@ mise run eval -- --eval-dir evals/prior-art-search --tag online --scaffold \
   "WebFetch(domain:crates.io)" "WebFetch(domain:static.crates.io)" "WebFetch(domain:index.crates.io)" \
   "WebFetch(domain:gitlab.com)" "WebFetch(domain:codeberg.org)" \
   "WebFetch(domain:api.openalex.org)" "WebFetch(domain:api.semanticscholar.org)" \
-  "WebFetch(domain:api.crossref.org)" "WebFetch(domain:libraries.io)" \
+  "WebFetch(domain:api.crossref.org)" \
   "WebFetch(domain:export.arxiv.org)" "WebFetch(domain:arxiv.org)" "WebFetch(domain:api.openaire.eu)" \
   "WebFetch(domain:zenodo.org)" "WebFetch(domain:huggingface.co)" "WebFetch(domain:www.ebi.ac.uk)" \
   "WebFetch(domain:papers.cool)" "WebFetch(domain:packages.ecosyste.ms)" \
+  "WebFetch(domain:awesome.ecosyste.ms)" "WebFetch(domain:search.ecosyste.ms)" \
   "WebFetch(domain:formulae.brew.sh)" "WebFetch(domain:registry.modelcontextprotocol.io)" \
   "WebFetch(domain:skills.sh)"
 
@@ -36,10 +37,11 @@ mise run eval -- --eval-dir evals/prior-art-search --tag trigger --ablation none
   "WebFetch(domain:crates.io)" "WebFetch(domain:static.crates.io)" "WebFetch(domain:index.crates.io)" \
   "WebFetch(domain:gitlab.com)" "WebFetch(domain:codeberg.org)" \
   "WebFetch(domain:api.openalex.org)" "WebFetch(domain:api.semanticscholar.org)" \
-  "WebFetch(domain:api.crossref.org)" "WebFetch(domain:libraries.io)" \
+  "WebFetch(domain:api.crossref.org)" \
   "WebFetch(domain:export.arxiv.org)" "WebFetch(domain:arxiv.org)" "WebFetch(domain:api.openaire.eu)" \
   "WebFetch(domain:zenodo.org)" "WebFetch(domain:huggingface.co)" "WebFetch(domain:www.ebi.ac.uk)" \
   "WebFetch(domain:papers.cool)" "WebFetch(domain:packages.ecosyste.ms)" \
+  "WebFetch(domain:awesome.ecosyste.ms)" "WebFetch(domain:search.ecosyste.ms)" \
   "WebFetch(domain:formulae.brew.sh)" "WebFetch(domain:registry.modelcontextprotocol.io)" \
   "WebFetch(domain:skills.sh)"
 ```

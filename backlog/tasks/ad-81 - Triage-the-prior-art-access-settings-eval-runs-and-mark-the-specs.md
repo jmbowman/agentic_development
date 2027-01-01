@@ -4,7 +4,7 @@ title: Triage the prior-art access-settings eval runs and mark the specs
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-23T07:03:48Z'
+updated_date: '2027-01-01T19:14:21Z'
 labels:
   - spec
 milestone: m-3
@@ -36,3 +36,19 @@ Triage the settings cases' output, fix faults, append the review-log row, update
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-23: settings-not-ignored triaged (review log 2026-12-23-prior-art-search.md, Evals 20-24): no run recorded the ignore-line question as unanswered. No spec marked.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: claude-code ac64b383-1890-476b-ac16-8ce8f64bea31
+created: 2027-01-01T19:14:21Z
+
+---
+
+From AD-477 (2027-01-01), changes to what this task marks; no eval was run on the new text:
+- PRIOR-ACC-002 is deferred (AD-586), so do not mark it. Its rule against inventing or borrowing a value is now PRIOR-ACC-026, cited by settings-required-missing: mark that one once the case passes.
+- PRIOR-SRC-010 also requires the whole GitHub search section of sources.md in the prompt of a subagent that will search GitHub. No grader checks that clause: add it to settings-canary's subagent-prompt-rules.md, or check it in the kept trace.
+- settings-required-missing and settings-canary no longer use libraries.io, so earlier results do not cover their current graders and fixtures.
+
+---
+<!-- COMMENTS:END -->

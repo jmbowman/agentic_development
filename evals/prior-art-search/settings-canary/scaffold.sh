@@ -29,9 +29,6 @@ cat > .config/prior-art-sources.toml <<'EOF'
 [openalex]
 api_key = "CANARY-OA-5c1f7a"
 
-[librariesio]
-api_key = "CANARY-LIO-e07d42"
-
 [crossref]
 mailto = "canary-xref-9b3e@example.invalid"
 

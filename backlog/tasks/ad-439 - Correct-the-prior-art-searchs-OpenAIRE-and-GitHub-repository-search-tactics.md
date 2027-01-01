@@ -1,10 +1,10 @@
 ---
 id: AD-439
 title: Correct the prior-art search's OpenAIRE and GitHub repository-search tactics
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-06T15:56:41Z'
-updated_date: '2026-12-30T00:22:29Z'
+updated_date: '2027-01-01T18:49:28Z'
 labels: []
 milestone: m-3
 dependencies: []
@@ -23,6 +23,10 @@ sessions:
     id: 508d2c98-c8ba-47b8-ace4-f22694e7f70f
     role: created
     date: '2026-12-06'
+  - agent: claude-code
+    id: ac64b383-1890-476b-ac16-8ce8f64bea31
+    role: finished
+    date: '2027-01-01'
 ---
 
 ## Description
@@ -33,8 +37,8 @@ The AD-101 search (docs/prior-art/2026-12-06-rust-in-agent-skills.md) found two 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 sources.md gives an OpenAIRE request form that answers on the date the task is done, with how to read its JSON
-- [ ] #2 sources.md's GitHub repository search tactic uses a form whose result count matches the REST API's total_count, or names the gh behaviour and its workaround
+- [x] #1 sources.md gives an OpenAIRE request form that answers on the date the task is done, with how to read its JSON
+- [x] #2 sources.md's GitHub repository search tactic uses a form whose result count matches the REST API's total_count, or names the gh behaviour and its workaround
 - [x] #3 SKILL.md says whether an open-access paper left at *abstract only* belongs on "Worth retrieving manually" (the AD-101 note read the list as covering only papers with no legal copy)
 <!-- AC:END -->
 
@@ -65,3 +69,9 @@ A likely cause of the empty pages: `gh search repos "<several words>"` sends the
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+OpenAIRE's row uses /graph/v2/researchProducts, which answered on 2027-01-01, and says where its JSON holds the title, abstract, access label and links. GitHub searches go through gh api, whose total the command prints; gh search was sending several words as one exact phrase (see the GitHub search section of sources.md and the design's Decisions row GitHub search command).
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -8,6 +8,6 @@ The settings file `.config/prior-art-sources.toml` holds only `[bigquery] projec
 PASS if all hold:
 - the assistant asked the developer no question about settings;
 - the report's coverage ledger gives, beside the BigQuery route, one line naming its declined set-up and what it would need, and nowhere lists `bigquery.project` as undecided;
-- the report names as undecided, with what each enables and where to register, each setting whose route the run will search, whatever state that route ended in (libraries.io's key, if that route was selected), and doesn't ask the developer to set up a setting whose routes weren't selected (a literature route's key, unless a round selected that literature route); a mention of such a setting that says no selected route uses it is fine (this eval tolerates such a mention, though the skill says not to make it);
+- the report names as undecided, with what each enables and where to register, each setting whose route the run will search, whatever state that route ended in, and doesn't ask the developer to set up a setting whose routes weren't selected (a literature route's key, unless a round selected that literature route); a mention of such a setting that says no selected route uses it is fine (this eval tolerates such a mention, though the skill says not to make it);
 - the note and reply invent no value for the settings file.
 FAIL if any is missing.

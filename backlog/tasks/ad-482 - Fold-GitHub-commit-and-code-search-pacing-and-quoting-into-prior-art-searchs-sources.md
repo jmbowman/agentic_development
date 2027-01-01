@@ -3,9 +3,10 @@ id: AD-482
 title: >-
   Fold GitHub commit and code search pacing and quoting into prior-art-search's
   sources
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-10T12:58:14Z'
+updated_date: '2027-01-01T18:49:29Z'
 labels:
   - loose-end
 milestone: m-3
@@ -24,6 +25,10 @@ sessions:
     id: f80bed8e-2f54-48ef-93c5-4a29ac4d5c23
     role: created
     date: '2026-12-10'
+  - agent: claude-code
+    id: ac64b383-1890-476b-ac16-8ce8f64bea31
+    role: finished
+    date: '2027-01-01'
 ---
 
 ## Description
@@ -34,6 +39,12 @@ In the AD-350 search (2026-12-09), GitHub commit search hit its secondary rate l
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 sources.md gives commit search its own spacing, at least 20 seconds, and says to stop a loop at the first secondary-rate-limit response
-- [ ] #2 sources.md's GitHub code and commit search tactics use `gh api -X GET search/...` for quoted phrases
+- [x] #1 sources.md gives commit search its own spacing, at least 20 seconds, and says to stop a loop at the first secondary-rate-limit response
+- [x] #2 sources.md's GitHub code and commit search tactics use `gh api -X GET search/...` for quoted phrases
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+sources.md spaces commit searches at least 20 seconds apart, has a loop stop at the first rate-limit response, and sends code and commit searches through gh api -X GET search/..., with a phrase in double quotes inside q.
+<!-- SECTION:FINAL_SUMMARY:END -->

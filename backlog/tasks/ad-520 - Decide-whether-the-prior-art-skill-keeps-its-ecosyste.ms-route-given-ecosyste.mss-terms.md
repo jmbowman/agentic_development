@@ -3,9 +3,10 @@ id: AD-520
 title: >-
   Decide whether the prior-art skill keeps its ecosyste.ms route given
   ecosyste.ms's terms
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-17T06:25:26Z'
+updated_date: '2027-01-01T18:49:30Z'
 labels:
   - prior-art
 milestone: m-3
@@ -26,6 +27,10 @@ sessions:
     id: 5d4c3158-f113-46f4-8b12-5101015f6f21
     role: created
     date: '2026-12-17'
+  - agent: claude-code
+    id: ac64b383-1890-476b-ac16-8ce8f64bea31
+    role: finished
+    date: '2027-01-01'
 ---
 
 ## Description
@@ -36,5 +41,11 @@ The AD-88 search read ecosyste.ms's terms on 2026-12-15 (docs/prior-art/2026-12-
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The ruling is recorded in that LLD row and in sources.md (the route kept, changed or removed, with the reason), or in a decision doc they cite
+- [x] #1 The ruling is recorded in that LLD row and in sources.md (the route kept, changed or removed, with the reason), or in a decision doc they cite
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Kept, within the free plan that https://ecosyste.ms/pricing offers: at most 60 requests a run, with credit, and not in searches for work or a commercial product. The ruling is the Decisions row "ecosyste.ms by script" in docs/intent/prior-art-search/prior-art-search-design.md, and sources.md carries it. AD-587 asks the operator about use at work.
+<!-- SECTION:FINAL_SUMMARY:END -->

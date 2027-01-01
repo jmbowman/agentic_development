@@ -4,7 +4,7 @@ title: Update sources.md route guidance from the November searches
 status: To Do
 assignee: []
 created_date: '2026-11-16'
-updated_date: '2026-12-17T17:53:14Z'
+updated_date: '2027-01-01T15:47:45Z'
 labels:
   - issue
   - partly-done
@@ -40,6 +40,12 @@ Issue #158 and comments list route behavior to fold into skills/prior-art-search
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-17 (AD-99): libraries.io is withdrawn, so drop the "use libraries.io" item. PyPI's keyword search is now pipseek's index, with PyPI's BigQuery table for classifier, date, dependency and README searches (docs/prior-art/2026-12-17-pypi-and-cross-ecosystem-search-routes.md). AD-99 writes that route into sources.md, and AD-477 removes the libraries.io route. The ecosyste.ms dependents item is unaffected.
+
+2027-01-01 (from AD-477, whose comments hold the evidence): the route tips AD-477 collected but did not take, to fold in here. npm: the keywords: qualifier finds more than free text, though its backlinks keyword returns mostly spam. crates.io: keyword= listings found the most candidates, q= returns thousands of loosely ranked hits. GitHub: short candidate names make poor code-search terms; run exact topic: searches in round 1; when the need is about how something works, search code for a phrase the text itself would use. Semantic Scholar: put the most important seed first and run lookups before recommendations. arXiv: queries ANDing three or more terms often come back empty; export.arxiv.org needs https. Downloads: give curl --max-time, and check each full text with file, since a challenge page can be saved as a .pdf. OpenAlex raw records hold the abstract only as abstract_inverted_index. Source reading (verification.md): gh api repos/<owner>/<repo>/tarball/<sha> pins a commit without a clone.
+
+2027-01-01 (from AD-477): the GitHub routes now search through gh api (the GitHub search section of sources.md), so this task keeps no gh search item; ecosyste.ms stays the source for dependents, under the conditions in the prior-art-search design (Decisions row ecosyste.ms by script).
+
+2027-01-01 (from review wave 61 of AD-477's change): rows whose request returns JSON don't say how much comes back or how to read it. npm's, sent as given, returned 250 packages in 250 KB on one line, with the total last. Past agents set a page size and filtered by themselves (56 and 57 of 57 commands in December's transcripts), so this only saves them the step. For npm, replace the start of the Tactics cell, up to "is refused.", with: `https://registry.npmjs.org/-/v1/search?text=<terms>&size=50`, saved to a file and read with `jq -r '.total, .objects[].package["name","description"]' <file>` (without `size`, one response held 250 packages and 250 KB); a text longer than 64 characters is refused. Then measure one response for each of GitLab, crates.io, AUR, MCP Registry, Skill directories, OpenAIRE, Crossref, Zenodo, Europe PMC and Hugging Face papers, and where it is large give a page size and a filter the same way. Keep each filter free of pipes, since a table cell can't hold one unescaped.
 <!-- SECTION:NOTES:END -->
 
 ## Comments

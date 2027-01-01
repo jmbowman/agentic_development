@@ -638,6 +638,137 @@ def test_github_rows_discover_topics_and_sort_both_ways() -> None:
     assert re.search(recent, search), "no pushed:> restriction sorted by update time in one clause"
 
 
+# @spec PRIOR-PKG-038
+@pytest.mark.parametrize(
+    ("rule", "pattern"),
+    [
+        ("command", r"^gh api -X GET search/"),
+        ("user agent", r"^\s*(?:gh api\b.*)?-H ['\"]User-Agent: "),
+        ("query parameter", r"-f q='"),
+        ("total", r"^gh api -X GET search/repositories\b[^\n]*\.total_count\b"),
+        ("short descriptions", r"^gh api -X GET search/repositories\b[^\n]*\.description\[:\d+\]"),
+        ("repositories", r"`?search/repositories\b"),
+        ("code", r"`search/code`"),
+        ("commits", r"`search/commits`"),
+        ("no gh search", r"(?:[Nn]ever|[Dd]on't|[Nn]ot) (?:use )?`gh search`"),
+        ("curl without gh", r"^curl\b[^\n]* https://api\.github\.com/search/repositories "),
+        ("curl saves the response", r"^curl\b[^\n]* -o \S+ https://api\.github\.com/search/"),
+        ("curl's response is filtered", r"no token[^\n]*\bjq -r\b[^\n]*\bfilter\b"),
+        ("incomplete results", r"incomplete[^.]*\bonce more\b[^.]*\bcut short\b"),
+    ],
+)
+def test_github_search_section_says(rule: str, pattern: str) -> None:
+    """Searches go through the REST API, which reports totals and doesn't quote the words."""
+    section = sources_section("GitHub search")
+    assert section, "sources.md has no `GitHub search` section"
+    assert re.search(pattern, section, re.MULTILINE), f"the GitHub search section lacks: {rule}"
+
+
+# @spec PRIOR-PKG-039
+@pytest.mark.parametrize(
+    "route",
+    [
+        "GitHub repository search",
+        "GitHub topics",
+        "GitHub code search",
+        "GitHub topics for agent skills",
+    ],
+)
+def test_github_rows_link_to_the_search_section(route: str) -> None:
+    """Each row that sends a GitHub search points to the one command that works."""
+    assert "](#github-search)" in route_line(route)
+
+
+# @spec PRIOR-PKG-039
+def test_no_route_mentions_gh_search() -> None:
+    """`gh search` sends a quoted string as an exact phrase, so it under-reports in silence."""
+    assert route_table()
+    giving = [row["route"] for row in route_table() if "gh search" in row["tactics"].lower()]
+    assert not giving, giving
+
+
+# @spec PRIOR-PKG-040
+@pytest.mark.parametrize(
+    ("rule", "pattern"),
+    [
+        ("search request", r"https://search\.ecosyste\.ms/api/v1/search\b"),
+        ("the search replaces nothing", r"\bnever replaces\b"),
+        ("a 404 is an answer", r"\b404\b[^.|]*\banswer\b"),
+        ("a failed search alone", r"\bfails\b[^|]*\bstill searched\b"),
+        ("a license that isn't open source", r"\blicense\b[^|]*\bisn't open source\b"),
+        ("no license file", r"\bmissing license file shows nothing\b"),
+        ("work or commercial use", r"\bexclude\b[^|]*\bfor work or a commercial product\b"),
+        ("unless there is an agreement", r"\bunless\b[^|]*\bagreement with ecosyste\.ms\b"),
+        ("keyword request", r"/api/v1/keywords/<keyword>"),
+        ("dependents request", r"/packages/<name>/dependent_packages\b"),
+        ("the exclusion doesn't block build", r"\btied to the need\b[^|]*\bblock \*\*build\*\*"),
+    ],
+)
+def test_ecosystems_route_keeps_to_what_its_operator_invites(rule: str, pattern: str) -> None:
+    """The row gives each request, and leaves out the use its operator asks to be paid for."""
+    assert re.search(pattern, route_line("ecosyste.ms")), f"the ecosyste.ms row lacks: {rule}"
+
+
+# @spec PRIOR-PKG-040
+def test_ecosystems_trigger_names_what_each_request_is_for() -> None:
+    """Each of the route's three requests has a signal that selects it."""
+    rows = {row["route"].lower(): row for row in route_table()}
+    trigger = rows["ecosyste.ms"]["trigger"].lower()
+    assert re.search(r"(?:isn't|not) tied to one language", trigger)
+    assert "keyword" in trigger
+    assert re.search(r"candidate published as a package", trigger)
+    assert re.search(r"\bor\b", trigger), "the signals aren't given as alternatives"
+
+
+# @spec PRIOR-PKG-041
+@pytest.mark.parametrize(
+    ("rule", "pattern"),
+    [
+        ("request cap", r"\bat most 60 requests (?:a|in a) run\b"),
+        ("all services together", r"\ball (?:of )?its services together\b"),
+        ("every agent's requests", r"\bevery agent's requests\b"),
+        ("what a subagent has left", r"\btells? a subagent\b[^.]*\bleft\b"),
+        ("none for work", r"\bleft\b[^.]*\bnone\b[^.]*\bfor work or a commercial product\b"),
+        ("documented APIs only", r"\bonly (?:to )?(?:its|their) documented APIs?\b"),
+        ("the free plan's limit", r"\b300 requests an hour\b"),
+        ("where it is stated", r"\]\(https://ecosyste\.ms/pricing\)"),
+        ("credit", r"\bcredit ecosyste\.ms\b"),
+    ],
+)
+def test_ecosystems_rate_limit_entry_says(rule: str, pattern: str) -> None:
+    """The entry goes into the prompt of whichever agent holds the service."""
+    bullet = rate_limit_bullet("ecosyste.ms")
+    assert bullet, "the Rate limits section has no ecosyste.ms entry"
+    assert re.search(pattern, bullet), f"the ecosyste.ms entry lacks: {rule}"
+
+
+# @spec PRIOR-PKG-042
+@pytest.mark.parametrize(
+    ("rule", "pattern"),
+    [
+        ("lists naming a repository", r"awesome\.ecosyste\.ms/api/v1/projects/[^`|]*/lists\b"),
+        ("lists on a topic", r"awesome\.ecosyste\.ms/api/v1/lists\?topic="),
+        ("no list names it", r"\b404\b[^.|]*\bno (?:indexed )?list\b"),
+        ("names and URLs only", r"\bjq\b[^|]*\bname\b[^|]*\burl\b"),
+        ("not for work", r"\bfor work or a commercial product\b"),
+        ("whichever routes are selected", r"\bwhether or not\b[^|]*\bselected\b"),
+        ("when the service fails", r"\bthe service fails\b"),
+        ("web search", r"\b[Ww]eb search\b"),
+        ("GitHub code search", r"\bGitHub code search\b"),
+    ],
+)
+def test_awesome_lists_row_uses_the_index_and_can_do_without_it(rule: str, pattern: str) -> None:
+    """One request finds the lists that name a candidate, and its outage stops nothing."""
+    assert re.search(pattern, route_line("Awesome lists")), f"the Awesome lists row lacks: {rule}"
+
+
+# @spec PRIOR-SRC-010
+def test_subagents_that_search_github_get_the_search_section() -> None:
+    """The GitHub rows only link to the command, and a subagent can't follow the link."""
+    pattern = r"subagent that will search GitHub[^.]*\]\(references/sources\.md#github-search\)"
+    assert re.search(pattern, SKILL_MD.read_text())
+
+
 def _names_route(text: str, route: str) -> bool:
     """Whether `text` names `route` as a whole name, not inside a longer word or host."""
     return re.search(rf"(?<![\w.-]){re.escape(route)}(?![\w-])", text) is not None
@@ -783,9 +914,6 @@ def test_pypi_route_searches_pipseeks_index_with_its_fallbacks() -> None:
     for route in ("pypi's bigquery table", "general web search"):
         assert route in rows, f"sources.md has no {route} route"
         assert _names_route(after, route), f"{route} isn't named as a fallback"
-    assert not any("libraries.io" in cell.lower() for cell in rows["pypi"].values()), (
-        "a cell of the PyPI row names libraries.io"
-    )
 
 
 # @spec PRIOR-PKG-032
@@ -893,7 +1021,6 @@ def test_rate_limits_section_names_every_queried_route() -> None:
 # Each settings section in the template, and the name its service's bullet uses in `sources.md`.
 SETTING_SERVICES = {
     "openalex": "OpenAlex",
-    "librariesio": "libraries.io",
     "crossref": "Crossref",
     "semanticscholar": "Semantic Scholar",
     "bigquery": "BigQuery",
@@ -1050,7 +1177,7 @@ def manual_script_names() -> set[str]:
 
 
 # lidc reads no citation from `manual.md`, so this test carries one for every manual-verified spec.
-# @spec PRIOR-RLY-001, PRIOR-RLY-002, PRIOR-RLY-003, PRIOR-RLY-004, PRIOR-RLY-005
+# @spec PRIOR-RLY-001, PRIOR-RLY-002, PRIOR-RLY-003, PRIOR-RLY-004
 # @spec PRIOR-RLY-006, PRIOR-RLY-007, PRIOR-RLY-008, PRIOR-RLY-009, PRIOR-RLY-010
 # @spec PRIOR-RLY-013, PRIOR-RLY-014, PRIOR-RLY-015, PRIOR-RLY-016, PRIOR-RLY-017
 # @spec PRIOR-RLY-018, PRIOR-RLY-019, PRIOR-RLY-020, PRIOR-RLY-021, PRIOR-RLY-022
