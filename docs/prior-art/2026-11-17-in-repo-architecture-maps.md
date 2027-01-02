@@ -351,7 +351,7 @@ Could not verify:
 | [How Should Agents See Code?](https://arxiv.org/abs/2611.07286) | read in part (abstract, method, results, threats) | experiment | preprint | borrow ideas | Map views raised fault-localization recall with 25-39% fewer tokens. SWE-bench Pro resolution was mixed, and test generation gained little. Map-build cost was excluded (paper-reported) |
 | [RepoAtlas](https://arxiv.org/abs/2609.16936) | read in part (abstract, results) | experiment | preprint | borrow ideas | Evolving repository views raised the SWE-bench Verified resolve rate 2.4 points over the strongest graph baseline, with 5.8% fewer input tokens (paper-reported) |
 | [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988) | read in part (abstract, intro, 4.2, cost) | experiment | preprint | borrow ideas | Context files didn't generally raise success, and added about 20% cost. The repository overviews in them weren't helpful (paper-reported) |
-| [Do Context Files Help Coding Agents? A Two-Agent Ablation Study on Real Repositories](https://doi.org/10.18653/2026.realm-1.5) | abstract only | experiment | peer-reviewed | borrow ideas | The abstract reports no measurable correctness effect from context strategy across 288 runs (paper-reported) |
+| [Do Context Files Help Coding Agents? A Two-Agent Ablation Study on Real Repositories](https://doi.org/10.18653/2026.realm-1.5) | read in full | experiment | peer-reviewed | borrow ideas | Across 288 evaluated runs (Claude Code and Codex, 17 tasks from 3 Python repos), injecting the repo's AGENTS.md, always or as on-demand topic files, didn't measurably change correctness, bounded to under 10-15 points; the design can only detect effects over 30 points. Efficiency effects were narrow: fewer cache-creation tokens for on-demand files, and fewer blind full-suite test runs in one repo whose file warned about them. It doesn't test localization or navigation (paper-reported) |
 | [CodeCompass](https://arxiv.org/abs/2602.20048) | read in part (abstract, introduction) | weak experiment | preprint | borrow ideas | A dependency-graph tool helped on hidden-dependency tasks, while BM25 was best on keyword-findable ones. Agents used the tool in 42% of trials (paper-reported) |
 | [Repository Intelligence Graph](https://arxiv.org/abs/2601.10112) | read in part (abstract, scope) | experiment | preprint | borrow ideas | A deterministic component graph from build files improved accuracy 12.2% and cut completion time 53.9%, on 30 build-structure questions per repo across 8 repos (paper-reported) |
 | [LLM Agents Can See Code Repositories](https://arxiv.org/abs/2606.14061) | read in part (abstract, method) | experiment | peer-reviewed | borrow ideas | A visual structure graph alongside text cut input tokens by up to 26%, with resolution kept or improved; the body shows one 2.2-point dip (paper-reported) |
@@ -372,9 +372,7 @@ Some of the paper data came from [Semantic Scholar](https://www.semanticscholar.
 
 ## Worth retrieving manually
 
-- [Do Context Files Help Coding Agents? A Two-Agent Ablation Study on Real Repositories](https://doi.org/10.18653/2026.realm-1.5), DOI 10.18653/2026.realm-1.5.
-  - Why it matters: its abstract reports no effect from context files, which is peer-reviewed counter-evidence on N1, and so on the verdict.
-  - How to get it: the ACL Anthology page, or ask the authors.
+None.
 
 ## Coverage ledger
 
