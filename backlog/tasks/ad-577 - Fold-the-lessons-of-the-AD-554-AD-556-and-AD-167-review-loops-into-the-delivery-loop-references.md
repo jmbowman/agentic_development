@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-29T19:11:05Z'
-updated_date: '2026-12-31T00:16:40Z'
+updated_date: '2027-01-02T00:44:54Z'
 labels:
   - loose-end
 milestone: m-6
@@ -70,6 +70,15 @@ created: 2026-12-31T00:16:40Z
 ---
 
 From the review loops of AD-580 (2026-12-30), four lessons for briefs and triage. (1) Check a claim about what an install does by installing, in an empty project and again in a fresh clone: the README and the release notes agreed with each other on a false claim about hooks, and a clone without one of the written files got its hook entries twice. (2) Have a reviewer read release notes as each kind of upgrader. (3) Run a shipped shell script under other implementations of its utilities too: a race in `rm -f` showed with busybox and uutils, not with GNU. (4) Check that a test a reviewer suggests covers what it claims, not only that it kills the named mutations.
+
+---
+
+author: 715eed7d-e010-4b57-bb86-aeb1c165922e
+created: 2027-01-02T00:44:54Z
+
+---
+
+From the review loop of AD-585 (2027-01-01), one lesson for briefs: search for affected tasks by the words of the subject as well as by task ID. AD-303 named AD-435 only as "the task that moves this repo to APM 0.37 or later", so a search for the ID missed it, and `why` lists only dependents declared in frontmatter.
 
 ---
 <!-- COMMENTS:END -->

@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-29T19:11:04Z'
+updated_date: '2027-01-02T00:44:54Z'
 labels:
   - loose-end
 milestone: m-3
@@ -47,3 +48,16 @@ The harvester and its records: get runs print no ledger line and write none to l
 - [ ] #1 Each fact above is checked against the route today and then stated in the reference that owns it, or dropped with the reason
 - [ ] #2 The design and specs of prior-art-search are changed before the references, where a fact changes a rule
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 715eed7d-e010-4b57-bb86-aeb1c165922e
+created: 2027-01-02T00:44:54Z
+
+---
+
+From the AD-585 search (2027-01-01). (1) General wording ("vendoring", "Renovate") found vendir, the fallback, where skill wording did not. (2) ecosyste.ms Search returned 2, 0 and 0 hits while its keyword lookups worked. (3) In a young field `pushed:>` filters out almost nothing, and a topic plus one word worked best. (4) READMEs left out limits that decided a classification; design docs, adapter code and "Known limits" sections gave them.
+
+---
+<!-- COMMENTS:END -->
