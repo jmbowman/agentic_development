@@ -5,7 +5,7 @@
 - **Already known:** the developer had nothing to add to the list carried over from the earlier notes and the task-management search's records. Their classes in those notes stand; none was re-read unless a round found something new about it.
   - Cross-repo mechanisms: GitHub's sub-issues, issue dependencies and Projects; [TASKS.md](https://github.com/tasksmd/tasks.md) (`repo#id` blockers); [tisket](https://github.com/cjohnhanson/tisket); [pm-graph](https://github.com/unbraind/pm-graph); [komnet](https://github.com/Komdosh/komnet) (rejected earlier); [relay](https://github.com/jcast90/relay); [orbit](https://github.com/rcmendes/orbit); [docflow](https://github.com/EvolveHQ/docflow); [momentum](https://github.com/LiminaLabsAI/momentum); [repomoot](https://github.com/dev-bude/repomoot); [p-backlog](https://github.com/expatriate/p-backlog); [khughitt/tasks](https://github.com/khughitt/tasks); [kata](https://github.com/kenn-io/kata).
   - Prioritization: [doctrine](https://github.com/davidlee/doctrine), [treadling](https://github.com/Abhijeet34/treadling), [ADLC](https://github.com/voodootikigod/adlc), [issue-graph](https://github.com/vercel-labs/issue-graph), [ravenseat](https://github.com/vegardjorg/ravenseat), [pm-cli](https://github.com/unbraind/pm-cli).
-- **Supplied papers:** the developer supplied seven papers that the search could reach only as abstracts; all seven were read (Papers).
+- **Supplied papers:** the developer supplied eight papers that the search could reach only as abstracts; all eight were read (Papers).
 
 ## Need and criteria
 
@@ -249,6 +249,7 @@ Claims are paper-reported. "Setting" says how close the paper's situation is to 
 | Paper | Read state | Evidence strength | Review status | Class | Claim (tag); setting |
 |---|---|---|---|---|---|
 | [What a To-Do](https://doi.org/10.1145/985692.985785) (Bellotti et al. 2004) | read in full (supplied) | qualitative study | peer-reviewed | borrow ideas | Tasks got done more when someone expected them (77% vs 53%), others were involved, or they were non-discretionary; having a deadline wasn't significant; time estimates were unreliable; users wouldn't enter metadata (paper-reported). Partial: individuals, not agents |
+| [What Did I Ask You to Do, by When, and for Whom?](https://doi.org/10.1145/2998181.2998251) (Muller et al., CSCW 2017) | read in full (supplied) | qualitative study | peer-reviewed | borrow ideas | 26 interviews at IBM: requests were prioritized by who asked and the relationship with them, against the burden of carrying them; people were wary of computed prioritization and wanted their own categories; recording task metadata mid-work was resisted; only 1 of 26 used project-management tools (paper-reported). Partial: obligation, among people not agents |
 | [Towards Intelligent Assistance for To-Do Lists](https://doi.org/10.1145/1378773.1378822) (Gil and Ratnakar 2008) | read in full (supplied) | observational study | peer-reviewed | borrow ideas | In a 300-entry sample of 1,200 to-do entries, 86% were reminders, and no actionable entry could be interpreted without the user's context (paper-reported). Partial: agents inferring attributes need context |
 | [An Intelligent Personal Assistant for Task and Time Management](https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/2039) (Myers et al. 2007) | read in full (supplied) | untested proposal | peer-reviewed | borrow ideas | Delegation within the user's advice ("consult me when…"), explanations with provenance, feasibility checks before accepting a request, stated preferences before learned ones (paper-reported). Partial |
 | [Understanding, Defining and Managing of Operational Personal Priorities](https://publications.polymtl.ca/3897/) (Saffar 2019) | read in part (abstract, §2.2, §3.1.2-3.4, ch. 4; supplied) | weak experiment | thesis | borrow ideas | Prioritization criteria include social and requirement factors; unexpected requests are classified and accepted only if they serve the current objective (paper-reported). Weak setting |
@@ -278,7 +279,7 @@ About 85 further papers were seen and not tabled: requirements-prioritization su
 
 ## Worth retrieving manually
 
-- [What Did I Ask You to Do, by When, and for Whom?](https://doi.org/10.1145/2998181.2998251) (DOI 10.1145/2998181.2998251). The abstract treats requests to and from others, with accountability, as part of a task's priority: the closest study of the obligation attribute, which bears on decision 12. Closed access; try an author's page or an author request first, then the ACM page or a library.
+None.
 
 ## Coverage ledger
 
@@ -340,7 +341,6 @@ Each of rounds 2 to 7 added sources of ideas, and none after round 1 changed the
 - whether GitHub clears a cross-repo "Blocked" mark on close and allows links across owners (a test in two throwaway repos would settle both);
 - gh-aw's engine requirement (H4);
 - Cora's full design document (all rights reserved; ideas only);
-- the paper under "Worth retrieving manually";
 - simili-bot, git-watcher and issue-kit-mcp, whose repositories returned 404 in round 7;
 - fastmcp-server-template's upgrade-notes documents, and whether Renovate's Copier pull requests can carry them;
 - about 15 skill and marketplace hits from rounds 6-7 not yet read.

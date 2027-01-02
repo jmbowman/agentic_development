@@ -4,6 +4,7 @@ title: Extend prior-art-search's paper-reading steps with what AD-246 showed
 status: To Do
 assignee: []
 created_date: '2026-12-25T14:20:11Z'
+updated_date: '2027-01-02T00:04:43Z'
 labels:
   - loose-end
 milestone: m-3
@@ -48,3 +49,21 @@ The steps are specified by PRIOR-LIT-018 to PRIOR-LIT-034, which are open until 
 - [ ] #2 The skill says that when a full text narrows a saved claim, the agent re-reads the whole note and searches the other notes, tasks and drafts by the wording of the claim as well as the name of the paper
 - [ ] #3 The skill says which pdftotext form to use for prose and which for tables
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 31e70ce8-b2e2-446c-837e-a23f48c40d1a
+created: 2027-01-02T00:04:43Z
+
+---
+
+The 2027-01-01 supplied-papers slice read 23 papers in full (three prior-art notes) and found more for papers.md's reading steps:
+- pdftotext (with or without -layout) silently drops pages that have no text layer, and most of the text on some pages: the extracted text just starts mid-paper or jumps a page. A per-page word count (pdftotext -f N -l N file - | wc -w) shows such pages; read them as images.
+- Papers disagree with themselves, a table or figure against the text (Cipriano et al. 2026's preference split, Botafogo et al. 1992's stratum and link counts, de Jong & van der Hulst 2002's Table 3, Piccardi et al. 2023's search share). Say which source a number comes from.
+- An abstract-only row can credit the abstract with a finding only the body has (Zong et al. 2022's row did). Check the abstract itself, not only the row.
+- A 'Worth retrieving manually' blurb can overstate the paper (Revere & Blustein 2020's 'keyboard-friendly', the realm-1.5 paper's 'counter-evidence on N1'). Read against the note's need, not the blurb.
+- A listed paper may have no Papers-table row yet (Muller et al. 2017 in the cross-repo note), and a note's table columns can differ from the template's; read the note's own header first.
+
+---
+<!-- COMMENTS:END -->
