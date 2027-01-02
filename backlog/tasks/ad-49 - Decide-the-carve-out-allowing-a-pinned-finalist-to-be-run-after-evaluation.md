@@ -4,6 +4,7 @@ title: Decide the carve-out allowing a pinned finalist to be run after evaluatio
 status: To Do
 assignee: []
 created_date: '2026-11-16'
+updated_date: '2027-01-02T00:44:54Z'
 labels:
   - issue
   - global
@@ -28,3 +29,16 @@ Issue #196 proposes a run test after step 9 for a full-method verdict that adopt
 
 **Why the developer:** changes a safety rule in the developer's global instructions
 <!-- SECTION:DESCRIPTION:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 715eed7d-e010-4b57-bb86-aeb1c165922e
+created: 2027-01-02T00:44:54Z
+
+---
+
+Evidence from AD-585 (2027-01-01): the developer allowed APM and mise only to be run, in isolated scratch directories with their own home folder. The runs overturned routes the docs supported, including keeping LID loose through the object form, and changed what the note told AD-435 to do.
+
+---
+<!-- COMMENTS:END -->

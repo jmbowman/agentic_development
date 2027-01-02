@@ -3,9 +3,10 @@ id: AD-585
 title: >-
   Refresh the prior art on tools that deliver skills, rules and hooks to
   consumer repos
-status: To Do
+status: Done
 assignee: []
 created_date: '2027-01-01T14:12:05Z'
+updated_date: '2027-01-01T20:16:18Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -26,6 +27,14 @@ sessions:
   - agent: claude-code
     id: 74fedf90-fc50-4ed3-b207-4e56020ec31c
     role: created
+    date: '2027-01-01'
+  - agent: claude-code
+    id: 715eed7d-e010-4b57-bb86-aeb1c165922e
+    role: worked
+    date: '2027-01-01'
+  - agent: claude-code
+    id: 715eed7d-e010-4b57-bb86-aeb1c165922e
+    role: finished
     date: '2027-01-01'
 ---
 
@@ -48,7 +57,13 @@ Not checked there: a full candidate search (registries, awesome lists, alternati
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A dated note in docs/prior-art/ compares the tools on delivering skills, rules and hooks, with each claim above checked again or marked as not checked
-- [ ] #2 The note says what its verdict changes in the HLD and in AD-435, or that it changes nothing
-- [ ] #3 The 2026-12-06 note points to it where it replaces a row
+- [x] #1 A dated note in docs/prior-art/ compares the tools on delivering skills, rules and hooks, with each claim above checked again or marked as not checked
+- [x] #2 The note says what its verdict changes in the HLD and in AD-435, or that it changes nothing
+- [x] #3 The 2026-12-06 note points to it where it replaces a row
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Full-method prior-art search, saved as docs/prior-art/2027-01-01-skill-package-managers.md. Verdict: adopt APM, which the repo already uses, and move past 0.36 by installing to its agent-skills target in place of claude. Every skill then stays loose, LID included, from the string pins Renovate already reads (run with APM 0.35.1, 0.36.1 and 1.0.2). A plugin nested in the folder of a skill arrives with its hooks, and Claude Code lists it through the template link; no live session was run, and cloud sessions probably do not load it. vendir is the fallback. mise [skills] is the one to watch. No tool read does better on hooks for this setup. Each claim in the description was checked again or marked in the note. The note names the HLD passages the verdict changes and what constrains the order of the move, which AD-435 is to decide; the HLD is not edited here. AD-435 is rewritten around this route, as the developer asked at delivery: it no longer waits on AD-304 and follows AD-584. A comment on AD-584 carries what the runs showed for its tests, and the copier-python draft on holding APM below 0.37 names the new option. The 2026-12-06 note points to this one. Verified by the saved runs, by source reading at pinned commits, and by a review loop (docs/review-log/2027-01-01-prior-art-skill-managers.md). Risk: about 110 tools were seen by description only.
+<!-- SECTION:FINAL_SUMMARY:END -->

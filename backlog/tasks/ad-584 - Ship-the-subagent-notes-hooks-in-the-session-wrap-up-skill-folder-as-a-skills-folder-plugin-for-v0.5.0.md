@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2027-01-01T14:11:15Z'
+updated_date: '2027-01-01T19:59:17Z'
 labels: []
 milestone: m-4
 dependencies: []
@@ -50,3 +51,16 @@ Test first, since a failure on ruling 1 or 4 changes the design. Also check: a n
 - [ ] #4 The HLD, the subagent-notes design and specs, the hooks reference and the README say how each kind of install gets the hooks, and where they do not load
 - [ ] #5 The design records what a root APM install writes outside .claude/skills/, from a run with the pinned APM
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: 715eed7d-e010-4b57-bb86-aeb1c165922e
+created: 2027-01-01T19:59:17Z
+
+---
+
+Results from AD-585 that bear on the tests listed here (Claude Code 2.1.358, claude plugin list, details and validate with an isolated configuration, no live session). APM 0.36.1 and 1.0.2 both deliver a nested .claude-plugin/plugin.json and hooks/hooks.json in the skill folder, from a git tag, and with the root hooks/hooks.json removed the package adds no hook entries beside the manifest. Claude Code lists session-wrap-up@skills-dir through the link, with its five hook events. In a linked worktree it lists the copy of the worktree once the main checkout is trusted; trust recorded for the path of the worktree alone is not enough. From the docs, not tested: in a worktree session started from the desktop app, the plugin may load from the main checkout instead. claude plugin validate accepts the nested plugin, but names its skill session-wrap-up:session-wrap-up while details reports no skills, so ruling 1 (the skill keeps its name) still needs the live session. The hook commands in the fixture kept the old ${CLAUDE_PLUGIN_ROOT}/skills/session-wrap-up/ path, which has to lose its prefix in the nested plugin.
+
+---
+<!-- COMMENTS:END -->
